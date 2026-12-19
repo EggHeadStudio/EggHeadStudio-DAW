@@ -85,7 +85,7 @@ export function validateInstrumentData(track){
     ids.add(pattern.id);
     const noteIds=new Set();
     for(const note of pattern.notes){
-      if(!note||typeof note.id!=='string'||!note.id||note.id.length>128||noteIds.has(note.id)||!Number.isFinite(note.beat)||note.beat<0||note.beat>=pattern.lengthBeats||!Number.isInteger(note.midi)||note.midi<0||note.midi>127||!Number.isFinite(note.durationBeats)||note.durationBeats<=0||!Number.isFinite(note.velocity)||note.velocity<0||note.velocity>1)throw new Error('Invalid instrument note.');
+      if(!note||typeof note.id!=='string'||!note.id||note.id.length>128||noteIds.has(note.id)||note.takeId!==undefined&&(typeof note.takeId!=='string'||!note.takeId||note.takeId.length>128)||!Number.isFinite(note.beat)||note.beat<0||note.beat>=pattern.lengthBeats||!Number.isInteger(note.midi)||note.midi<0||note.midi>127||!Number.isFinite(note.durationBeats)||note.durationBeats<=0||!Number.isFinite(note.velocity)||note.velocity<0||note.velocity>1)throw new Error('Invalid instrument note.');
       noteIds.add(note.id);
     }
   }

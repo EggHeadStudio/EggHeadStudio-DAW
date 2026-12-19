@@ -1,5 +1,9 @@
 # EggHeadStudio DAW — QA-03 Final Functional Acceptance & Reliability
 
+> **Superseded:** This historical checkpoint predates the QA-03 reliability
+> fixes and tests. Current gate, results and remaining blockers are in
+> [QA-03 Reliability](./QA-03_RELIABILITY_REPORT.md).
+
 **Date:** 2026-12-19  
 **Decision:** **B — TEST CANDIDATE — ENVIRONMENT-LIMITED ACCEPTANCE**  
 **Local build:** `b7d55c79fe903d772281` (83 assets; two consecutive builds matched)  

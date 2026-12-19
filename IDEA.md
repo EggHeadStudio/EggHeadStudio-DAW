@@ -740,9 +740,22 @@ physical device, cross-browser and PWA acceptance remain unverified. See
 [QA-02 report](./QA-02_REPORT.md) and [Loop Studio specification](./LOOP_STUDIO_SPEC.md).
 
 Roadmap is now QA-02 Sample and Instrument Production; QA-03 Loop Studio and
-Recording Studio; QA-04 Arrangement, Mixer, Mastering and Export; QA-05
+Recording Studio plus Reliability Gate; QA-04 Professional UI & UX Overhaul
+across every workspace; QA-05
 Integrated Release Acceptance; REL-01 Release and Commercial Readiness; v1.0
 Stable Release; and v1.x Advanced Instruments, Effects, MIDI and Plugins.
+
+### QA-04 — planned scope, not started
+
+Professional UI & UX Overhaul across **all** workspaces: Arrangement, Mixer,
+Master track, Sample Browser, Sample Studio, Sampler, Piano Roll, Piano
+Performance Mode, Drum Rack, Step Sequencer, Drum Performance Mode, Loop
+Studio, Recording Studio, Mastering Studio, Export Studio, project management,
+PWA navigation/update UI, and all shared controls and Device Racks. Acceptance
+must include real desktop and mobile browser use, screenshot inspection, visual
+defect detection, functional interaction, fixes and retesting. CSS/overflow
+checks alone do not satisfy this phase. QA-04 may begin only after the QA-03
+Reliability Gate is reviewed and accepted; it has not started.
 
 # QA-03 continuation — 2026-12-19
 
@@ -769,7 +782,7 @@ acceptance remain open. QA-03 is incomplete; QA-04 has not been started.
 
 # QA-03 Audio Loop & Production Closure — 2026-12-19 (current local continuation)
 
-## QA-03 Final acceptance continuation — 2026-12-19
+## QA-03 Final acceptance continuation — 2026-12-19 (superseded)
 
 The live browser output tap was corrected to observe the production Master
 post-analyser rather than the zero-gain meter sink. Trusted CDP playback now
@@ -779,7 +792,23 @@ builds match at `b7d55c79fe903d772281` (83 assets). Drum Rack live output,
 recording interruption/storage recovery, browser timing, full connected
 production, PWA and current-candidate physical acceptance remain open. Decision
 B: test candidate with environment-limited acceptance; QA-03 remains incomplete.
-See [QA-03 Final](./QA-03_FINAL_REPORT.md).
+See [QA-03 Final](./QA-03_FINAL_REPORT.md), superseded by the consolidated
+[QA-03 Reliability report](./QA-03_RELIABILITY_REPORT.md).
+
+## QA-03 Reliability Gate continuation — 2026-12-19
+
+Reliability work fixed duplicate Loop audio events at scheduler boundaries and
+instrument layers that previously stopped repeating after their own first pass.
+Instrument takes now carry stable IDs, saved takes can be removed individually,
+and all Loop layers can be copied to Arrangement in one undoable operation.
+The full Node suite passes 388/388. Source Chromium verifies live Master PCM for
+Audio Sample, Sampler, Drum Rack, and synthetic microphone playback. Injected
+Recording Studio and Loop microphone permission/storage failures retained
+recoverable PCM, produced recovery WAVs, released synthetic streams, and retried
+exactly once. A ten-minute simulated scheduler run met exact 3/4-bar counts.
+Other critical fault cases, complete connected export/clean-origin archive,
+actual PWA update blockers and device acceptance remain open. Decision B; see
+[QA-03 Reliability](./QA-03_RELIABILITY_REPORT.md). QA-04 has not started.
 
 Audio Sample Loop layers now reference existing assets and retain exact source
 frames. Microphone Loop capture reuses the Recording Studio AudioWorklet PCM

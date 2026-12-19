@@ -4,7 +4,8 @@
 > corrected destination tap. See [QA-03 Final](./QA-03_FINAL_REPORT.md): live
 > Master PCM is verified for tested Audio Sample, Sampler pattern and synthetic
 > microphone Loop playback. Drum Rack live output and the other listed gates
-> remain open.
+> remain open. This report is also superseded by the consolidated
+> [QA-03 Reliability report](./QA-03_RELIABILITY_REPORT.md).
 
 **Date:** 2026-12-19  
 **Status:** **QA-03 INCOMPLETE — EXACT REMAINING BLOCKERS**  

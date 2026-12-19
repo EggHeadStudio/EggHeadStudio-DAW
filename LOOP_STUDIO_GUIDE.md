@@ -20,17 +20,24 @@
   effects remain in the existing Arrangement Device Rack. **Copy to
   Arrangement** creates an independent clip at the selected bar; Loop-only
   audio remains excluded from ordinary Arrangement playback/render until copied.
+- Each layer displays its current bar and progress against the shared transport.
+  The common transport cycle follows the least common multiple of layer lengths;
+  instrument layers repeat through that cycle while keeping their own phase.
+  **Copy all layers to Arrangement** stages the selected bounded bar range as
+  one undoable operation. Audio copies keep shared asset references; instrument
+  copies get independent pattern data. Saved Loop takes can be removed one at
+  a time from the saved-takes list.
 - Audio sample regions repeat or trim at their original pitch to fill the loop;
   there is no time-stretch. The tempo changes loop duration. Microphone takes
   retain their captured frames/rate and musical bar length; changing project
   BPM changes the playback duration without pitch shifting.
 
-The synthetic Chromium check measured 440 Hz input PCM at 48 kHz, exact fixed
-96,000-frame capture, a user-ended bar boundary, offline Loop RMS 0.07953,
-Arrangement leakage RMS 0 and transferred-copy RMS 0.07953 in the latest run.
-These are synthetic/offline measurements. Real microphone hardware, live
-speaker output, interruption/storage recovery and the full mobile/PWA workflow
-remain unaccepted; see [QA-03 final acceptance report](./QA-03_FINAL_REPORT.md).
+The consolidated reliability ledger records current live Master PCM for tested
+Sample/Sampler/Drum Rack and synthetic microphone flows, injected microphone
+storage recovery, and a ten-minute simulated 3-/4-bar scheduler run. These
+results cover only the stated automated paths. See
+[QA-03 Reliability](./QA-03_RELIABILITY_REPORT.md) for measurements and open
+recording, transport, connected-production, PWA and device acceptance.
 
 ## Current workflow
 
@@ -48,10 +55,11 @@ remain unaccepted; see [QA-03 final acceptance report](./QA-03_FINAL_REPORT.md).
    Loop playback was already running, the new pattern is scheduled to join on
    its next cycle. **Undo take** and **Redo take** step through take edits for
    the current session.
-6. To use a take in Arrangement, choose its start bar and select **Copy to
-   Arrangement**. The copy has independent pattern data and participates in
-   Arrangement undo/redo. Loop-only clips stay isolated from normal Arrangement
-   playback and export.
+6. To use one take in Arrangement, choose its start bar and select **Copy to
+   Arrangement**. To place every current Loop layer together, choose the all-
+   layer destination bar and transfer length, then select **Copy all layers to
+   Arrangement**. The copies participate in Arrangement undo/redo; Loop-only
+   clips stay isolated from normal Arrangement playback and export.
 7. **Stop** cancels an in-progress pattern capture and stops loop playback.
    Leaving Loop Studio for another production workspace stops its transport;
    opening the piano/pad workspace keeps playback active.
@@ -63,9 +71,9 @@ realign every 12 bars.
 ## Current limits
 
 The current candidate is incomplete. Session take history is in-memory and has
-not been validated across project reload. The headless live-output analyser
-had a suspended AudioContext and RMS 0, so live speaker/device output is not
-claimed. Permission delay, device loss, context/visibility interruption,
-storage quota recovery, long-cycle transport timing, mobile, physical-device
-and offline PWA acceptance remain open. See the [QA-03 final acceptance report](./QA-03_FINAL_REPORT.md),
+not been validated across project reload. Synthetic signal tests do not
+establish physical microphone or speaker behavior. Device loss,
+context/visibility interruption, pause/seek/BPM transport changes, full
+connected production, live PWA update blockers, mobile and physical-device
+acceptance remain open. See the [QA-03 Reliability report](./QA-03_RELIABILITY_REPORT.md),
 [UI/UX audit backlog](./UI_UX_AUDIT_BACKLOG.md) and [physical-device checklist](./MOBILE_PHYSICAL_DEVICE_TEST_CHECKLIST.md).

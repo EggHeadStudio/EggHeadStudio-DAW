@@ -7,6 +7,7 @@ import {renderOfflineWindows} from './offline-scheduler.js';
 import {trackEqFilters} from './eq-model.js';
 import {createOrderedAudioBus} from './ordered-audio-bus.js';
 import {cropMasterAudioBuffer} from './master-waveform.js';
+import {createLoopPlaybackProject} from './loop-studio.js';
 
 export const uid=()=>crypto.randomUUID();
 export function patternLengthBeats(track){
@@ -266,7 +267,7 @@ export class AudioEngine{
   this.masteringGraph?.disconnect();this.masteringGraph=null;this.masterFxGraph?.disconnect();this.masterFxGraph=null;this.masterFxInput=null;this.masterFxSignature='';this.master?.disconnect();
   if(this.onError)this.onError(error);else console.error(error);
  }
- constructor(){this.ctx=null;this.master=null;this.compressor=null;this.eq=null;this.masteringGraph=null;this.masterFxGraph=null;this.masterFxInput=null;this.masterFx={effects:[]};this.masterFxSignature='';this.masterMeterBufferLeft=null;this.masterMeterBufferRight=null;this.masteringSettings=normalizeMasteringSettings(DEFAULT_MASTERING_SETTINGS);this.trackNodes=new Map();this.sources=[];this.sourceNodes=new WeakMap();this.sourceTrackIds=new WeakMap();this.instrumentSignatures=new Map();this.playing=false;this.startedAt=0;this.offset=0;this.timer=null;this.raf=null;this.onTick=()=>{};this.onMeter=()=>{};this.onEnd=()=>{};this.loop=false;this.bpm=120;this.masterSettings={eq:0,threshold:-12,makeup:0,volume:1};this.clipHoldUntil=new Map();this.sidechainReady=false;this.sidechainError=null;this.masteringLimiterReady=false;this.masteringLimiterError=null;}
+ constructor(){this.ctx=null;this.master=null;this.compressor=null;this.eq=null;this.masteringGraph=null;this.masterFxGraph=null;this.masterFxInput=null;this.masterFx={effects:[]};this.masterFxSignature='';this.masterMeterBufferLeft=null;this.masterMeterBufferRight=null;this.masteringSettings=normalizeMasteringSettings(DEFAULT_MASTERING_SETTINGS);this.trackNodes=new Map();this.sources=[];this.sourceNodes=new WeakMap();this.sourceTrackIds=new WeakMap();this.scheduledLoopEvents=new Set();this.instrumentSignatures=new Map();this.playing=false;this.startedAt=0;this.offset=0;this.timer=null;this.raf=null;this.onTick=()=>{};this.onMeter=()=>{};this.onEnd=()=>{};this.loop=false;this.bpm=120;this.masterSettings={eq:0,threshold:-12,makeup:0,volume:1};this.clipHoldUntil=new Map();this.sidechainReady=false;this.sidechainError=null;this.masteringLimiterReady=false;this.masteringLimiterError=null;}
  async init({resume=true}={}){
   if(!this.ctx){
    this.ctx=new (window.AudioContext||window.webkitAudioContext)();
@@ -335,6 +336,7 @@ export class AudioEngine{
   const index=this.sources.indexOf(source);
   if(index<0)return;
   this.sources.splice(index,1);
+  if(source.loopEventKey)this.scheduledLoopEvents.delete(source.loopEventKey);
   for(const node of [source,...(this.sourceNodes.get(source)||[])])try{node.disconnect()}catch{}
   this.sourceNodes.delete(source);
   this.sourceTrackIds.delete(source);
@@ -455,20 +457,22 @@ export class AudioEngine{
    for(const clip of track.clips){
     const b=buffers.get(clip.asset);if(!b||clip.mute)continue;
     const occurrences=loopClipOccurrences(clip,from,to,project.bpm,{enabled:project.loopStudioPlayback,stopAt,includeOverlap:initial});
-    for(const occurrence of occurrences){const source=this.ctx.createBufferSource(),g=this.ctx.createGain();source.buffer=b;source.playbackRate.value=clip.rate||1;source.connect(g).connect(node.input);
-     const when=contextStart+Math.max(0,occurrence.at-from);scheduleClipSource(this.ctx,source,g,clip,when,occurrence.skip,occurrence.duration,project.bpm);this.registerSource(source,[g],track.id);
+    for(const occurrence of occurrences){const when=contextStart+Math.max(0,occurrence.at-from),eventKey=clip.loopStudio&&project.loopStudioPlayback?`${track.id}:${clip.id}:${Math.round(when*this.ctx.sampleRate)}`:null;if(eventKey&&this.scheduledLoopEvents.has(eventKey))continue;const source=this.ctx.createBufferSource(),g=this.ctx.createGain();source.buffer=b;source.playbackRate.value=clip.rate||1;source.connect(g).connect(node.input);
+     if(eventKey){source.loopEventKey=eventKey;this.scheduledLoopEvents.add(eventKey)}scheduleClipSource(this.ctx,source,g,clip,when,occurrence.skip,occurrence.duration,project.bpm);this.registerSource(source,[g],track.id);
     }
    }
    for(const event of instrumentEvents(track,buffers,project.bpm,max/beat,from/beat,to/beat,patternBeats)){
+    const when=contextStart+Math.max(0,event.visibleFrom-from),loopInstrument=project.loopStudioPlayback&&track.clips?.some(clip=>clip.loopStudio&&clip.id===event.clipId),eventKey=loopInstrument?`${track.id}:${event.clipId}:${event.note.id}:${Math.round(when*this.ctx.sampleRate)}`:null;
+    if(eventKey&&this.scheduledLoopEvents.has(eventKey))continue;
     const voice=scheduleInstrumentEvent(this.ctx,node.input,event,from,to,contextStart,initial,stopAt);
-    if(voice)this.registerSource(voice.source,voice.nodes,track.id);
+    if(voice){if(eventKey){voice.source.loopEventKey=eventKey;this.scheduledLoopEvents.add(eventKey)}this.registerSource(voice.source,voice.nodes,track.id)}
    }
   }
  }
  async render(project,buffers,{bypassMastering=false,signal,onProgress,range,minimumProgramSeconds=0}={}){
   if(signal?.aborted)throw signal.reason||new DOMException('Offline rendering cancelled.','AbortError');
   if(!Number.isFinite(minimumProgramSeconds)||minimumProgramSeconds<0)throw new RangeError('Minimum offline render duration must be finite and non-negative.');
-  project=structuredClone(project);if(!project.loopStudioPlayback)for(const track of project.tracks)track.clips=(track.clips||[]).filter(clip=>!clip.loopStudio);buffers=new Map(buffers);
+  project=structuredClone(project);if(project.loopStudioPlayback)project=createLoopPlaybackProject(project);else for(const track of project.tracks)track.clips=(track.clips||[]).filter(clip=>!clip.loopStudio);buffers=new Map(buffers);
   const masterSettings={...this.masterSettings};
   const beat=60/project.bpm,bar=beat*4,patternBeats=project.patternBeats||16,estimate=estimateProjectRender(project,buffers),tail=estimate.tailSeconds,end=Math.max(estimate.programSeconds,minimumProgramSeconds);
   if(end>600)throw Error('Export is limited to 10 minutes in this prototype.');

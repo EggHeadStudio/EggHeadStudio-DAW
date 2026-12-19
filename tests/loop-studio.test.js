@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {LoopInstrumentCapture,beatAtAudioTime,commonLoopBars,createAudioSampleLoopClip,quantizeBeat,scheduleLoopMetronome,setLoopLayerLength} from '../src/loop-studio.js';
+import {LoopInstrumentCapture,beatAtAudioTime,commonLoopBars,createAudioSampleLoopClip,loopLayerPhase,quantizeBeat,removeLoopTake,scheduleLoopMetronome,setLoopLayerLength,transferAllLoopLayers} from '../src/loop-studio.js';
 import {clipDurationSeconds,loopClipOccurrences} from '../src/audio.js';
 import {PerformanceInputEventStream} from '../src/performance-input-events.js';
 import {parseProject,serializeProject} from '../src/project-state.js';
@@ -15,6 +15,13 @@ test('independent 3 and 4 bar layers realign at a bounded 12 bar cycle',()=>{
 });
 test('audio clock mapping and quantization use stable beat values',()=>{
  assert.equal(beatAtAudioTime(3,1,120),4);assert.equal(quantizeBeat(1.13,.25),1.25);
+});
+test('per-layer phase and progress follow the shared transport clock',()=>{
+ assert.deepEqual(loopLayerPhase(0,120,3),{barIndex:0,progress:0,phaseBars:0});
+ assert.deepEqual(loopLayerPhase(3,120,3),{barIndex:1,progress:.5,phaseBars:1.5});
+ assert.deepEqual(loopLayerPhase(6,120,3),{barIndex:0,progress:0,phaseBars:0});
+ assert.deepEqual(loopLayerPhase(6,120,4),{barIndex:3,progress:0,phaseBars:3});
+ assert.throws(()=>loopLayerPhase(-1,120,3),/Invalid shared-clock/);
 });
 test('microphone PCM stop can be scheduled at an exact quantized frame boundary',async()=>{
  const calls=[],capture=new RecordingCapture({currentTime:1,sampleRate:48000});capture.state='recording';capture.node={port:{postMessage:data=>{calls.push(data);queueMicrotask(()=>capture.resolveStop({chunks:[],frames:0,sampleRate:48000}))}}};
@@ -43,6 +50,26 @@ test('cancelled starts do not create phantom notes and held notes truncate at lo
  const emit=(type,pointerId,audioTime)=>events.emit({type,kind:'note',trackId:'s1',pointerId,midi:60,velocity:1,audioTime});
  emit('noteOn',1,.5);emit('cancel',1,.6);emit('noteOn',2,1.8);capture.finish(2);
  assert.equal(instrument.patterns[0].notes.length,1);assert.equal(instrument.patterns[0].notes[0].durationBeats,.5);capture.dispose();
+});
+test('committed instrument take identities survive project reload and remove only their Loop notes',()=>{
+ const instrument=track(),ids=(()=>{let value=0;return()=>`take-id-${++value}`})(),clip=createInstrumentClip(instrument,0,ids,{lengthBeats:4});clip.loopStudio=true;clip.loopBars=1;
+ const capture=new LoopInstrumentCapture({project:{tracks:[instrument]},track:instrument,bars:1,bpm:120,idFactory:ids});capture.start(2);capture.handle({type:'noteOn',kind:'note',trackId:instrument.id,pointerId:1,midi:48,velocity:.8,audioTime:2});capture.handle({type:'noteOff',kind:'note',trackId:instrument.id,pointerId:1,audioTime:2.5});const take=capture.finish(4);capture.dispose();
+ const copiedClip={...clip,id:ids(),loopStudio:false};instrument.clips.push(copiedClip);const copiedPattern={...instrument.patterns[0],id:ids(),notes:instrument.patterns[0].notes.map(note=>({...note,id:ids()}))};instrument.patterns.push(copiedPattern);copiedClip.patternId=copiedPattern.id;
+ const project={id:'take-project',schemaVersion:2,name:'Take persistence',bpm:120,tracks:[instrument],loopStudio:{version:1,layers:[{trackId:instrument.id,bars:1,phaseBars:0}]}};
+ const restored=parseProject(serializeProject(project)),restoredTrack=restored.tracks[0];assert.equal(restoredTrack.patterns[0].notes[0].takeId,take.takeId);assert.equal(removeLoopTake(restoredTrack,take.takeId),1);assert.equal(restoredTrack.patterns[0].notes.length,0);assert.equal(restoredTrack.patterns[1].notes.length,1);assert.equal(restoredTrack.clips.length,2);
+});
+test('persisted microphone Loop take can be removed without deleting its shared source identity',()=>{
+ const audio={id:'mic',clips:[{id:'mic-take-1',kind:'audio',asset:'shared-asset',loopStudio:true,recording:{frames:48000,name:'Vocal take'}}]},before=audio.clips[0];
+ assert.equal(removeLoopTake(audio,'mic-take-1'),1);assert.equal(audio.clips.length,0);assert.equal(before.asset,'shared-asset');assert.equal(removeLoopTake(audio,'mic-take-1'),0);
+});
+test('all-layer Arrangement transfer preserves shared assets and makes independent bounded copies',()=>{
+ const sampler={id:'s',name:'Sampler',sampler:{asset:'sampler-a',rootNote:60},patterns:[{id:'p',name:'Melody',lengthBeats:12,notes:[{id:'n',beat:1,midi:60,durationBeats:.5,velocity:.8}]}],clips:[{id:'loop-p',kind:'instrument',patternId:'p',bar:0,durationBeats:12,offsetBeats:0,loop:true,gain:1,loopStudio:true,loopBars:3}],volume:.8,pan:0,fx:{effects:[]}};
+ const audio={id:'a',name:'Audio',clips:[{id:'loop-a',kind:'audio',asset:'audio-a',bar:0,start:.25,end:1.25,startFrame:12000,endFrame:60000,sourceSampleRate:48000,rate:1,gain:1,loop:true,loopStudio:true,loopBars:4,phaseBars:1}],volume:.7,pan:-.2,fx:{effects:[]}};
+ const project={bpm:120,tracks:[sampler,audio],loopStudio:{version:1,layers:[{trackId:'s',bars:3,phaseBars:0},{trackId:'a',bars:4,phaseBars:1}]}};let id=0;const copyCount=transferAllLoopLayers(project,{destinationBar:8,durationBars:12},()=>`copy-${++id}`);
+ assert.equal(copyCount,2);assert.equal(sampler.clips.length,2);assert.equal(audio.clips.length,2);
+ const instrumentCopy=sampler.clips[1],patternCopy=sampler.patterns[1],audioCopy=audio.clips[1];assert.equal(instrumentCopy.bar,8);assert.equal(instrumentCopy.durationBeats,48);assert.notEqual(instrumentCopy.patternId,'p');assert.notEqual(patternCopy.notes[0].id,'n');
+ assert.equal(audioCopy.bar,9);assert.equal(audioCopy.duration,22);assert.equal(audioCopy.asset,'audio-a');assert.equal(audioCopy.startFrame,12000);assert.equal(audioCopy.endFrame,60000);assert.equal(audioCopy.loop,true);assert.equal(audioCopy.loopStudio,undefined);
+ assert.throws(()=>transferAllLoopLayers(project,{destinationBar:0,durationBars:65},()=>`bad-${++id}`),/1 to 64 bars/);assert.equal(sampler.clips.length,2);assert.equal(audio.clips.length,2);
 });
 test('layer length is persisted on project track reference',()=>{
  const instrument=track(),project={tracks:[instrument]};setLoopLayerLength(project,instrument,3);

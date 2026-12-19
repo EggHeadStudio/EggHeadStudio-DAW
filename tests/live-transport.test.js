@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {AudioEngine,createTrackEffect} from '../src/audio.js';
 import {pianoBeatAtClientX} from '../src/timeline.js';
 import {renderSamplerHTML} from '../src/sampler-ui.js';
+import {createLoopPlaybackProject} from '../src/loop-studio.js';
 
 function fixture(){
   const sources=[],param=()=>({value:0,events:[],setValueAtTime(value,time){this.events.push([value,time])},linearRampToValueAtTime(value,time){this.events.push([value,time])}});
@@ -56,6 +57,21 @@ test('short loops schedule multiple exact repeats within one lookahead',()=>{
   project.loop=true;project.loopEnd=.025;engine.updatePlayback(project,buffers,0);
   const starts=sources.slice(1).map(source=>source.startArgs[0]);
   assert.ok(starts.length>=3);assert.ok(Math.abs(starts[1]-.05)<1e-10);assert.ok(Math.abs(starts[2]-.1)<1e-10);
+});
+
+test('three- and four-bar Loop layers remain event-exact through a simulated ten-minute scheduler run',()=>{
+ const {engine,ctx,sources,project,buffers}=fixture();engine.stop(true);sources.length=0;
+ const makeTrack=(id,bars)=>({id,name:`Loop ${bars}`,volume:1,pan:0,mute:false,solo:false,fx:{effects:[]},clips:[{id:`clip-${id}`,kind:'audio',asset:'a',bar:0,start:0,end:4,gain:1,loop:true,loopStudio:true,loopBars:bars,phaseBars:0}]});
+ const makeInstrument=(id,bars)=>({id,name:`Instrument ${bars}`,volume:1,pan:0,mute:false,solo:false,fx:{effects:[]},sampler:{asset:'a',rootNote:60,mode:'melodic'},patterns:[{id:`pattern-${id}`,name:'Loop take',lengthBeats:bars*4,notes:[{id:`note-${id}`,beat:0,midi:60,durationBeats:.25,velocity:.8}]}],clips:[{id:`clip-${id}`,kind:'instrument',patternId:`pattern-${id}`,bar:0,durationBeats:bars*4,offsetBeats:0,loop:true,gain:1,loopStudio:true,loopBars:bars}]});
+ const three=makeTrack('three',3),four=makeTrack('four',4),instrumentThree=makeInstrument('instrument-three',3),instrumentFour=makeInstrument('instrument-four',4),tracks=[three,four,instrumentThree,instrumentFour];project.bpm=120;project.tracks=tracks;const playback=createLoopPlaybackProject({...project,loopStudio:{version:1,layers:tracks.map((track,index)=>({trackId:track.id,bars:index%2?4:3,phaseBars:0}))}});
+ const registered=engine.registerSource.bind(engine);engine.registerSource=(source,nodes,trackId)=>{source.trackId=trackId;registered(source,nodes,trackId)};
+ engine.syncTracks(playback.tracks,playback.bpm);engine.playing=true;engine.updatePlayback(playback,buffers,0);
+ for(let tick=1;tick<=24000;tick++){ctx.currentTime=tick*.025;engine.scheduleAhead()}
+ const actual=track=>sources.filter(source=>source.trackId===track.id).map(source=>source.startArgs[0]).filter(at=>at<600).sort((a,b)=>a-b),threeStarts=actual(three),fourStarts=actual(four),expected=(period,count)=>Array.from({length:count},(_,index)=>index*period);
+ assert.deepEqual(threeStarts,expected(6,100));assert.deepEqual(fourStarts,expected(8,75));
+ const instrumentThreeStarts=actual(instrumentThree),instrumentFourStarts=actual(instrumentFour);assert.deepEqual(instrumentThreeStarts,expected(6,100));assert.deepEqual(instrumentFourStarts,expected(8,75));
+ for(const [starts,period]of [[threeStarts,6],[fourStarts,8],[instrumentThreeStarts,6],[instrumentFourStarts,8]]){assert.equal(new Set(starts).size,starts.length);for(let index=0;index<starts.length;index++)assert.ok(Math.abs(starts[index]-index*period)<=1e-4,`cycle ${index} drifted: ${starts[index]} vs ${index*period}`)}
+ engine.stop(true);assert.equal(engine.scheduledLoopEvents.size,0,'stopping releases all scheduled Loop deduplication keys');
 });
 
 test('lookahead underrun recovery replaces old voices instead of doubling them',()=>{

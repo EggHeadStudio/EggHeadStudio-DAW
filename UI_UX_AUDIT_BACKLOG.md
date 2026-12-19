@@ -1,15 +1,12 @@
 # EggHeadStudio DAW — UI/UX Audit Backlog
 
-Updated 2026-12-19 from the QA-03 Audio Loop source-browser pass. This list tracks open user-facing work; it does not imply that untested items passed.
+Updated 2026-12-19 from the QA-03 Reliability Gate continuation. This list tracks open user-facing work; it does not imply that untested items passed.
 
 ## P0 — Production blockers
 
-- **Verify actual live signal.** Loop track and master meters now use the production AudioEngine meters. The latest headless Edge output tap saw a suspended context, zero clock advance and RMS 0; obtain valid live PCM in a suitable browser/device and check frequency, gain, mute, release, Loop, metronome and monitoring.
-- **Exercise microphone interruption/storage recovery.** Basic synthetic capture, denial preservation, cancellation and WAV retry/download UI exist. Delayed permission, input disconnect, unexpected stream end, context suspension, hidden tab, storage quota/write failure, resume and real orientation/navigation cases still need browser fault injection and device checks.
-- **Prove long-cycle timing.** Display each layer's phase and verify a 3-bar/4-bar set across its 12-bar alignment, including pause, restart, seek and tempo edits.
-- **Complete the Recording Studio integration regression.** Browser UI/control setup passed, but the complete existing Recording Studio microphone capture/save/recovery and output behavior were not retested.
-- **Prove long-cycle timing.** Display each layer's phase and verify a 3-bar/4-bar set across its 12-bar alignment, including pause, restart, seek and tempo edits.
-- **Finish the Recording Studio integration regression.** Browser UI/control setup passed, but microphone capture, save retry, buffered recovery, monitoring, permission denial, and device interruption were not tested in this continuation.
+- **Extend recording fault coverage.** Synthetic delayed permission/cancel-late-stream, IndexedDB quota, recovery WAV, retry-once and stream release pass in Recording Studio; Loop mic quota recovery and retry-once pass. Denial, unexpected track termination/device removal, AudioContext suspension, hidden document, workspace navigation, orientation, Emergency Stop, dry-backing exclusion and resume still need controlled fault injection.
+- **Complete transport interruption acceptance.** A 10-minute simulated clock produces exactly 100 three-bar and 75 four-bar events per layer with no duplicates or measurable drift. Browser acceptance through pause/resume, seek, BPM edit, suspend/resume and count-in/metronome remains open.
+- **Verify full Recording Studio workflow.** Recovery fault paths above passed, but ordinary capture, punch, trim/fade, backing playback, monitoring, effects, and complete connected mixdown still need a user-level browser pass.
 
 ## P1 — Workflow and history
 
@@ -28,4 +25,4 @@ Updated 2026-12-19 from the QA-03 Audio Loop source-browser pass. This list trac
 
 ## Evidence boundary
 
-Source Chromium verified audio sample frame regions/repeating playback/Arrangement isolation/transfer and synthetic microphone fixed/user-ended capture, dry PCM, Undo/Redo, permission denial, transfer and archive round trip. Updated live-output evidence and remaining gates are in [QA-03 Final](./QA-03_FINAL_REPORT.md). Physical devices, built connected workflow, PWA and clean-origin `.EHS` restore remain unverified.
+Source Chromium verified audio sample frame regions/repeating playback/Arrangement isolation/transfer, live Master PCM for Sample/Sampler/Drum Rack, instrument phase feedback, and synthetic microphone fault recovery. Remaining gates are in [QA-03 Reliability](./QA-03_RELIABILITY_REPORT.md). Physical devices, built connected workflow, PWA update blockers and clean-origin `.EHS` restore remain unverified.
