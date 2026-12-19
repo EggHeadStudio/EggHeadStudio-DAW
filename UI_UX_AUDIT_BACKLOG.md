@@ -28,4 +28,4 @@ Updated 2026-12-19 from the QA-03 Audio Loop source-browser pass. This list trac
 
 ## Evidence boundary
 
-Source Chromium verified audio sample frame regions/repeating playback/Arrangement isolation/transfer and synthetic microphone fixed/user-ended capture, dry PCM, Undo/Redo, permission denial, transfer and archive round trip. Offline RMS and exact scope are in [QA-03 Audio Closure](./QA-03_AUDIO_CLOSURE_REPORT.md). This continuation did not verify physical devices, live output, built connected workflow, PWA or clean-origin `.EHS` restore.
+Source Chromium verified audio sample frame regions/repeating playback/Arrangement isolation/transfer and synthetic microphone fixed/user-ended capture, dry PCM, Undo/Redo, permission denial, transfer and archive round trip. Updated live-output evidence and remaining gates are in [QA-03 Final](./QA-03_FINAL_REPORT.md). Physical devices, built connected workflow, PWA and clean-origin `.EHS` restore remain unverified.

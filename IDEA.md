@@ -769,6 +769,18 @@ acceptance remain open. QA-03 is incomplete; QA-04 has not been started.
 
 # QA-03 Audio Loop & Production Closure — 2026-12-19 (current local continuation)
 
+## QA-03 Final acceptance continuation — 2026-12-19
+
+The live browser output tap was corrected to observe the production Master
+post-analyser rather than the zero-gain meter sink. Trusted CDP playback now
+measures non-silent production PCM for Audio Sample Loop, Sampler pattern and
+synthetic microphone Loop playback. The full Node suite passes 383/383 and two
+builds match at `b7d55c79fe903d772281` (83 assets). Drum Rack live output,
+recording interruption/storage recovery, browser timing, full connected
+production, PWA and current-candidate physical acceptance remain open. Decision
+B: test candidate with environment-limited acceptance; QA-03 remains incomplete.
+See [QA-03 Final](./QA-03_FINAL_REPORT.md).
+
 Audio Sample Loop layers now reference existing assets and retain exact source
 frames. Microphone Loop capture reuses the Recording Studio AudioWorklet PCM
 path and supports fixed-length/user-ended captures, saved dry PCM, session take

@@ -30,7 +30,7 @@ The synthetic Chromium check measured 440 Hz input PCM at 48 kHz, exact fixed
 Arrangement leakage RMS 0 and transferred-copy RMS 0.07953 in the latest run.
 These are synthetic/offline measurements. Real microphone hardware, live
 speaker output, interruption/storage recovery and the full mobile/PWA workflow
-remain unaccepted; see [QA-03 closure report](./QA-03_AUDIO_CLOSURE_REPORT.md).
+remain unaccepted; see [QA-03 final acceptance report](./QA-03_FINAL_REPORT.md).
 
 ## Current workflow
 
@@ -67,5 +67,5 @@ not been validated across project reload. The headless live-output analyser
 had a suspended AudioContext and RMS 0, so live speaker/device output is not
 claimed. Permission delay, device loss, context/visibility interruption,
 storage quota recovery, long-cycle transport timing, mobile, physical-device
-and offline PWA acceptance remain open. See the [QA-03 closure report](./QA-03_AUDIO_CLOSURE_REPORT.md),
+and offline PWA acceptance remain open. See the [QA-03 final acceptance report](./QA-03_FINAL_REPORT.md),
 [UI/UX audit backlog](./UI_UX_AUDIT_BACKLOG.md) and [physical-device checklist](./MOBILE_PHYSICAL_DEVICE_TEST_CHECKLIST.md).

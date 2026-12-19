@@ -26,7 +26,7 @@ acceptance: device loss, delayed permission, context/visibility/storage
 failures, long-cycle transport behavior, persisted history and the full
 connected production workflow are still open. A headless live-output run had a
 suspended context and analyser RMS 0. See
-[QA-03 closure report](./QA-03_AUDIO_CLOSURE_REPORT.md).
+[QA-03 final acceptance report](./QA-03_FINAL_REPORT.md).
 
 ## Product workflow
 

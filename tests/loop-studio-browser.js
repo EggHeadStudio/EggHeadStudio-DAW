@@ -119,6 +119,34 @@ export async function runAudioSampleLoopAcceptance(){
  return{audioSampleLayer:true,exactSourceFrames:[audioClip.startFrame,audioClip.endFrame],assetReferenceShared:true,loopBars:3,liveContextState,liveContextClockDelta:liveTimeDelta,liveTrackPeak,liveMasterPeak,liveMasterAnalyserRms:liveMasterRms,liveScheduledLoopSources,liveToast,loopRmsFirst:firstRms,loopRmsAfterOneThreeBarCycle:secondRms,arrangementLeakRms:leakRms,transferRms,portableAssetCount:restored.assetFiles.size,errors};
 }
 
+export async function prepareTrustedLoopOutputAcceptance(){
+ const wait=async predicate=>{const deadline=Date.now()+15000;while(!predicate()){if(Date.now()>deadline)throw new Error('Loop output setup did not complete.');await new Promise(resolve=>setTimeout(resolve,25))}};
+ await wait(()=>document.querySelector('#toast')?.textContent.startsWith('Ready.'));window.confirm=()=>true;
+ document.querySelector('#newProject').click();if(document.querySelector('#newProjectDialog').open)document.querySelector('#discardAndNew').click();await wait(()=>JSON.parse(localStorage.getItem('pulse-project')||'null')?.tracks?.length===0);
+ document.querySelector('[data-view="loop"]').click();document.querySelector('[data-loop-create="audio"]').click();
+ const context=new OfflineAudioContext(1,24000,24000),buffer=context.createBuffer(1,24000,24000),samples=buffer.getChannelData(0);for(let frame=0;frame<samples.length;frame++)samples[frame]=.25*Math.sin(2*Math.PI*440*frame/24000);
+ const {toWav}=await import('../src/audio.js'),transfer=new DataTransfer();transfer.items.add(new File([toWav(buffer)],'Trusted 440 Hz.wav',{type:'audio/wav'}));const input=document.querySelector('#importFiles');input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}));
+ await wait(()=>[...document.querySelectorAll('.loop-layer [data-loop-sample] option')].some(option=>option.textContent.includes('Trusted 440 Hz.wav')));
+ let row=document.querySelector('.loop-layer');const select=row.querySelector('[data-loop-sample]');select.value=[...select.options].find(option=>option.textContent.includes('Trusted 440 Hz.wav')).value;row.querySelector('[data-loop-assign]').click();await wait(()=>JSON.parse(localStorage.getItem('pulse-project')||'null')?.tracks?.some(track=>track.clips?.some(clip=>clip.loopStudio&&clip.asset)));
+ row=document.querySelector('.loop-layer');document.querySelector('[data-loop-count-in]').value='0';document.querySelector('[data-loop-count-in]').dispatchEvent(new Event('change',{bubbles:true}));return{trustedClick:'[data-loop-play]',sampleRate:24000,frequency:440,loopBars:Number(row.querySelector('[data-loop-bars]').value)};
+}
+
+export async function measureTrustedLoopOutputAcceptance(prepared){
+ const wait=async predicate=>{const deadline=Date.now()+10000;while(!predicate()){if(Date.now()>deadline)throw new Error(`Loop live-output measurement timed out: context=${globalThis.__ehsAudioAnalyzers?.at(-1)?.context?.state||'missing'}.`);await new Promise(resolve=>setTimeout(resolve,20))}};
+ await wait(()=>document.querySelector('#play')?.getAttribute('aria-label')?.includes('Pause'));
+ const tap=globalThis.__ehsAudioAnalyzers?.at(-1),context=tap?.context;if(!context)throw new Error('Production Master output tap was not attached to the Loop AudioContext.');
+ await wait(()=>context.state==='running'&&context.currentTime>.25);tap.analyser.fftSize=8192;
+ const capture=()=>{const pcm=new Float32Array(tap.analyser.fftSize);tap.analyser.getFloatTimeDomainData(pcm);let square=0,peak=0,crossings=0;for(let i=0;i<pcm.length;i++){square+=pcm[i]**2;peak=Math.max(peak,Math.abs(pcm[i]));if(i&&pcm[i-1]<=0&&pcm[i]>0)crossings++}return{rms:Math.sqrt(square/pcm.length),peak,frequencyHz:crossings*context.sampleRate/pcm.length}};
+ await new Promise(resolve=>setTimeout(resolve,250));const audible=capture(),meters=engineMeters();
+ function engineMeters(){return{track:Number(document.querySelector('[data-loop-meter]')?.value)||0,master:Number(document.querySelector('[data-loop-master-meter]')?.value)||0}}
+ if(!(audible.rms>.02&&Math.abs(audible.frequencyHz-440)<4&&audible.peak>.04))throw new Error(`Trusted Play produced no expected 440 Hz Master PCM: ${JSON.stringify({...audible,context:context.state,time:context.currentTime,meters})}`);
+ const row=document.querySelector('.loop-layer'),gain=row.querySelector('[data-loop-gain]');gain.value='0.4';gain.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(resolve=>setTimeout(resolve,250));const gainChanged=capture();
+ if(!(gainChanged.rms<audible.rms*.7&&gainChanged.rms>audible.rms*.25))throw new Error(`Live track gain did not attenuate the production Master signal: before=${audible.rms}, after=${gainChanged.rms}.`);
+ gain.value='.85';gain.dispatchEvent(new Event('input',{bubbles:true}));row.querySelector('[data-loop-mute]').click();await new Promise(resolve=>setTimeout(resolve,300));const muted=capture();
+ if(!(muted.rms<audible.rms*.05))throw new Error(`Live track mute left audible production output: before=${audible.rms}, muted=${muted.rms}.`);
+ document.querySelector('[data-loop-stop]').click();return{trustedUiClick:true,productionAudioContextState:context.state,sampleRate:context.sampleRate,clockTime:context.currentTime,expectedFrequencyHz:440,productionMasterPcm:audible,liveTrackGainPcm:gainChanged,liveMutePcm:muted,trackAndMasterMeters:meters,loopBars:prepared.loopBars};
+}
+
 export async function runSyntheticMicrophoneLoopAcceptance(){
  const errors=[];addEventListener('error',event=>errors.push(event.error?.stack||event.message));
  const wait=async predicate=>{const deadline=Date.now()+20000;while(!predicate()){if(Date.now()>deadline)throw new Error('Timed out waiting for microphone Loop capture.');await new Promise(resolve=>setTimeout(resolve,25))}};

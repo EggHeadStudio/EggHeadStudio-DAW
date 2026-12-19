@@ -1,5 +1,11 @@
 # QA-03 Audio Loop & Production Closure Report
 
+> **Superseded acceptance status:** The live-output finding below predates the
+> corrected destination tap. See [QA-03 Final](./QA-03_FINAL_REPORT.md): live
+> Master PCM is verified for tested Audio Sample, Sampler pattern and synthetic
+> microphone Loop playback. Drum Rack live output and the other listed gates
+> remain open.
+
 **Date:** 2026-12-19  
 **Status:** **QA-03 INCOMPLETE — EXACT REMAINING BLOCKERS**  
 **Latest user-confirmed deployment:** QA-03 (no build ID supplied)  

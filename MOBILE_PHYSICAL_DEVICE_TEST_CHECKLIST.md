@@ -2,6 +2,11 @@
 
 ## QA-03 Loop Studio physical-device acceptance (not yet run)
 
+The current local candidate is classified as a test candidate with environment-
+limited automated acceptance. Review [QA-03 Final](./QA-03_FINAL_REPORT.md) for
+live PCM evidence and known gaps. This checklist has not been run on the current
+candidate; retain historical device records unchanged.
+
 - [ ] On iPhone and Android, add Audio Sample, Microphone, Sampler and Drum
   Rack layers; select an input where the browser supports device selection.
 - [ ] Preview/assign Factory and user audio, adjust exact source frames, and
