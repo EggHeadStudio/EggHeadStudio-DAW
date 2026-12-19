@@ -21,7 +21,7 @@ const version=JSON.parse(await readFile(resolve(dist,'version.json'),'utf8')).ve
 await stat(resolve(dist,'index.html'));
 const identity={
  buildId:version,
- testFixtureRevision:await digest(['tests/loop-studio-browser.js','tests/run-browser-check.mjs']),
+ testFixtureRevision:await digest(['tests/loop-studio-browser.js','tests/run-browser-check.mjs','tests/mobile-production-browser.js','tests/workspace-portable-browser.js','tests/workspace-transport-browser.js','tests/eq-project-browser.js']),
  sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),
  testFixture:'/tests/loop-studio-browser.js',
  productionAssetPrefix:`/assets/${version}/src/`
@@ -38,6 +38,8 @@ const server=createServer(async(req,res)=>{
   let base=dist,relativePath=pathname.replace(/^\/+/, '');
   if(pathname==='/')relativePath='index.html';
   if(pathname.startsWith('/tests/')){base=resolve(root,'tests');relativePath=pathname.slice('/tests/'.length)}
+  else if(pathname.startsWith('/src/')){base=resolve(dist,'assets',version,'src');relativePath=pathname.slice('/src/'.length)}
+  else if(pathname.startsWith('/vendor/')){base=resolve(dist,'assets',version,'vendor');relativePath=pathname.slice('/vendor/'.length)}
   const path=resolve(base,relativePath);
   if(!inside(base,path)){res.writeHead(400);res.end('Invalid path.');return}
   const info=await stat(path).catch(()=>null);

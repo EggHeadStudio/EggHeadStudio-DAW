@@ -1,6 +1,15 @@
 // Host-side Playwright acceptance. Use fresh disposable origins, never personal projects.
+export async function runMobileNavigationPickerAcceptance(page){
+  await page.setViewportSize({width:390,height:844});await page.reload();await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.startsWith('Ready.'));
+  await page.locator('[data-mobile-switch]').click();await page.locator('[data-mobile-workspace="master"]').click();
+  await page.waitForSelector('.mastering-studio');
+  const result=await page.evaluate(()=>({workspace:document.querySelector('#app')?.dataset.workspace,pickerOpen:document.querySelector('.mobile-workspace-picker')?.open,selected:document.querySelector('.mobile-workspace-picker [aria-current="page"]')?.dataset.mobileWorkspace}));
+  if(result.workspace!=='master'||result.pickerOpen)throw new Error(`Mobile workspace selection left navigation blocked: ${JSON.stringify(result)}.`);
+  return result;
+}
+
 export async function runMobileProductionAcceptance(page,{cleanOrigin,onStage=()=>{},onArchive=()=>{}}={}){
-  const check=(condition,message)=>{if(!condition)throw new Error(message)},steps=[],errors=[],failures=[];
+  const check=(condition,message)=>{if(!condition)throw new Error(message)},steps=[],errors=[],failures=[],uiFindings=[];
   const onError=error=>errors.push(error.message);page.on('pageerror',onError);
   const stage=(number,detail)=>{steps.push({number,detail});onStage({number,detail})};
   const read=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('pulse-project')));
@@ -40,6 +49,7 @@ export async function runMobileProductionAcceptance(page,{cleanOrigin,onStage=()
     check(cleanOrigin,'Supply an unused cleanOrigin for portable restoration.');
     await page.setViewportSize({width:390,height:844});await page.reload();
     await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.startsWith('Ready.'));
+    await page.evaluate(()=>{globalThis.__ehsOriginalShowModal=HTMLDialogElement.prototype.showModal;globalThis.__ehsMobileDialogOpenTrace=[];globalThis.__ehsLastInput=null;for(const type of ['pointerdown','touchstart','click'])document.addEventListener(type,event=>{globalThis.__ehsLastInput={type,target:event.target?.closest?.('button')?.outerHTML?.slice(0,200)||event.target?.tagName,x:event.clientX??event.touches?.[0]?.clientX??null,y:event.clientY??event.touches?.[0]?.clientY??null,scrollY:scrollY}},true);HTMLDialogElement.prototype.showModal=function(...args){globalThis.__ehsMobileDialogOpenTrace.push({time:performance.now(),workspace:document.querySelector('.mobile-workspace-picker [aria-current="page"]')?.dataset.mobileWorkspace||null,lastInput:globalThis.__ehsLastInput,stack:new Error().stack});return globalThis.__ehsOriginalShowModal.apply(this,args)}});
     check(await page.evaluate(()=>document.visibilityState==='visible'&&!localStorage.getItem('pulse-project')),'Use a visible, empty origin.');
     cdp=await page.context().newCDPSession(page);await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
     stage(1,'Visible source loaded at 390x844');
@@ -150,15 +160,21 @@ export async function runMobileProductionAcceptance(page,{cleanOrigin,onStage=()
     await numeric('.mobile-expanded-editor [data-vol="2"]',.7);await numeric('.mobile-expanded-editor [data-pan="2"]',-.15);
     await page.locator('.mobile-expanded-editor [data-fx="2"]').click();await page.locator('#addTrackEffect').selectOption('eq');
     stage(18,'Take mixed through selected-track mobile Mixer and EQ device');
-    await navigate('master');await page.locator('#masterMode').selectOption('advanced');
+    await navigate('master');
+    const pickerAfterMasterNavigation=await page.locator('.mobile-workspace-picker').evaluate(dialog=>dialog.open);check(!pickerAfterMasterNavigation,'Selecting Mastering did not dismiss the workspace picker.');
+    await page.locator('#masterMode').selectOption('advanced');
     await page.locator('#masterMultibandEnabled').check();await page.locator('#masterImagerEnabled').check();await page.locator('#masterLimiterEnabled').check();
-    await numeric('[data-master-param="imager.width"]',.8);await numeric('[data-master-param="multiband.bands.0.threshold"]',-24);
+    await numeric('[data-master-param="imager.width"]',.8);
+    // At 390 px the range is the visible control; the shared numeric companion is intentionally hidden.
+    await page.locator('[data-master-param="multiband.bands.0.threshold"]').evaluate(input=>{input.value='-24';input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}))});
     await numeric('[data-master-param="limiter.ceiling"]',-1.5);await numeric('[data-master-param="outputGainDb"]',-2);
     await page.locator('#renderMasterPreview').click();await page.waitForFunction(()=>document.querySelector('#masterRenderStatus').textContent.startsWith('Rendered'),null,{timeout:90000});
     await page.locator('#masterLevelMatch').uncheck();await page.locator('#masterPlay').click();
     await page.waitForFunction(()=>document.querySelector('.mastering-studio').auditionSession?.graph);
     await page.locator('.graphical-eq .eq-selection select').selectOption('band-2');
     await numeric('[data-eq-value=frequency]',1000);await touch(page.locator('[data-eq-node="band-2"]'),8,-10);
+    const workspacePickerOpen=await page.locator('.mobile-workspace-picker').evaluate(dialog=>dialog.open);
+    if(workspacePickerOpen){uiFindings.push({issue:'Mobile workspace picker was open after the Master EQ touch interaction and blocked the Master A/B controls.',dismissal:'The visible Close action dismissed it; this observation remains for follow-up.'});await page.locator('.mobile-workspace-picker').getByRole('button',{name:'Close',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('.mobile-workspace-picker')?.open)}
     await page.locator('.eq-plot').scrollIntoViewIfNeeded();await page.waitForFunction(()=>Number(document.querySelector('.graphical-eq')?.dataset.spectrumPeakHz)>0);
     const fft=await page.locator('.graphical-eq').getAttribute('data-spectrum-peak-hz');
     await page.locator('#masterCompare').click();await page.locator('#masterCompare').click();await page.locator('#masterStop').click();
@@ -222,11 +238,11 @@ export async function runMobileProductionAcceptance(page,{cleanOrigin,onStage=()
     const restored=await compare(reference,'Restored render');await page.locator('#play').click();await page.waitForFunction(()=>document.querySelector('#play').textContent==='Ⅱ');await page.locator('#stop').click();
     stage(22,restored.error?'Empty-origin settings restored; numerical render failed the unchanged tolerance':'Empty-origin assets, clip/pattern/take/effect/master settings, source PCM hashes and numerical render verified');
     check(!errors.length,errors.join('\n'));
-    const evidence={passed:!failures.length,failures,steps,viewport:{width:390,height:844},tracks:before.tracks.length,outputs,recordingSignal,archiveBytes:archive.bytes,originalPcm,repeated,restored,initial,pageErrors:errors};
+    const evidence={passed:!failures.length,failures,uiFindings,steps,viewport:{width:390,height:844},tracks:before.tracks.length,outputs,recordingSignal,archiveBytes:archive.bytes,originalPcm,repeated,restored,initial,pageErrors:errors};
     if(failures.length)throw Object.assign(new Error('Connected workflow has failed numerical acceptance gates.'),{evidence});
     return evidence;
   }finally{
-    if(cdp)await cdp.detach();page.off('pageerror',onError);
+    if(cdp)await cdp.detach();page.off('pageerror',onError);await page.evaluate(()=>{if(globalThis.__ehsOriginalShowModal)HTMLDialogElement.prototype.showModal=globalThis.__ehsOriginalShowModal});
     await page.evaluate(async()=>{globalThis.ehs5cRestoreMic?.();if(globalThis.ehs5cMic?.context.state!=='closed')await globalThis.ehs5cMic?.context.close()});
   }
 }

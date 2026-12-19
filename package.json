@@ -7,6 +7,10 @@
     "build": "node scripts/build-static.mjs",
     "test": "node --test tests/*.test.js",
     "qa:built": "node scripts/run-built-qa.mjs",
+    "qa:connected": "npm exec --yes --package=playwright -- node scripts/run-built-connected-qa.mjs",
+    "qa:pwa-offline": "npm exec --yes --package=playwright -- node scripts/run-built-connected-qa.mjs offline",
+    "qa:transport": "npm exec --yes --package=playwright -- node scripts/run-built-connected-qa.mjs transport",
+    "qa:nav-diagnostic": "npm exec --yes --package=playwright -- node scripts/run-built-connected-qa.mjs nav",
     "serve": "python -m http.server 8000"
   },
   "dependencies": {

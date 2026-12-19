@@ -1,0 +1,75 @@
+import {createRequire} from 'node:module';
+import {createHash} from 'node:crypto';
+import {spawn} from 'node:child_process';
+import {access,mkdtemp,rm} from 'node:fs/promises';
+import {createServer} from 'node:net';
+import {join,resolve,sep} from 'node:path';
+import {tmpdir} from 'node:os';
+import {fileURLToPath} from 'node:url';
+
+const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
+const edgeCandidates=[process.env.EHS_EDGE_PATH,join(process.env['ProgramFiles(x86)']||'C:\\Program Files (x86)','Microsoft/Edge/Application/msedge.exe'),join(process.env.ProgramFiles||'C:\\Program Files','Microsoft/Edge/Application/msedge.exe')].filter(Boolean);
+let edgePath;for(const candidate of edgeCandidates){try{await access(candidate);edgePath=candidate;break}catch{}}
+if(!edgePath)throw new Error('Microsoft Edge was not found. Set EHS_EDGE_PATH.');
+const bin=process.env.PATH.split(';').find(path=>path.includes(`${sep}_npx${sep}`)&&path.endsWith(`${sep}node_modules${sep}.bin`));
+if(!bin)throw new Error('Playwright package not found in npm exec PATH. Run through npm run qa:connected.');
+const require=createRequire(resolve(bin,'..','playwright','package.json')),{chromium}=require('playwright');
+const freePort=async()=>{const server=createServer();await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));const port=server.address().port;await new Promise(resolve=>server.close(resolve));return port};
+const startServer=async()=>{
+ const child=spawn(process.execPath,['scripts/qa-acceptance-server.mjs','--dist',join(root,'dist'),'--port','0'],{cwd:root,windowsHide:true,stdio:['ignore','pipe','pipe']});
+ const ready=await new Promise((resolve,reject)=>{let output='',timer=setTimeout(()=>reject(new Error('QA server startup timeout.')),15000);child.stdout.on('data',chunk=>{output+=chunk;const match=output.match(/QA_SERVER_READY (\d+) (\{[^\r\n]+\})/);if(match){clearTimeout(timer);resolve({port:Number(match[1]),identity:JSON.parse(match[2])})}});child.stderr.on('data',chunk=>process.stderr.write(chunk));child.once('error',reject)});
+ return{child,...ready};
+};
+const servers=[];let context;let profile;
+const mode=process.argv[2]||'connected';
+try{
+ const first=await startServer(),second=await startServer();servers.push(first,second);
+ const origin=`http://127.0.0.1:${first.port}`,cleanOrigin=`http://127.0.0.1:${second.port}`;
+ const version=await fetch(`${origin}/__qa__/identity.json`).then(response=>response.json());
+ const fixtureFiles=['tests/loop-studio-browser.js','tests/run-browser-check.mjs','tests/mobile-production-browser.js','tests/workspace-portable-browser.js','tests/workspace-transport-browser.js','tests/eq-project-browser.js'];
+ const fixtureHash=createHash('sha256');for(const fixture of fixtureFiles){fixtureHash.update(fixture).update('\0').update(await(await import('node:fs/promises')).readFile(join(root,fixture))).update('\0')}
+ if(version.testFixtureRevision!==fixtureHash.digest('hex'))throw new Error('Built server fixture revision does not match the connected acceptance fixtures.');
+ if(version.buildId!==JSON.parse(await(await import('node:fs/promises')).readFile(join(root,'dist/version.json'),'utf8')).version)throw new Error('Built application identity mismatch.');
+ console.log(JSON.stringify({package:mode==='connected'?'D connected production/export/clean-origin integration subset':mode==='offline'?'E offline shell/project/audio/export acceptance subset':'C Loop transport pause/resume acceptance',origin,cleanOrigin,buildId:version.buildId,fixtureRevision:version.testFixtureRevision,sourceRevision:version.sourceRevision,edgePath}));
+ profile=await mkdtemp(join(tmpdir(),'ehs-qa03-connected-'));
+ context=await chromium.launchPersistentContext(profile,{executablePath:edgePath,headless:true,acceptDownloads:true,viewport:{width:1280,height:1000},args:['--no-first-run','--no-default-browser-check','--disable-background-networking']});
+ const page=context.pages()[0]||await context.newPage();
+ await page.addInitScript(()=>{if(!globalThis.AudioNode)return;const original=AudioNode.prototype.connect;globalThis.__ehsOfflineTaps=[];globalThis.__ehsAudioAnalyzers=globalThis.__ehsOfflineTaps;AudioNode.prototype.connect=function(destination,...args){if(destination===this.context?.destination&&this instanceof AnalyserNode&&!this.context.__ehsOfflineTap){this.context.__ehsOfflineTap=true;const sum=this.context.createGain(),tap=this.context.createAnalyser();tap.fftSize=8192;original.call(this,sum);original.call(sum,tap);original.call(tap,destination);globalThis.__ehsOfflineTaps.push({context:this.context,tap,analyser:tap});return tap}return original.call(this,destination,...args)}});
+ await page.goto(origin,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.startsWith('Ready.'),null,{timeout:20000});
+ if(mode==='offline'){
+  const first=await page.evaluate(async()=>{const result=await import('/tests/loop-studio-browser.js').then(module=>module.runAudioSampleLoopAcceptance());const project=JSON.parse(localStorage.getItem('pulse-project'));return{result,projectId:project.id,trackIds:project.tracks.map(track=>track.id),assetIds:[...new Set(project.tracks.flatMap(track=>track.clips.map(clip=>clip.asset).filter(Boolean)))],build:document.querySelector('meta[name="ehs-build"]').content}});
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.startsWith('Ready.'),null,{timeout:20000});
+  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:20000});
+  const swVersion=await page.evaluate(()=>new Promise((resolve,reject)=>{const channel=new MessageChannel(),timer=setTimeout(()=>reject(new Error('Active worker version query timed out.')),5000);channel.port1.onmessage=event=>{clearTimeout(timer);resolve(event.data.version)};navigator.serviceWorker.controller.postMessage({type:'EHS_GET_BUILD_VERSION'},[channel.port2])}));
+  if(swVersion!==first.build)throw new Error(`Offline candidate worker ${swVersion} does not match loaded app ${first.build}.`);
+  const cdp=await context.newCDPSession(page);await cdp.send('Network.enable');await cdp.send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.startsWith('Ready.'),null,{timeout:20000});
+  const restored=await page.evaluate(async()=>{const project=JSON.parse(localStorage.getItem('pulse-project')),build=document.querySelector('meta[name="ehs-build"]').content,{AudioEngine}=await import(`./assets/${build}/src/audio.js`),{getProjectAssetIds}=await import(`./assets/${build}/src/portable-project.js`),context=new OfflineAudioContext(2,1,48000),buffers=new Map(),db=await new Promise((resolve,reject)=>{const request=indexedDB.open('pulse-studio-v1',1);request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});try{for(const id of getProjectAssetIds(project)){const file=await new Promise((resolve,reject)=>{const request=db.transaction('assets').objectStore('assets').get(id);request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});if(!file)throw new Error(`Offline project is missing audio asset ${id}.`);buffers.set(id,await context.decodeAudioData(await file.arrayBuffer()))}}finally{db.close()}const output=await new AudioEngine().render(project,buffers);let square=0;for(let channel=0;channel<output.numberOfChannels;channel++)for(const value of output.getChannelData(channel))square+=value*value;return{projectId:project.id,trackIds:project.tracks.map(track=>track.id),assetIds:[...buffers.keys()],render:{frames:output.length,channels:output.numberOfChannels,sampleRate:output.sampleRate,rms:Math.sqrt(square/(output.length*output.numberOfChannels))},build}});
+  if(restored.projectId!==first.projectId||JSON.stringify(restored.trackIds)!==JSON.stringify(first.trackIds)||JSON.stringify(restored.assetIds)!==JSON.stringify(first.assetIds)||restored.render.rms<.001)throw new Error(`Offline project/assets/render recovery failed: ${JSON.stringify({first,restored})}`);
+  await page.locator('[data-view="loop"]').click();await page.locator('[data-loop-play]').click();await page.waitForTimeout(500);
+  const live=await page.evaluate(()=>{const taps=globalThis.__ehsOfflineTaps||[],tap=[...taps].reverse().find(item=>item.context.state==='running')?.tap||taps.at(-1)?.tap;if(!tap)return{taps:[]};const pcm=new Float32Array(tap.fftSize);tap.getFloatTimeDomainData(pcm);return{rms:Math.sqrt(pcm.reduce((sum,value)=>sum+value*value,0)/pcm.length),context:tap.context.state,seconds:tap.context.currentTime,taps:taps.map(item=>({state:item.context.state,time:item.context.currentTime}))}});
+  if(!live?.rms||live.rms<.01||live.context!=='running')throw new Error(`Offline Loop playback did not reach measurable Master PCM: ${JSON.stringify(live)}.`);
+  await page.locator('[data-loop-stop]').click();await page.locator('[data-view="export"]').click();
+  const [download]=await Promise.all([page.waitForEvent('download',{timeout:60000}),page.locator('#exportStart').click()]);
+  const {readFile}=await import('node:fs/promises'),bytes=await readFile(await download.path()),metrics=await page.evaluate(async base64=>{const file=Uint8Array.from(atob(base64),character=>character.charCodeAt(0)),audio=await new OfflineAudioContext(2,1,48000).decodeAudioData(file.buffer),data=audio.getChannelData(0);let square=0,peak=0;for(const value of data){square+=value*value;peak=Math.max(peak,Math.abs(value))}return{duration:audio.duration,sampleRate:audio.sampleRate,channels:audio.numberOfChannels,rms:Math.sqrt(square/data.length),peak}},bytes.toString('base64'));
+  if(metrics.rms<.001||metrics.peak>=1||metrics.duration<1)throw new Error(`Offline WAV export was silent, clipped or too short: ${JSON.stringify(metrics)}.`);
+  await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});await cdp.detach();
+  console.log(JSON.stringify({package:'E offline shell/project/audio/export actual browser subset',build:first.build,fixtureRevision:version.testFixtureRevision,serviceWorkerVersion:swVersion,offline:true,first: {projectId:first.projectId,tracks:first.trackIds.length,assetIds:first.assetIds,loopAcceptance:first.result},restored,liveMasterPcm:live,download:{name:download.suggestedFilename(),bytes:bytes.length,...metrics}}));
+ }else if(mode==='transport'){
+  const result=await page.evaluate(()=>import('/tests/loop-studio-browser.js').then(module=>module.runLoopTransportPauseResumeAcceptance()));
+  console.log(JSON.stringify({package:'C Loop pause/resume browser acceptance',build:version.buildId,fixtureRevision:version.testFixtureRevision,result}));
+ }else if(mode==='nav'){
+  const {runMobileNavigationPickerAcceptance}=await import('../tests/mobile-production-browser.js');
+  const result=await runMobileNavigationPickerAcceptance(page);
+  console.log(JSON.stringify({package:'D mobile workspace picker dismissal diagnostic',build:version.buildId,fixtureRevision:version.testFixtureRevision,result}));
+ }else if(mode==='connected'){
+  const {runMobileProductionAcceptance}=await import('../tests/mobile-production-browser.js');
+  const result=await runMobileProductionAcceptance(page,{cleanOrigin,onStage:stage=>console.log(JSON.stringify({stage}))});
+  console.log(JSON.stringify({result}));
+ }else throw new Error(`Unknown acceptance mode: ${mode}`);
+}catch(error){if(context){try{const page=context.pages()[0],path=join(tmpdir(),'ehs-qa03-acceptance-failure.png');await page?.screenshot({path,fullPage:true,timeout:10000});const dialogTrace=await page?.evaluate(()=>globalThis.__ehsMobileDialogOpenTrace||[]);console.error(JSON.stringify({failureScreenshot:path,mobileDialogOpenTrace:dialogTrace}))}catch{}}console.error(error.stack||error);process.exitCode=1}
+finally{
+ if(context)await context.close().catch(()=>{});
+ for(const server of servers){server.child.kill();await new Promise(resolve=>{if(server.child.exitCode!==null)return resolve();server.child.once('exit',resolve);setTimeout(resolve,1500)})}
+ if(profile){const temp=resolve(tmpdir()),target=resolve(profile),prefix=temp.endsWith(sep)?temp:temp+sep;if(!target.startsWith(prefix)||!target.includes('ehs-qa03-connected-'))throw new Error(`Refusing to remove unexpected test profile ${target}`);await rm(target,{recursive:true,force:true})}
+}

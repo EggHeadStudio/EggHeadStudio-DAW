@@ -5,24 +5,24 @@ Last status update: 2026-12-19
 ## Current checkpoint
 
 - Current development target: **QA-03 Critical Acceptance Closure**.
-  **INCOMPLETE — decision B.** The built Edge harness now uses isolated
-  profiles and verified build/fixture identity. Five built audio acceptance
-  functions and Loop synthetic interruption recovery passed. Recording Studio
-  interruption remains open: the navigation-blocker assertion timed out with a
-  stale permission-denied toast while status reported `RECORDING`; root cause is
-  unknown. Actual transport transition, connected production/export/clean
-  `.EHS` restoration, and multi-client PWA/offline gates have not been run.
-  Full Node suite: **388/388**. Two matching builds: `515ce5148bbee7add281`,
-  83 assets. See [critical acceptance report](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md)
-  and [reliability history](./QA-03_RELIABILITY_REPORT.md).
-- Latest user-confirmed deployed checkpoint: **QA-03** (build ID not provided).
-  QA-03.1 and QA-03 Completion work is local and has not been deployed.
+  **INCOMPLETE — decision B.** Isolated built Edge runs confirmed build and
+  fixture identities. Packages C, D and E have partial actual-browser evidence;
+  the Loop pause/resume reset defect is fixed locally. Recording Studio still
+  has an unresolved Stop & Save PCM measurement and a retry-recovery timeout.
+  Final rerun: 388/388 Node tests; two matching builds `74a050c46fc3d01df693`,
+  83 assets. Four of five Package A functions passed; the fifth retry recovery
+  timed out. See the [execution ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
+- Latest user-confirmed deployed expectation: `515ce5148bbee7add281`. This
+  remote identity was not independently queried. Local candidate
+  `74a050c46fc3d01df693` has not been deployed.
 - Latest physical-device acceptance: **none for this candidate**. Historical
   iPhone testing remains recorded in prior batch reports and is not erased;
   this candidate's Loop workflow has not been exercised on physical hardware.
-- Remaining critical QA-03 blockers: Recording Studio interruption and dry
-  capture; actual transport transitions/mixing; connected all-source production,
-  WAV/MP3 and clean-profile `.EHS` restore; real PWA update/offline acceptance.
+- Remaining critical QA-03 blockers: repeatable Recording Studio retry and
+  interruption/dry-capture acceptance; remaining transport transitions/mixing;
+  all-four-source Loop production/transfer/isolation; and real two-build,
+  multi-client PWA update safety. Offline shell/Loop/WAV and a partial connected
+  export/archive restore have passed locally.
   QA-02 and QA-01.4 project/audio integrity requirements remain tracked in the
   connected workflow. Cross-browser, performance and physical-device coverage
   remain sequenced to QA-04/QA-05.
@@ -39,8 +39,9 @@ report](./QA-03_1_REPORT.md), [QA-03 history](./QA-03_REPORT.md),
   Do not start QA-04 until this checkpoint is accepted.
 
 - Historical batch ledger (before the user-confirmed QA-03 deployment): completed
-  005B.5D, deployed 005B.5B, mobile 005B.5F.5 (incomplete). The current deployed
-  checkpoint is QA-03; no exact build ID was supplied.
+  005B.5D, deployed 005B.5B, mobile 005B.5F.5 (incomplete). The user-provided
+  deployment expectation is `515ce5148bbee7add281`; it was not independently
+  verified against the remote application.
 - QA-02 historical test and audio evidence is retained in [its report](./QA-02_REPORT.md).
 
 ## Verified Baseline

@@ -112,7 +112,7 @@ async function toggleWorkspacePlayback(){
   }
   if(view==='loop'){
    if(engine.playing){playhead=engine.position();engine.stop();$('#play').textContent='▶'}
-   else{await engine.play(loopPlaybackProject(),buffers,0);$('#play').textContent='Ⅱ'}
+   else{await engine.play(loopPlaybackProject(),buffers,playhead);$('#play').textContent='Ⅱ'}
    return;
   }
   if(engine.playing){playhead=engine.position();engine.stop();$('#play').textContent='▶'}

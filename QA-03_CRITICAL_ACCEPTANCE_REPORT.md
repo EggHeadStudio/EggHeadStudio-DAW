@@ -1,58 +1,36 @@
-# QA-03 Critical Acceptance Closure
+# QA-03 Critical Acceptance Execution Ledger
 
 Updated: 2026-12-19  
 Repository: `EggHeadStudio_DAW`  
-Latest user-confirmed deployment: QA-03; deployed build ID not supplied. No deployment, commit, or push was performed.
+Decision: **B — Continue QA-03. Acceptance is not closed; do not start QA-04.**
 
-## Decision
+## Build and regression identity
 
-**B — Continue QA-03. Do not mark the critical acceptance gate closed or begin QA-04 yet.** The built browser harness is repaired and meaningful audio paths pass, but Recording Studio navigation during active capture remains unresolved, and Packages C–E have not been executed.
-
-## Final candidate and regression
-
-- Source revision: `dd6c08b18acd90c32d21084fa003786d89f8f73a`.
-- Built candidate: `515ce5148bbee7add281`, 83 versioned assets.
+- User-confirmed deployment expectation: `515ce5148bbee7add281`. The deployment was not independently queried during this continuation.
+- Local candidate: `74a050c46fc3d01df693`, 83 versioned assets. Two consecutive `npm.cmd run build` executions matched.
+- Current source revision reported by the harness: `64b82a50960f0a2eedfbee13e2fbad0bfdba7590`.
 - `npm.cmd test`: **388/388 passed**.
-- `npm.cmd run build`, twice: same build ID and asset count.
-- Built-browser runs use a fresh disposable Edge profile, serve `dist`, compare build and fixture identity, use bounded CDP operations, and clean up their owned browser process. No ordinary browser profile or stored user project was used.
-- Latest built browser fixture revision used for the Recording Studio interruption attempt: `86c80741dbea97eabedfcb33bf4116c7b0112e860464c1b8a7192b738e984685`.
+- All built-browser executions used temporary isolated Edge profiles and confirmed loaded build identity plus fixture identity. No ordinary browser profile or existing user project was accessed.
+- No commit, push or deployment was performed.
 
-## Acceptance ledger
+## Execution ledger
 
-| Package | Result | Evidence / remaining work |
+| Package | Result | Evidence and open criteria |
 |---|---|---|
-| A — Built browser acceptance | **PASS** | Correct versioned `dist` modules and fixture identity; five built audio acceptance functions passed, including Master PCM, Sampler, Drum Rack, Loop microphone quota recovery, and Recording Studio delayed-permission/quota recovery. Isolated Edge profiles were used. |
-| B — Recording interruption and recovery | **PARTIAL / OPEN** | Loop Studio synthetic capture passed permission denial, orientation event, blocked navigation, Emergency Stop, unexpected track end, hidden-document finalization, and AudioContext suspension. Four saved takes decoded with expected non-silent ~440 Hz PCM; streams ended. Recording Studio permission-denial and its earlier delayed-permission/quota recovery pass. New interruption run **failed** at the navigation-blocker feedback assertion after synthetic capture began; it observed the stale permission-denied toast and timed out while status remained `RECORDING`. Root cause has not been established. Recording Studio track-end/hidden/suspend/cancel and active backing/metronome dry-capture isolation remain unverified. |
-| C — Transport and audible timing transitions | **NOT TESTED** | Existing 388-test deterministic scheduler regression remains green, including the 0.0001 s simulation threshold and 3-/4-bar 12-bar cycle. The requested actual built-browser pause/resume, seek, BPM edit, suspension, count-in/metronome, mixing and live Master output matrix was not run. |
-| D — Connected production, export, clean-origin restore | **NOT TESTED** | Actual UI sequence spanning all four Loop source families, Recording Studio, full Arrangement transfer, WAV/MP3 decode, portable `.EHS` restore in a fresh profile, source-asset hashes, and deterministic re-render was not run. Existing unit-level archive and audio integrity regressions remain green but do not substitute for this gate. |
-| E — PWA update and offline acceptance | **NOT TESTED** | No two-client, two-build service-worker transition or offline production workflow was run. Existing service-worker safety behavior was not changed. |
+| A — Built browser acceptance | **PARTIAL on final rerun** | The first four functions passed against the final candidate: Audio Sample Master/transfer PCM (`loopRmsFirst=0.11064047`, Arrangement leakage `0`); Sampler Master RMS `0.06244367`, offline RMS `0.04862089`, leakage `0`; Drum Rack live Master RMS `0.05811815`, rendered RMS `0.10716071`; Loop microphone quota recovery (`19,712` frames, RMS `0.12722662`, `440.75 Hz`), exactly-once retry and asset removal. The fifth `runRecordingStudioFaultRecoveryAcceptance` timed out while waiting for retry recovery to return to idle; UI status was “Buffered take not saved — retry or cancel”. It had passed in an earlier run, so final candidate A is not fully repeatable yet. The earlier baseline's five-function pass is retained as historical evidence, not used to erase this rerun failure. |
+| B — Recording Studio interruption and dry capture | **PARTIAL / OPEN** | Navigation is disabled during capture and the active capture/stream/frames/take IDs remain intact; the old toast assertion was a harness assumption, corrected to inspect the disabled control and actual state. Permission denial, orientation, unexpected input end, hidden-document finalization, AudioContext suspension, stream cleanup and cancellation reached the PCM check. Three interruption takes measured `522.58`, `523.39`, and `527.34 Hz` with RMS about `0.127`. The Stop & Save take was non-silent (`RMS 0.10199`) but its zero-crossing estimate was `337.27 Hz` versus the synthetic `523.25 Hz`, failing the existing ±8 Hz criterion. Cause (capture contamination vs. measurement artifact) is unresolved. Dry backing/metronome isolation, remaining faults and ordinary take editing still need acceptance. |
+| C — Transport and audible timing transitions | **PARTIAL** | Actual built Loop UI confirmed pause held its position (`0.141` to `0.149 s`), resume advanced from it (`0.311 s`), live Master RMS `0.11307`, and Arrangement leakage RMS `0`. A confirmed defect was fixed in `src/app.js`: resuming Loop playback now starts from the saved playhead instead of zero. The deterministic ten-minute scheduler tests still pass. Stop/restart, seek, BPM edit, suspend/recover, count-in/metronome, independent 3-/4-bar live phase, mixing and no-duplicate/no-stuck voice matrix remain open. |
+| D — Connected production, export, clean-origin restore | **PARTIAL** | Actual built UI workflow passed: generated stereo sample import/trim/EQ/gain/save; Drum Rack and Sampler editing; two-track Arrangement and section duplicate; synthetic Recording Studio capture/review/edit/activation; Mixer and Master EQ/A-B analysis; actual WAV and MP3 download/decode; `.EHS` download and file-input import on a separate clean origin. WAV: 48 kHz stereo, 398,401 frames, RMS `0.04348565`, peak `0.159791`; MP3: 48 kHz stereo, 399,986 decoded frames, RMS `0.04339966`, peak `0.159811`. Restored source asset hashes matched and offline render was sample-identical (`maxError=0`, `RMS error=0`); no browser errors. One mobile workspace picker unexpectedly remained open during the Master interaction; the test recorded this UI finding, closed it, and continued. This workflow did **not** create and transfer all four Loop source families, prove all-layer transfer/one-step undo, verify each isolation path, or check stable saved-take removal after reload. Those mandatory D criteria remain open. |
+| E — Actual PWA update safety and offline | **PARTIAL** | Actual Service Worker-controlled offline acceptance passed on the local candidate: active worker and loaded build both reported `74a050c46fc3d01df693`; same project and track/audio IDs survived reload while CDP network was offline; user audio restored from IndexedDB; offline Loop playback Master PCM RMS `0.11213075`; offline WAV decoded as 48 kHz stereo, 18.3 s, RMS `0.1056112`, peak `0.247761`, non-silent and unclipped. Offline shell, referenced asset, Loop render and WAV export were exercised. The required two-valid-build/two-client waiting-worker transition and blockers (capture, recovery, unsaved edits, active playback/archive) were not run. Arrangement offline playback and offline `.EHS` creation/reopen were not fully verified. |
 
-## Built audio observations
+## Exact next execution
 
-The production Master analyser tap reported non-silent PCM in the built acceptance paths. The synthetic sources and measurements were:
+1. Implement or reuse a local two-build, same-scope/two-client Service Worker browser fixture. Exercise Later, unsafe Update Now blockers, safe approval, retained older assets, project/audio/take identities and offline behavior. Entry point: extend `scripts/run-built-connected-qa.mjs` and `scripts/qa-acceptance-server.mjs`; current offline subset: `npm.cmd run qa:pwa-offline`.
+2. Expand `npm.cmd run qa:transport` to cover the remaining C transitions and measured Master output; preserve the existing deterministic `0.0001 s` scheduler threshold and report browser timing tolerance separately.
+3. Expand `npm.cmd run qa:connected` for the four Loop source families, complete transfer/isolation matrix, and persisted take identity/removal. Do not mark the current connected subset as full D.
+4. Investigate B's Stop & Save PCM frequency discrepancy using aligned PCM/FFT inspection and separately verify backing/metronome exclusion. Do not relax the existing ±8 Hz check without evidence.
+5. Re-run `runRecordingStudioFaultRecoveryAcceptance` once with diagnostics for the retry-state timeout, then rerun the final regression and update this ledger. Current direct command: `node scripts/run-built-qa.mjs runRecordingStudioFaultRecoveryAcceptance`.
 
-- Audio Sample Loop: Master RMS about `0.111`; exact source frames `[1200, 36000]`; offline repeat RMS `0.11064047`; Arrangement leakage `0`.
-- Sampler: Master RMS `0.0866483`; offline RMS `0.0486209`; Arrangement leakage `0`.
-- Drum Rack: performance PCM RMS `0.031105` at `178.71 Hz` for a 180 Hz source; recorded pad PCM RMS `0.047077` at `172.85 Hz`.
-- Loop microphone recovery: `18,816` frames, RMS `0.12728`, `441.33 Hz`; retry once and stream release passed.
-- Recording Studio permission/quota recovery: `6,305` frames, RMS `0.14129`, `525.30 Hz` for 523.25 Hz; recovery download, retry once, and stream release passed.
-- Loop interruption recovery: four saved takes, each non-silent, measured around 440 Hz; tracks ended after completion.
+## Boundaries
 
-These are synthetic local-browser measurements, not physical-device or latency claims.
-
-## Harness changes
-
-Added `scripts/qa-acceptance-server.mjs` and `scripts/run-built-qa.mjs`, an `npm run qa:built` entry, build/fixture identity checks in `tests/run-browser-check.mjs`, and versioned built-module loading plus Loop and Recording Studio interruption acceptance functions in `tests/loop-studio-browser.js`.
-
-## Exact continuation
-
-1. Reproduce the Recording Studio navigation assertion with runtime logging of selected workspace, `RecordingStudio.state`/`busy`, active capture, and toast before and after the navigation action. Determine whether the stale toast is a harness timing/selector issue or a product guard failure; fix only a confirmed defect and rerun the full interruption function.
-2. Complete Recording Studio interruption cases and both workspaces' dry-capture isolation using distinct synthetic mic, backing and metronome frequencies.
-3. Execute Package C against the actual built application and record browser timing tolerances separately from the deterministic scheduler tolerance.
-4. Execute the complete Package D UI workflow, including decoded WAV/MP3 and clean-profile `.EHS` restoration with samplewise comparisons.
-5. Execute Package E using two same-scope clients and two valid builds, then the offline workflow.
-6. Run the required final syntax, diff, deterministic build, affected built-browser and connected-workflow checks after any source change; update this report and status documents with the final candidate identity.
-
-## Scope tracked for later phases
-
-Full viewport/accessibility matrices, comprehensive cross-browser coverage, physical-device/PWA validation, extended multi-layer performance profiling, and the complete workspace visual overhaul remain assigned to QA-04/QA-05 as appropriate. These items were not tested in this closure.
+The expected remote deployment ID is user-provided and not independently verified. Synthetic desktop Edge tests do not establish physical-device, iOS/Android, or Firefox/Safari behavior. No release action occurred. QA-04 remains sequenced after the critical acceptance gates close.
