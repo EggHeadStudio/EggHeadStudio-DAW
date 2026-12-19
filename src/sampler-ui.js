@@ -61,7 +61,7 @@ function pianoMarkup(track, grid, editor) {
   return `<div class="piano-toolbar">
     <label class="piano-interaction-tools">Touch mode <select id="pianoTouchMode"><option value="draw">Draw / move</option><option value="select">Select notes</option><option value="scroll">Scroll</option></select></label>
     <label>Grid <select id="pianoGrid"><option value="4">1 bar</option><option value="2">1/2 bar</option><option value="1">1/4 note</option><option value=".5">1/8 note</option><option value=".25">1/16 note</option><option value=".125">1/32 note</option><option value=".0625">1/64 note</option><option value="0">Off</option></select></label>
-    <label>New note <select id="noteLength"><option value=".25">1/16</option><option value=".5">1/8</option><option value="1">1/4</option><option value="2">1/2</option><option value="4">1 bar</option><option value="8">2 bars</option></select></label>
+    <label>New note <select id="noteLength"><option value=".0625">1/64</option><option value=".25">1/16</option><option value=".5">1/8</option><option value="1">1/4</option><option value="2">1/2</option><option value="4">1 bar</option><option value="8">2 bars</option></select></label>
     <label>Velocity <input id="noteVelocity" type="range" min=".05" max="1" step=".01" value=".85"></label>
     <label>Time zoom <input id="timeZoom" type="range" min=".5" max="2.5" step=".1" value="${pianoZoom}"></label>
     <label>Key zoom <input id="keyZoom" type="range" min=".7" max="1.6" step=".1" value="${rowZoom}"></label>

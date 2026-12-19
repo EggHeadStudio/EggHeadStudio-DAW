@@ -61,6 +61,20 @@ samples surface a notification instead of presenting a successful trigger.
 Voice release uses the current AudioEngine source lifecycle so completed
 sources and nodes can be reclaimed.
 
+## Shared capture event foundation (QA-02)
+
+`src/performance-input-events.js` provides an observer for existing instrument
+input handlers. It reports `noteOn`, `noteOff` and `cancel` with a monotonic
+sequence, note/pad kind, track ID, input source, pointer ID, MIDI pitch or
+stable pad ID, velocity, AudioContext time and musical beat position. Events
+are emitted only after the actual preview voice starts; the stream does not
+trigger sound or own instrument state. This is the intended capture seam for
+Loop Studio. QA-02 connected both launch controls and exercised synthetic
+pointer note-on/off events in source Chromium, with one voice per instrument
+and correct MIDI/pad identity. Trusted native pointer capture and physical
+touch remain unverified. Full Loop Studio event capture is
+specified for QA-03 in [LOOP_STUDIO_SPEC.md](./LOOP_STUDIO_SPEC.md).
+
 ## Verification and limitations
 
 Automated tests cover focus preference validation, simultaneous pointers,

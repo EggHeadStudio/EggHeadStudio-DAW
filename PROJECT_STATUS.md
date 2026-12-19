@@ -1,20 +1,27 @@
 # EggHeadStudio DAW — Project Status
 
-Last status update: 2026-11-02
+Last status update: 2026-12-18
 
 ## Development
 
 - Latest reported completed batch: 005B.5D.
 - Latest known deployed batch: 005B.5B.
 - Latest mobile checkpoint: 005B.5F.5 (incomplete).
-- Current continuation: QA-01.3 — hierarchical Sample Library, fixed
-  Arrangement Master row and repeat-Stop behavior. The full Node suite and two
-  deterministic builds pass, and source/build Chromium checked library
-  organization, Master output metering and Stop. Mobile clip gestures remain
-  incomplete: the attempted touch move was cancelled before it changed the
-  clip. Physical-device acceptance is still open.
-- See [QA-01.3 report](./QA-01_3_REPORT.md) for requirement-level results,
-  measured browser checks and blockers.
+- Current continuation: **QA-02 — Sample and Instrument Production**.
+  The full Node suite passes **372/372**. Latest deterministic build is
+  `52d47dd3eef2763aa249` (82 assets, two matching builds). Fresh-origin source
+  and built Chromium verified
+  real file/folder/ZIP import, deduplication, preview/insertion, safe library
+  removal, Sample Studio save, Sampler/Drum Rack assignment, 1/64-note pattern
+  entry and synthetic-pointer Performance Mode note-on/off with one voice and
+  the expected MIDI/pad identity. Built Chromium audio audit measured
+  live/offline instrument max error `1.862645149e-8`, exact legacy migration
+  PCM, live/offline EQ and Master behavior, cancellation cleanup and limiter
+  output. QA-02 remains
+  incomplete: full connected production, cross-browser/PWA and physical-device
+  acceptance are still open. QA-01.4
+  measurement and gesture gates also remain open. See
+  [QA-02](./QA-02_REPORT.md) and [Loop Studio specification](./LOOP_STUDIO_SPEC.md).
 
 ## Verified Baseline
 
@@ -58,12 +65,14 @@ round trip was performed in this continuation. See
 
 ## Upcoming Development
 
-1. QA-01.3 — complete source/build Arrangement gesture acceptance and rerun
-   connected project-integrity tests; see the requirement-level report.
-2. User-led iPhone Safari / installed iPhone PWA / Windows PWA retest.
-3. 005B.6 — connected workflows, cross-browser and physical-device acceptance.
-4. 005C — Release candidate and hardening.
-5. Stable 1.0 release.
+1. User-led iPhone Safari / installed iPhone PWA / Windows PWA retest using
+   the updated [physical-device checklist](./MOBILE_PHYSICAL_DEVICE_TEST_CHECKLIST.md).
+2. QA-03 — Loop Studio and Recording Studio, after QA-02 blockers and device
+   acceptance are addressed.
+3. QA-04 — Arrangement, Mixer, Mastering and Export.
+4. QA-05 — integrated release acceptance.
+5. REL-01 — release and commercial readiness; then stable v1.0.
+6. v1.x — advanced instruments, effects, MIDI and plugins.
 
 ## Permanent Design Rules
 

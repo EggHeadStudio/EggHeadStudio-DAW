@@ -717,3 +717,21 @@ an HTTP 504 response.
 
 See [QA-01.3](./QA-01_3_REPORT.md), [Sample Library](./SAMPLE_LIBRARY.md) and
 [the physical-device checklist](./MOBILE_PHYSICAL_DEVICE_TEST_CHECKLIST.md).
+# QA-02 continuation — 2026-12-18
+
+QA-02 verified the Sample Library's real file, directory and nested ZIP inputs,
+content deduplication, preview/insertion and safe removal against project asset
+references; Sample Studio save/reuse; Sampler/Drum Rack assignment and preview;
+and 1/64-note duration entry. A shared event observer now records successful
+instrument note/pad starts and releases without triggering duplicate audio.
+The Node suite passes 372/372, and a built Chromium audio audit measured
+live/offline instrument equivalence, exact legacy PCM migration, EQ/Master
+behavior, cancellation cleanup and limiter output. QA-02 remains incomplete
+because the connected performance-mode UI path, integrated export/.EHS flow,
+physical device, cross-browser and PWA acceptance remain unverified. See
+[QA-02 report](./QA-02_REPORT.md) and [Loop Studio specification](./LOOP_STUDIO_SPEC.md).
+
+Roadmap is now QA-02 Sample and Instrument Production; QA-03 Loop Studio and
+Recording Studio; QA-04 Arrangement, Mixer, Mastering and Export; QA-05
+Integrated Release Acceptance; REL-01 Release and Commercial Readiness; v1.0
+Stable Release; and v1.x Advanced Instruments, Effects, MIDI and Plugins.

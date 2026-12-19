@@ -75,3 +75,20 @@ Source and built Arrangement move/resize, pinch/cancel, cross-track,
 nonzero-scroll and undo/redo acceptance remain open. Do not treat the prior
 pinch checks above as full gesture acceptance. See
 [QA-01.3](./QA-01_3_REPORT.md).
+
+## QA-01.4 precise trimming
+
+The selected-clip toolbar exposes numeric start and end beats for audio,
+looping and instrument clips. These boundaries bypass snap so sub-grid edits
+can be entered without a narrow drag target. A clip under 12 px uses a
+simplified micro presentation with a 3 px minimum visual width; this does not
+change its stored duration or playback. The waveform and handles return when
+zoom makes them useful. Dragging continues to use the current grid and keeps
+the opposite edge fixed.
+
+Source and built Chromium checked a synthetic touch selection, a 1/64-note
+trim, zoom, Undo/Redo, a 3.05 px micro-clip, compact/expanded track heights and
+Master playhead alignment. Six viewport sizes had no page-level horizontal
+overflow. These checks do not certify physical touch, native scrolling,
+pointer cancellation or mobile Safari. See [QA-01.4](./QA-01_4_REPORT.md) and
+the [physical-device checklist](./MOBILE_PHYSICAL_DEVICE_TEST_CHECKLIST.md).

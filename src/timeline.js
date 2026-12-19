@@ -68,6 +68,14 @@ export function clipViewportWindow(clipLeft,clipWidth,viewportLeft,viewportRight
   return clipWidth>0&&end>offset?{offset,width:end-offset,start:offset/clipWidth,end:end/clipWidth}:null;
 }
 
+// Keep sub-pixel clips visible and hit-testable without changing their musical
+// duration. Callers must continue to derive playback and trim bounds from the
+// clip model, never from this presentation width.
+export function clipPresentationWidth(actualWidth,minimumWidth=3){
+  if(!Number.isFinite(actualWidth)||actualWidth<0||!Number.isFinite(minimumWidth)||minimumWidth<0)throw new RangeError('Clip presentation width must be finite and non-negative.');
+  return Math.max(minimumWidth,actualWidth);
+}
+
 export function editLoopRegion(loop,edge,beat,grid=0){
   const next=quantizeBeat(beat,grid),minimum=grid||1/960;
   if(edge==='start')return{start:Math.max(0,Math.min(next,loop.end-minimum)),end:loop.end};

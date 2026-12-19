@@ -165,11 +165,11 @@ export function resizeClipAtBeat(clip,edge,beat,assetDuration,bpm,pattern){
     if(!pattern)throw new Error('Instrument resizing requires the referenced pattern.');
     return resizeInstrumentClip(clip,edge,beat,pattern);
   }
-  const startBeat=clip.bar*4,endBeat=startBeat+clipDurationSeconds(clip)*bpm/60,rate=clip.rate||1;
+  const startBeat=clip.bar*4,endBeat=startBeat+clipDurationSeconds(clip)*bpm/60,rate=clip.rate||1,minimumSeconds=60/bpm/960;
   if(edge==='end'){
-    const duration=Math.max(1/44100,(beat-startBeat)*60/bpm);
-    if(clip.loop)clip.duration=Math.max(1/44100,duration);
-    else clip.end=Math.min(assetDuration,clip.start+Math.max(1/44100,duration)*rate);
+    const duration=Math.max(minimumSeconds,(beat-startBeat)*60/bpm);
+    if(clip.loop)clip.duration=duration;
+    else clip.end=Math.min(assetDuration,clip.start+duration*rate);
   }else if(edge==='start'){
     if(clip.loop){
       const next=Math.max(0,Math.min(endBeat-1/960,beat)),delta=(next-startBeat)*60/bpm;

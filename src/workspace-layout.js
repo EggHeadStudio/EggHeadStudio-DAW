@@ -26,7 +26,7 @@ export function boundedPanelHeight(value){
   return Math.round(Math.max(160,Math.min(600,value)));
 }
 
-export function mountTrackLayout(root,project,state,moveTrack){
+export function mountTrackLayout(root,project,state,moveTrack,onLayout){
   state.trackHeights??={};
   state.minimizedTracks??=[];
   for(const label of root.querySelectorAll('.track-label[data-track]')){
@@ -51,6 +51,7 @@ export function mountTrackLayout(root,project,state,moveTrack){
       const volume=row.querySelector('[data-vol]');
       if(volume){volume.parameterControl.wrapper.classList.toggle('parameter-vertical',open);volume.setAttribute('aria-orientation',open?'vertical':'horizontal')}
       root.querySelector('.arrangement').dispatchEvent(new Event('scroll'));
+      onLayout?.();
     };
     toggle.onclick=event=>{event.stopPropagation();paint(row.classList.contains('track-expanded')?COMPACT_TRACK_HEIGHT:EXPANDED_TRACK_HEIGHT)};
     height.onclick=event=>event.stopPropagation();

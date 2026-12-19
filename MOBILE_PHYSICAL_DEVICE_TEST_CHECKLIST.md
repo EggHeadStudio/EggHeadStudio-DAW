@@ -18,13 +18,14 @@
 
 ## How to run and report
 
-QA-01.2 and QA-01.3 Chromium measurements do not populate any physical Pass
-result here. QA-01.3 additionally checked Sample Library folder/ZIP operations,
-the Arrangement Master row and repeat-Stop behavior in source/build Chromium;
-mobile clip movement remains open after a synthetic pointer cancellation.
-Retest the approved deployed build, not merely the older user-tested release;
-record the footer's full build ID and actual browser/PWA version. See
-[QA-01.2 scope and open gates](./QA-01_2_REPORT.md).
+QA-01.4 source/build Chromium measurements do not populate any physical Pass
+result here. QA-01.4 checked precise 1/64-note trimming, micro-clip selection,
+Master range export, compact rows and responsive layouts. Long-press movement,
+pointer cancellation, native scrolling and the complete device/browser matrix
+still need real-device coverage. Retest the approved deployed build, not merely
+the older user-tested release; record the footer's full build ID and actual
+browser/PWA version. See [QA-01.4](./QA-01_4_REPORT.md) and
+[QA-01.2 scope](./QA-01_2_REPORT.md).
 
 1. Use a disposable project or a verified `.EHS` backup. Do not clear browser
    storage, uninstall the PWA, or overwrite the only copy of user work.
@@ -46,6 +47,7 @@ record the footer's full build ID and actual browser/PWA version. See
 | Long-press move | Hold a clip body for at least 350 ms; drag horizontally by one grid step; release. | Clip moves to the snapped beat; source offset and duration stay unchanged; Undo/Redo restore both positions. | High | Not tested | |
 | Explicit Move | Select a clip, choose Move, drag it without a long hold. | Clip moves once, snaps to the selected grid and is undoable. | High | Not tested | |
 | Start/end trim | Select Trim; move each handle by one grid step; inspect clip editor values. | Start trim changes source offset and preserves the far edge; end trim preserves the near edge; Undo/Redo restore exact values. | High | Not tested | |
+| Precise short trim | Select a very short clip; enter a fractional beat boundary in the selected-clip numeric Start/End controls, including a 1/64-note duration; zoom in/out; Undo/Redo. | Entered beat values remain exact and unsnapped; zoom changes only presentation; micro-clips stay visible/selectable; opposite edge/source bounds and history remain correct. | High | Not tested | |
 | Cross-track compatibility | Move an audio clip to another Audio track, then attempt an Audio-to-instrument drop. | Compatible move preserves source range; incompatible drop is rejected with a clear message and no project change. | High | Not tested | |
 | Duplicate/Delete | Duplicate a selected clip; Undo/Redo; Delete the duplicate; Undo/Redo. | Exactly one copy is added/removed at each operation; history restores the prior state. | High | Not tested | |
 | Double-tap and cancellation | Double-tap a clip; then separately cancel a move and a trim using OS/app pointer cancellation or by interrupting capture. | Double-tap opens the existing editor. Cancelled gestures leave clip data and history unchanged; no stuck gesture state. | High | Not tested | |
@@ -55,6 +57,8 @@ record the footer's full build ID and actual browser/PWA version. See
 | Sample insertion | Select an Audio track, set a non-default grid, seek to a nonzero beat, use Sample Browser **+**. | New clip appears on the selected track at the snapped playhead and retains the correct source. | High | Not tested | |
 | Mixer access | Select a track; open Selected track Mixer; adjust volume/pan; mute/solo; return to Arrangement. | Selected controls remain usable; mute/solo affect playback; opening/closing Mixer does not move clips or hide essential controls. | High | Not tested | |
 | Permanent Master row | Scroll to the bottom of Arrangement; select Master; adjust its volume and play a non-silent clip while watching both output channels. | Master remains a fixed, non-removable row; the fader changes the shared output; stereo meters respond to actual output. | High | Not tested | |
+| Master range and effects | Select Master; set precise start/end beat values; enable/reorder/bypass an effect; save `.EHS`; export WAV and MP3. | Range and ordered effects persist; exports contain the selected material and effect tail with expected duration; full-song export remains available with range cleared. | High | Not tested | |
+| Master row resize alignment | Minimize and expand Master and ordinary tracks while watching the playhead and mixer rows. | Playhead continues to end at the Master row; 36 px compact and 84 px expanded presentation stays aligned. | Medium | Not tested | |
 | Stop position | Start playback; tap Stop once, note the playhead, then tap Stop again. Also use To Start. | First Stop holds the position; second Stop and To Start return to zero without interrupting recording safety. | Medium | Not tested | |
 | Device Panel resize/compact | Drag the Device Panel separator up and down; use Arrow keys/Home/End; enable Compact devices and open a long effect editor. | Panel follows the pointer and keyboard within its bounds; compact cards remain horizontal without nested vertical scrolling; full parameters remain reachable in the expanded editor. | Medium | Not tested | |
 | Live pinch geometry | At nonzero scroll, pinch on a clip/ruler/loop; watch labels and markers during the gesture; cancel another pinch. | Clip/ruler/grid/loop/playhead scale together without stretched fonts; Zoom % updates; midpoint stays anchored; cancellation restores zoom and scroll. | High | Not tested | |
@@ -100,6 +104,8 @@ record the footer's full build ID and actual browser/PWA version. See
 | Performance keyboard | Assign a sample; enter Performance Mode; play one note, release, then play two notes simultaneously. | Correct pitch, polyphony and note-off; no stuck voice after pointer cancellation or focus exit. | High | Not tested | |
 | Piano Roll and sustain | Create/move/resize a note; change velocity; use Sustain and octave controls. | Note geometry and velocity persist; playback follows note edits; sustain and octave changes release or retain voices correctly. | High | Not tested | |
 | Lifecycle | During a sounding note, replace the sample, remove the instrument track and leave the workspace; keep an unrelated track playing. | Old voice decays/releases; no orphaned node remains; unrelated playback continues. | Critical | Not tested | |
+| Performance Mode input capture | Open Sampler Performance Mode; play/release one key, hold two keys, toggle sustain, then cancel a pointer and exit focus. Repeat on Drum Rack pads. | Controls launch; actual voices sound once; note-on/off/cancel state is correct; no stuck voices; instrument events retain pitch/stable pad ID, velocity and timing. | Critical | Not tested | |
+| Short pattern duration | Create a Sampler pattern, set the grid to 1/64, draw and resize a note, then save/reload the project. | The duration remains 0.0625 beat and the note remains editable after reload. | High | Not tested | |
 | Empty onboarding and native long press | Create an empty Sampler, choose Soft Saw C4, preview/assign it, create a pattern/note; long-press and move the note; play multiple keyboard fingers and interrupt/cancel capture. | No automatic unrelated sample; contextual setup works; no native callout/magnifier or accidental page zoom; note edit is correct and voices release. | High | Not tested | |
 
 ## Drum Rack

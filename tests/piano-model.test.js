@@ -16,6 +16,13 @@ test('piano editor adds, selects, removes, and restores notes',()=>{
   assert.equal(notes.length,0);
 });
 
+test('piano editor preserves the shortest 1/64-note duration',()=>{
+ const notes=[],editor=new PianoNoteEditor(notes),note=editor.add({beat:3,midi:60,durationBeats:.0625});
+ assert.equal(note.durationBeats,.0625);
+ assert.equal(editor.resizeSelected(.0625,.0625,16),true);
+ assert.equal(note.durationBeats,.0625);
+});
+
 test('piano editor moves and quantizes selected notes within the pattern',()=>{
   const notes=[{id:'a',beat:1.1,midi:60,durationBeats:.5,velocity:.8},{id:'b',beat:2,midi:64,durationBeats:.5,velocity:.7}];
   const editor=new PianoNoteEditor(notes);

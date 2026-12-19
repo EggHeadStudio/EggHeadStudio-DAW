@@ -369,7 +369,7 @@ export class AudioEngine{
    if(!looping)source.stop(now+duration);
    this.registerSource(source,[gain,pan],track.id);
    let released=false;
-   return{release:({cancelled=false}={})=>{
+   return{startedAt:now,release:({cancelled=false}={})=>{
     if(released||!this.sources.includes(source))return;
     released=true;
     const releaseSeconds=Math.max(.005,Number(sampler.release)||.03),at=this.ctx.currentTime,elapsed=Math.max(0,at-now);
@@ -381,7 +381,7 @@ export class AudioEngine{
    }};
   }
   source.start(now,start);source.stop(now+duration);this.registerSource(source,[gain,pan],track.id);
-  return{release:()=>{}};
+  return{startedAt:now,release:()=>{}};
  }
  async startPreviewPad(track,buffers,padId,tracks=[track]){
   await this.init();this.syncTracks(tracks);
@@ -395,7 +395,7 @@ export class AudioEngine{
   source.start(this.ctx.currentTime);
   this.registerSource(source,[gain,pan],track.id);
   let cancelled=false;
-  return{release:({cancelled:wasCancelled=false}={})=>{
+  return{startedAt:this.ctx.currentTime,release:({cancelled:wasCancelled=false}={})=>{
    if(!wasCancelled||cancelled||!this.sources.includes(source))return;
    cancelled=true;const at=this.ctx.currentTime;
    gain.gain.cancelScheduledValues(at);gain.gain.setValueAtTime(gain.gain.value,at);gain.gain.linearRampToValueAtTime(0,at+.008);
@@ -457,11 +457,12 @@ export class AudioEngine{
    }
   }
  }
- async render(project,buffers,{bypassMastering=false,signal,onProgress,range}={}){
+ async render(project,buffers,{bypassMastering=false,signal,onProgress,range,minimumProgramSeconds=0}={}){
   if(signal?.aborted)throw signal.reason||new DOMException('Offline rendering cancelled.','AbortError');
+  if(!Number.isFinite(minimumProgramSeconds)||minimumProgramSeconds<0)throw new RangeError('Minimum offline render duration must be finite and non-negative.');
   project=structuredClone(project);buffers=new Map(buffers);
   const masterSettings={...this.masterSettings};
-  const beat=60/project.bpm,bar=beat*4,patternBeats=project.patternBeats||16,{programSeconds:end,tailSeconds:tail}=estimateProjectRender(project,buffers);
+  const beat=60/project.bpm,bar=beat*4,patternBeats=project.patternBeats||16,estimate=estimateProjectRender(project,buffers),tail=estimate.tailSeconds,end=Math.max(estimate.programSeconds,minimumProgramSeconds);
   if(end>600)throw Error('Export is limited to 10 minutes in this prototype.');
   const sr=44100,masteringSettings=normalizeMasteringSettings(project.mastering||this.masteringSettings);
   const hasMasteringLimiter=!bypassMastering&&typeof globalThis.AudioWorkletNode==='function',latencyFrames=hasMasteringLimiter?Math.round(masteringSettings.limiter.lookaheadMs/1000*sr)+8:0,ctx=new OfflineAudioContext(2,Math.ceil((end+tail)*sr)+latencyFrames,sr),eq=ctx.createBiquadFilter(),comp=ctx.createDynamicsCompressor(),master=ctx.createGain();

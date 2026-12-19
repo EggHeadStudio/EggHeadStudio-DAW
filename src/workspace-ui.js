@@ -41,7 +41,7 @@ export function syncArrangementActions(root,track,clip,range){
   const row=root.querySelector('.range-toolbar');if(row)row.hidden=!state.range;
 }
 
-export function mountArrangementChrome({root,project,selectedTrack,selectedClip,state,addTrack,addEffect,selectContext,moveTrack,selectMaster}){
+export function mountArrangementChrome({root,project,selectedTrack,selectedClip,state,addTrack,addEffect,selectContext,moveTrack,selectMaster,onLayout}){
   const track=project.tracks[selectedTrack],clip=track?.clips.find(item=>item.id===selectedClip),tools=root.querySelector('.editor-tools');
   const edit=createCommandDisclosure('Edit','arrangement-edit-menu'),body=document.createElement('div');body.className='disclosure-body';
   for(const id of ['openPiano','splitClip','duplicateClip','copyClip','pasteClip','linkedDuplicate','unlinkPattern','clearRange','cutRange','deleteRange','setLoopRange','selectLoopRange','playInsertion']){
@@ -101,6 +101,7 @@ export function mountArrangementChrome({root,project,selectedTrack,selectedClip,
     minimizeMaster.textContent=minimized?'▸':'▾';minimizeMaster.setAttribute('aria-label',`${minimized?'Expand':'Minimize'} Master waveform lane`);minimizeMaster.setAttribute('aria-expanded',String(!minimized));
     if(minimized)masterRow.style.setProperty('--master-track-height','36px');else masterRow.style.removeProperty('--master-track-height');
     root.querySelector('.arrangement').dispatchEvent(new Event('scroll'));
+    onLayout?.();
   };
   if(state.minimizedTracks?.includes('__master__'))masterRow.style.setProperty('--master-track-height','36px');
   const activateMaster=()=>selectMaster?.();
@@ -122,7 +123,7 @@ export function mountArrangementChrome({root,project,selectedTrack,selectedClip,
       const peak=document.createElement('output');peak.className='meter-peak';peak.value='-inf dBFS';peak.setAttribute('aria-label',`${name} sample peak`);meter.append(peak);
     }
   }
-  mountTrackLayout(root,project,state,moveTrack);
+  mountTrackLayout(root,project,state,moveTrack,onLayout);
   mountDevicePanelLayout(root,state);
   const deviceHead=root.querySelector('.bottom-panel>.pane-head'),deviceTitle=root.querySelector('.effect-chain-title');
   if(state.masterSelected)deviceHead.querySelector('span').textContent='Selected: Master';

@@ -70,3 +70,12 @@ directory-picker fallback was exercised with automation; physical-device
 pickers, persistent filesystem permissions and touch hardware remain
 uncertified. The portable-project and archive regression tests pass. See
 [QA-01.3](./QA-01_3_REPORT.md).
+
+QA-02 additionally exercised the browser's actual file inputs on fresh source
+origins: individual audio and directory import, a nested ZIP pack, identical
+content deduplication, nested User folder selection, search, preview, sample
+insertion and library-entry removal while the active project reference and
+IndexedDB audio bytes remained present. The observed workflow imported three
+unique items, retained one deduplicated entry, and preserved a 48,044-byte
+referenced sample. This was desktop Chromium automation, not physical file
+picker/touch or offline-PWA acceptance. See [QA-02](./QA-02_REPORT.md).

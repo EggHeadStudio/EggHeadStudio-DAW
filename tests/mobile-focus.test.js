@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFocusPreference,writeFocusPreference} from '../src/mobile-focus.js';
 import {drumPadBank,drumPadBankCount,PerformanceInputController} from '../src/mobile-performance.js';
+import {PerformanceInputEventStream} from '../src/performance-input-events.js';
 
 function storage(initial='{}'){
  let value=initial;
@@ -105,6 +106,22 @@ test('focus exit releases a pending sustained note after its voice starts',async
  resolveVoice(voice(releases));
  assert.equal(await starting,false);
  assert.deepEqual(releases,[{cancelled:true}]);
+});
+
+test('performance input events retain shared clock, musical position and cancellation semantics',async()=>{
+ const stream=new PerformanceInputEventStream(),events=[];
+ const unsubscribe=stream.subscribe(event=>events.push(event));
+ const controller=new PerformanceInputController({
+  start:async()=>({startedAt:1.25,release(){}}),
+  onInputEvent:(type,payload,state,audioTime)=>stream.emit({type,kind:'note',source:'piano-performance',trackId:'track-1',pointerId:state.pointerId,midi:payload,velocity:.8,audioTime:audioTime??2,beat:3.5})
+ });
+ await controller.down(4,67);controller.up(4,{cancelled:true});
+ assert.deepEqual(events.map(({type,midi,pointerId,audioTime,beat})=>({type,midi,pointerId,audioTime,beat})),[
+  {type:'noteOn',midi:67,pointerId:4,audioTime:1.25,beat:3.5},
+  {type:'cancel',midi:67,pointerId:4,audioTime:2,beat:3.5}
+ ]);
+ assert.ok(Object.isFrozen(events[0]));assert.equal(events[1].sequence,2);
+ unsubscribe();assert.throws(()=>stream.emit({type:'unknown'}),TypeError);
 });
 
 test('pad banks preserve visible pad objects and map racks of one through 32 pads',()=>{

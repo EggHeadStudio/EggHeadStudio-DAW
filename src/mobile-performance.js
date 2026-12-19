@@ -1,6 +1,7 @@
 import {noteName} from './music.js';
 import {visiblePads} from './drum-pads.js';
 import {closeMobileFocus,openMobileFocus} from './mobile-focus.js';
+import {performanceInputEvents} from './performance-input-events.js';
 
 export function drumPadBankCount(pads,bankSize=16){
  if(!Number.isInteger(bankSize)||bankSize<1)throw new RangeError('Pad bank size must be a positive integer.');
@@ -14,21 +15,22 @@ export function drumPadBank(pads,bank,bankSize=16){
 }
 
 export class PerformanceInputController{
- constructor({start,onError=error=>console.error(error),onChange=()=>{}}){
-  this.start=start;this.onError=onError;this.onChange=onChange;this.active=new Map();this.pending=new Set();this.sustained=[];this.sustain=false;
+ constructor({start,onError=error=>console.error(error),onChange=()=>{},onInputEvent=()=>{}}){
+  this.start=start;this.onError=onError;this.onChange=onChange;this.onInputEvent=onInputEvent;this.active=new Map();this.pending=new Set();this.sustained=[];this.sustain=false;
  }
  async down(pointerId,payload){
   this.up(pointerId,{cancelled:true});
-  const state={payload,voice:null,ended:false,cancelled:false,sustained:false,visualActive:false};
+  const state={pointerId,payload,voice:null,ended:false,cancelled:false,sustained:false,visualActive:false};
   this.active.set(pointerId,state);
   this.pending.add(state);
   try{
    const voice=await this.start(payload);
    this.pending.delete(state);
    if(!voice)throw new Error('No playable sample is assigned to this performance control.');
+   this.onInputEvent('noteOn',payload,state,voice.startedAt);
    if(state.ended){
     if(state.sustained&&this.sustain){state.voice=voice;this.sustained.push(state);this.activate(state);return true}
-    voice.release({cancelled:state.cancelled});return false;
+    voice.release({cancelled:state.cancelled});this.onInputEvent(state.cancelled?'cancel':'noteOff',payload,state);return false;
    }
    state.voice=voice;this.activate(state);return true;
   }catch(error){
@@ -46,7 +48,7 @@ export class PerformanceInputController{
    state.cancelled=cancelled;return true;
   }
   if(this.sustain&&!cancelled)this.sustained.push(state);
-  else{state.voice.release({cancelled});this.deactivate(state)}
+  else{state.voice.release({cancelled});this.onInputEvent(cancelled?'cancel':'noteOff',state.payload,state);this.deactivate(state)}
   return true;
  }
  activate(state){if(state.visualActive)return;state.visualActive=true;this.onChange(state.payload,1)}
@@ -57,7 +59,7 @@ export class PerformanceInputController{
   for(const state of this.pending)if(state.sustained){
    state.sustained=false;
   }
-  for(const state of this.sustained){state.voice.release({cancelled:false});this.deactivate(state)}
+  for(const state of this.sustained){state.voice.release({cancelled:false});this.onInputEvent('noteOff',state.payload,state);this.deactivate(state)}
   this.sustained=[];
  }
  releaseAll(){
@@ -66,7 +68,7 @@ export class PerformanceInputController{
    state.sustained=false;state.cancelled=true;
    this.deactivate(state);
   }
-  for(const state of this.sustained){state.voice.release({cancelled:true});this.deactivate(state)}
+  for(const state of this.sustained){state.voice.release({cancelled:true});this.onInputEvent('cancel',state.payload,state);this.deactivate(state)}
   this.sustained=[];this.sustain=false;
  }
 }
@@ -88,7 +90,7 @@ function makePianoKeys(baseMidi,octaves){
  return keys;
 }
 
-export function mountPianoPerformance(root,{track,buffers,engine,tracks,notify}){
+export function mountPianoPerformance(root,{track,buffers,engine,tracks,notify,bpm=120,inputEvents=performanceInputEvents}){
  const heading=root.querySelector('.section-title');if(!heading||!track?.sampler)return()=>{};
  if(root.querySelector('.piano-performance-mode'))return()=>{};
  const launch=document.createElement('button');launch.type='button';launch.className='performance-mode-launch';launch.textContent='Piano Performance Mode';heading.append(launch);
@@ -98,9 +100,10 @@ export function mountPianoPerformance(root,{track,buffers,engine,tracks,notify})
  let baseMidi=clamp(Math.floor((track.sampler.rootNote??60)/12)*12,0,116),octaves=1,velocity=.85;
  const keyboard=panel.querySelector('.performance-keyboard'),octaveLabel=panel.querySelector('[data-octave-label]');
  const activeCounts=new Map(),keyByPointer=new Map();
+ const sendInputEvent=(type,midi,state,audioTime=engine.ctx?.currentTime)=>inputEvents.emit({type,kind:'note',source:'piano-performance',trackId:track.id,pointerId:state.pointerId,midi,velocity,audioTime:Number.isFinite(audioTime)?audioTime:0,beat:engine.position()*bpm/60});
  const controller=new PerformanceInputController({
   start:midi=>engine.startPreviewNote(track,buffers,midi,velocity,tracks),
-  onError:error=>notify(`Piano performance failed: ${error.message}`),
+  onError:error=>notify(`Piano performance failed: ${error.message}`),onInputEvent:sendInputEvent,
   onChange:(midi,delta)=>{activeCounts.set(midi,Math.max(0,(activeCounts.get(midi)||0)+delta));keyboard.querySelector(`[data-midi="${midi}"]`)?.classList.toggle('performance-key-active',(activeCounts.get(midi)||0)>0)}
  });
  const draw=()=>{
@@ -123,7 +126,7 @@ export function mountPianoPerformance(root,{track,buffers,engine,tracks,notify})
  panel.querySelector('[data-velocity]').oninput=event=>{velocity=Number(event.target.value);panel.querySelector('[data-velocity-label]').textContent=`${Math.round(velocity*100)}%`};
  panel.addEventListener('pointerdown',event=>{
   const key=event.target.closest('[data-midi]');if(!key||event.button!==0)return;
-  event.preventDefault();key.setPointerCapture?.(event.pointerId);keyByPointer.set(event.pointerId,key);controller.down(event.pointerId,Number(key.dataset.midi));
+  event.preventDefault();try{key.setPointerCapture?.(event.pointerId)}catch{}keyByPointer.set(event.pointerId,key);controller.down(event.pointerId,Number(key.dataset.midi));
  });
  const releasePointer=event=>{
   if(!keyByPointer.has(event.pointerId))return;
@@ -143,7 +146,7 @@ export function mountPianoPerformance(root,{track,buffers,engine,tracks,notify})
  return()=>{launch.remove();panel.remove();controller.releaseAll()};
 }
 
-export function mountDrumPerformance(root,{track,buffers,engine,tracks,notify,onSelectPad}){
+export function mountDrumPerformance(root,{track,buffers,engine,tracks,notify,onSelectPad,bpm=120,inputEvents=performanceInputEvents}){
  const heading=root.querySelector('.section-title');if(!heading||!track?.drumRack)return()=>{};
  if(root.querySelector('.drum-performance-mode'))return()=>{};
  const launch=document.createElement('button');launch.type='button';launch.className='performance-mode-launch';launch.textContent='Drum Pad Performance Mode';heading.append(launch);
@@ -152,9 +155,10 @@ export function mountDrumPerformance(root,{track,buffers,engine,tracks,notify,on
  root.append(panel);
  const pads=visiblePads(track),bankSize=16,bankCount=drumPadBankCount(pads,bankSize),grid=panel.querySelector('.performance-pad-grid'),bankLabel=panel.querySelector('[data-bank-label]');
  let bank=0,selectedPadId=null;
+ const sendInputEvent=(type,padId,state,audioTime=engine.ctx?.currentTime)=>inputEvents.emit({type,kind:'pad',source:'drum-performance',trackId:track.id,pointerId:state.pointerId,padId,velocity:1,audioTime:Number.isFinite(audioTime)?audioTime:0,beat:engine.position()*bpm/60});
  const controller=new PerformanceInputController({
   start:padId=>engine.startPreviewPad(track,buffers,padId,tracks),
-  onError:error=>notify(`Drum pad could not play: ${error.message}`),
+  onError:error=>notify(`Drum pad could not play: ${error.message}`),onInputEvent:sendInputEvent,
   onChange:(padId,delta)=>{
    const pad=grid.querySelector(`[data-pad-id="${CSS.escape(padId)}"]`);
    if(delta>0&&pad){pad.classList.add('performance-pad-active');pad.dataset.activeCount=String(Number(pad.dataset.activeCount||0)+1)}
@@ -188,7 +192,7 @@ export function mountDrumPerformance(root,{track,buffers,engine,tracks,notify,on
  };
  panel.addEventListener('pointerdown',event=>{
   const button=event.target.closest('[data-pad-id]');if(!button||button.disabled||event.button!==0)return;
-  event.preventDefault();button.setPointerCapture?.(event.pointerId);selectedPadId=button.dataset.padId;panel.querySelector('[data-edit-pad]').disabled=false;
+  event.preventDefault();try{button.setPointerCapture?.(event.pointerId)}catch{}selectedPadId=button.dataset.padId;panel.querySelector('[data-edit-pad]').disabled=false;
   controller.down(event.pointerId,selectedPadId).then(started=>{
    if(!started||!button.isConnected)return;
    button.classList.add('performance-pad-triggered');

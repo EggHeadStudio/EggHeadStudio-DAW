@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createMasterWaveformPeaks,createTrackWaveformProject,cropMasterAudioBuffer,fitMasterRange,masterRangeInSeconds} from '../src/master-waveform.js';
+import {createMasterRangeRenderPlan,createMasterWaveformPeaks,createTrackWaveformProject,cropMasterAudioBuffer,fitMasterRange,masterRangeInSeconds} from '../src/master-waveform.js';
 import {playheadHeightToMaster} from '../src/timeline.js';
 
 function buffer(channels,sampleRate){
@@ -56,6 +56,27 @@ test('master export ranges enforce a one-beat minimum and convert using tempo',(
  assert.deepEqual(fitMasterRange({startBeat:2,endBeat:2.5},0),{startBeat:2,endBeat:3});
  assert.deepEqual(masterRangeInSeconds({startBeat:4,endBeat:8},120),{start:2,end:4});
  assert.throws(()=>masterRangeInSeconds({startBeat:0,endBeat:.5},120),RangeError);
+});
+
+test('master range render contains only selected clip intersections and appends the existing effect tail',()=>{
+ const project={bpm:120,masterRange:{startBeat:2,endBeat:6},tracks:[
+  {id:'a',volume:1,pan:0,mute:false,solo:false,fx:{effects:[]},clips:[{id:'left',asset:'a',bar:0,start:0,end:2,rate:1},{id:'loop',asset:'a',bar:1,start:1,end:2,rate:1,loop:true,duration:3}]},
+  {id:'b',volume:1,pan:0,mute:false,solo:false,fx:{effects:[{type:'reverb',enabled:true,params:{decay:2}}]},clips:[{id:'right',asset:'b',bar:1,start:2,end:4,rate:1}]}
+ ]},plan=createMasterRangeRenderPlan(project,new Map(),{startBeat:2,endBeat:6},(()=>{let i=0;return()=>`range-${++i}`})());
+ assert.deepEqual(plan.project.tracks[0].clips.map(clip=>({id:clip.id,bar:clip.bar,start:clip.start,end:clip.end})),[
+  {id:'range-1',bar:0,start:1,end:2},
+  {id:'range-2',bar:.5,start:1,end:2}
+ ]);
+ assert.equal(plan.project.tracks[0].clips[1].loop,true);
+ assert.equal(plan.project.tracks[0].clips[1].duration,1);
+ assert.equal(plan.project.tracks[1].clips[0].bar,.5);
+ assert.equal(plan.durationSeconds,2);
+ assert.ok(plan.tailSeconds>=3);
+ assert.ok(plan.renderDurationSeconds>=plan.durationSeconds+plan.tailSeconds);
+ assert.equal(plan.cropRange.startBeat,0);
+ assert.equal(plan.cropRange.endBeat,4+plan.tailSeconds*2);
+ assert.equal(plan.project.masterRange,undefined);
+ assert.equal(project.tracks[0].clips[0].id,'left');
 });
 
 test('master crop returns exactly the selected stereo audio frames and pads beyond the render',()=>{

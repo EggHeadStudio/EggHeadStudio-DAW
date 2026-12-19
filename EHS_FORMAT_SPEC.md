@@ -40,6 +40,18 @@ Version 1 manifest fields include:
 
 The manifest is descriptive, not a cryptographic signature: SHA-256 detects accidental or malicious modification relative to the manifest but does not prove who created the project.
 
+## Master and export state
+
+`project.json` carries the ordinary project model, including the ordered
+`masterFx.effects` chain and optional `masterRange: {startBeat, endBeat}`.
+These are project fields inside the existing formatVersion 1 archive; adding
+them does not change the `.EHS` container version or invent a parallel audio
+graph. Projects that predate `masterFx` use an empty chain, and projects that
+predate `masterRange` retain full-song export. A present range must have a
+finite non-negative start and an end at least one beat later. See
+[Master Track and Export Range](./docs/MASTER_EXPORT.md) for render and loop
+semantics.
+
 ## Import validation and migration
 
 Import checks ZIP directory/header agreement, UTF-8 paths, duplicate entries, local-record overlap, CRC-32, SHA-256, declared sizes, required files, project references, image signatures, preset references, and supported compression methods before accepting the project. Encrypted, symbolic-link, multi-disk, ZIP64, traversal, and unsupported-path entries are rejected. The importer enforces a 256 MiB compressed archive limit, 512 MiB total uncompressed limit, 4,096 entries, a maximum 200:1 per-entry compression ratio, a 16 MiB project JSON limit, and 2 MiB manifest/preset JSON limits. Artwork is limited to 25 MiB per image.

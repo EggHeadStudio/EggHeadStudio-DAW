@@ -115,4 +115,5 @@ test('piano notes render at the top of their own pitch lane, not a second global
   assert.ok(lane.includes('data-note-id="placed"'));
   assert.match(lane,/left:120px/);assert.match(lane,/top:0;/);
   assert.doesNotMatch(lane,/top:770px/);
+  assert.match(html,/<option value="\.0625">1\/64<\/option>/);
 });

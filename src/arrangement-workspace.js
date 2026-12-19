@@ -1,6 +1,6 @@
 import {clipDurationSeconds} from './audio.js';
 import {copyTimeRange,deleteTimeRange,moveClipTo,normalizeTimeSelection,pasteTimeRange,resizeClipAtBeat} from './arrangement.js';
-import {anchoredTimelineScrollLeft,clipViewportWindow,draggedClipStart,editLoopRegion,pinchZoomValue,quantizeBeat,timelineBeatsAtClientX} from './timeline.js';
+import {anchoredTimelineScrollLeft,clipPresentationWidth,clipViewportWindow,draggedClipStart,editLoopRegion,pinchZoomValue,quantizeBeat,timelineBeatsAtClientX} from './timeline.js';
 import {getWaveformRangePeaks} from './waveform.js';
 import {normalizeArrangementLoop} from './project-state.js';
 import {assertClipDestination,instrumentType,isInstrumentClip,patternForClip} from './instrument-clips.js';
@@ -215,13 +215,25 @@ export function mountArrangementWorkspace(options){
   tools.insertAdjacentHTML('beforeend',`<button id="selectRange" aria-pressed="${state.selectMode}">Select Range</button><button id="editClips" aria-pressed="${Boolean(state.editMode)}">Edit Clips (touch)</button><button id="clearRange">Clear Range</button><button id="cutRange">Cut</button><button id="deleteRange">Delete Selection</button><button id="setLoopRange">Loop from Range</button><button id="selectLoopRange">Select Loop</button><button id="playInsertion">Play from Marker</button><button id="followPlayhead" aria-pressed="${state.follow}">Follow</button><button id="toggleBrowser" aria-expanded="${state.browserOpen}">Samples</button><button id="toggleMixer" aria-expanded="${state.mixerOpen}">Mixer</button><button id="toggleDevices" aria-expanded="${state.devicesOpen}">Devices</button>`);
   const clipToolbar=document.createElement('div');clipToolbar.className='mobile-clip-toolbar';
   clipToolbar.hidden=!selectedClip;
-  clipToolbar.innerHTML=`<strong>Selected clip</strong><button type="button" data-clip-mode="move" aria-pressed="${state.clipMode==='move'}">Move</button><button type="button" data-clip-mode="trim" aria-pressed="${state.clipMode==='trim'}">Trim</button><button type="button" data-clip-action="duplicate">Duplicate</button><button type="button" data-clip-action="delete">Delete</button>`;
+  const selectedClipModel=project.tracks.flatMap(track=>track.clips).find(clip=>clip.id===selectedClip);
+  const selectedClipStartBeat=selectedClipModel?selectedClipModel.bar*4:0;
+  const selectedClipEndBeat=selectedClipModel?selectedClipStartBeat+clipDurationSeconds(selectedClipModel,project.bpm)*project.bpm/60:0;
+  clipToolbar.innerHTML=`<strong>Selected clip</strong><button type="button" data-clip-mode="move" aria-pressed="${state.clipMode==='move'}">Move</button><button type="button" data-clip-mode="trim" aria-pressed="${state.clipMode==='trim'}">Trim</button>${selectedClipModel?`<fieldset class="clip-precise-boundaries"><legend>Precise trim · beats</legend><label>Start <input type="number" data-clip-boundary="start" min="0" step="any" value="${selectedClipStartBeat.toFixed(6)}"></label><label>End <input type="number" data-clip-boundary="end" min="${(selectedClipStartBeat+1/960).toFixed(6)}" step="any" value="${selectedClipEndBeat.toFixed(6)}"></label></fieldset>`:''}<button type="button" data-clip-action="duplicate">Duplicate</button><button type="button" data-clip-action="delete">Delete</button>`;
   tools.after(clipToolbar);
   clipToolbar.querySelectorAll('[data-clip-mode]').forEach(button=>button.onclick=()=>{
     state.clipMode=state.clipMode===button.dataset.clipMode?null:button.dataset.clipMode;render();
   });
   clipToolbar.querySelector('[data-clip-action="duplicate"]').onclick=()=>options.duplicateClip();
   clipToolbar.querySelector('[data-clip-action="delete"]').onclick=()=>options.deleteClip();
+  clipToolbar.querySelectorAll('[data-clip-boundary]').forEach(input=>input.onchange=()=>{
+    const clip=project.tracks.flatMap(track=>track.clips).find(item=>item.id===selectedClip),track=project.tracks.find(item=>item.clips.includes(clip));
+    const value=Number(input.value),edge=input.dataset.clipBoundary,buffer=clip&&!isInstrumentClip(clip)?buffers.get(clip.asset):null;
+    if(!clip||(!isInstrumentClip(clip)&&!buffer)||!Number.isFinite(value)||value<0){notify('Enter a valid Arrangement beat for this clip boundary.');input.value=edge==='start'?selectedClipStartBeat.toFixed(6):selectedClipEndBeat.toFixed(6);return}
+    try{
+      const draft={...clip};resizeClipAtBeat(draft,edge,value,isInstrumentClip(draft)?0:buffer.duration,project.bpm,patternForClip(track,draft));
+      checkpoint();Object.assign(clip,draft);commit();
+    }catch(error){notify(`Could not trim clip: ${error.message}`);input.value=edge==='start'?selectedClipStartBeat.toFixed(6):selectedClipEndBeat.toFixed(6)}
+  });
   const selectionToolbar=document.createElement('div');selectionToolbar.className='range-toolbar';
   selectionToolbar.innerHTML='<output id="rangeSummary" aria-live="polite">No time range</output><label>Start beat <input id="rangeStart" type="number" min="0" step="any"></label><label>End beat <input id="rangeEnd" type="number" min="0" step="any"></label><label>First track <select id="rangeFirstTrack"></select></label><label>Last track <select id="rangeLastTrack"></select></label><div class="section-actions"><button id="copySection">Copy section</button><button id="duplicateSection">Duplicate section</button><label>Paste at beat <input id="sectionPasteBeat" type="number" min="0" step="any"></label><button id="pasteSection">Paste section here</button></div>';
   for(const id of ['rangeFirstTrack','rangeLastTrack'])for(const [index,track]of project.tracks.entries()){
@@ -291,7 +303,12 @@ export function mountArrangementWorkspace(options){
       label.style.left=`${scale.beatsToPixels(index)}px`;
       label.textContent=index%4===0?String(index/4+1):scale.pixelsPerBeat>=30?`${Math.floor(index/4)+1}.${index%4+1}`:'';
     });
-    for(const wave of waves){wave.element.style.left=`${scale.barsToPixels(wave.clip.bar)}px`;wave.element.style.width=`${Math.max(1,scale.timeToPixels(clipDurationSeconds(wave.clip,project.bpm)))}px`}
+    for(const element of all('[data-clip]')){
+      const track=project.tracks[Number(element.dataset.trackIndex)],clip=track?.clips.find(item=>item.id===element.dataset.clip);if(!clip)continue;
+      const actualWidth=scale.timeToPixels(clipDurationSeconds(clip,project.bpm));element.classList.toggle('clip-micro',actualWidth<12);
+      element.style.left=`${scale.barsToPixels(clip.bar)}px`;element.style.width=`${clipPresentationWidth(actualWidth)}px`;
+    }
+    for(const wave of waves){wave.element.style.left=`${scale.barsToPixels(wave.clip.bar)}px`;wave.element.style.width=`${clipPresentationWidth(scale.timeToPixels(clipDurationSeconds(wave.clip,project.bpm)))}px`}
     showInsertion();paintLoop(loopState());
     for(const overlay of all('.time-range')){overlay.style.left=`${scale.beatsToPixels(state.selection.startBeat)}px`;overlay.style.width=`${scale.beatsToPixels(state.selection.endBeat-state.selection.startBeat)}px`}
     arrangement.scrollLeft=anchoredTimelineScrollLeft(beat,anchor,contentLeft,scale.pixelsPerBeat);
@@ -455,12 +472,13 @@ export function mountArrangementWorkspace(options){
           }
           dragPreview.style.left=`${next.clientX-pointerOffsetX}px`;
           dragPreview.style.top=`${next.clientY-pointerOffsetY}px`;
-          dragPreview.style.width=`${scale.timeToPixels(clipDurationSeconds(draft,project.bpm))}px`;
+          dragPreview.style.width=`${clipPresentationWidth(scale.timeToPixels(clipDurationSeconds(draft,project.bpm)))}px`;
           lanes.forEach((lane,laneIndex)=>lane.parentElement.classList.toggle('clip-drop-target',laneIndex===targetIndex));
         }
         if(edge){
+          const actualWidth=scale.timeToPixels(clipDurationSeconds(draft,project.bpm));
           element.style.left=`${scale.barsToPixels(draft.bar)}px`;
-          element.style.width=`${scale.timeToPixels(clipDurationSeconds(draft,project.bpm))}px`;
+          element.style.width=`${clipPresentationWidth(actualWidth)}px`;element.classList.toggle('clip-micro',actualWidth<12);
         }
         if(wave){wave.clip=draft;queueWaves()}
       },()=>{
@@ -471,7 +489,7 @@ export function mountArrangementWorkspace(options){
       },()=>{
         element.classList.remove('clip-move-active');dragPreview?.remove();
         lanes.forEach(lane=>lane.parentElement.classList.remove('clip-drop-target'));
-        element.style.left=`${scale.barsToPixels(original.bar)}px`;element.style.width=`${scale.timeToPixels(clipDurationSeconds(original,project.bpm))}px`;element.style.transform='';
+        element.style.left=`${scale.barsToPixels(original.bar)}px`;element.style.width=`${clipPresentationWidth(scale.timeToPixels(clipDurationSeconds(original,project.bpm)))}px`;element.classList.toggle('clip-micro',scale.timeToPixels(clipDurationSeconds(original,project.bpm))<12);element.style.transform='';
         if(wave){wave.clip=clip;queueWaves()}
       });
     };

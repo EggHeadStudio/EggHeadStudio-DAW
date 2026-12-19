@@ -6,12 +6,18 @@ Historical batch reports, audits and design notes are indexed in the
 [documentation archive](./docs/archive/README.md). Current mobile milestone
 reports remain in the repository root.
 
-Latest continuation: [QA-01.3](./QA-01_3_REPORT.md), with 359 passing Node
-tests and matching deterministic builds. The hierarchical [Sample
-Library](./SAMPLE_LIBRARY.md), Arrangement Master row/output meter and
-repeat-Stop behavior were exercised in source and built Chromium. Arrangement
-touch-move acceptance and physical-device retests remain open; this is not a
-certified release.
+Latest continuation: [QA-02](./QA-02_REPORT.md). It verifies the real sample
+import/library and Sample Studio-to-instrument source-browser flows, adds a
+shared event observer for actual Sampler/Drum voices, and exposes 1/64-note
+pattern entry. Source Chromium also launched Sampler and Drum Rack Performance
+Mode and verified synthetic-pointer note-on/off with one voice and correct
+pitch/pad identity. The full Node suite passes 372/372; the deterministic build
+and built Chromium audio checks are recorded in the QA-02 report. QA-02 remains
+incomplete pending the full connected production path, cross-browser/PWA and
+physical-device acceptance, along with outstanding QA-01.4 gates. See the
+[Loop Studio specification](./LOOP_STUDIO_SPEC.md),
+[Master and Export behavior](./docs/MASTER_EXPORT.md), and
+[device checklist](./MOBILE_PHYSICAL_DEVICE_TEST_CHECKLIST.md).
 
 ## Run locally
 

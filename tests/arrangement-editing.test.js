@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {SampleEditor} from '../src/sample-editor.js';
-import {TimelineScale,anchoredTimelineScrollLeft,clipViewportWindow,draggedClipStart,editLoopRegion,pinchZoomValue,playheadBeatAtSeconds,timelineBeatsAtClientX} from '../src/timeline.js';
+import {TimelineScale,anchoredTimelineScrollLeft,clipPresentationWidth,clipViewportWindow,draggedClipStart,editLoopRegion,pinchZoomValue,playheadBeatAtSeconds,timelineBeatsAtClientX} from '../src/timeline.js';
 import {ArrangementHistory,copyTimeRange,deleteTimeRange,normalizeTimeSelection,pasteTimeRange,resizeClipAtBeat,sliceAudioClip,splitClipAtTime} from '../src/arrangement.js';
 import {clipDurationSeconds,scheduleClipSource,toWav} from '../src/audio.js';
 import {createPortableProjectArchive,openPortableProjectArchive} from '../src/portable-project.js';
@@ -123,6 +123,27 @@ test('audio left trim preserves right edge, source offset and nonnegative start'
   near(clip.bar*4+clipDurationSeconds(clip)*2,right);assert.equal(clip.start,2);assert.equal(clip.rate,2);
   resizeClipAtBeat(clip,'start',0,8,120);
   assert.equal(clip.start,0);assert.ok(clip.bar>=0);near(clip.bar*4+clipDurationSeconds(clip)*2,right);
+});
+
+test('short clips trim to 1/64-note and finer without using presentation width as duration',()=>{
+  const clip={id:'short',asset:'audio',bar:0,start:0,end:1,rate:1.5},assetDuration=2;
+  resizeClipAtBeat(clip,'end',1/16,assetDuration,120);
+  near(clipDurationSeconds(clip,120)*120/60,1/16);
+  assert.equal(clipPresentationWidth(39*.4/16),3);
+  assert.equal(clip.end,clipDurationSeconds(clip,120)*1.5);
+  assert.equal(clipPresentationWidth(39*2),78);
+});
+
+test('sub-grid trim keeps the opposite edge fixed, clamps sample bounds, and enforces a 1/960-beat minimum',()=>{
+  const clip={id:'fine',asset:'audio',bar:.25,start:.25,end:2.25,rate:2},assetDuration=3;
+  const originalEnd=clip.bar*4+clipDurationSeconds(clip,120)*2;
+  resizeClipAtBeat(clip,'start',1.125,assetDuration,120);
+  near(clip.bar*4+clipDurationSeconds(clip,120)*2,originalEnd);
+  near(clip.start,.375);
+  resizeClipAtBeat(clip,'end',clip.bar*4,assetDuration,120);
+  near(clipDurationSeconds(clip,120)*120/60,1/960);
+  resizeClipAtBeat(clip,'end',100,assetDuration,120);
+  assert.equal(clip.end,assetDuration);
 });
 
 test('range normalization supports reverse gestures and multiple tracks',()=>{

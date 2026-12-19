@@ -1,4 +1,6 @@
 import {getWaveformRangePeaks} from './waveform.js';
+import {copyTimeRange,pasteTimeRange} from './arrangement.js';
+import {estimateProjectRender} from './audio.js';
 
 export function createTrackWaveformProject(project,trackId){
  const isolated=structuredClone(project),target=isolated.tracks.find(track=>track.id===trackId);
@@ -29,6 +31,17 @@ export function createMasterWaveformPeaks(buffer,{samplesPerSecond=120,maxSample
 export function masterRangeInSeconds(range,bpm){
  if(!range||![range.startBeat,range.endBeat,bpm].every(Number.isFinite)||range.startBeat<0||range.endBeat-range.startBeat<1||bpm<=0)throw new RangeError('Master export range must span at least one beat.');
  return{start:range.startBeat*60/bpm,end:range.endBeat*60/bpm};
+}
+
+export function createMasterRangeRenderPlan(project,buffers,range,idFactory=(()=>`range-${Math.random().toString(36).slice(2)}`)){
+ const seconds=masterRangeInSeconds(range,project?.bpm);
+ if(!project||!Array.isArray(project.tracks)||typeof idFactory!=='function')throw new TypeError('A project and ID factory are required for a ranged render.');
+ const selection={startBeat:range.startBeat,endBeat:range.endBeat,firstTrack:0,lastTrack:Math.max(0,project.tracks.length-1)};
+ const clipboard=copyTimeRange(project.tracks,selection,project.bpm),tracks=project.tracks.map(track=>({...structuredClone(track),clips:[],...(track.patterns?{patterns:[]}: {})}));
+ if(project.tracks.length)pasteTimeRange(tracks,clipboard,0,0,idFactory);
+ const renderProject=structuredClone(project);renderProject.tracks=tracks;delete renderProject.masterRange;
+ const render=estimateProjectRender(renderProject,buffers),durationSeconds=seconds.end-seconds.start;
+ return{project:renderProject,durationSeconds,tailSeconds:render.tailSeconds,renderDurationSeconds:Math.max(render.programSeconds,durationSeconds)+render.tailSeconds,cropRange:{startBeat:0,endBeat:durationSeconds*project.bpm/60+render.tailSeconds*project.bpm/60}};
 }
 
 export function fitMasterRange(range,beat,minimumBeats=1){
