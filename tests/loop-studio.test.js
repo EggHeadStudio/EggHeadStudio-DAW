@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {LoopInstrumentCapture,beatAtAudioTime,commonLoopBars,quantizeBeat,setLoopLayerLength} from '../src/loop-studio.js';
+import {LoopInstrumentCapture,beatAtAudioTime,commonLoopBars,quantizeBeat,scheduleLoopMetronome,setLoopLayerLength} from '../src/loop-studio.js';
 import {PerformanceInputEventStream} from '../src/performance-input-events.js';
 import {parseProject,serializeProject} from '../src/project-state.js';
 import {createInstrumentClip} from '../src/instrument-clips.js';
@@ -13,6 +13,13 @@ test('independent 3 and 4 bar layers realign at a bounded 12 bar cycle',()=>{
 });
 test('audio clock mapping and quantization use stable beat values',()=>{
  assert.equal(beatAtAudioTime(3,1,120),4);assert.equal(quantizeBeat(1.13,.25),1.25);
+});
+test('audible count-in clicks are scheduled on the shared audio clock and can be cancelled',()=>{
+ const calls=[],node=()=>({frequency:{setValueAtTime:(...args)=>calls.push(['frequency',...args])},gain:{setValueAtTime:(...args)=>calls.push(['gain',...args]),linearRampToValueAtTime:(...args)=>calls.push(['ramp',...args]),exponentialRampToValueAtTime:(...args)=>calls.push(['end',...args])},connect(){return this},start:at=>calls.push(['start',at]),stop:at=>calls.push(['stop',at]),disconnect(){calls.push(['disconnect'])}}),context={destination:{},createOscillator:node,createGain:node};
+ const cancel=scheduleLoopMetronome(context,10,120,{countInBars:1,takeBars:1});
+ assert.deepEqual(calls.filter(item=>item[0]==='start').map(item=>item[1]),[10,10.5,11,11.5,12,12.5,13,13.5]);
+ cancel();assert.equal(calls.filter(item=>item[0]==='disconnect').length,16);
+ assert.throws(()=>scheduleLoopMetronome(context,10,120,{countInBars:3}),/Invalid loop metronome/);
 });
 test('capture pairs overlapping same-pitch notes by pointer identity and preserves editable notes',()=>{
  const events=new PerformanceInputEventStream(),instrument=track(),project={tracks:[instrument]},ids=(()=>{let n=0;return()=>`id${++n}`})();

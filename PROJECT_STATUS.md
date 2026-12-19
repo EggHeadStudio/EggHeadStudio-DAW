@@ -2,27 +2,37 @@
 
 Last status update: 2026-12-19
 
+## Current checkpoint
+
+- Current development target: **QA-03.1 — Loop Studio functional completion**.
+  **INCOMPLETE.** This local continuation adds direct Sampler/Drum Rack layers,
+  loaded-sample preview and assignment, AudioContext-scheduled click/count-in,
+  and active-loop refresh after a captured instrument take. Full Node tests pass
+  **380/380**. The latest local static build is
+  `f666cee8dc99925ddc9b` (83 versioned assets). The source-browser check could not be
+  completed in this environment, so no browser audio result is claimed.
+- Latest user-confirmed deployed checkpoint: **QA-03** (build ID not provided).
+  The QA-03.1 work is local and has not been deployed.
+- Latest physical-device/audio acceptance for QA-03.1: **none**.
+- Remaining blockers: synchronized microphone capture and audio-sample loop
+  layers; explicit Loop-to-Arrangement transfer and isolation; measured audible
+  output and clock drift; multi-layer performance/overdub history; source and
+  built-browser connected acceptance; physical device checks; clean-origin PWA
+  acceptance. Recording Studio's full QA-03.1 matrix has not been rerun. QA-02
+  and QA-01.4 gates remain open.
+
+See [QA-03.1 report](./QA-03_1_REPORT.md), [QA-03 history](./QA-03_REPORT.md),
+[guide](./LOOP_STUDIO_GUIDE.md), [QA-02](./QA-02_REPORT.md) and [Loop Studio
+specification](./LOOP_STUDIO_SPEC.md).
+
 ## Development
 
-- Current continuation: **QA-03 — Loop Studio and Recording Studio**.
-  **QA-03 INCOMPLETE — SPECIFIC BLOCKERS REMAIN.** A limited Loop Studio
-  workspace links existing instrument tracks, captures editable pattern events
-  through the shared performance stream, uses the single AudioEngine and
-  persists bounded loop metadata through JSON and `.EHS`. Full tests pass
-  **379/379**. Two matching static builds produced ID
-  `f12a28e73b46ce67b9fa` (83 versioned assets). Source Chromium verified the
-  navigation/layer/shared-transport smoke and seven emulated viewport sizes;
-  built Chromium verified the smoke and four viewport sizes. Microphone/audio
-  loops, audible metronome, direct Arrangement transfer, full undo/history,
-  meaningful-audio/browser measurements, clean-origin offline PWA and physical
-  acceptance remain outstanding. Recording Studio was inspected but its full
-  matrix was not rerun. QA-02 and QA-01.4 gates remain open. See
-  [QA-03 report](./QA-03_REPORT.md), [guide](./LOOP_STUDIO_GUIDE.md),
-  [QA-02](./QA-02_REPORT.md) and [Loop Studio specification](./LOOP_STUDIO_SPEC.md).
+- Continue **QA-03.1** only after reviewing the open blockers above. Do not start
+  QA-04 until this checkpoint is accepted.
 
-- Latest reported completed batch: 005B.5D.
-- Latest known deployed batch: 005B.5B.
-- Latest mobile checkpoint: 005B.5F.5 (incomplete).
+- Historical batch ledger (before the user-confirmed QA-03 deployment): completed
+  005B.5D, deployed 005B.5B, mobile 005B.5F.5 (incomplete). The current deployed
+  checkpoint is QA-03; no exact build ID was supplied.
 - QA-02 historical test and audio evidence is retained in [its report](./QA-02_REPORT.md).
 
 ## Verified Baseline

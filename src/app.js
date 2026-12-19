@@ -20,7 +20,7 @@ import {addId3v23Metadata,addWavInfoMetadata,normalizeReleaseMetadata,validateRe
 import {mountArrangementWorkspace} from './arrangement-workspace.js';
 import {showTrackSetup} from './track-ui.js';
 import {RecordingStudio} from './recording-studio.js';
-import {LoopInstrumentCapture,commonLoopBars,renderLoopStudio,setLoopLayerLength} from './loop-studio.js';
+import {LoopInstrumentCapture,commonLoopBars,renderLoopStudio,setLoopLayerLength,scheduleLoopMetronome} from './loop-studio.js';
 import {saveProjectSnapshot} from './project-storage.js';
 import {mountProjectControls,mountArrangementChrome,enhanceDeviceChain} from './workspace-ui.js';
 import {EFFECT_CONTROLS,captureDeviceUi,restoreDeviceUi} from './device-ui.js';
@@ -151,7 +151,7 @@ async function dbSet(k,v){const db=await dbp;return new Promise((res,rej)=>{cons
 async function dbSetMany(entries){const db=await dbp;return new Promise((resolve,reject)=>{const tx=db.transaction('assets','readwrite'),store=tx.objectStore('assets');for(const[key,value]of entries)value===null?store.delete(key):store.put(value,key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Asset cache transaction was aborted.'))})}
 function notify(s){$('#toast').textContent=s;$('#toast').classList.add('show');setTimeout(()=>$('#toast')?.classList.remove('show'),3500)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function captureProjectSnapshot(markDirty=true){project.id ||= uid();normalizeProjectSchema(project);project.modifiedAt=new Date().toISOString();project.releaseMetadata=normalizeReleaseMetadata(project.releaseMetadata,project);project.masterSettings={...engine.masterSettings};project.mastering=normalizeMasteringSettings(engine.masteringSettings);if(engine.playing){const playback=recordingStudio.busy?recordingStudio.playbackProject():project;engine.syncTracks(playback.tracks,project.bpm,project.masterFx);engine.updatePlayback(playback,buffers)}if(markDirty)projectDirty=true;return serializeProject(project)}
+function captureProjectSnapshot(markDirty=true){project.id ||= uid();normalizeProjectSchema(project);project.modifiedAt=new Date().toISOString();project.releaseMetadata=normalizeReleaseMetadata(project.releaseMetadata,project);project.masterSettings={...engine.masterSettings};project.mastering=normalizeMasteringSettings(engine.masteringSettings);if(engine.playing){const playback=recordingStudio.busy?recordingStudio.playbackProject():renderedWorkspace==='loop'?loopPlaybackProject():project;engine.syncTracks(playback.tracks,project.bpm,project.masterFx);engine.updatePlayback(playback,buffers)}if(markDirty)projectDirty=true;return serializeProject(project)}
 function save(markDirty=true){
  if(markDirty&&view!=='master'){masteringPreview=null;masteringPausedOffset=0}
  try{
@@ -836,14 +836,18 @@ function loopPlaybackProject(){
  return {...project,loop:true,loopStart:0,loopEnd:bars,tracks:project.tracks.map(track=>({...track,clips:(track.clips||[]).filter(clip=>clip.loopStudio&&layers.some(layer=>layer.trackId===track.id))}))};
 }
 function mountLoopStudio(){
- const root=$('#main');root.innerHTML=renderLoopStudio(project);
+ const root=$('#main');root.innerHTML=renderLoopStudio(project,assets);
  const choice=root.querySelector('[data-loop-track-choice]');
- root.querySelector('[data-loop-add]').onclick=()=>{const track=project.tracks.find(item=>item.id===choice.value);if(!track)return notify('Choose an existing Sampler or Drum Rack track first.');project.loopStudio||={version:1,layers:[]};if(!project.loopStudio.layers.some(layer=>layer.trackId===track.id))project.loopStudio.layers.push({trackId:track.id,bars:1,phaseBars:0});save();mountLoopStudio()};
- root.querySelector('[data-loop-bpm]').onchange=event=>{project.bpm=Math.max(40,Math.min(240,Number(event.target.value)||120));save();if(engine.playing){const beat=engine.position()*project.bpm/60;engine.stop();engine.play(loopPlaybackProject(),buffers,beat*60/project.bpm).catch(error=>notify(error.message))}};
+ root.querySelector('[data-loop-add]').onclick=()=>{const track=project.tracks.find(item=>item.id===choice.value);if(!track)return notify('Choose an existing Sampler or Drum Rack track first.');addLoopLayer(track)};
+ root.querySelectorAll('[data-loop-create]').forEach(button=>button.onclick=()=>{const type=button.dataset.loopCreate,isSampler=type==='sampler';const track=createProjectTrack({name:isSampler?`Sampler ${project.tracks.filter(item=>item.sampler).length+1}`:`Drum Rack ${project.tracks.filter(item=>item.drumRack).length+1}`,color:isSampler?'#a58bdb':'#db8a70',type},uid(),{instrumentClipModel:true});project.tracks.push(track);normalizeProject();addLoopLayer(track);selectedTrack=project.tracks.indexOf(track)});
+ root.querySelector('[data-loop-bpm]').onchange=event=>{const oldBpm=project.bpm,beat=engine.playing?engine.position()*oldBpm/60:0;project.bpm=Math.max(40,Math.min(240,Number(event.target.value)||120));save();if(engine.playing){engine.stop();engine.play(loopPlaybackProject(),buffers,beat*60/project.bpm).catch(error=>notify(error.message))}};
  root.querySelector('[data-loop-play]').onclick=async()=>{try{if(engine.playing){engine.stop();playhead=0}const playback=loopPlaybackProject();await engine.play(playback,buffers,0);$('#play').textContent='Ⅱ';notify(`Loop transport playing · ${playback.loopEnd} bar common cycle.`)}catch(error){notify(`Loop playback could not start: ${error.message}`)}};
- root.querySelector('[data-loop-stop]').onclick=()=>{for(const capture of loopCaptures.values())if(capture.startTime!==null){capture.cancel();loopCaptures.delete(capture.track.id)}clearInterval(loopUiTimer);if(engine.playing)engine.stop(true);$('#play').textContent='▶';updateTransportButton()};
+ root.querySelector('[data-loop-stop]').onclick=()=>{for(const capture of loopCaptures.values())if(capture.startTime!==null){capture.metronomeStop?.();capture.cancel();loopCaptures.delete(capture.track.id)}clearInterval(loopUiTimer);if(engine.playing)engine.stop(true);$('#play').textContent='▶';updateTransportButton()};
  for(const row of root.querySelectorAll('[data-loop-track]')){
   const track=project.tracks.find(item=>item.id===row.dataset.loopTrack);if(!track)continue;
+  const sampleChoice=row.querySelector('[data-loop-sample]');
+  row.querySelector('[data-loop-preview]').onclick=()=>{if(!sampleChoice.value)return notify('Choose a loaded sample first.');previewAsset(sampleChoice.value)};
+  row.querySelector('[data-loop-assign]').onclick=()=>{const id=sampleChoice.value,buffer=buffers.get(id);if(!id||!buffer)return notify('Choose a decoded sample first.');if(track.sampler){track.sampler.asset=id;track.sampler.start=0;track.sampler.end=buffer.duration;track.sampler.rootNote??=60}else{const pad=track.drumRack.pads.find(item=>item.id===track.drumRack.selectedPadId)||track.drumRack.pads[0];pad.asset=id;pad.name=assets.get(id)?.name.replace(/\.[^.]+$/,'')||pad.name;track.drumRack.selectedPadId=pad.id}save();mountLoopStudio();notify(`Sample assigned to ${track.name}.`)};
   row.querySelector('[data-loop-bars]').onchange=event=>{try{setLoopLayerLength(project,track,Number(event.target.value));save();mountLoopStudio()}catch(error){notify(error.message)}};
   row.querySelector('[data-loop-mute]').onchange=event=>{track.mute=event.target.checked;save();if(engine.playing)engine.updatePlayback(loopPlaybackProject(),buffers)};
   row.querySelector('[data-loop-gain]').oninput=event=>{track.volume=Number(event.target.value);if(engine.playing)engine.syncTracks(loopPlaybackProject().tracks,project.bpm,project.masterFx)};
@@ -853,6 +857,7 @@ function mountLoopStudio(){
    let capture=loopCaptures.get(track.id);capture?.dispose();capture=new LoopInstrumentCapture({project,track,bars:loopLayers().find(layer=>layer.trackId===track.id)?.bars||1,bpm:project.bpm,idFactory:uid,onChange:state=>{const target=row.querySelector('[data-loop-state]');if(target)target.textContent=state}});loopCaptures.set(track.id,capture);
    const now=engine.ctx.currentTime,currentBeat=engine.position()*project.bpm/60,bars=Math.floor(currentBeat/4)+1,countIn=Number(root.querySelector('[data-loop-count-in]').value||0);
    capture.windowStartBeat=bars*4+countIn*4;capture.windowEndBeat=capture.windowStartBeat+capture.bars*4;capture.start(now+(capture.windowStartBeat-currentBeat)*60/project.bpm);
+   capture.metronomeStop=scheduleLoopMetronome(engine.ctx,capture.startTime-countIn*4*60/project.bpm,project.bpm,{countInBars:countIn,takeBars:capture.bars});
    row.querySelector('[data-loop-record]').disabled=true;row.querySelector('[data-loop-finish]').disabled=true;row.querySelector('[data-loop-state]').textContent=`Count-in / waiting · take begins at bar ${capture.windowStartBeat/4+1}`;
    clearInterval(loopUiTimer);loopUiTimer=setInterval(()=>{if(!engine.ctx||capture.startTime===null)return;const now=engine.ctx.currentTime;row.querySelector('[data-loop-finish]').disabled=now<capture.startTime+capture.bars*4*60/capture.bpm;row.querySelector('[data-loop-state]').textContent=now<capture.startTime?'Counting in':now<capture.startTime+capture.bars*4*60/capture.bpm?'Recording pattern':'Ready to finish take'},50);
   }catch(error){notify(`Pattern capture could not start: ${error.message}`)}};
@@ -865,9 +870,11 @@ function finishLoopCapture(trackId){
  const capture=loopCaptures.get(trackId);if(!capture||capture.startTime===null)return;
  const expected=capture.startTime+capture.bars*4*60/capture.bpm;
  if(engine.ctx.currentTime<expected){notify('Finish becomes available at the quantized loop boundary.');return}
- capture.finish(expected);clearInterval(loopUiTimer);save();
- if(view==='loop')mountLoopStudio();notify('Editable instrument loop saved to this project track.');
+ capture.finish(expected);capture.metronomeStop?.();clearInterval(loopUiTimer);save();
+ if(engine.playing){const playback=loopPlaybackProject();engine.syncTracks(playback.tracks,project.bpm,project.masterFx);engine.updatePlayback(playback,buffers)}
+ if(view==='loop')mountLoopStudio();notify('Editable instrument loop saved. It will join the shared loop transport at the next cycle.');
 }
+function addLoopLayer(track){project.loopStudio||={version:1,layers:[]};if(!project.loopStudio.layers.some(layer=>layer.trackId===track.id))project.loopStudio.layers.push({trackId:track.id,bars:1,phaseBars:0});save();mountLoopStudio()}
 function selectArrangementTrack(index){
  selectedTrack=index;
  arrangementWorkspaceState.masterSelected=false;
