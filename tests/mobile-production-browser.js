@@ -20,7 +20,16 @@ export async function runMobileProductionAcceptance(page,{cleanOrigin,onStage=()
   };
   let cdp;
   const touch=async(locator,dx=0,dy=0)=>{
-    await locator.scrollIntoViewIfNeeded();const box=await locator.boundingBox();check(box,'Touch target has no bounds.');
+    await locator.scrollIntoViewIfNeeded();
+    const hit=()=>locator.evaluate(element=>{const box=element.getBoundingClientRect(),target=document.elementFromPoint(box.x+box.width/2,box.y+box.height/2);return{matches:element===target||element.contains(target),target:target?.outerHTML?.slice(0,240),expected:element.outerHTML.slice(0,180)}});
+    const initial=await hit();
+    if(!initial.matches){
+      onStage({touchTargetObstructed:initial});
+      await locator.evaluate(element=>element.scrollIntoView({block:'center',inline:'center'}));
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      check((await hit()).matches,'Touch target remains obscured after centering.');
+    }
+    const box=await locator.boundingBox();check(box,'Touch target has no bounds.');
     const x=box.x+box.width/2,y=box.y+box.height/2;
     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
     for(let i=1;i<=5;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*i/5,y:y+dy*i/5}]});
@@ -174,7 +183,7 @@ export async function runMobileProductionAcceptance(page,{cleanOrigin,onStage=()
     await page.locator('.graphical-eq .eq-selection select').selectOption('band-2');
     await numeric('[data-eq-value=frequency]',1000);await touch(page.locator('[data-eq-node="band-2"]'),8,-10);
     const workspacePickerOpen=await page.locator('.mobile-workspace-picker').evaluate(dialog=>dialog.open);
-    if(workspacePickerOpen){uiFindings.push({issue:'Mobile workspace picker was open after the Master EQ touch interaction and blocked the Master A/B controls.',dismissal:'The visible Close action dismissed it; this observation remains for follow-up.'});await page.locator('.mobile-workspace-picker').getByRole('button',{name:'Close',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('.mobile-workspace-picker')?.open)}
+    if(workspacePickerOpen){const finding={issue:'Mobile workspace picker opened after a verified EQ touch.',trace:await page.evaluate(()=>globalThis.__ehsMobileDialogOpenTrace?.at(-1))};uiFindings.push(finding);failures.push(finding);await page.locator('.mobile-workspace-picker').getByRole('button',{name:'Close',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('.mobile-workspace-picker')?.open)}
     await page.locator('.eq-plot').scrollIntoViewIfNeeded();await page.waitForFunction(()=>Number(document.querySelector('.graphical-eq')?.dataset.spectrumPeakHz)>0);
     const fft=await page.locator('.graphical-eq').getAttribute('data-spectrum-peak-hz');
     await page.locator('#masterCompare').click();await page.locator('#masterCompare').click();await page.locator('#masterStop').click();

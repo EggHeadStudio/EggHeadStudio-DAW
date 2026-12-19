@@ -6,20 +6,18 @@ Historical batch reports, audits and design notes are indexed in the
 [documentation archive](./docs/archive/README.md). Current mobile milestone
 reports remain in the repository root.
 
-Latest local continuation: [QA-03 Critical Acceptance report](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
-The professional Loop Studio continuation builds as
-`d33b5ae2058741fd54ff` (84 assets), with a responsive live-performance view,
-Free/Fixed microphone capture, Auto Sync, overdub/replace choice and circular
-layer visualizations. Focused Loop tests pass 17/17 and the full Node suite passes
-390/390. Built browser Loop/Recording acceptance, connected WAV/MP3 plus clean-
-origin archive restore, PWA offline playback/export and seven viewport overflow
-checks passed. A composed four-source Loop project, remaining transport
-transitions, physical devices and real two-client PWA update safety remain open. The user-confirmed deployment expectation is
-`515ce5148bbee7add281`; remote identity was not independently verified. See the
-[Loop Studio guide](./LOOP_STUDIO_GUIDE.md),
-[UI/UX audit backlog](./UI_UX_AUDIT_BACKLOG.md) and [project status](./PROJECT_STATUS.md).
+Latest local candidate: `c6a58c625656da29f1b9` (86 assets). **QA-03 automated functional
+acceptance passed; QA-04 awaits owner review.** Node tests pass 398/398. Actual
+built Edge acceptance covers four-source Loop production/transfer/isolation,
+recording recovery, live timing/mixing, two-client PWA updates, WAV/MP3 and
+clean-origin EHS restore, plus mixed-source offline production with the host
+stopped. Physical-device and comprehensive cross-browser release checks remain
+separate. See the [authoritative QA-03 ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md),
+[Loop guide](./LOOP_STUDIO_GUIDE.md) and [QA-04 backlog](./UI_UX_AUDIT_BACKLOG.md).
+The independently verified deployed build is `c48cef50363dc5aa24ca`; this local
+candidate has not been deployed.
 
-Previous continuation: [QA-02](./QA-02_REPORT.md). It verifies the real sample
+Historical previous continuation: [QA-02](./QA-02_REPORT.md). It verifies the real sample
 import/library and Sample Studio-to-instrument source-browser flows, adds a
 shared event observer for actual Sampler/Drum voices, and exposes 1/64-note
 pattern entry. Source Chromium also launched Sampler and Drum Rack Performance
@@ -117,6 +115,11 @@ evidence and browser/platform limitations are recorded in the
 [005B.5E.1 report](./BATCH_005B_5E_1_REPORT.md) and
 [PWA architecture guide](./PWA_ARCHITECTURE.md). Android/iOS device installation,
 Firefox/Safari and remote Pages deployment remain unverified.
+
+## Historical implementation checkpoints
+
+The sections below retain earlier batch evidence and historical limitations.
+They do not override the current QA-03 ledger linked above.
 
 ## Batch 005B.1 workspace foundation
 

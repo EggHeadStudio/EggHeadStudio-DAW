@@ -1,6 +1,7 @@
 import {performanceInputEvents} from './performance-input-events.js';
 import {createInstrumentClip,instrumentType,isInstrumentClip,makePatternIndependent,patternForClip} from './instrument-clips.js';
 import {renderProfessionalLoopStudio} from './loop-studio-view.js';
+import {attachLoopBacking} from './loop-backing.js';
 
 export const LOOP_LENGTHS=Object.freeze([1,2,3,4,8,16]);
 const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -21,15 +22,16 @@ export function loopLayerPhase(positionSeconds,bpm,bars,phaseBars=0){
 export function createLoopPlaybackProject(project,{continuous=false}={}){
  const layers=project.loopStudio?.layers||[],bars=layers.length?commonLoopBars(layers.map(layer=>layer.bars)):4;
  const hasFreeAudio=project.tracks.some(track=>(track.clips||[]).some(clip=>clip.loopStudio&&Number.isFinite(clip.freeDurationSeconds)&&clip.freeDurationSeconds>0));
- return{...project,loopStudioPlayback:true,loop:continuous&&hasFreeAudio?false:true,loopStart:0,loopEnd:bars,tracks:project.tracks.map(track=>{
+ const hasBacking=project.loopStudio?.backing&&project.loopStudio.backing.mode!=='off';
+ return{...project,loopStudioPlayback:true,loop:continuous&&(hasFreeAudio||hasBacking)?false:true,loopStart:0,loopEnd:bars,tracks:attachLoopBacking(project,project.tracks.map(track=>{
   const layer=layers.find(item=>item.trackId===track.id);if(!layer)return{...track,clips:[]};
   const phase=layer.phaseBars||0;
   return{...track,clips:(track.clips||[]).filter(clip=>clip.loopStudio).map(source=>{
    const clip={...source,phaseBars:phase};
-   if(isInstrumentClip(clip)){clip.bar=phase;clip.durationBeats=continuous&&hasFreeAudio?Infinity:Math.max(1/960,(bars-phase)*4);clip.offsetBeats=0}
+   if(isInstrumentClip(clip)){clip.bar=phase;clip.durationBeats=continuous&&(hasFreeAudio||hasBacking)?Infinity:Math.max(1/960,(bars-phase)*4);clip.offsetBeats=0}
    return clip;
   })};
- })};
+ }))};
 }
 
 /** Schedule a count-in and one full take of click audio against the shared AudioContext clock. */
@@ -76,7 +78,7 @@ export class LoopInstrumentCapture{
   let clip=this.track.clips.find(item=>item.loopStudio===true&&item.loopBars===this.bars);
   let pattern;
   if(clip){pattern=patternForClip(this.track,clip)}else{clip=createInstrumentClip(this.track,0,this.idFactory,{name:`${this.track.name} ${this.bars}-bar loop`,lengthBeats:this.bars*4});clip.loopStudio=true;clip.loopBars=this.bars;pattern=patternForClip(this.track,clip)}
-  const takeId=this.idFactory(),committed=this.notes.map(note=>({id:note.id,takeId,beat:note.beat,midi:note.midi??this.track.drumRack.pads.find(pad=>pad.id===note.padId)?.note??36,durationBeats:note.durationBeats,velocity:note.velocity}));
+  const takeId=this.idFactory(),committed=this.notes.map(note=>({id:note.id,takeId,...(note.padId?{padId:note.padId}:{}),beat:note.beat,midi:note.midi??this.track.drumRack.pads.find(pad=>pad.id===note.padId)?.note??36,durationBeats:note.durationBeats,velocity:note.velocity}));
   pattern.notes.push(...committed);this.take={takeId,clipId:clip.id,patternId:pattern.id,notes:committed,before,clipsBefore};this.notes=[];this.onChange('ready');return this.take;
  }
  undo(){if(!this.take)return false;const {clipsBefore,patternId,before}=this.take;this.track.patterns=before;this.track.clips=clipsBefore||this.track.clips.filter(item=>item.patternId!==patternId);this.take=null;this.onChange('ready');return true}
@@ -118,8 +120,8 @@ export function removeLoopTake(track,takeId){
 }
 
 /** Copy every Loop layer as independent Arrangement material in one atomic edit. */
-export function transferAllLoopLayers(project,{destinationBar=0,durationBars=null}={},idFactory=()=>crypto.randomUUID()){
- const layers=project.loopStudio?.layers||[];if(!layers.length)return 0;
+export function transferAllLoopLayers(project,{destinationBar=0,durationBars=null,trackIds=null}={},idFactory=()=>crypto.randomUUID()){
+ const layers=(project.loopStudio?.layers||[]).filter(layer=>!trackIds||trackIds.includes(layer.trackId));if(!layers.length)return 0;
  if(!Number.isInteger(destinationBar)||destinationBar<0||destinationBar>1000000)throw new RangeError('Choose a valid Arrangement destination bar.');
  if(durationBars===null)durationBars=commonLoopBars(layers.map(layer=>layer.bars));
  if(!Number.isInteger(durationBars)||durationBars<1||durationBars>64)throw new RangeError('Transfer duration must be from 1 to 64 bars.');
@@ -131,7 +133,7 @@ export function transferAllLoopLayers(project,{destinationBar=0,durationBars=nul
    const clip={...source,id:idFactory(),bar:destinationBar+relativeBar};let pattern=null;
    if(isInstrumentClip(clip)){
     const stagedTrack={...track,patterns:structuredClone(track.patterns||[])};makePatternIndependent(stagedTrack,clip,idFactory);pattern=stagedTrack.patterns.at(-1);clip.durationBeats=remainingBars*4;clip.offsetBeats=0;
-   }else{clip.duration=remainingBars*240/project.bpm;clip.loop=true}
+   }else{clip.duration=remainingBars*240/project.bpm;clip.loop=true;if(source.freeDurationSeconds){const period=source.freeDurationSeconds,phase=(source.freePhaseSeconds||0)%period;clip.loopOffset=(period-phase)%period}}
    delete clip.loopStudio;delete clip.loopBars;delete clip.phaseBars;
    staged.push({track,clip,pattern});
   }

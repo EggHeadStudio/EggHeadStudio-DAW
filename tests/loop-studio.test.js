@@ -3,10 +3,70 @@ import assert from 'node:assert/strict';
 import {LoopInstrumentCapture,beatAtAudioTime,commonLoopBars,createAudioSampleLoopClip,createLoopPlaybackProject,loopLayerPhase,quantizeBeat,removeLoopTake,scheduleLoopMetronome,setLoopLayerLength,transferAllLoopLayers} from '../src/loop-studio.js';
 import {clipDurationSeconds,loopClipOccurrences} from '../src/audio.js';
 import {PerformanceInputEventStream} from '../src/performance-input-events.js';
-import {parseProject,serializeProject} from '../src/project-state.js';
+import {deleteProjectTrack,parseProject,serializeProject} from '../src/project-state.js';
 import {createInstrumentClip} from '../src/instrument-clips.js';
 import {createPortableProjectArchive,openPortableProjectArchive} from '../src/portable-project.js';
 import {RecordingCapture} from '../src/recording-capture.js';
+import {attachLoopBacking,loopBackingWindow} from '../src/loop-backing.js';
+import {suggestLoopTempo} from '../src/loop-tempo.js';
+
+test('Arrangement backing selects and repeats only ordinary clips without mutating tracks',()=>{
+ const original={id:'a',volume:.8,pan:.2,mute:false,solo:true,clips:[{id:'arr',asset:'pcm',bar:2,start:0,end:1,rate:1,gain:.5},{id:'private',asset:'dry',bar:0,start:0,end:1,loopStudio:true}]};
+ const project={bpm:120,tracks:[original],loopStudio:{layers:[],backing:{mode:'range',startBar:2,endBar:4,trackIds:['a'],level:.4,repeat:true}}},snapshot=structuredClone(project);
+ const projected=attachLoopBacking(project,[{...original,clips:[]}]);
+ assert.deepEqual(project,snapshot);assert.equal(projected[0].clips.length,1);assert.equal(projected[0].clips[0].asset,'pcm');assert.equal(projected[0].clips[0].gain,.2);
+ assert.equal(projected[0].solo,true);assert.equal(projected[0].pan,.2);
+ const window=loopBackingWindow(projected[0],400,400.15,120);assert.ok(window.clips.length<=2);assert.ok(window.clips.some(clip=>clip.bar===200));
+ project.loopStudio.backing.trackIds=[];assert.equal(attachLoopBacking(project,[{...original,clips:[]}])[0].clips.length,0);
+});
+
+test('tempo suggestion requires consistent transients and never forces a pure tone',()=>{
+ const rate=24000,duration=4,pcm=new Float32Array(rate*duration),buffer={duration,sampleRate:rate,getChannelData:()=>pcm};
+ for(let i=0;i<pcm.length;i++)pcm[i]=.2*Math.sin(2*Math.PI*523.25*i/rate);
+ assert.equal(suggestLoopTempo(buffer),null);pcm.fill(0);
+ for(let beat=0;beat<8;beat++)for(let i=0;i<480;i++)pcm[beat*12000+i]=.4*Math.sin(2*Math.PI*1000*i/rate);
+ const suggestion=suggestLoopTempo(buffer);assert.ok(suggestion);assert.ok(Math.abs(suggestion.bpm-120)<1);assert.equal(suggestion.bars,2);assert.ok(suggestion.confidence>.85);
+});
+
+test('selected transfer preserves Free PCM phase and leaves other layers untouched',()=>{
+ const first={id:'a',clips:[{id:'free',asset:'pcm',loopStudio:true,loop:true,bar:0,start:0,end:.73,freeDurationSeconds:.73,freePhaseSeconds:5.2}]},second={id:'b',clips:[{id:'other',asset:'other-pcm',loopStudio:true,bar:0,start:0,end:1}]};
+ const project={bpm:120,tracks:[first,second],loopStudio:{layers:[{trackId:'a',bars:1,phaseBars:0},{trackId:'b',bars:1,phaseBars:0}]}};let id=0;
+ assert.equal(transferAllLoopLayers(project,{destinationBar:4,durationBars:3,trackIds:['a']},()=>`copy${++id}`),1);
+ const copy=first.clips[1];assert.equal(copy.asset,'pcm');assert.equal(copy.duration,6);assert.ok(Math.abs((copy.loopOffset+(5.2%.73))%.73)<1e-10);assert.equal(second.clips.length,1);
+});
+
+test('deleting a track removes its Loop and backing references safely',()=>{
+ const project={tracks:[{id:'a',clips:[]},{id:'b',clips:[]}],loopStudio:{version:1,layers:[{trackId:'a',bars:1,phaseBars:0}],backing:{mode:'range',startBar:0,endBar:4,trackIds:['a','b'],level:1,repeat:true}}};
+ assert.equal(deleteProjectTrack(project,0),true);assert.deepEqual(project.loopStudio.layers,[]);assert.deepEqual(project.loopStudio.backing.trackIds,['b']);assert.doesNotThrow(()=>serializeProject(project));
+});
+
+test('quantized microphone finish waits for its future audio boundary before recovery',async t=>{
+ t.mock.timers.enable({apis:['setTimeout']});
+ const context=Object.assign(new EventTarget(),{currentTime:1,sampleRate:48000,state:'running'}),capture=new RecordingCapture(context);capture.state='recording';capture.frames=4096;capture.chunks=[new Float32Array(4096)];capture.node={port:{postMessage(){}},disconnect(){}};
+ const result=capture.stopAt(192000);t.mock.timers.tick(1500);assert.equal(capture.state,'stopping');
+ t.mock.timers.tick(2999);assert.equal(capture.state,'stopping');t.mock.timers.tick(1);
+ const recovered=await result;assert.equal(recovered.frames,4096);assert.equal(recovered.interrupted,true);assert.equal(capture.onStopContextState,null);
+});
+
+test('a suspended clock shortens pending quantized finish to bounded PCM recovery',async t=>{
+ t.mock.timers.enable({apis:['setTimeout']});
+ const context=Object.assign(new EventTarget(),{currentTime:1,sampleRate:48000,state:'running'}),capture=new RecordingCapture(context);capture.state='recording';capture.frames=8192;capture.node={port:{postMessage(){}},disconnect(){}};
+ const result=capture.stopAt(480000);context.state='suspended';context.dispatchEvent(new Event('statechange'));t.mock.timers.tick(1500);
+ assert.equal((await result).frames,8192);assert.equal(capture.state,'complete');
+});
+
+test('emergency stop shortens an existing quantized boundary without a second completion',async t=>{
+ t.mock.timers.enable({apis:['setTimeout']});
+ const context=Object.assign(new EventTarget(),{currentTime:1,sampleRate:48000,state:'running'}),capture=new RecordingCapture(context),messages=[];capture.state='recording';capture.frames=4096;capture.node={port:{postMessage:value=>messages.push(value)},disconnect(){}};
+ const pending=capture.stopAt(192000);context.currentTime=1.1;assert.equal(capture.stopAt(57600),pending);assert.deepEqual(messages.map(message=>message.stopFrame),[192000,57600]);
+ t.mock.timers.tick(1599);assert.equal(capture.state,'stopping');t.mock.timers.tick(2);assert.equal((await pending).frames,4096);assert.equal(capture.state,'complete');
+});
+
+test('cancelling pending quantized finish resolves as cancelled and releases its listener',async t=>{
+ t.mock.timers.enable({apis:['setTimeout']});
+ const context=Object.assign(new EventTarget(),{currentTime:1,sampleRate:48000,state:'running'}),capture=new RecordingCapture(context);capture.state='recording';capture.frames=8192;capture.node={port:{postMessage(){}},disconnect(){}};
+ const pending=capture.stopAt(192000);capture.cancel();assert.equal((await pending).cancelled,true);assert.equal(capture.onStopContextState,null);t.mock.timers.tick(6000);assert.equal(capture.state,'idle');
+});
 
 const track=()=>({id:'s1',name:'Bass',sampler:{rootNote:36},clips:[],patterns:[]});
 test('independent 3 and 4 bar layers realign at a bounded 12 bar cycle',()=>{

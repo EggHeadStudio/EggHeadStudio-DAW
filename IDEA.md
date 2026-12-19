@@ -16,6 +16,26 @@ Historical batch reports, audits and design notes are indexed in the
 reports remain in the repository root; archiving does not change their
 incomplete acceptance status.
 
+## Current QA-03 handoff - 2026-12-19
+
+Automated functional acceptance is passed for local build `c6a58c625656da29f1b9`;
+see the single [authoritative ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
+QA-04 Professional UI & UX Overhaul awaits owner review and has not started.
+Older milestone/continuation entries below are historical and do not override
+that current ledger. Physical/cross-browser/accessibility/performance acceptance
+remains mandatory for release.
+
+The agreed sequence is QA-04 - QA-05 Integrated Release Acceptance - REL-01
+Release and Commercial Readiness - v1.0 Stable - v1.x Advanced Instruments,
+Effects, Automation, MIDI and Plugins. Future MIDI remains optional: external
+keys/pads/control surfaces, MIDI Learn, CC64 sustain, pitch bend, modulation and
+a Shared Instrument Input Router. Preserve synthesizer/bass/brass instruments,
+sound banks/presets, more effects, track pan/volume/effect/instrument/Master
+automation, sidechain refinement, groups, sends/returns, high-quality warping,
+Record Performance to Arrangement and browser-compatible plugins. An optional
+desktop/local VST3 bridge is future work; ordinary browsers do not directly load
+native VST3. None of those unrelated feature families was implemented here.
+
 ## 0. AGENT INSTRUCTIONS — READ FIRST
 
 You are building **EggHeadStudio DAW**, a professional, mobile-first, browser-based, Ableton Arrangement-inspired digital audio workstation (DAW) that can be hosted on **GitHub Pages**. Work incrementally and preserve working features. Never claim an unfinished capability works. Read README.md, inspect the existing source, and run baseline tests before changing code. Use one batch at a time. For each batch: (1) audit current code, (2) implement the specified scope, (3) add unit/integration/browser tests, (4) run tests on desktop and mobile-sized viewports, (5) document failures and limitations, (6) update the progress table in this document and changelog, (7) commit only when asked. Never introduce server-only dependencies into the static GitHub Pages deployment. Prefer typed, modular, independently testable components and avoid giant single-file modules. Maintain backward-compatible project migrations. Do not rewrite the project wholesale unless specifically authorized.
@@ -780,7 +800,7 @@ Loop layers, live/physical output, long-cycle drift, interruption recovery,
 full Recording Studio microphone regression, mobile/PWA and physical-device
 acceptance remain open. QA-03 is incomplete; QA-04 has not been started.
 
-# QA-03 Audio Loop & Production Closure — 2026-12-19 (current local continuation)
+# QA-03 Audio Loop & Production Closure — 2026-12-19 (historical, superseded)
 
 ## QA-03 Final acceptance continuation — 2026-12-19 (superseded)
 

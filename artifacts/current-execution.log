@@ -1,0 +1,10 @@
+QA_RESULT loop-tempo 0
+QA_RESULT closure 0
+QA_RESULT transport 0
+QA_RESULT dry-capture 0
+QA_RESULT loop-backing 0
+QA_RESULT built 0
+QA_RESULT connected 0
+QA_RESULT pwa-offline 0
+QA_RESULT loop-audit 0
+QA_RESULT nav-diagnostic 0

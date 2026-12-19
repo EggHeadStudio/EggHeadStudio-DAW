@@ -1,0 +1,5 @@
+QA_RESULT loop-safety 0
+QA_RESULT loop-tempo 0
+QA_RESULT closure 0
+QA_RESULT transport 0
+QA_RESULT loop-backing 0

@@ -1,54 +1,68 @@
-# EggHeadStudio DAW — UI/UX Audit Backlog
+# EggHeadStudio DAW - QA-04 UI/UX Audit Backlog
 
-Updated 2026-12-19 from the QA-03 Critical Acceptance execution. Open items below are not acceptance claims.
+Prepared 2026-12-19. QA-04 is **not started**; it awaits owner review of the
+[authoritative QA-03 acceptance ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
+No confirmed critical engineering defect remains from the executed QA-03 tests.
+Physical/cross-browser/accessibility/performance release checks remain mandatory.
 
-## Latest QA-03 update
+## Required method for every workspace
 
-Build `d33b5ae2058741fd54ff` passes 390/390 Node tests, the built Loop/Recording
-automation, connected export/archive restore and PWA offline playback/export.
-Loop page overflow checks also pass at the seven QA-03 desktop/mobile sizes.
-The earlier P0 Recording Studio retry timeout and `337 Hz` zero-crossing result
-are superseded: delayed-start capture is now awaited for PCM frames, and saved
-Stop & Save PCM measures `521.74 Hz` by autocorrelation with score `0.997`.
-Still open: real two-client PWA update, a composed four-source Loop transfer
-matrix, remaining transport work and physical-device behavior.
+Create a meaningful populated project; open the actual desktop and mobile UI;
+capture and visually inspect before screenshots; exercise the controls; record
+concrete layout/workflow defects; implement targeted fixes; retest interactions;
+capture after screenshots; verify shared-component behavior in other workspaces.
+CSS inspection and page-overflow checks alone do not satisfy this phase.
 
-## P0 — Production blockers
+Use Ableton Live as the primary desktop workflow reference and the approved
+mobile references (Loopy Pro, Cubasis, Logic Pro for iPad, FL Studio Mobile,
+Ableton Note and Koala Sampler) where relevant. Preserve EggHeadStudio branding
+and Professional Comic-Tech Lite; do not copy artwork or exact layouts.
 
-- **Extend recording fault coverage.** Delayed-start recovery and Stop & Save passed with PCM-frame waiting; saved PCM periodicity measured `521.74 Hz` (score `0.997`) against a `523.25 Hz` synthetic source. Physical input and full dry backing/metronome exclusion remain open. See [critical acceptance ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
-- **Complete transport interruption acceptance.** A 10-minute simulated clock produces exact 3-/4-bar event counts. Actual built UI pause/resume now preserves and advances the playhead after a local fix (`0.141` → `0.149` → `0.311 s`); seek, stop/restart, BPM edit, suspend/recover and count-in/metronome remain open.
-- **Verify full Recording Studio workflow.** Connected synthetic capture, take review/edit/activation and export were exercised. Punch, dry backing/metronome isolation, monitoring, track/context/visibility faults and full mixdown still need a user-level browser pass.
+## Actionable workspace audit
 
-## P1 — Workflow and history
+| Workspace/component | Next concrete audit/correction | Acceptance evidence |
+|---|---|---|
+| Arrangement | Clarify clip/range/insertion selection, snap, horizontal navigation and edit feedback. | Populated audio/instrument project; trim/move/range/Undo on desktop and touch. |
+| Mixer | Align fader, pan, mute/solo and real meter hierarchy across compact/expanded layouts. | Audible live parameter changes, keyboard entry and mobile touch. |
+| Permanent Master track | Make final waveform, selection scope and device access unambiguous. | Stereo waveform and precise range interaction without hiding output/transport. |
+| Sample Browser | Keep Factory/My Samples hierarchy, folder selection, assignment target and loading/errors visible. | Actual factory/user selection, drag/add, lazy loading and missing-file cases. |
+| Sample Studio | Clarify original/processed preview, frame boundaries, trim zoom and Save result. | Live EQ/gain audition plus exact saved region; before/after screenshots. |
+| Recording Studio | Keep active status, Stop & Save, Cancel and buffered recovery reachable. | Capture/count-in/finalize/retry states in portrait and landscape. |
+| Sampler | Clarify mode, source region, root note and track/device context. | Real assigned sample, held/released notes and live instrument edits. |
+| Piano Roll | Refine note selection, resize, velocity, quantization and zoom gesture priority. | Dense editable notes; multitouch/cancel; no accidental page lock. |
+| Piano Performance Mode | Audit keyboard range/octave labels, focus/Done and persistent capture feedback. | Repeated focus entry/exit during real pattern capture. |
+| Drum Rack | Improve loaded/empty pad distinction, sample naming and selected-pad editing. | Stable pad identity through assignment, performance, save/reload. |
+| Step Sequencer | Audit cell size, velocity indication, loop length and horizontal scrolling. | Multiple populated patterns at narrow widths and landscape. |
+| Drum Performance Mode | Balance pad targets, velocity feedback and return-to-workspace controls. | Multi-pointer press/release/cancel without stuck voices. |
+| Loop Studio | Retain circular interface. Improve ring legibility, transfer selection discovery and backing density. Replace a retained completion message when a new take starts. | Populated four-source project, active-capture screenshots, Finish/recovery reachable; no overlay toast. |
+| Mastering Studio | Improve module density and EQ/FFT/control visibility above fixed navigation. | Real EQ touch hit testing, A/B, live meters and shared processing. |
+| Export Studio | Make full-song versus retained Master range obvious; provide an easy full-range return. | Actual WAV/MP3/range downloads with clear scope/duration and errors. |
+| Project management | Distinguish autosave, JSON download and portable EHS; clarify dirty/snapshot state. | New/discard/cancel, EHS round trip and edits during packaging. |
+| PWA navigation/update UI | Keep current/available build, Later, blockers and failed/retry notices understandable. | Two tabs, safe/unsafe transitions; keyboard focus and real installed-device follow-up. |
+| Shared rotary/slider/fader controls | Align labels, numeric entry, touch targets and zoom behavior. | Keyboard/touch/typed edits share one authoritative parameter value. |
+| Shared Device Racks | Keep horizontal compact layout and expanded editor behavior consistent. | EQ/FFT and all enabled effects across Arrangement/Sample/Master workspaces. |
+| Dialogs, notifications, contextual menus | Audit focus return, busy labels, overlap and viewport bounds. | Loading/capture/recovery states; ~44 CSS px primary targets; native scrolling/zoom retained. |
 
-- **Validate the new Loop performance surface.** Responsive cards and radial
-  visualizations are implemented and captured at desktop/mobile sizes. Page
-  overflow checks passed at 320x740, 360x800, 390x844, 430x932, 768x1024,
-  1280x900 and 844x390. Keyboard focus, every capture state and physical-device
-  interactions still need acceptance.
-  The current audit images include a completion toast and are evidence of the
-  candidate UI, not polished release screenshots.
-- **Complete live musical capture.** The current browser fixture uses synthetic
-  microphone PCM but has not performed editable piano or drum patterns in the
-  same composed four-source project. Verify that live notes enter, save, reload,
-  transfer independently and obey overdub/replace undo behavior.
-- **Verify Free Loop timing.** Unit coverage confirms captured-period scheduling
-  and shared musical transport behavior. Exercise Auto Sync on/off, start/finish
-  bar boundaries and late-joining Free loops in an actual running browser.
+## Resolved QA-03 findings
 
-- **Persist Loop take history.** Current undo/redo is session memory. Save a bounded undoable history or clearly limit the guarantee; test multiple overdubs, project save/reload and Undo/Redo after Arrangement transfer.
-- **Make transfer state clear.** The explicit destination bar and independent Arrangement copy now work. Show a short confirmation and make the relationship between the retained Loop layer and copied Arrangement clip clear in the interface.
-- **Clarify the two finish behaviors.** The same control can end a take early or wait for automatic fixed-length commit. Show current capture length and whether the take is user-ended or fixed.
-- **Complete layer mixing UX.** Loop controls edit the existing track mute/solo/gain/pan and show production track/master peak meters; effects remain in the Arrangement Device Rack. Verify all routes audibly and make practical effect access clear.
-- **Complete the touch layout pass.** Page-level overflow passed the seven listed emulated viewports. Verify larger text, keyboard focus, touch targets, scrolling and interaction behavior on real devices.
+- Capture/tempo/transfer/PWA/connected/offline engineering evidence is consolidated
+  in the ledger rather than repeated as open work here.
+- Loop completion notifications now occupy inline layout space and do not cover
+  microphone/recovery controls. Recording screenshots were inspected at 1280x900
+  and 390x844; viewport changes did not interrupt the take.
+- The prior Master EQ/workspace-picker finding was a CDP hit-target error:
+  the EQ point lay behind the fixed navigation button after nearest-edge scroll.
+  The fixture now checks the actual hit and centers an obstructed target before
+  touch. The full connected rerun reports no UI findings. Keep overlay-safe
+  control placement in the QA-04 visual audit.
+- General Undo history is intentionally session-scoped for v1.0; committed take
+  identity/removal is persisted. Unlimited persistent history is not a new blocker.
 
-## P2 — Clarity and polish
+## Release handoff
 
-- Keep busy-state labels, disabled actions and live regions synchronized during count-in, capture, automatic commit, saving, recovery and cancellation.
-- Verify clear loading, decode-error, missing-asset and no-input states across Factory and My Samples sources.
-- Keep instrument Sample Browser actions scoped to that browser. The connected pass found and fixed an assumption that `.browser-actions` always exists; add a regression whenever the browser is mounted in a new workspace.
-- Add visual distinction for Loop-only clips and transferred Arrangement clips while preserving independent pattern editing.
-
-## Evidence boundary
-
-Built Edge verified selected audio paths, partial connected production and archive restore, transport pause/resume, and offline Loop/WAV operation. Full four-source transfer/isolation, remaining transport transitions and two-build PWA update blockers remain unverified; see [QA-03 Critical Acceptance](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md). Physical devices remain unverified.
+QA-05 covers integrated cross-browser/device acceptance, accessibility and
+representative performance after the UI work. Use the existing
+[physical-device checklist](./MOBILE_PHYSICAL_DEVICE_TEST_CHECKLIST.md); do not
+convert emulation into a physical Pass. Then REL-01 - v1.0 - the agreed v1.x
+instrument/effect/automation/MIDI/plugin roadmap. No full QA-04 redesign was
+performed during QA-03 closure.

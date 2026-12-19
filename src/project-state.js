@@ -22,6 +22,8 @@ export function normalizeProjectSchema(project){
   if(project.masterRange!==undefined&&project.masterRange!==null&&(!Number.isFinite(project.masterRange.startBeat)||!Number.isFinite(project.masterRange.endBeat)||project.masterRange.startBeat<0||project.masterRange.endBeat-project.masterRange.startBeat<1))throw new Error('Invalid master export range');
   if(project.loopStudio!==undefined){const state=project.loopStudio;if(!state||state.version!==1||!Array.isArray(state.layers)||state.layers.length>128)throw new Error('Invalid Loop Studio project data.');const ids=new Set();for(const layer of state.layers){if(!layer||typeof layer.trackId!=='string'||ids.has(layer.trackId)||!Number.isInteger(layer.bars)||layer.bars<1||layer.bars>16||!Number.isFinite(layer.phaseBars)||layer.phaseBars<0||layer.phaseBars>=layer.bars||layer.sourceType!==undefined&&!['instrument','audioSample','microphone'].includes(layer.sourceType))throw new Error('Invalid Loop Studio layer.');ids.add(layer.trackId);if(!project.tracks.some(track=>track.id===layer.trackId))throw new Error('Loop Studio layer references a missing track.')}}
   const typed=hasTypedInstrumentClips(project);
+  const backing=project.loopStudio?.backing;
+  if(backing&&(!['off','whole','range'].includes(backing.mode)||!Number.isInteger(backing.startBar)||backing.startBar<0||!Number.isInteger(backing.endBar)||backing.endBar<=backing.startBar||backing.endBar-backing.startBar>64||typeof backing.repeat!=='boolean'||!Number.isFinite(backing.level)||backing.level<0||backing.level>1.5||!Array.isArray(backing.trackIds)||backing.trackIds.some(id=>typeof id!=='string'||!project.tracks.some(track=>track.id===id))))throw new Error('Invalid Loop Arrangement backing settings.');
   if(typed){
     for(const track of project.tracks)if(track.patterns!==undefined||(track.clips||[]).some(isInstrumentClip))validateInstrumentData(track);
     project.schemaVersion=INSTRUMENT_CLIP_PROJECT_SCHEMA_VERSION;
@@ -123,6 +125,7 @@ export function isTrackAudible(track,tracks){
 export function deleteProjectTrack(project,index){
   if(!Number.isInteger(index)||index<0||index>=project.tracks.length)return false;
   const [removed]=project.tracks.splice(index,1);
+  if(project.loopStudio){project.loopStudio.layers=project.loopStudio.layers.filter(layer=>layer.trackId!==removed.id);if(project.loopStudio.backing?.trackIds)project.loopStudio.backing.trackIds=project.loopStudio.backing.trackIds.filter(id=>id!==removed.id)}
   for(const track of project.tracks)for(const effect of track.fx?.effects||[]){
     const sidechain=effect.params?.sidechain;
     if(sidechain?.sourceTrackId===removed.id)sidechain.sourceTrackId='';

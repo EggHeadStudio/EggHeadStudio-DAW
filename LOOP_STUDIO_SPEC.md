@@ -4,68 +4,18 @@
 QA-02 adds only the shared input event interface; it does not add a second
 sequencer, audio engine, project model, or playback path.
 
-## QA-03 implementation status (2026-12-19)
+## QA-03 implementation status
 
-### Latest verification — build `d33b5ae2058741fd54ff`
+The professional circular interface is retained. Current automated acceptance,
+measured evidence and release limits are maintained only in the
+[critical acceptance ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
 
-The focused Loop suite passes 17/17 and the full Node suite passes 390/390.
-Built Edge QA passed the Audio Sample, Sampler, Drum Rack, Loop microphone,
-Recording Studio recovery, connected export/archive restore and offline PWA
-subsets. Loop Studio page overflow checks passed at 320x740, 360x800, 390x844,
-430x932, 768x1024, 1280x900 and 844x390. These results supersede the earlier
-388-test/a4bc build notes below. Full acceptance remains open for a composed
-four-source transfer/isolation project, multi-client PWA updates, remaining
-transport transitions and physical-device input.
-
-### Earlier implementation record (historical)
-
-The following paragraphs record the initial implementation slice. Their build
-IDs and test counts are historical; see “Latest verification” above for the
-current candidate and acceptance status.
-
-### Professional Loop Studio UX and live timing update
-
-The current local work adds a responsive card-based performance surface with
-radial source/pattern displays, shared transport, per-layer phase/meter/mute/
-solo/gain/pan, in-card piano/pad focus, individual and all-layer Arrangement
-copy controls, and Free/Fixed microphone capture. Fixed capture and Auto Sync
-align boundaries to the shared bar clock; unsynced Free Loop keeps its recorded
-PCM duration and repeats independently while musical layers continue. The
-Overdub switch now selects additive takes versus replacing the previous Loop
-take, and Stop finalizes active microphone capture. Loop Studio focused tests
-pass (17/17), and an actual built Edge audit produced desktop/mobile populated
-screenshots for build `a4bc5b1867a0e8cd967e`. Current verification is listed
-above.
-
-This remains a partial acceptance candidate. The current browser fixture
-assigns the same synthetic sample to Sampler, Drum Rack and Audio Sample, then
-records one synthetic microphone take; it does not yet create a meaningful
-editable Sampler/Drum arrangement, exercise every Auto Sync/Free transition,
-or establish the end-to-end four-source transfer/isolation matrix. Recording
-Studio physical input, a composed four-source transfer/isolation matrix, the
-multi-client PWA update blockers and physical-device behavior remain open.
-
-The current local slice has a dedicated workspace in desktop/mobile navigation;
-direct Sampler and Drum Rack layer creation; loaded-sample preview and
-assignment; shared AudioContext click scheduling; fixed and user-ended
-instrument-pattern capture; and a bounded common cycle. Connected source and
-built Chromium flows verified Sampler and Drum Rack capture, auto-commit,
-in-session take undo/redo, loop/Arrangement isolation and explicit copy to
-Arrangement with independent pattern data. See
-[QA-03 Completion](./QA-03_COMPLETION_REPORT.md) for measurements and limits.
-
-The current local candidate also implements audio sample layers with shared
-asset references, frame-index source regions, repeating musical loops, track
-mix controls and independent Arrangement copies. Microphone layers reuse
-RecordingCapture/AudioWorklet, save original dry PCM, support fixed and
-bar-quantized user-ended takes, permission denial, retry/download recovery
-controls, cancellation and session take Undo/Redo. Synthetic Chromium measured
-48 kHz/440 Hz PCM and non-silent offline Loop/transfer renders. This is partial
-acceptance: device loss, delayed permission, context/visibility/storage
-failures, long-cycle transport behavior, persisted history and the full
-connected production workflow are still open. A headless live-output run had a
-suspended context and analyser RMS 0. See
-[QA-03 final acceptance report](./QA-03_FINAL_REPORT.md).
+Implemented: performed editable Sampler/Drum takes; Audio Sample frame regions;
+Fixed and Free mic recording; global/default and per-layer Auto Sync; independent
+free-period playback; live track mixing; compact Arrangement backing; conservative
+transient tempo suggestions; individual/selected/all transfer; persisted removable
+take identity; and session-scoped Undo/Redo. Original PCM and shared asset ownership
+are preserved. No warping or pitch-preserving time stretching is implemented.
 
 ## Product workflow
 
@@ -73,7 +23,8 @@ Choose tempo, count-in and loop length; start a quantized capture; perform on
 the existing Sampler keyboard, Drum Rack pads, desktop keyboard or (later)
 external MIDI; hear the captured layer loop against existing layers; overdub,
 mute, solo, undo or edit; then transfer a layer or the complete composition to
-Arrangement. A loop can be fixed-length or stopped by the user. The first
+Arrangement. A loop can be fixed-length or stopped by the user. With Auto Sync disabled,
+Free microphone capture retains its exact duration instead of rounding to bars. The first
 release should support predictable 1, 2, 4, 8 and 16 bar lengths.
 
 ## Desktop and mobile UX
@@ -107,12 +58,14 @@ rerenders and use the audio clock for look-ahead scheduling.
 
 ## Loop length, phase and quantization
 
-Each layer has an integer bar length and phase on a common musical clock.
+Musical layers have an integer bar length and phase on a common musical clock.
+Unsynced Free audio instead repeats its original captured frame count/sample rate;
+its seconds-based phase is independent of the musical reference length.
 Length changes must be explicit edits. A three-bar layer and four-bar layer
 must continue their independent phases instead of both resetting at a
 four-bar boundary. Bound any calculated common cycle to prevent overflow or
-unbounded scheduling. Quantize capture start and stop to the selected musical
-grid; fixed-length capture stops at its chosen boundary. Count-in and
+unbounded scheduling. Fixed and Auto Sync capture align start/finish to musical boundaries; unsynced
+Free capture does not. Fixed-length capture stops at its chosen boundary. Count-in and
 metronome share the same clock.
 
 ## Overdub, edit and history
@@ -143,12 +96,26 @@ available offline. Loop Studio does not own a duplicate asset library.
 
 ## Project format, undo and offline rendering
 
-Persist loop definitions, event data, phase and take metadata using an
-additive, versioned `.EHS` schema change only after migration and round-trip
-tests are written. Older projects continue to load unchanged. Undo/Redo covers
+Loop definitions, event data, free-duration phase and take metadata persist as
+additive version-1 Loop metadata within existing project schemas 1/2 and EHS ZIP
+format 1. Round-trip and compatibility tests cover the added fields. Older projects continue to load unchanged. Undo/Redo covers
 capture commits, overdubs, edits and transfers as coherent operations.
 Offline rendering uses the same AudioEngine routing, track effects, sidechain,
 Master chain and limiter as Arrangement; it must not apply processing twice.
+
+## Arrangement backing and tempo suggestion
+
+Backing is an ephemeral projection of ordinary Arrangement clips into the same
+AudioEngine clock and existing track graphs. Off/Whole/range, selected tracks,
+range repeat and level do not rewrite track mute/solo/effects. Repeated backing
+is expanded only within the scheduling window. Arrangement's Range to Loop Studio
+action carries a bounded selected range into these controls.
+
+Auto Sync means boundary alignment, with per-layer override of the global default.
+The optional tempo suggestion uses transient spacing and confidence; steady tones
+receive no forced suggestion. Accept/correct/reject is explicit, and existing
+material requires confirmation before tempo changes. Suggestion never rewrites
+PCM or substitutes resampling for future professional time stretching.
 
 ## Performance limits
 

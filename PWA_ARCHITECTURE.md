@@ -112,9 +112,26 @@ local project and IndexedDB audio recovery.
 
 [QA-01.2](./QA-01_2_REPORT.md) adds actual local waiting/approval cycles,
 same-loaded-version completion, retained project/audio and offline factory
-insertion/playback. Deliberately delayed real-worker, dedicated cross-browser
-and physical installed-app checks remain open; unit recovery tests are not
-mislabelled as those acceptance tests.
+insertion/playback. These are historical results. The current QA-03 actual
+worker/offline evidence is consolidated in the
+[critical acceptance ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
+
+## QA-03 executable acceptance
+
+`npm.cmd run qa:pwa-update` builds two real deterministic versions, serves them
+successively from one disposable origin/scope and operates two actual clients.
+It tests a failed candidate install, repaired waiting candidate, Later, all
+production recording/recovery/playback/dirty/archive blockers, explicit safe
+approval, loaded/worker versions, retained source SHA-256/take metadata and safe
+old-cache cleanup. Workers and all-client safety replies are not mocked.
+
+`npm.cmd run qa:pwa-offline` stops the actual application host after installing
+the shell. It restores a performed four-source project, verifies user/mic PCM,
+fetches and assigns cached factory audio, plays Loop/Arrangement, saves/reopens,
+creates portable EHS with factory/recorded audio and downloads/decodes WAV.
+The shell does not clear or move user storage. Physical installed-device and
+comprehensive Safari/Firefox checks remain release requirements; synthetic Edge
+acceptance is not relabelled as that hardware/browser coverage.
 
 ## Installation acceptance checklist
 

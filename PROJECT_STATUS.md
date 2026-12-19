@@ -4,53 +4,29 @@ Last status update: 2026-12-19
 
 ## Current checkpoint
 
-- Current development target: **QA-03 Critical Acceptance Closure**.
-  **INCOMPLETE — decision B.** Isolated built Edge runs confirmed build and
-  fixture identities. Packages A, C, D and E now have passing actual-browser
-  subsets; full QA-03 remains incomplete. The Stop & Save pitch discrepancy
-  was traced to zero-crossing measurement; autocorrelation confirmed the saved
-  PCM at 521.74 Hz. Current local build `d33b5ae2058741fd54ff` has 84 assets;
-  Node regression passes 390/390. See the
-  [execution ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
-- Professional Loop continuation adds a responsive live-performance Loop
-  workspace and Free/Fixed microphone timing. Current local build is
-  `d33b5ae2058741fd54ff` (84 assets). Focused Loop tests pass 17/17 and the
-  full suite passes 390/390. Four source cards were captured in actual Edge;
-  Sampler and Drum patterns pass separate live/offline browser checks, while a
-  composed four-source project remains open.
-  See the Loop continuation in the execution ledger.
-- Latest user-confirmed deployed expectation: `515ce5148bbee7add281`. This
-  remote identity was not independently queried. Local candidate
-  `d33b5ae2058741fd54ff` has not been deployed.
-- Latest physical-device acceptance: **none for this candidate**. Historical
-  iPhone testing remains recorded in prior batch reports and is not erased;
-  this candidate's Loop workflow has not been exercised on physical hardware.
-- Remaining critical QA-03 blockers: full transfer/isolation for a composed
-  four-source Loop project; remaining transport transitions; two-build,
-  multi-client PWA update safety; physical-device acceptance. Connected
-  production/export/restore and offline shell/Loop/WAV passed locally.
-  QA-02 and QA-01.4 project/audio integrity requirements remain tracked in the
-  connected workflow. Cross-browser, performance and physical-device coverage
-  remain sequenced to QA-04/QA-05.
+**QA-03 automated functional acceptance passed - decision A.** Local candidate
+`c6a58c625656da29f1b9` contains 86 assets; Node regression is 398/398 and focused Loop
+regression is 25/25. The authoritative package results, commands and limits are
+in [QA-03 Critical Acceptance](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
 
-See [QA-03 Critical Acceptance report](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md), [QA-03 Reliability report](./QA-03_RELIABILITY_REPORT.md), [QA-03 Final report](./QA-03_FINAL_REPORT.md), [QA-03 Completion report](./QA-03_COMPLETION_REPORT.md), [QA-03.1
-report](./QA-03_1_REPORT.md), [QA-03 history](./QA-03_REPORT.md),
-[guide](./LOOP_STUDIO_GUIDE.md), [UI/UX audit backlog](./UI_UX_AUDIT_BACKLOG.md),
-[QA-02](./QA-02_REPORT.md) and [Loop Studio specification](./LOOP_STUDIO_SPEC.md).
+Git/remote HEAD is `05a8362b2039f6fbad4a9c3b0061e7bd3c35eef3`; this local candidate
+includes uncommitted work. The independently checked deployment is
+`c48cef50363dc5aa24ca`. No commit, push or deployment was performed.
+
+QA-04 may begin **after owner review** and has not started. Its actionable
+workspace audit is in [UI/UX backlog](./UI_UX_AUDIT_BACKLOG.md). Physical-device,
+cross-browser, accessibility and performance release acceptance remain separate
+mandatory checks; unavailable physical Android hardware is not an application
+defect. Historical device and batch records below remain historical.
 
 ## Development
 
-- Continue **QA-03 Critical Acceptance Closure** against the open ledger in
-  [QA-03 Critical Acceptance report](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
-  Do not start QA-04 until this checkpoint is accepted.
+- Review the QA-03 ledger and local diff, then proceed to the agreed QA-04
+  professional UI/UX work when the owner authorizes that phase.
+- Roadmap: QA-04 - QA-05 Integrated Release Acceptance - REL-01 Commercial
+  Readiness - v1.0 Stable - v1.x advanced instruments/effects/automation/MIDI/plugins.
 
-- Historical batch ledger (before the user-confirmed QA-03 deployment): completed
-  005B.5D, deployed 005B.5B, mobile 005B.5F.5 (incomplete). The user-provided
-  deployment expectation is `515ce5148bbee7add281`; it was not independently
-  verified against the remote application.
-- QA-02 historical test and audio evidence is retained in [its report](./QA-02_REPORT.md).
-
-## Verified Baseline
+## Historical pre-QA baselines
 
 Last full pre-QA baseline (Batch 005B.5F.5) reported:
 
@@ -92,21 +68,14 @@ round trip was performed in this continuation. See
 
 ## Upcoming Development
 
-1. User-led iPhone Safari / installed iPhone PWA / Windows PWA retest using
-   the updated [physical-device checklist](./MOBILE_PHYSICAL_DEVICE_TEST_CHECKLIST.md).
-2. QA-03 Reliability Gate — close the remaining recording-fault, transport,
-   connected-production, PWA and device gates in
-   [the reliability report](./QA-03_RELIABILITY_REPORT.md).
-3. QA-04 — Professional UI & UX Overhaul across every workspace: Arrangement,
-   Mixer, Master track, Sample Browser, Sample Studio, Sampler, Piano Roll,
-   Piano Performance Mode, Drum Rack, Step Sequencer, Drum Performance Mode,
-   Loop Studio, Recording Studio, Mastering Studio, Export Studio, project
-   management, PWA navigation/update UI, and all shared controls and Device
-   Racks. Include desktop/mobile interaction, screenshots, visual defect
-   inspection, fixes, and retesting.
-4. QA-05 — integrated release acceptance.
-5. REL-01 — release and commercial readiness; then stable v1.0.
-6. v1.x — advanced instruments, effects, MIDI and plugins.
+1. Owner review of the current QA-03 ledger and local diff.
+2. QA-04: execute the [workspace UI/UX backlog](./UI_UX_AUDIT_BACKLOG.md) using
+   populated desktop/mobile projects, inspected screenshots, real interactions
+   and cross-workspace retesting.
+3. QA-05: integrated release acceptance, including physical Safari/Android and
+   installed-PWA tests, comprehensive browser/accessibility/performance checks.
+4. REL-01: release/commercial readiness; then stable v1.0.
+5. v1.x: the agreed advanced instruments, effects, automation, MIDI and plugins.
 
 ## Permanent Design Rules
 

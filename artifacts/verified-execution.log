@@ -1,0 +1,13 @@
+QA_RESULT loop-safety 0
+QA_RESULT loop-tempo 0
+QA_RESULT closure 0
+QA_RESULT transport 0
+QA_RESULT loop-backing 0
+QA_RESULT dry-capture 0
+QA_RESULT built 0
+QA_RESULT connected 0
+QA_RESULT pwa-offline 0
+QA_RESULT loop-audit 0
+QA_RESULT nav-diagnostic 0
+PWA_RESULT 0 c6a58c625656da29f1b9 acaae4efcfbbd2aa86ad
+FIXTURE c98d1bcccbddf7889ade046e6f8595c3137f5df106d44e9617c99725b1ebb9e6

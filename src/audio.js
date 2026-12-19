@@ -8,6 +8,7 @@ import {trackEqFilters} from './eq-model.js';
 import {createOrderedAudioBus} from './ordered-audio-bus.js';
 import {cropMasterAudioBuffer} from './master-waveform.js';
 import {createLoopPlaybackProject} from './loop-studio.js';
+import {loopBackingWindow} from './loop-backing.js';
 
 export const uid=()=>crypto.randomUUID();
 export function patternLengthBeats(track){
@@ -447,7 +448,7 @@ export class AudioEngine{
   }
  }
  scheduleRange(project,buffers,from,to,contextStart,initial,stopAt){
-  const tracks=project.loopStudioPlayback?project.tracks:project.tracks.map(track=>({...track,clips:(track.clips||[]).filter(clip=>!clip.loopStudio)}));
+  const tracks=project.loopStudioPlayback?project.tracks.map(track=>loopBackingWindow(track,from,to,project.bpm)):project.tracks.map(track=>({...track,clips:(track.clips||[]).filter(clip=>!clip.loopStudio)}));
   const beat=60/project.bpm,bar=beat*4,patternBeats=project.patternBeats||16;let max=this.transportLoop?.end||0;
   for(const track of tracks){
    for(const clip of track.clips){const b=buffers.get(clip.asset);if(b||isInstrumentClip(clip))max=Math.max(max,clip.bar*bar+clipDurationSeconds(clip,project.bpm))}
@@ -524,7 +525,8 @@ export class AudioEngine{
   connectTrackSidechains(project.tracks,offlineTrackNodes,ctx);
   const schedule=(from,to)=>{
    if(signal?.aborted)throw signal.reason||new DOMException('Offline rendering cancelled.','AbortError');
-   for(const track of project.tracks){
+   for(const originalTrack of project.tracks){
+    const track=loopBackingWindow(originalTrack,from,to,project.bpm);
     for(const clip of track.clips){
      const buffer=buffers.get(clip.asset);
      if(!buffer||clip.mute)continue;

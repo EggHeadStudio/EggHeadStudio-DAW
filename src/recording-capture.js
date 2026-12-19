@@ -52,17 +52,31 @@ export class RecordingCapture{
     if(this.state==='complete')return Promise.resolve({chunks:this.chunks,frames:this.frames,sampleRate:this.context.sampleRate,limited:false});
     if(!['recording','stopping'].includes(this.state))return Promise.reject(new Error('No PCM recording is active.'));
     if(!Number.isSafeInteger(stopFrame)||stopFrame<0)return Promise.reject(new RangeError('Stop boundary must be an AudioContext sample frame.'));
-    if(this.pendingStop)return this.pendingStop;
+    if(this.pendingStop){
+      if(stopFrame<this.stopBoundaryFrame){this.stopBoundaryFrame=stopFrame;this.node.port.postMessage({type:'stop',stopFrame});this.armStopRecovery()}
+      return this.pendingStop;
+    }
+    this.stopBoundaryFrame=stopFrame;
     this.state='stopping';
     this.pendingStop=new Promise(resolve=>{
       this.resolveStop=result=>{clearTimeout(this.stopTimeout);resolve(result)};
       this.node.port.postMessage({type:'stop',stopFrame});
-      this.stopTimeout=setTimeout(()=>{
+      this.recoverStop=()=>{
         this.state='complete';this.release();
         resolve({chunks:this.chunks,frames:this.frames,sampleRate:this.context.sampleRate,interrupted:true});
-      },1500);
+      };
+      // A quantized finish can be several seconds in the future. The watchdog
+      // starts after that audio boundary, while a suspended clock recovers promptly.
+      this.armStopRecovery();
+      this.onStopContextState=()=>this.armStopRecovery();
+      this.context.addEventListener?.('statechange',this.onStopContextState);
     });
     return this.pendingStop;
+  }
+  armStopRecovery(){
+    clearTimeout(this.stopTimeout);
+    const remaining=this.context.state==='running'?Math.max(0,this.stopBoundaryFrame/this.context.sampleRate-this.context.currentTime)*1000:0;
+    this.stopTimeout=setTimeout(this.recoverStop,remaining+1500);
   }
   cancel(){
     ++this.token;this.node?.port.postMessage({type:'cancel'});clearTimeout(this.stopTimeout);
@@ -70,6 +84,7 @@ export class RecordingCapture{
     this.resolveStop?.({chunks:[],frames:0,sampleRate:this.context.sampleRate,cancelled:true});
   }
   release(){
+    if(this.onStopContextState){this.context.removeEventListener?.('statechange',this.onStopContextState);this.onStopContextState=null}
     for(const track of this.stream?.getTracks()||[]){track.onended=null;track.stop()}
     for(const node of [this.source,this.node,this.silent,this.monitor,this.analyser])node?.disconnect();
     if(this.node)this.node.port.onmessage=null;

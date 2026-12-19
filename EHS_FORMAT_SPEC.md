@@ -88,6 +88,28 @@ without this optional object load unchanged. The EHS ZIP container stays
 version 1 and project schemas stay 1/2. Future loop metadata versions remain
 unsupported until explicitly migrated.
 
+Optional `loopStudio.autoSync` and each layer's `autoSync` carry the global
+default and per-layer override. Unsynced Free recording clips preserve
+`freeDurationSeconds` (captured frames divided by sample rate) and
+`freePhaseSeconds`, independently of the integer musical reference length.
+Musical layers still use `loopBars`/`phaseBars`. Source PCM and frame boundaries
+are authoritative; no tempo estimate or BPM edit rewrites audio bytes.
+
+`loopStudio.backing` optionally contains `mode` (`off`, `whole`, `range`),
+zero-based `startBar`/exclusive `endBar`, `repeat`, `level` and selected `trackIds`.
+The selected range is bounded to 64 bars. Playback derives backing clips without
+serializing duplicate clips/audio or changing mixer/effect settings. Deleting a
+track removes its Loop and backing references.
+
+Captured instrument notes preserve `takeId` and optional stable `padId` alongside
+ordinary MIDI-note/velocity/time fields. Saved recording clip IDs and take
+metadata remain addressable after reload. Arrangement copies have independent
+instrument pattern/note IDs and shared audio references; Free copy phase is
+represented by the ordinary source-region `loopOffset`. General Undo stacks are
+session memory and are not serialized into the archive. Mixed-source built UI
+round-trip and raw source SHA-256/samplewise-render evidence is recorded in the
+[current QA-03 ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
+
 ## Optional track EQ capabilities (additive, Batch 005B.4)
 
 Track EQ effect `params.bands` entries may include `type` (`peaking`, `lowshelf`

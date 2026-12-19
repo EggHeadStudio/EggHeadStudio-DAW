@@ -87,3 +87,10 @@
 @media(min-width:1500px){.loop-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.loop-card-grid{grid-template-columns:minmax(0,1fr)}.loop-studio-pro .loop-transport{align-items:stretch;flex-direction:column}.loop-transport-main [data-loop-state]{flex-basis:100%;margin-left:0}.loop-transport-meter{justify-content:flex-end}.loop-studio-pro .loop-card{padding:.8rem}.loop-studio-pro .loop-card-header{grid-template-columns:64px minmax(0,1fr) auto;gap:.55rem}.loop-ring{width:62px;height:62px}.loop-card-state{min-width:72px}.loop-card-actions{gap:.4rem}.loop-card-actions button{min-height:46px}.loop-card-actions [data-loop-perform]{margin-left:0}.loop-settings-grid{align-items:stretch}.loop-settings-grid>*{max-width:100%}.loop-add>strong,.loop-transfer-all>div{flex-basis:100%}.loop-input-level{grid-template-columns:auto 1fr auto}}
 @media(max-width:390px){.loop-studio-pro .loop-card-header{grid-template-columns:58px minmax(0,1fr) auto}.loop-ring{width:56px;height:56px}.loop-card-state{min-width:64px}.loop-meter-label{font-size:.63rem}.loop-meter-label meter{width:2.4rem}.loop-card-actions button{padding-inline:.55rem}}
+
+/* Loop notifications occupy layout space so capture/recovery controls remain visible. */
+#app[data-workspace="loop"] #toast{display:none}
+.loop-notification{min-height:1.5em;margin:8px 0;color:var(--accent,#77d9c4);overflow-wrap:anywhere}
+.loop-backing{padding:10px;border:1px solid var(--border,#384253);border-radius:8px;margin-bottom:12px}
+.loop-backing-tracks{display:flex;flex-wrap:wrap;gap:12px;padding:8px 0}
+.loop-backing label{min-height:44px;display:inline-flex;align-items:center;gap:6px}

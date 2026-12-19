@@ -1,85 +1,70 @@
-# Loop Studio quick guide
+# Loop Studio guide
 
-## Audio Sample and microphone layers (local QA-03 candidate)
+Current engineering results and release boundaries are in the
+[QA-03 acceptance ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
 
-- **Audio Sample:** choose **+ Audio Sample layer**, select a Factory or My
-  Samples asset, Preview, then Assign. Select a 1/2/3/4/8/16-bar musical
-  length. The source waveform and Start/End frame controls edit the exact
-  source region. The chosen region repeats at its original pitch until the
-  musical loop ends; it is not time-stretched. Assigning a new sample replaces
-  the layer's prior Loop source, and the asset remains shared with its library
-  and project references.
-- **Microphone / Live Audio:** choose **+ Microphone layer**, optionally select
-  an input, choose **Fixed length** or **Free Loop**, then Record. Count-in and
-  capture use the shared AudioContext. Fixed length begins at a bar boundary
-  and ends at the selected length. Free Loop aligns its boundaries when Auto
-  Sync is enabled; with Auto Sync off, it starts and finishes at the current
-  audio time, then repeats its original PCM duration independently of the
-  musical layers. Monitoring starts off. Emergency Stop
-  ends promptly. Cancel discards only the
-  unfinished take. If saving fails, use Retry Save or Download recovery WAV.
-  Captured dry PCM is stored as a normal project audio asset and each take is a
-  separate clip.
-- Both layer types expose track mute/solo/gain/pan and level metering. Track
-  effects remain in the existing Arrangement Device Rack. **Copy to
-  Arrangement** creates an independent clip at the selected bar; Loop-only
-  audio remains excluded from ordinary Arrangement playback/render until copied.
-- **Overdub** controls the next take: enabled layers add new notes or audio takes;
-  disabled layers replace the previous Loop take. Undo restores the prior state.
-- Each layer displays its current bar and progress against the shared transport.
-  The common transport cycle follows the least common multiple of layer lengths;
-  instrument layers repeat through that cycle while keeping their own phase.
-  **Copy all layers to Arrangement** stages the selected bounded bar range as
-  one undoable operation. Audio copies keep shared asset references; instrument
-  copies get independent pattern data. Saved Loop takes can be removed one at
-  a time from the saved-takes list.
-- Audio sample regions repeat or trim at their original pitch to fill the loop;
-  there is no time-stretch. The tempo changes loop duration. Microphone takes
-  retain their captured frames/rate and musical bar length; changing project
-  BPM changes the playback duration without pitch shifting.
+## Record and layer
 
-The consolidated reliability ledger records current live Master PCM for tested
-Sample/Sampler/Drum Rack and synthetic microphone flows, injected microphone
-storage recovery, and a ten-minute simulated 3-/4-bar scheduler run. These
-results cover only the stated automated paths. See
-[QA-03 Reliability](./QA-03_RELIABILITY_REPORT.md) for measurements and open
-recording, transport, connected-production, PWA and device acceptance.
+1. Open Loop Studio and add Microphone, Audio Sample, Sampler or Drum Rack.
+   Existing tracks can also become layers. Choose/preview/assign Factory or user
+   audio for sample instruments; Audio Sample exposes exact source-frame bounds.
+2. For microphone input, choose Fixed or Free Loop. Monitoring defaults off.
+   Fixed starts/ends at musical boundaries; Auto Sync also aligns Free boundaries.
+   With Auto Sync off, Free preserves the original captured duration and pitch;
+   any selected count-in delays its start and is excluded from captured PCM.
+   The global Sync control sets a default; each mic layer can override it.
+3. Record and Finish. The saved take joins playback automatically, including the
+   first Free loop. Record another layer while previous layers continue; a separate
+   global Play action is unnecessary. Piano/pad buttons open focused performance
+   controls and captured notes remain editable.
+4. Overdub adds takes. Replace swaps the current Loop material while keeping its
+   original audio assets; Undo restores the previous state in this session.
+   Finish ends the take; Fixed also commits automatically. Stop cancels an active
+   instrument take and finalizes buffered microphone PCM. Cancel explicitly
+   discards an unfinished take; Emergency Stop saves available mic PCM promptly.
+5. On a storage failure, keep the tab open and use Retry Save or Download recovery
+   WAV. Previously committed takes remain identifiable. Saved-take Remove deletes
+   just that Loop take; Arrangement copies and shared audio remain available.
 
-## Current workflow
+Musical layers retain independent 3-/4-bar phases on the common clock. Unsynced
+Free audio follows its own captured seconds/phase; its ring labels that duration.
+Tempo changes preserve musical position and source pitch/PCM. Changing tempo or
+returning to start is blocked during capture. Pause/resume retains the playhead.
+General Undo/Redo history is session-scoped for v1.0; committed take metadata and
+safe individual removal survive save/reload and portable project restoration.
 
-1. In **Loop Studio**, choose **+ Sampler layer** or **+ Drum Rack layer**.
-   You can also add an existing instrument track.
-2. Choose a loaded library sample. Use **Preview**, then **Assign** to make it
-   the Sampler source or the selected/first Drum Rack pad.
-3. Choose 1, 2, 3, 4, 8 or 16 bars. Click **Record pattern**. The take begins at
-   the next bar plus the selected count-in; scheduled click tones and capture
-   use the shared AudioContext clock.
-4. Choose **Open piano** or **Open pads**. Play the instrument, then return to
-   Loop Studio. **Finish take** ends the take at the current time; leaving it
-   recording commits automatically at the selected fixed-length boundary.
-5. Captured notes remain editable pattern data on the same project track. If
-   Loop playback was already running, the new pattern is scheduled to join on
-   its next cycle. **Undo take** and **Redo take** step through take edits for
-   the current session.
-6. To use one take in Arrangement, choose its start bar and select **Copy to
-   Arrangement**. To place every current Loop layer together, choose the all-
-   layer destination bar and transfer length, then select **Copy all layers to
-   Arrangement**. The copies participate in Arrangement undo/redo; Loop-only
-   clips stay isolated from normal Arrangement playback and export.
-7. **Stop** cancels an in-progress pattern capture and stops loop playback.
-   Leaving Loop Studio for another production workspace stops its transport;
-   opening the piano/pad workspace keeps playback active.
+## Arrangement backing
 
-Instrument capture remains available as described below. Tempo remains the
-project tempo. A bounded common cycle lets independent 3- and 4-bar layers
-realign every 12 bars.
+Open Arrangement Backing. Choose Off, Whole Arrangement or a selected range
+(up to 64 bars), choose backing tracks, repeat and level. The same AudioEngine
+plays ordinary Arrangement material with the Loop layers; Loop-only clips are
+excluded from backing. Track mixer/effect settings are respected and unchanged.
+The Arrangement toolbar's Range to Loop Studio action carries a selected range.
+Configure backing before beginning a take.
 
-## Current limits
+## Tempo suggestion
 
-The current candidate is incomplete. Session take history is in-memory and has
-not been validated across project reload. Synthetic signal tests do not
-establish physical microphone or speaker behavior. Device loss,
-context/visibility interruption, pause/seek/BPM transport changes, full
-connected production, live PWA update blockers, mobile and physical-device
-acceptance remain open. See the [QA-03 Reliability report](./QA-03_RELIABILITY_REPORT.md),
-[UI/UX audit backlog](./UI_UX_AUDIT_BACKLOG.md) and [physical-device checklist](./MOBILE_PHYSICAL_DEVICE_TEST_CHECKLIST.md).
+Use Suggest tempo from latest take on rhythmic microphone material. The
+conservative transient analysis may offer no suggestion for steady/non-rhythmic
+material. Review confidence and half/double-tempo ambiguity; correct BPM and a
+supported bar count, Accept or Reject. Existing material requires explicit
+confirmation before a project-tempo change. Original PCM is preserved. Auto Sync
+is boundary alignment; no pitch-preserving warping/time stretching is claimed.
+
+## Transfer and mix
+
+Layer mute/solo/level/pan edit the existing project track. Track effects remain
+in the Arrangement Device Rack; Master processing is shared.
+
+Choose a layer's destination for an individual copy. For a composition, choose
+the destination and bounded 1-64-bar duration, then Copy all. Select for transfer
+inside layer settings enables Copy selected. Copies preserve source frames and
+shared immutable assets; instrument copies have independently editable patterns.
+Original layers remain in Loop Studio, existing Arrangement clips are preserved,
+and all-layer transfer is one coherent Arrangement Undo/Redo operation.
+
+Loop-only content is excluded from ordinary Arrangement playback, Master waveform,
+Recording Studio backing and full/range exports until copied. Save EHS includes
+referenced Loop audio, editable notes/pads, phase and saved-take identities.
+Physical input/acoustic behavior and installed-device release checks remain
+separate from synthetic desktop browser acceptance.

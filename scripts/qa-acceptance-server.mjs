@@ -5,10 +5,11 @@ import {readFile,stat} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {extname,resolve,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createInterface} from 'node:readline';
 
 const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
 const args=new Map(process.argv.slice(2).reduce((all,arg,index,list)=>arg.startsWith('--')?([...all,[arg,list[index+1]]]):all,[]));
-const dist=resolve(args.get('--dist')||resolve(root,'dist'));
+let dist=resolve(args.get('--dist')||resolve(root,'dist'));
 const port=Number(args.get('--port')||0);
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.wav':'audio/wav','.ico':'image/x-icon'};
 const inside=(base,path)=>path===base||path.startsWith(base+sep);
@@ -17,15 +18,26 @@ const digest=async paths=>{
  for(const path of paths){hash.update(path.replaceAll('\\','/')).update('\0').update(await readFile(resolve(root,path))).update('\0')}
  return hash.digest('hex');
 };
-const version=JSON.parse(await readFile(resolve(dist,'version.json'),'utf8')).version;
+let version=JSON.parse(await readFile(resolve(dist,'version.json'),'utf8')).version;
 await stat(resolve(dist,'index.html'));
 const identity={
  buildId:version,
- testFixtureRevision:await digest(['tests/loop-studio-browser.js','tests/run-browser-check.mjs','tests/mobile-production-browser.js','tests/workspace-portable-browser.js','tests/workspace-transport-browser.js','tests/eq-project-browser.js','tests/live-looping-browser.js']),
+ testFixtureRevision:await digest(['tests/loop-studio-browser.js','tests/run-browser-check.mjs','tests/mobile-production-browser.js','tests/workspace-portable-browser.js','tests/workspace-transport-browser.js','tests/eq-project-browser.js','tests/live-looping-browser.js','tests/functional-closure-browser.js','tests/pwa-closure-browser.js','tests/functional-closure-host.js']),
  sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),
  testFixture:'/tests/loop-studio-browser.js',
  productionAssetPrefix:`/assets/${version}/src/`
 };
+
+// Test orchestration only: switch real build roots without changing origin/scope.
+if(args.has('--allow-build-switch'))createInterface({input:process.stdin}).on('line',async line=>{
+ try{
+  const command=JSON.parse(line),next=resolve(command.dist);
+  await stat(resolve(next,'index.html'));
+  version=JSON.parse(await readFile(resolve(next,'version.json'),'utf8')).version;
+  dist=next;identity.buildId=version;identity.productionAssetPrefix=`/assets/${version}/src/`;
+  console.log(`QA_SERVER_SWITCHED ${version}`);
+ }catch(error){console.error(`QA_SERVER_SWITCH_FAILED ${error.message}`)}
+});
 
 const server=createServer(async(req,res)=>{
  try{

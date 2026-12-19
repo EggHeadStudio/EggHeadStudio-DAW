@@ -1,0 +1,7 @@
+warning: in the working copy of 'QA-03_CRITICAL_ACCEPTANCE_REPORT.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/audio.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/style.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/loop-studio.test.js', LF will be replaced by CRLF the next time Git touches it
+
+DIFF_CHECK_EXIT 0

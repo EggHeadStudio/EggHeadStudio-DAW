@@ -2,17 +2,18 @@
 
 ## QA-03 Loop Studio physical-device acceptance (not yet run)
 
-The current local candidate is classified as a test candidate with environment-
-limited automated acceptance. Review [QA-03 Final](./QA-03_FINAL_REPORT.md) for
-live PCM evidence and known gaps. This checklist has not been run on the current
-candidate; retain historical device records unchanged.
+Current local candidate: `c6a58c625656da29f1b9`. Automated engineering acceptance
+passed within the scope in the [current ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
+This physical checklist has **not been run** for that candidate. Missing physical
+hardware is a release-coverage limitation, not a confirmed application defect.
+Retain historical device records unchanged.
 
 - [ ] On iPhone and Android, add Audio Sample, Microphone, Sampler and Drum
   Rack layers; select an input where the browser supports device selection.
 - [ ] Preview/assign Factory and user audio, adjust exact source frames, and
   verify the selected musical length repeats at original pitch.
 - [ ] Record fixed 1/2/3/4/8/16-bar and user-ended microphone takes; verify
-  count-in, input meter/waveform, dry PCM, bar-quantized finish and default-off
+  count-in, input meter/waveform, dry PCM, raw Free versus Auto Sync finish and default-off
   monitoring.
 - [ ] Record one-bar and two-bar performances while a prior loop continues.
 - [ ] Verify keyboard/pad multitouch, pointer cancellation and held-note release.
@@ -27,24 +28,24 @@ candidate; retain historical device records unchanged.
   buffered PCM can be retried/downloaded without duplicate takes.
 - [ ] Repeat in installed/offline PWA after a clean-origin `.EHS` restore.
 
-The current local candidate also supports Audio Sample layers and
-AudioWorklet-based microphone Loop capture. Chromium synthetic acceptance
-measured dry 440 Hz PCM at 48 kHz, fixed/user-ended bars, Undo/Redo, permission
-denial preservation, offline playback and Arrangement copies. These synthetic
-results do not verify physical latency, live speaker output, device recovery,
-mobile interaction or installed/offline PWA behavior. Browser-emulated checks
-do not populate a physical-device Pass result. Historical user-led iPhone
-results are preserved in earlier batch reports; they are not acceptance of
-this candidate build.
+## Browser evidence and physical boundary
 
-## Current QA-03 viewport follow-up
+Actual built Edge tests cover performed Sampler/Drum notes, Audio Sample source
+frames, synthetic dry mic capture, Free/Fixed/Auto Sync, live stereo mixing,
+transport/recovery, two-client PWA updates and offline mixed-source production.
+Those results do not prove physical latency, acoustic speaker isolation, route
+changes or installed-device behavior. Historical user-led iPhone records are
+preserved and are not acceptance of this candidate.
 
-The professional Loop UI was rendered in built Edge at desktop and 390px mobile
-width. The current mobile page uses stacked cards and retained functional
-controls, but a completion toast overlapped the microphone card in the audit
-capture. The full viewport interaction matrix remains not tested:
-320x740, 360x800, 390x844, 430x932, 768x1024, 1280x900 and 844x390. These are
-browser viewport checks and do not replace the physical-device record above.
+Active capture and populated projects were visually inspected at 1280x900 and
+390x844. Resizing between those viewports did not interrupt capture. Completion
+notifications are inline and no longer overlap microphone controls. Page overflow
+checks passed at 320x740, 360x800, 390x844, 430x932, 768x1024, 1280x900 and 844x390;
+this is not a complete seven-viewport gesture audit or a physical-device Pass.
+
+Add checks for Arrangement backing/track selection, selected transfer, tempo
+suggestion accept/reject/confirmation, headphone monitoring and new-take feedback
+when executing the physical workflow above.
 
 ## Test record
 
