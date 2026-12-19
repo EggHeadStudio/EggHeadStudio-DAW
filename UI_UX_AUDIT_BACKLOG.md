@@ -1,10 +1,10 @@
 # EggHeadStudio DAW — UI/UX Audit Backlog
 
-Updated 2026-12-19 from the QA-03 Reliability Gate continuation. This list tracks open user-facing work; it does not imply that untested items passed.
+Updated 2026-12-19 from the QA-03 Critical Acceptance continuation. This list tracks open user-facing work; it does not imply that untested items passed.
 
 ## P0 — Production blockers
 
-- **Extend recording fault coverage.** Synthetic delayed permission/cancel-late-stream, IndexedDB quota, recovery WAV, retry-once and stream release pass in Recording Studio; Loop mic quota recovery and retry-once pass. Denial, unexpected track termination/device removal, AudioContext suspension, hidden document, workspace navigation, orientation, Emergency Stop, dry-backing exclusion and resume still need controlled fault injection.
+- **Extend recording fault coverage.** Built synthetic Loop interruption passed permission denial, orientation, blocked navigation, Emergency Stop, unexpected track end, hidden-document finalization, AudioContext suspension, non-silent saved PCM and stream release. Recording Studio delayed-permission/quota recovery passed. Its new interruption run timed out at navigation-blocker feedback with a stale permission-denied toast and `RECORDING` status; root cause remains open. Recording Studio track/context/visibility faults and dry-backing/metronome exclusion still need controlled injection. See [critical acceptance ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
 - **Complete transport interruption acceptance.** A 10-minute simulated clock produces exactly 100 three-bar and 75 four-bar events per layer with no duplicates or measurable drift. Browser acceptance through pause/resume, seek, BPM edit, suspend/resume and count-in/metronome remains open.
 - **Verify full Recording Studio workflow.** Recovery fault paths above passed, but ordinary capture, punch, trim/fade, backing playback, monitoring, effects, and complete connected mixdown still need a user-level browser pass.
 
@@ -25,4 +25,4 @@ Updated 2026-12-19 from the QA-03 Reliability Gate continuation. This list track
 
 ## Evidence boundary
 
-Source Chromium verified audio sample frame regions/repeating playback/Arrangement isolation/transfer, live Master PCM for Sample/Sampler/Drum Rack, instrument phase feedback, and synthetic microphone fault recovery. Remaining gates are in [QA-03 Reliability](./QA-03_RELIABILITY_REPORT.md). Physical devices, built connected workflow, PWA update blockers and clean-origin `.EHS` restore remain unverified.
+Built Edge verified selected audio capture paths and Loop interruption recovery. The full actual transport transitions, connected production workflow, PWA update blockers and clean-profile `.EHS` restore remain unverified; see [QA-03 Critical Acceptance](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md). Physical devices remain unverified.

@@ -6,12 +6,12 @@ Historical batch reports, audits and design notes are indexed in the
 [documentation archive](./docs/archive/README.md). Current mobile milestone
 reports remain in the repository root.
 
-Latest local continuation: [QA-03 Reliability report](./QA-03_RELIABILITY_REPORT.md).
-The report records live PCM for tested Audio Sample, Sampler, Drum Rack and
-synthetic microphone paths; injected permission/storage recovery; and a
-ten-minute simulated 3/4-bar scheduler run. Other transport faults, full
-connected export, clean-origin archive restore, PWA update blockers and physical
-acceptance remain open. The latest user-confirmed deployment remains QA-03. See the [Loop Studio guide](./LOOP_STUDIO_GUIDE.md),
+Latest local continuation: [QA-03 Critical Acceptance report](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
+The built harness and selected audio paths pass, and Loop synthetic interruption
+recovery passes. Recording Studio interruption, actual transport transitions,
+the connected production/export and clean-profile archive workflow, and actual
+PWA update/offline acceptance remain open. The latest user-confirmed deployment
+remains QA-03. See the [Loop Studio guide](./LOOP_STUDIO_GUIDE.md),
 [UI/UX audit backlog](./UI_UX_AUDIT_BACKLOG.md) and [project status](./PROJECT_STATUS.md).
 
 Previous continuation: [QA-02](./QA-02_REPORT.md). It verifies the real sample

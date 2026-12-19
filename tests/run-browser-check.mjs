@@ -28,6 +28,17 @@ try{
  while(!await evaluate("document.querySelector('#toast')?.textContent.startsWith('Ready.')")){
   if(Date.now()>deadline)throw new Error('Application did not load.');await new Promise(resolve=>setTimeout(resolve,100));
  }
+ const expectedBuild=process.env.EHS_EXPECTED_BUILD,expectedFixture=process.env.EHS_EXPECTED_FIXTURE_REVISION;
+ if(expectedBuild){
+  const actualBuild=await evaluate("document.querySelector('meta[name=\"ehs-build\"]')?.content||null");
+  if(actualBuild!==expectedBuild)throw new Error(`Loaded application build ${actualBuild||'(missing)'} does not match expected ${expectedBuild}.`);
+  const identity=await fetchWithTimeout(`${originUrl.origin}/__qa__/identity.json`).then(response=>response.json());
+  if(identity.buildId!==expectedBuild)throw new Error(`Acceptance server serves build ${identity.buildId}, expected ${expectedBuild}.`);
+  if(expectedFixture&&identity.testFixtureRevision!==expectedFixture)throw new Error('Served test fixture revision changed during browser acceptance.');
+ }
+ const moduleUrl=JSON.stringify(module),exports=await evaluate(`import(${moduleUrl}).then(value=>Object.keys(value))`,true),requiredExports=method.split(',');
+ const missingExports=requiredExports.filter(name=>!exports?.includes(name));
+ if(!Array.isArray(exports)||missingExports.length)throw new Error(`Browser test export(s) ${missingExports.join(', ')||method} missing from ${module}. Exports: ${JSON.stringify(exports)}`);
  let result;const [prepareMethod,completeMethod]=method.split(',');
  const bounded=value=>Promise.race([value,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Browser check exceeded its 300-second deadline.')),300000)})]);
  if(completeMethod){

@@ -4,40 +4,38 @@ Last status update: 2026-12-19
 
 ## Current checkpoint
 
-- Current development target: **QA-03 Reliability Gate**.
-  **INCOMPLETE — TEST CANDIDATE.** Reliability fixes now deduplicate audio Loop
-  scheduler boundary events, repeat instrument layers on their own length over
-  the shared cycle, identify/remove saved takes, and copy all layers to
-  Arrangement as one undoable operation. Full Node suite: **388/388**. Source
-  Chromium measured live Master PCM for Audio Sample, Sampler, Drum Rack, and
-  synthetic microphone paths; injected Recording Studio and Loop microphone
-  cancellation/quota recovery retained exact PCM, downloaded recovery WAVs, and
-  committed exactly once on retry. A 10-minute simulated clock produced exact
-  3/4-bar event counts without drift. Long transport interruption, several
-  input/context faults, complete connected export/clean-origin archive, actual
-  PWA update blockers, and physical-device acceptance remain unverified. See
-  [QA-03 Reliability report](./QA-03_RELIABILITY_REPORT.md). Current local
-  candidate: `515ce5148bbee7add281` (83 assets; two matching builds).
+- Current development target: **QA-03 Critical Acceptance Closure**.
+  **INCOMPLETE — decision B.** The built Edge harness now uses isolated
+  profiles and verified build/fixture identity. Five built audio acceptance
+  functions and Loop synthetic interruption recovery passed. Recording Studio
+  interruption remains open: the navigation-blocker assertion timed out with a
+  stale permission-denied toast while status reported `RECORDING`; root cause is
+  unknown. Actual transport transition, connected production/export/clean
+  `.EHS` restoration, and multi-client PWA/offline gates have not been run.
+  Full Node suite: **388/388**. Two matching builds: `515ce5148bbee7add281`,
+  83 assets. See [critical acceptance report](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md)
+  and [reliability history](./QA-03_RELIABILITY_REPORT.md).
 - Latest user-confirmed deployed checkpoint: **QA-03** (build ID not provided).
   QA-03.1 and QA-03 Completion work is local and has not been deployed.
 - Latest physical-device acceptance: **none for this candidate**. Historical
   iPhone testing remains recorded in prior batch reports and is not erased;
   this candidate's Loop workflow has not been exercised on physical hardware.
-- Remaining QA-03 blockers: unexpected stream/device/context/visibility and
-  navigation faults; pause/seek/BPM/suspend transport acceptance; complete
-  mixed-layer production and WAV/MP3 export; clean-origin `.EHS`; live PWA
-  update-blocker behavior; cross-browser/performance and current-candidate
-  physical acceptance. QA-02 and QA-01.4 acceptance gates remain open.
+- Remaining critical QA-03 blockers: Recording Studio interruption and dry
+  capture; actual transport transitions/mixing; connected all-source production,
+  WAV/MP3 and clean-profile `.EHS` restore; real PWA update/offline acceptance.
+  QA-02 and QA-01.4 project/audio integrity requirements remain tracked in the
+  connected workflow. Cross-browser, performance and physical-device coverage
+  remain sequenced to QA-04/QA-05.
 
-See [QA-03 Reliability report](./QA-03_RELIABILITY_REPORT.md), [QA-03 Final report](./QA-03_FINAL_REPORT.md), [QA-03 Completion report](./QA-03_COMPLETION_REPORT.md), [QA-03.1
+See [QA-03 Critical Acceptance report](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md), [QA-03 Reliability report](./QA-03_RELIABILITY_REPORT.md), [QA-03 Final report](./QA-03_FINAL_REPORT.md), [QA-03 Completion report](./QA-03_COMPLETION_REPORT.md), [QA-03.1
 report](./QA-03_1_REPORT.md), [QA-03 history](./QA-03_REPORT.md),
 [guide](./LOOP_STUDIO_GUIDE.md), [UI/UX audit backlog](./UI_UX_AUDIT_BACKLOG.md),
 [QA-02](./QA-02_REPORT.md) and [Loop Studio specification](./LOOP_STUDIO_SPEC.md).
 
 ## Development
 
-- Continue **QA-03 Reliability Gate** against the open acceptance ledger in
-  [QA-03 Reliability report](./QA-03_RELIABILITY_REPORT.md).
+- Continue **QA-03 Critical Acceptance Closure** against the open ledger in
+  [QA-03 Critical Acceptance report](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
   Do not start QA-04 until this checkpoint is accepted.
 
 - Historical batch ledger (before the user-confirmed QA-03 deployment): completed
