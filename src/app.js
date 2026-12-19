@@ -91,7 +91,7 @@ const recordingStudio=new RecordingStudio({engine,getProject:()=>project,assets,
  openArrangement:(trackId,clipId)=>{selectedTrack=project.tracks.findIndex(track=>track.id===trackId);selectedClip=clipId;view='arrange';render()},
  onBusy:busy=>{for(const element of document.querySelectorAll('header button,header input,nav button'))element.disabled=busy;const stop=$('#stop');if(stop)stop.disabled=false;syncMobileShell(app,view,{canBack:workspaceNavigation.history.length>0,busy})}
 });
-const loopCaptures=new Map();let loopUiTimer=0;
+const loopCaptures=new Map(),loopEditHistory=new Map();let loopUiTimer=0;
 const loopCaptureActive=()=>[...loopCaptures.values()].some(capture=>capture.startTime!==null);
 engine.onError=error=>{notify(error.message);if($('#play'))$('#play').textContent='▶';if(recordingStudio.busy)recordingStudio.finish()};
 async function toggleWorkspacePlayback(){
@@ -578,6 +578,7 @@ async function importFiles(files,{progressLabel='sample files'}={}){
    try{await addAsset(file,folder);imported++;drawList($('#search')?.value??arrangementWorkspaceState.libraryFilter);const status=$('#sampleImportStatus');if(status)status.textContent=`Imported ${imported}/${entries.length} ${progressLabel}.`}catch(error){failed++;console.warn(`Could not import ${file.name}.`,error);notify(`Could not import ${file.name}: ${error.message}`)}
   }
   drawList($('#search')?.value||'');
+  if(view==='loop')mountLoopStudio();
   notify(`${assetImportController.signal.aborted?'Import cancelled. ':''}Imported ${imported} audio files${failed?`; ${failed} failed` : ''}. Files are cached locally.`);
  }finally{assetImportPending=false;assetImportController=null;const cancel=$('#cancelSampleImport');if(cancel)cancel.hidden=true}
 }
@@ -833,7 +834,7 @@ function render(){
 function loopLayers(){return project.loopStudio?.layers||[]}
 function loopPlaybackProject(){
  const layers=loopLayers(),bars=commonLoopBars(layers.map(layer=>layer.bars));
- return {...project,loop:true,loopStart:0,loopEnd:bars,tracks:project.tracks.map(track=>({...track,clips:(track.clips||[]).filter(clip=>clip.loopStudio&&layers.some(layer=>layer.trackId===track.id))}))};
+ return {...project,loopStudioPlayback:true,loop:true,loopStart:0,loopEnd:bars,tracks:project.tracks.map(track=>({...track,clips:(track.clips||[]).filter(clip=>clip.loopStudio&&layers.some(layer=>layer.trackId===track.id))}))};
 }
 function mountLoopStudio(){
  const root=$('#main');root.innerHTML=renderLoopStudio(project,assets);
@@ -845,9 +846,10 @@ function mountLoopStudio(){
  root.querySelector('[data-loop-stop]').onclick=()=>{for(const capture of loopCaptures.values())if(capture.startTime!==null){capture.metronomeStop?.();capture.cancel();loopCaptures.delete(capture.track.id)}clearInterval(loopUiTimer);if(engine.playing)engine.stop(true);$('#play').textContent='▶';updateTransportButton()};
  for(const row of root.querySelectorAll('[data-loop-track]')){
   const track=project.tracks.find(item=>item.id===row.dataset.loopTrack);if(!track)continue;
+  const history=loopEditHistory.get(track.id);row.querySelector('[data-loop-undo]').disabled=!history?.undo.length;row.querySelector('[data-loop-redo]').disabled=!history?.redo.length;
   const sampleChoice=row.querySelector('[data-loop-sample]');
   row.querySelector('[data-loop-preview]').onclick=()=>{if(!sampleChoice.value)return notify('Choose a loaded sample first.');previewAsset(sampleChoice.value)};
-  row.querySelector('[data-loop-assign]').onclick=()=>{const id=sampleChoice.value,buffer=buffers.get(id);if(!id||!buffer)return notify('Choose a decoded sample first.');if(track.sampler){track.sampler.asset=id;track.sampler.start=0;track.sampler.end=buffer.duration;track.sampler.rootNote??=60}else{const pad=track.drumRack.pads.find(item=>item.id===track.drumRack.selectedPadId)||track.drumRack.pads[0];pad.asset=id;pad.name=assets.get(id)?.name.replace(/\.[^.]+$/,'')||pad.name;track.drumRack.selectedPadId=pad.id}save();mountLoopStudio();notify(`Sample assigned to ${track.name}.`)};
+  row.querySelector('[data-loop-assign]').onclick=async()=>{const id=sampleChoice.value;if(!id)return notify('Choose a loaded sample first.');const button=row.querySelector('[data-loop-assign]');button.disabled=true;try{await assets.get(id)?.load?.();const buffer=buffers.get(id);if(!buffer)return notify('This sample could not be decoded. Choose another sample.');if(track.sampler){track.sampler.asset=id;track.sampler.start=0;track.sampler.end=buffer.duration;track.sampler.rootNote??=60}else{const pad=track.drumRack.pads.find(item=>item.id===track.drumRack.selectedPadId)||track.drumRack.pads[0];pad.asset=id;pad.name=assets.get(id)?.name.replace(/\.[^.]+$/,'')||pad.name;track.drumRack.selectedPadId=pad.id}save();mountLoopStudio();notify(`Sample assigned to ${track.name}.`)}catch(error){notify(`Sample could not be loaded: ${error.message}`)}finally{button.disabled=false}};
   row.querySelector('[data-loop-bars]').onchange=event=>{try{setLoopLayerLength(project,track,Number(event.target.value));save();mountLoopStudio()}catch(error){notify(error.message)}};
   row.querySelector('[data-loop-mute]').onchange=event=>{track.mute=event.target.checked;save();if(engine.playing)engine.updatePlayback(loopPlaybackProject(),buffers)};
   row.querySelector('[data-loop-gain]').oninput=event=>{track.volume=Number(event.target.value);if(engine.playing)engine.syncTracks(loopPlaybackProject().tracks,project.bpm,project.masterFx)};
@@ -856,21 +858,24 @@ function mountLoopStudio(){
    await engine.init();if(!engine.playing){await engine.play(loopPlaybackProject(),buffers,0)}
    let capture=loopCaptures.get(track.id);capture?.dispose();capture=new LoopInstrumentCapture({project,track,bars:loopLayers().find(layer=>layer.trackId===track.id)?.bars||1,bpm:project.bpm,idFactory:uid,onChange:state=>{const target=row.querySelector('[data-loop-state]');if(target)target.textContent=state}});loopCaptures.set(track.id,capture);
    const now=engine.ctx.currentTime,currentBeat=engine.position()*project.bpm/60,bars=Math.floor(currentBeat/4)+1,countIn=Number(root.querySelector('[data-loop-count-in]').value||0);
-   capture.windowStartBeat=bars*4+countIn*4;capture.windowEndBeat=capture.windowStartBeat+capture.bars*4;capture.start(now+(capture.windowStartBeat-currentBeat)*60/project.bpm);
+   capture.windowStartBeat=bars*4+countIn*4;capture.windowEndBeat=capture.windowStartBeat+capture.bars*4;capture.historyBefore={patterns:structuredClone(track.patterns||[]),clips:structuredClone(track.clips||[])};capture.start(now+(capture.windowStartBeat-currentBeat)*60/project.bpm);
    capture.metronomeStop=scheduleLoopMetronome(engine.ctx,capture.startTime-countIn*4*60/project.bpm,project.bpm,{countInBars:countIn,takeBars:capture.bars});
-   row.querySelector('[data-loop-record]').disabled=true;row.querySelector('[data-loop-finish]').disabled=true;row.querySelector('[data-loop-state]').textContent=`Count-in / waiting · take begins at bar ${capture.windowStartBeat/4+1}`;
-   clearInterval(loopUiTimer);loopUiTimer=setInterval(()=>{if(!engine.ctx||capture.startTime===null)return;const now=engine.ctx.currentTime;row.querySelector('[data-loop-finish]').disabled=now<capture.startTime+capture.bars*4*60/capture.bpm;row.querySelector('[data-loop-state]').textContent=now<capture.startTime?'Counting in':now<capture.startTime+capture.bars*4*60/capture.bpm?'Recording pattern':'Ready to finish take'},50);
+   row.querySelector('[data-loop-record]').disabled=true;row.querySelector('[data-loop-finish]').disabled=false;row.querySelector('[data-loop-state]').textContent=`Count-in / waiting · take begins at bar ${capture.windowStartBeat/4+1}`;
+   clearInterval(loopUiTimer);loopUiTimer=setInterval(()=>{if(!engine.ctx||capture.startTime===null)return;const now=engine.ctx.currentTime,expected=capture.startTime+capture.bars*4*60/capture.bpm;if(now>=expected){const state=row.querySelector('[data-loop-state]');if(state)state.textContent='Saving fixed-length take';if(!capture.finishTimer)capture.finishTimer=setTimeout(()=>finishLoopCapture(track.id,true),500);return}const state=row.querySelector('[data-loop-state]');if(state)state.textContent=now<capture.startTime?'Counting in':'Recording pattern'},25);
   }catch(error){notify(`Pattern capture could not start: ${error.message}`)}};
   row.querySelector('[data-loop-finish]').onclick=()=>finishLoopCapture(track.id,false);
-  row.querySelector('[data-loop-undo]').onclick=()=>{if(loopCaptures.get(track.id)?.undo()){save();mountLoopStudio()}else notify('There is no latest loop take to undo.')};
+  row.querySelector('[data-loop-undo]').onclick=()=>{const history=loopEditHistory.get(track.id),item=history?.undo.pop();if(!item)return notify('There is no loop take to undo.');track.patterns=structuredClone(item.before.patterns);track.clips=structuredClone(item.before.clips);history.redo.push(item);save();mountLoopStudio()};
+  row.querySelector('[data-loop-redo]').onclick=()=>{const history=loopEditHistory.get(track.id),item=history?.redo.pop();if(!item)return notify('There is no loop take to redo.');track.patterns=structuredClone(item.after.patterns);track.clips=structuredClone(item.after.clips);history.undo.push(item);save();mountLoopStudio()};
+  row.querySelector('[data-loop-transfer]').onclick=()=>{const destination=Math.max(0,Math.floor(Number(row.querySelector('[data-loop-destination]').value)||1)-1),sources=track.clips.filter(clip=>clip.loopStudio);if(!sources.length)return notify('Record a loop take before sending it to Arrangement.');checkpointArrangement();let copied=null;for(const source of sources){const clip={...source,id:uid(),bar:destination+source.bar};delete clip.loopStudio;delete clip.loopBars;track.clips.push(clip);makePatternIndependent(track,clip,uid);copied=clip}selectedTrack=project.tracks.indexOf(track);selectedClip=copied?.id||null;commitArrangement();notify(`Loop layer copied to Arrangement at bar ${destination+1}.`)};
   row.querySelector('[data-loop-perform]').onclick=()=>{selectedTrack=project.tracks.findIndex(item=>item.id===track.id);navigateWorkspace(track.sampler?'keys':'rack')};
  }
 }
-function finishLoopCapture(trackId){
+function finishLoopCapture(trackId,automatic=false){
  const capture=loopCaptures.get(trackId);if(!capture||capture.startTime===null)return;
+ clearTimeout(capture.finishTimer);capture.finishTimer=null;
  const expected=capture.startTime+capture.bars*4*60/capture.bpm;
- if(engine.ctx.currentTime<expected){notify('Finish becomes available at the quantized loop boundary.');return}
- capture.finish(expected);capture.metronomeStop?.();clearInterval(loopUiTimer);save();
+ if(automatic&&engine.ctx.currentTime<expected)return;
+ capture.finish(Math.min(engine.ctx.currentTime,expected));const history=loopEditHistory.get(trackId)||{undo:[],redo:[]};history.undo.push({before:capture.historyBefore,after:{patterns:structuredClone(capture.track.patterns||[]),clips:structuredClone(capture.track.clips||[])}});history.redo=[];loopEditHistory.set(trackId,history);capture.metronomeStop?.();clearInterval(loopUiTimer);save();
  if(engine.playing){const playback=loopPlaybackProject();engine.syncTracks(playback.tracks,project.bpm,project.masterFx);engine.updatePlayback(playback,buffers)}
  if(view==='loop')mountLoopStudio();notify('Editable instrument loop saved. It will join the shared loop transport at the next cycle.');
 }
@@ -1143,7 +1148,7 @@ function openSampleLibraryDialog({title,description,label='',value='',folders=nu
 function drawList(filter=''){
  const el=$('#sampleList');if(!el)return;
  const browser=el.closest('.browser'),actions=$('.browser-actions');
- if(!$('#samplePackInput')){
+ if(browser&&actions&&!$('#samplePackInput')){
   const zipInput=document.createElement('input');zipInput.id='samplePackInput';zipInput.type='file';zipInput.accept='.zip,application/zip,application/x-zip-compressed';zipInput.hidden=true;browser.append(zipInput);
   const status=document.createElement('output');status.id='sampleImportStatus';status.className='sample-import-status';browser.insertBefore(status,$('#sampleList'));
   const cancel=document.createElement('button');cancel.id='cancelSampleImport';cancel.textContent='Cancel import';cancel.hidden=true;browser.insertBefore(cancel,$('#sampleList'));

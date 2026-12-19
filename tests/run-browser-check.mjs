@@ -3,9 +3,11 @@ const parsedInput=JSON.parse(input.startsWith('base64:')?Buffer.from(input.slice
 const viewport=parsedInput&&typeof parsedInput==='object'&&'__viewport'in parsedInput?parsedInput.__viewport:null;
 const argument=viewport?parsedInput.argument??null:parsedInput;
 if(!module?.startsWith('./tests/')||!method)throw new Error('Pass a local browser test module and exported function.');
-const targets=await(await fetch(`http://localhost:${port}/json/list`)).json(),target=targets.find(item=>item.type==='page');
+const fetchWithTimeout=(url,ms=5000)=>Promise.race([fetch(url),new Promise((_,reject)=>setTimeout(()=>reject(new Error(`CDP endpoint timed out after ${ms} ms: ${url}`)),ms))]);
+const targets=await(await fetchWithTimeout(`http://localhost:${port}/json/list`)).json(),originUrl=new URL(origin),target=targets.find(item=>item.type==='page'&&(()=>{try{return new URL(item.url).origin===originUrl.origin}catch{return false}})())||targets.find(item=>item.type==='page'&&item.url==='about:blank');
+if(!target)throw new Error(`No usable CDP page target on port ${port}. Open an isolated browser at about:blank or ${originUrl.origin}. Targets: ${targets.filter(item=>item.type==='page').map(item=>item.url).join(', ')||'(none)'}`);
 const socket=new WebSocket(target.webSocketDebuggerUrl);
-await new Promise((resolve,reject)=>{socket.addEventListener('open',resolve,{once:true});socket.addEventListener('error',reject,{once:true})});
+await Promise.race([new Promise((resolve,reject)=>{socket.addEventListener('open',resolve,{once:true});socket.addEventListener('error',()=>reject(new Error(`Could not connect to CDP page ${target.url}`)),{once:true})}),new Promise((_,reject)=>setTimeout(()=>reject(new Error(`CDP websocket connect timed out for ${target.url}`)),5000))]);
 const requests=new Map(),contexts=new Map();let sequence=0,created=0,destroyed=0;
 socket.addEventListener('message',event=>{
  const message=JSON.parse(event.data);
@@ -13,11 +15,12 @@ socket.addEventListener('message',event=>{
  if(message.method==='WebAudio.contextDestroyed'){contexts.delete(message.params.contextId);destroyed++}
  const request=requests.get(message.id);if(!request)return;requests.delete(message.id);if(message.error)request.reject(new Error(JSON.stringify(message.error)));else request.resolve(message.result);
 });
-const send=(name,params={})=>new Promise((resolve,reject)=>{const id=++sequence;requests.set(id,{resolve,reject});socket.send(JSON.stringify({id,method:name,params}))});
-const evaluate=async(expression,awaitPromise=false)=>{const response=await send('Runtime.evaluate',{expression,awaitPromise,returnByValue:true,userGesture:true});if(response.exceptionDetails)throw new Error(response.exceptionDetails.exception?.description||JSON.stringify(response.exceptionDetails));return response.result.value};
+const send=(name,params={},timeoutMs=10000)=>new Promise((resolve,reject)=>{const id=++sequence,timer=setTimeout(()=>{requests.delete(id);reject(new Error(`CDP command ${name} timed out after ${timeoutMs} ms for ${target.url}`))},timeoutMs);requests.set(id,{resolve:value=>{clearTimeout(timer);resolve(value)},reject:error=>{clearTimeout(timer);reject(error)}});socket.send(JSON.stringify({id,method:name,params}))});
+const evaluate=async(expression,awaitPromise=false)=>{const response=await send('Runtime.evaluate',{expression,awaitPromise,returnByValue:true,userGesture:true},awaitPromise?305000:10000);if(response.exceptionDetails)throw new Error(response.exceptionDetails.exception?.description||JSON.stringify(response.exceptionDetails));return response.result.value};
 let timer;
 try{
  await send('Page.enable');await send('Network.enable');await send('Network.setCacheDisabled',{cacheDisabled:true});
+ await send('Page.addScriptToEvaluateOnNewDocument',{source:`(()=>{if(!globalThis.AudioNode)return;const original=AudioNode.prototype.connect,start=OscillatorNode.prototype.start,bufferStart=AudioBufferSourceNode.prototype.start;globalThis.__ehsAudioAnalyzers=[];globalThis.__ehsScheduledOscillators=[];globalThis.__ehsScheduledBufferSources=[];AudioNode.prototype.connect=function(destination,...args){if(destination===this.context?.destination&&!this.context.__ehsAudioTap){this.context.__ehsAudioTap=true;const sum=this.context.createGain(),analyser=this.context.createAnalyser();analyser.fftSize=2048;original.call(this,sum);original.call(sum,analyser);original.call(analyser,destination);globalThis.__ehsAudioAnalyzers.push({context:this.context,analyser});return analyser}return original.call(this,destination,...args)};OscillatorNode.prototype.start=function(at=0,...args){globalThis.__ehsScheduledOscillators.push({context:this.context,at});return start.call(this,at,...args)};AudioBufferSourceNode.prototype.start=function(at=0,...args){globalThis.__ehsScheduledBufferSources.push({context:this.context,at,duration:this.buffer?.duration});return bufferStart.call(this,at,...args)}})()`});
  if(viewport)await send('Emulation.setDeviceMetricsOverride',{width:viewport.width,height:viewport.height,deviceScaleFactor:viewport.deviceScaleFactor||1,mobile:Boolean(viewport.mobile)});
  await send('Page.navigate',{url:origin});
  if(process.env.EHS_GRAPH_DIAGNOSTICS)await send('WebAudio.enable');
@@ -33,6 +36,6 @@ try{
  }
  console.log(JSON.stringify(result));
 }catch(error){
- await send('Page.navigate',{url:'about:blank'});
+ console.error(`Browser check failed at ${target.url}: ${error.message}`);
  throw error;
 }finally{clearTimeout(timer);socket.close()}

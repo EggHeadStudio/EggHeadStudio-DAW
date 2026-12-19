@@ -747,3 +747,14 @@ complete overdub undo, and full layer mixer/effects are outstanding. Recording
 Studio was audited and remains the existing separate backing-track/take
 workflow; it received no substantial completion change in this continuation.
 See [QA-03 report](./QA-03_REPORT.md). QA-04 has not been started.
+
+# QA-03 Completion continuation — 2026-12-19
+
+Sampler and Drum Rack instrument-loop capture now has connected source/built
+browser evidence, automatic fixed-length commit, session undo/redo, loop-only
+Arrangement isolation, and an explicit independent-pattern copy into
+Arrangement. Offline render measurements are recorded in
+[QA-03 Completion](./QA-03_COMPLETION_REPORT.md). Microphone and audio-sample
+Loop layers, live/physical output, long-cycle drift, interruption recovery,
+full Recording Studio microphone regression, mobile/PWA and physical-device
+acceptance remain open. QA-03 is incomplete; QA-04 has not been started.

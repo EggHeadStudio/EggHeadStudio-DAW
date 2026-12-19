@@ -438,12 +438,13 @@ export class AudioEngine{
   }
  }
  scheduleRange(project,buffers,from,to,contextStart,initial,stopAt){
+  const tracks=project.loopStudioPlayback?project.tracks:project.tracks.map(track=>({...track,clips:(track.clips||[]).filter(clip=>!clip.loopStudio)}));
   const beat=60/project.bpm,bar=beat*4,patternBeats=project.patternBeats||16;let max=this.transportLoop?.end||0;
-  for(const track of project.tracks){
+  for(const track of tracks){
    for(const clip of track.clips){const b=buffers.get(clip.asset);if(b||isInstrumentClip(clip))max=Math.max(max,clip.bar*bar+clipDurationSeconds(clip,project.bpm))}
    if(!track.patterns&&(track.sampler?.asset||track.drumRack)&&track.pattern?.notes?.length)max=Math.max(max,bar*(track.drumRack?patternLengthBeats(track)/4:patternBeats/4));
   }
-  for(const track of project.tracks){
+  for(const track of tracks){
    const node=this.trackNodes.get(track.id);
    for(const clip of track.clips){
     const b=buffers.get(clip.asset);if(!b||clip.mute)continue;
@@ -460,7 +461,7 @@ export class AudioEngine{
  async render(project,buffers,{bypassMastering=false,signal,onProgress,range,minimumProgramSeconds=0}={}){
   if(signal?.aborted)throw signal.reason||new DOMException('Offline rendering cancelled.','AbortError');
   if(!Number.isFinite(minimumProgramSeconds)||minimumProgramSeconds<0)throw new RangeError('Minimum offline render duration must be finite and non-negative.');
-  project=structuredClone(project);buffers=new Map(buffers);
+  project=structuredClone(project);if(!project.loopStudioPlayback)for(const track of project.tracks)track.clips=(track.clips||[]).filter(clip=>!clip.loopStudio);buffers=new Map(buffers);
   const masterSettings={...this.masterSettings};
   const beat=60/project.bpm,bar=beat*4,patternBeats=project.patternBeats||16,estimate=estimateProjectRender(project,buffers),tail=estimate.tailSeconds,end=Math.max(estimate.programSeconds,minimumProgramSeconds);
   if(end>600)throw Error('Export is limited to 10 minutes in this prototype.');

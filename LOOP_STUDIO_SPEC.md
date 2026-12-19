@@ -6,21 +6,21 @@ sequencer, audio engine, project model, or playback path.
 
 ## QA-03 implementation status (2026-12-19)
 
-The current implementation is a limited foundation: a dedicated workspace is
-registered in desktop/mobile navigation; existing Sampler and Drum Rack project
-tracks can be linked as layers; project BPM and the shared AudioEngine transport
-are used; fixed 1/2/3/4/8/16-bar editable instrument pattern capture observes
-the existing PerformanceInputEventStream; and an LCM helper bounds common-cycle
-playback (3+4 bars = 12 bars, with a 64-bar maximum). Loop definitions are
-additive `project.loopStudio` metadata and portable EHS retains that metadata.
-See [QA-03 report](./QA-03_REPORT.md) for what was and was not verified.
+The current local slice has a dedicated workspace in desktop/mobile navigation;
+direct Sampler and Drum Rack layer creation; loaded-sample preview and
+assignment; shared AudioContext click scheduling; fixed and user-ended
+instrument-pattern capture; and a bounded common cycle. Connected source and
+built Chromium flows verified Sampler and Drum Rack capture, auto-commit,
+in-session take undo/redo, loop/Arrangement isolation and explicit copy to
+Arrangement with independent pattern data. See
+[QA-03 Completion](./QA-03_COMPLETION_REPORT.md) for measurements and limits.
 
-This slice does **not** implement microphone/audio-loop capture, an audio
-waveform loop layer, audible metronome/count-in clicks, user-ended loop capture,
-overdub history beyond one instrument take, per-layer pan/effects/solo, direct
-Arrangement transfer, or complete editor/transport undo semantics. The
-performance surface is reached through the existing Piano/Drum Rack workspace.
-Do not treat this implementation as the complete product workflow below.
+This slice still does **not** implement microphone/audio-sample loop capture,
+waveform editing, per-layer pan/effects/solo, long-run 3/4-bar drift acceptance,
+interruption recovery, persisted take history, or verified live speaker/device
+output. Offline rendering produced non-silent audio, while the headless live
+master-output analyser read zero. The full product workflow below remains a
+target, not a completed workflow.
 
 ## Product workflow
 

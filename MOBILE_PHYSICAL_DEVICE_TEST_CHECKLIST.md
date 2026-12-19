@@ -1,6 +1,6 @@
 # Mobile Physical-Device Test Checklist
 
-## QA-03 Loop Studio acceptance (not yet run)
+## QA-03 Loop Studio physical-device acceptance (not yet run)
 
 - [ ] On iPhone and Android, add an existing Sampler layer and Drum Rack layer.
 - [ ] Record one-bar and two-bar performances while a prior loop continues.
@@ -12,9 +12,12 @@
   headphone monitoring with a real microphone and interface.
 - [ ] Repeat in installed/offline PWA after a clean-origin `.EHS` restore.
 
-The current QA-03 implementation does not yet support microphone loops, audio
-loop layers, metronome count-in, direct Arrangement transfer or full mobile
-capture recovery. Leave those checks blocked until implemented.
+The current local build supports Sampler/Drum Rack pattern capture, scheduled
+count-in clicks, user-ended or automatic fixed-length completion, take undo/redo,
+and explicit copy to Arrangement. Microphone and audio-sample Loop layers,
+long-run phase measurement, interruption recovery, physical output and physical
+device behavior remain open. Browser-emulated UI checks do not populate a
+physical-device Pass result here.
 
 ## Test record
 
