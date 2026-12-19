@@ -735,3 +735,15 @@ Roadmap is now QA-02 Sample and Instrument Production; QA-03 Loop Studio and
 Recording Studio; QA-04 Arrangement, Mixer, Mastering and Export; QA-05
 Integrated Release Acceptance; REL-01 Release and Commercial Readiness; v1.0
 Stable Release; and v1.x Advanced Instruments, Effects, MIDI and Plugins.
+
+# QA-03 continuation — 2026-12-19
+
+QA-03 adds an initial Loop Studio workspace over project Sampler/Drum Rack
+tracks, AudioEngine transport and the shared performance event stream. Fixed
+instrument pattern captures are editable and portable; bounded cycle math
+supports independent 3- and 4-bar lengths. This remains a partial foundation.
+Microphone/audio-loop capture, audible metronome, direct Arrangement transfer,
+complete overdub undo, and full layer mixer/effects are outstanding. Recording
+Studio was audited and remains the existing separate backing-track/take
+workflow; it received no substantial completion change in this continuation.
+See [QA-03 report](./QA-03_REPORT.md). QA-04 has not been started.

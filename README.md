@@ -6,7 +6,13 @@ Historical batch reports, audits and design notes are indexed in the
 [documentation archive](./docs/archive/README.md). Current mobile milestone
 reports remain in the repository root.
 
-Latest continuation: [QA-02](./QA-02_REPORT.md). It verifies the real sample
+Latest continuation: [QA-03](./QA-03_REPORT.md). The first Loop Studio slice
+adds a dedicated workspace, shared transport, project-backed Sampler/Drum Rack
+layers, bounded common loop cycles, and editable event capture. It is not yet a
+complete audio-looping or microphone-loop workflow; see the report and
+[Loop Studio guide](./LOOP_STUDIO_GUIDE.md). QA-03 remains incomplete.
+
+Previous continuation: [QA-02](./QA-02_REPORT.md). It verifies the real sample
 import/library and Sample Studio-to-instrument source-browser flows, adds a
 shared event observer for actual Sampler/Drum voices, and exposes 1/64-note
 pattern entry. Source Chromium also launched Sampler and Drum Rack Performance

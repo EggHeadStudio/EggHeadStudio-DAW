@@ -20,6 +20,7 @@ export function normalizeProjectSchema(project){
   assertKnownProjectSchema(project.schemaVersion);
   if(project.masterFx!==undefined&&(!project.masterFx||!Array.isArray(project.masterFx.effects)))throw new Error('Invalid master effect chain');
   if(project.masterRange!==undefined&&project.masterRange!==null&&(!Number.isFinite(project.masterRange.startBeat)||!Number.isFinite(project.masterRange.endBeat)||project.masterRange.startBeat<0||project.masterRange.endBeat-project.masterRange.startBeat<1))throw new Error('Invalid master export range');
+  if(project.loopStudio!==undefined){const state=project.loopStudio;if(!state||state.version!==1||!Array.isArray(state.layers)||state.layers.length>128)throw new Error('Invalid Loop Studio project data.');const ids=new Set();for(const layer of state.layers){if(!layer||typeof layer.trackId!=='string'||ids.has(layer.trackId)||!Number.isInteger(layer.bars)||layer.bars<1||layer.bars>16||!Number.isFinite(layer.phaseBars)||layer.phaseBars<0||layer.phaseBars>=layer.bars)throw new Error('Invalid Loop Studio layer.');ids.add(layer.trackId);if(!project.tracks.some(track=>track.id===layer.trackId))throw new Error('Loop Studio layer references a missing track.')}}
   const typed=hasTypedInstrumentClips(project);
   if(typed){
     for(const track of project.tracks)if(track.patterns!==undefined||(track.clips||[]).some(isInstrumentClip))validateInstrumentData(track);
@@ -99,6 +100,7 @@ export function parseProject(serialized){
   if(project.masterRange!==undefined&&project.masterRange!==null&&(!Number.isFinite(project.masterRange.startBeat)||!Number.isFinite(project.masterRange.endBeat)||project.masterRange.startBeat<0||project.masterRange.endBeat-project.masterRange.startBeat<1))throw new Error('Invalid master export range');
   if(typed)for(const track of project.tracks)if(track.patterns!==undefined||(track.clips||[]).some(isInstrumentClip))validateInstrumentData(track);
   project.schemaVersion=typed?INSTRUMENT_CLIP_PROJECT_SCHEMA_VERSION:LEGACY_PROJECT_SCHEMA_VERSION;
+  normalizeProjectSchema(project);
   project.id||=globalThis.crypto?.randomUUID?.()||`project-${Date.now()}-${Math.random().toString(16).slice(2)}`;
   return project;
 }

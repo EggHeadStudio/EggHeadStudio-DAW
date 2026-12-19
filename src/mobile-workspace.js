@@ -1,6 +1,6 @@
 export const MOBILE_WORKSPACES=[
   ['arrange','Arrangement'],['keys','Sampler / Piano Roll'],['rack','Drum Rack'],
-  ['sample','Sample Studio'],['recording','Recording Studio'],['master','Mastering'],['export','Export Studio']
+  ['sample','Sample Studio'],['recording','Recording Studio'],['loop','Loop Studio'],['master','Mastering'],['export','Export Studio']
 ];
 
 export class WorkspaceNavigation {

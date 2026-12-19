@@ -1,27 +1,29 @@
 # EggHeadStudio DAW — Project Status
 
-Last status update: 2026-12-18
+Last status update: 2026-12-19
 
 ## Development
+
+- Current continuation: **QA-03 — Loop Studio and Recording Studio**.
+  **QA-03 INCOMPLETE — SPECIFIC BLOCKERS REMAIN.** A limited Loop Studio
+  workspace links existing instrument tracks, captures editable pattern events
+  through the shared performance stream, uses the single AudioEngine and
+  persists bounded loop metadata through JSON and `.EHS`. Full tests pass
+  **379/379**. Two matching static builds produced ID
+  `f12a28e73b46ce67b9fa` (83 versioned assets). Source Chromium verified the
+  navigation/layer/shared-transport smoke and seven emulated viewport sizes;
+  built Chromium verified the smoke and four viewport sizes. Microphone/audio
+  loops, audible metronome, direct Arrangement transfer, full undo/history,
+  meaningful-audio/browser measurements, clean-origin offline PWA and physical
+  acceptance remain outstanding. Recording Studio was inspected but its full
+  matrix was not rerun. QA-02 and QA-01.4 gates remain open. See
+  [QA-03 report](./QA-03_REPORT.md), [guide](./LOOP_STUDIO_GUIDE.md),
+  [QA-02](./QA-02_REPORT.md) and [Loop Studio specification](./LOOP_STUDIO_SPEC.md).
 
 - Latest reported completed batch: 005B.5D.
 - Latest known deployed batch: 005B.5B.
 - Latest mobile checkpoint: 005B.5F.5 (incomplete).
-- Current continuation: **QA-02 — Sample and Instrument Production**.
-  The full Node suite passes **372/372**. Latest deterministic build is
-  `52d47dd3eef2763aa249` (82 assets, two matching builds). Fresh-origin source
-  and built Chromium verified
-  real file/folder/ZIP import, deduplication, preview/insertion, safe library
-  removal, Sample Studio save, Sampler/Drum Rack assignment, 1/64-note pattern
-  entry and synthetic-pointer Performance Mode note-on/off with one voice and
-  the expected MIDI/pad identity. Built Chromium audio audit measured
-  live/offline instrument max error `1.862645149e-8`, exact legacy migration
-  PCM, live/offline EQ and Master behavior, cancellation cleanup and limiter
-  output. QA-02 remains
-  incomplete: full connected production, cross-browser/PWA and physical-device
-  acceptance are still open. QA-01.4
-  measurement and gesture gates also remain open. See
-  [QA-02](./QA-02_REPORT.md) and [Loop Studio specification](./LOOP_STUDIO_SPEC.md).
+- QA-02 historical test and audio evidence is retained in [its report](./QA-02_REPORT.md).
 
 ## Verified Baseline
 

@@ -1,0 +1,67 @@
+import {performanceInputEvents} from './performance-input-events.js';
+import {createInstrumentClip,instrumentType,patternForClip} from './instrument-clips.js';
+
+export const LOOP_LENGTHS=Object.freeze([1,2,3,4,8,16]);
+export function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
+export function commonLoopBars(lengths,{maximum=64}={}){
+ if(!Array.isArray(lengths)||lengths.some(n=>!Number.isInteger(n)||n<1||n>16))throw new RangeError('Loop lengths must be integer bars from 1 to 16.');
+ const bars=lengths.reduce((value,n)=>value/gcd(value,n)*n,1);
+ if(bars>maximum)throw new RangeError(`Combined loop cycle (${bars} bars) exceeds the ${maximum}-bar scheduling bound.`);
+ return bars;
+}
+export function quantizeBeat(beat,grid=0.25){if(!Number.isFinite(beat)||beat<0||!Number.isFinite(grid)||grid<=0)throw new RangeError('Beat and quantization grid must be positive.');return Math.round(beat/grid)*grid}
+export function beatAtAudioTime(audioTime,startTime,bpm){if(![audioTime,startTime,bpm].every(Number.isFinite)||bpm<=0)throw new RangeError('Invalid audio clock mapping.');return Math.max(0,(audioTime-startTime)*bpm/60)}
+
+/** Captures the already-playing Sampler/Drum Rack voices as editable instrument notes. */
+export class LoopInstrumentCapture{
+ constructor({project,track,bars,bpm,idFactory,onChange=()=>{},events=performanceInputEvents}){
+  if(!project||!track||!['sampler','drumRack'].includes(instrumentType(track)))throw new TypeError('Select a Sampler or Drum Rack track.');
+  if(!LOOP_LENGTHS.includes(bars)||!Number.isFinite(bpm)||bpm<40||bpm>240)throw new RangeError('Unsupported loop length or tempo.');
+  this.project=project;this.track=track;this.bars=bars;this.bpm=bpm;this.idFactory=idFactory;this.onChange=onChange;this.startTime=null;this.active=new Map();this.notes=[];this.take=null;this.unsubscribe=events.subscribe(event=>this.handle(event));
+ }
+ start(audioTime){if(!Number.isFinite(audioTime)||audioTime<0)throw new RangeError('Capture start must use AudioContext time.');this.startTime=audioTime;this.onChange('recording')}
+ handle(event){
+  if(this.startTime===null||event.trackId!==this.track.id||!['note','pad'].includes(event.kind))return;
+  const key=event.pointerId;if(key===undefined)return;
+  if(event.type==='noteOn'){
+   if(event.audioTime<this.startTime)return;
+   const beat=beatAtAudioTime(event.audioTime,this.startTime,this.bpm),length=this.bars*4;
+   if(beat>=length)return;
+   this.active.set(key,{beat:quantizeBeat(beat),velocity:Math.max(0,Math.min(1,event.velocity??1)),midi:event.midi,padId:event.padId,started:event.audioTime});
+  }else if(event.type==='noteOff'||event.type==='cancel'){
+   const started=this.active.get(key);if(!started)return;this.active.delete(key);
+   if(event.type==='cancel')return;
+   const end=beatAtAudioTime(event.audioTime,this.startTime,this.bpm),duration=Math.max(1/96,quantizeBeat(Math.max(1/96,end-started.beat)));
+   this.notes.push({...started,durationBeats:Math.min(duration,this.bars*4-started.beat),id:this.idFactory()});
+  }
+ }
+ finish(audioTime){
+  if(this.startTime===null)throw new Error('No loop take is recording.');
+  const endBeat=Math.min(this.bars*4,beatAtAudioTime(audioTime,this.startTime,this.bpm));
+  for(const [key,note]of this.active){this.notes.push({...note,durationBeats:Math.max(1/96,Math.min(this.bars*4-note.beat,endBeat-note.beat)),id:this.idFactory()});this.active.delete(key)}
+  this.startTime=null;
+  const before=this.track.patterns?.map(pattern=>({...pattern,notes:pattern.notes.map(note=>({...note}))}))||[];
+  let clip=this.track.clips.find(item=>item.loopStudio===true&&item.loopBars===this.bars);
+  let pattern;
+  if(clip){pattern=patternForClip(this.track,clip)}else{clip=createInstrumentClip(this.track,0,this.idFactory,{name:`${this.track.name} ${this.bars}-bar loop`,lengthBeats:this.bars*4});clip.loopStudio=true;clip.loopBars=this.bars;pattern=patternForClip(this.track,clip)}
+  const committed=this.notes.map(note=>({id:note.id,beat:note.beat,midi:note.midi??this.track.drumRack.pads.find(pad=>pad.id===note.padId)?.note??36,durationBeats:note.durationBeats,velocity:note.velocity}));
+  pattern.notes.push(...committed);this.take={clipId:clip.id,patternId:pattern.id,notes:committed,before};this.notes=[];this.onChange('ready');return this.take;
+ }
+ undo(){if(!this.take)return false;const {clipId,patternId,before}=this.take;this.track.patterns=before;const clip=this.track.clips.find(item=>item.id===clipId);if(clip&&!(before||[]).some(pattern=>pattern.id===patternId)){this.track.clips=this.track.clips.filter(item=>item.id!==clipId)}this.take=null;this.onChange('ready');return true}
+ cancel(){this.active.clear();this.notes=[];this.startTime=null;this.onChange('ready')}
+ dispose(){this.cancel();this.unsubscribe()}
+}
+
+export function setLoopLayerLength(project,track,bars){
+ if(!LOOP_LENGTHS.includes(bars))throw new RangeError('Choose a supported loop length.');
+ for(const clip of track.clips||[])if(clip.loopStudio){clip.loopBars=bars;clip.durationBeats=bars*4;const pattern=patternForClip(track,clip);if(pattern){pattern.lengthBeats=bars*4;pattern.notes=pattern.notes.filter(note=>note.beat<bars*4).map(note=>({...note,durationBeats:Math.min(note.durationBeats,bars*4-note.beat)}))}}
+ project.loopStudio ||= {version:1,layers:[]};
+ const layer=project.loopStudio.layers.find(item=>item.trackId===track.id);
+ if(layer)layer.bars=bars;else project.loopStudio.layers.push({trackId:track.id,bars,phaseBars:0});
+ return commonLoopBars(project.loopStudio.layers.map(item=>item.bars));
+}
+
+export function renderLoopStudio(project){
+ const layers=project.loopStudio?.layers||[];
+ return `<section class="studio loop-studio"><div class="section-title"><h2>Loop Studio</h2><p>Build repeating layers on the shared project clock. Instrument takes stay editable as patterns.</p></div><div class="loop-transport"><label>Tempo <input data-loop-bpm type="number" min="40" max="240" value="${project.bpm}"> BPM</label><label>Count-in <select data-loop-count-in><option value="0">Off</option><option value="1" selected>1 bar</option><option value="2">2 bars</option></select></label><span data-loop-state role="status">${layers.length?'Ready':'Add an existing Sampler or Drum Rack track to begin.'}</span><button data-loop-play class="primary">Play loops</button><button data-loop-stop>Stop</button></div><div class="loop-layers">${layers.map((layer,index)=>{const track=project.tracks.find(item=>item.id===layer.trackId);if(!track)return'';return `<article class="loop-layer" data-loop-track="${track.id}"><div><strong>${track.name}</strong><span>${instrumentType(track)==='sampler'?'Sampler':'Drum Rack'} · ${layer.bars} bars</span></div><label>Length <select data-loop-bars>${LOOP_LENGTHS.map(n=>`<option value="${n}" ${n===layer.bars?'selected':''}>${n} bar${n===1?'':'s'}</option>`).join('')}</select></label><button data-loop-record>Record pattern</button><button data-loop-finish disabled>Finish take</button><button data-loop-undo>Undo take</button><button data-loop-perform>${instrumentType(track)==='sampler'?'Open piano':'Open pads'}</button><label>Mute <input type="checkbox" data-loop-mute ${track.mute?'checked':''}></label><label>Gain <input type="range" data-loop-gain min="0" max="1.5" step=".01" value="${track.volume??.85}"></label><span data-loop-state role="status">Ready</span></article>`}).join('')}</div><div class="loop-add"><label>Existing instrument track <select data-loop-track-choice><option value="">Choose a Sampler or Drum Rack</option>${project.tracks.filter(track=>instrumentType(track)!=='audio').map(track=>`<option value="${track.id}">${track.name} · ${instrumentType(track)==='sampler'?'Sampler':'Drum Rack'}</option>`).join('')}</select></label><button data-loop-add>Add layer</button></div><p class="hint">Record a pattern, then open its performance surface and play. Capture uses the shared AudioContext clock and Performance Input stream. Recorded audio loops and synchronized microphone capture are not yet available here.</p></section>`;
+}

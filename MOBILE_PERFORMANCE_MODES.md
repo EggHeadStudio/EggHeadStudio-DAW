@@ -1,5 +1,17 @@
 # Mobile focus and performance modes
 
+## Loop Studio event capture (QA-03)
+
+Loop Studio can link existing Sampler or Drum Rack tracks. Start a fixed-length
+pattern take in Loop Studio, then open that track's existing Piano Performance
+or Drum Pad Performance surface; the shared AudioEngine continues while the
+workspace changes, and returning through Back reveals the take controls.
+Piano events retain pointer identity, MIDI, velocity and timing; pad events
+retain pad identity/mapping and timing. A take is saved as a normal editable
+instrument pattern. Browser viewport checks do not replace multi-touch and
+voice-release testing on real devices. Audio loops, microphone loops and
+metronome count-in are not implemented in this QA-03 slice.
+
 ## Shared focus behavior
 
 `src/mobile-focus.js` presents an existing workspace or performance surface as

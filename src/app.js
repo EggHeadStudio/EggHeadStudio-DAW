@@ -20,6 +20,7 @@ import {addId3v23Metadata,addWavInfoMetadata,normalizeReleaseMetadata,validateRe
 import {mountArrangementWorkspace} from './arrangement-workspace.js';
 import {showTrackSetup} from './track-ui.js';
 import {RecordingStudio} from './recording-studio.js';
+import {LoopInstrumentCapture,commonLoopBars,renderLoopStudio,setLoopLayerLength} from './loop-studio.js';
 import {saveProjectSnapshot} from './project-storage.js';
 import {mountProjectControls,mountArrangementChrome,enhanceDeviceChain} from './workspace-ui.js';
 import {EFFECT_CONTROLS,captureDeviceUi,restoreDeviceUi} from './device-ui.js';
@@ -90,16 +91,24 @@ const recordingStudio=new RecordingStudio({engine,getProject:()=>project,assets,
  openArrangement:(trackId,clipId)=>{selectedTrack=project.tracks.findIndex(track=>track.id===trackId);selectedClip=clipId;view='arrange';render()},
  onBusy:busy=>{for(const element of document.querySelectorAll('header button,header input,nav button'))element.disabled=busy;const stop=$('#stop');if(stop)stop.disabled=false;syncMobileShell(app,view,{canBack:workspaceNavigation.history.length>0,busy})}
 });
+const loopCaptures=new Map();let loopUiTimer=0;
+const loopCaptureActive=()=>[...loopCaptures.values()].some(capture=>capture.startTime!==null);
 engine.onError=error=>{notify(error.message);if($('#play'))$('#play').textContent='▶';if(recordingStudio.busy)recordingStudio.finish()};
 async function toggleWorkspacePlayback(){
  if(transportPending)return;
  if(recordingStudio.busy||recorder?.state==='recording'){notify('Space/Play does not control microphone recording. Use the recording Finish/Stop controls.');return}
+ if(loopCaptureActive()){notify('Transport is locked during loop capture. Finish the take or use emergency Stop.');return}
  transportPending=true;
  try{
   if(view==='sample'){await toggleSampleStudioPreview();return}
   if(view==='master'){
    if(masteringPlayback){masteringPausedOffset=masteringPosition();stopMasteringPlayback(false)}
    else{await playMasteringBuffer(masteringPausedOffset);masteringPausedOffset=0}
+   return;
+  }
+  if(view==='loop'){
+   if(engine.playing){playhead=engine.position();engine.stop();$('#play').textContent='▶'}
+   else{await engine.play(loopPlaybackProject(),buffers,0);$('#play').textContent='Ⅱ'}
    return;
   }
   if(engine.playing){playhead=engine.position();engine.stop();$('#play').textContent='▶'}
@@ -109,15 +118,15 @@ async function toggleWorkspacePlayback(){
 function updateTransportButton(){
  const play=$('#play');if(!play)return;
  const playing=view==='sample'?sampleStudioPreviewPlaying():view==='master'?Boolean(masteringPlayback):engine.playing;
- const workspace=view==='sample'?'sample preview':view==='master'?'mastering preview':view==='recording'?'backing tracks':'Arrangement';
+ const workspace=view==='sample'?'sample preview':view==='master'?'mastering preview':view==='recording'?'backing tracks':view==='loop'?'loops':'Arrangement';
  const text=playing?'Ⅱ':'▶',label=`${playing?'Pause':'Play'} ${workspace}`;
  if(play.textContent!==text)play.textContent=text;
  if(play.title!==label){play.title=label;play.setAttribute('aria-label',label)}
 }
-mountTransportShortcuts(document,{toggle:toggleWorkspacePlayback,blocked:()=>recordingStudio.busy||recorder?.state==='recording',
- onBlocked:()=>notify('Space is disabled during microphone recording. Use Finish/Stop; the take is preserved.'),
+mountTransportShortcuts(document,{toggle:toggleWorkspacePlayback,blocked:()=>recordingStudio.busy||recorder?.state==='recording'||loopCaptureActive(),
+ onBlocked:()=>notify(loopCaptureActive()?'Transport shortcut is disabled during loop capture. Use Finish or emergency Stop.':'Space is disabled during microphone recording. Use Finish/Stop; the take is preserved.'),
  onError:error=>notify(`Playback failed: ${error.message}`)});
-window.addEventListener('beforeunload',event=>{if(recordingStudio.busy){event.preventDefault();event.returnValue='A recording or buffered take is not saved.'}});
+window.addEventListener('beforeunload',event=>{if(recordingStudio.busy||loopCaptureActive()){event.preventDefault();event.returnValue='A recording or buffered take is not saved.'}});
 document.addEventListener('pointerdown',event=>{pointerGesturePending=Boolean(event.target?.closest?.('#app'))},{capture:true});
 for(const type of ['pointerup','pointercancel'])document.addEventListener(type,()=>{pointerGesturePending=false},{capture:true});
 document.addEventListener('keydown',event=>{if(event.key!=='Tab'&&event.target?.closest?.('#app'))keyboardGesturePending=true},{capture:true});
@@ -126,6 +135,7 @@ document.addEventListener('click',event=>{if(event.target?.closest?.('#finishRec
 function pwaUpdateBlockers(){
  const blockers=[];
  if(recordingStudio.busy||sampleCapturePending||sampleCaptureFinalizing||recorder?.state==='recording')blockers.push('Finish or cancel the active recording first.');
+ if(loopCaptureActive())blockers.push('Finish or cancel the active Loop Studio take first.');
  if(sampleEditor&&!savedSampleId)blockers.push('Save or discard the current unsaved sample edits first.');
  if(projectDirty)blockers.push('Save or export the project before updating; there are unsaved changes.');
  if(projectImportPending||portableImportController)blockers.push('Wait for the project import to finish.');
@@ -480,6 +490,7 @@ function openNewProjectDialog(){
 }
 function wireShell(){
  const recordingNavigation=document.createElement('button');recordingNavigation.dataset.view='recording';recordingNavigation.textContent='Recording Studio';document.querySelector('nav [data-view="sample"]').after(recordingNavigation);
+ const loopNavigation=document.createElement('button');loopNavigation.dataset.view='loop';loopNavigation.textContent='Loop Studio';document.querySelector('nav [data-view="recording"]').after(loopNavigation);
  $('#clock').setAttribute('aria-label','Musical position (bar.beat.subdivision)');
  $('#clock').insertAdjacentHTML('afterend','<output id="elapsedTime" class="elapsed-time" aria-label="Arrangement time (minutes:seconds.milliseconds)" title="Arrangement position · minutes:seconds.milliseconds">00:00.000</output>');
  $('#elapsedTime').textContent=formatTransportTime(engine.position());
@@ -488,7 +499,7 @@ function wireShell(){
  $('#loop').onclick=()=>{checkpointArrangement();project.loop=!project.loop;save();$('#loop').classList.toggle('active',project.loop);if(view==='arrange')render()};
  $('#newProject').onclick=openNewProjectDialog;
  $('#play').onclick=()=>toggleWorkspacePlayback().catch(error=>notify(error.message));
- $('#stop').onclick=()=>{if(recordingStudio.busy){if(recordingStudio.state==='requesting')recordingStudio.cancel();else recordingStudio.finish();return}if(view==='sample'){$('#stopPreview')?.click();return}if(view==='master'){stopMasteringPlayback();return}const wasPlaying=engine.playing;engine.stop(!wasPlaying);playhead=engine.offset;$('#play').textContent='▶';tick(playhead)};
+ $('#stop').onclick=()=>{if(recordingStudio.busy){if(recordingStudio.state==='requesting')recordingStudio.cancel();else recordingStudio.finish();return}if(view==='loop'){for(const capture of loopCaptures.values())if(capture.startTime!==null){capture.cancel();loopCaptures.delete(capture.track.id)}clearInterval(loopUiTimer)}if(view==='sample'){$('#stopPreview')?.click();return}if(view==='master'){stopMasteringPlayback();return}const wasPlaying=engine.playing;engine.stop(!wasPlaying);playhead=engine.offset;$('#play').textContent='▶';tick(playhead)};
  $('#toStart').onclick=()=>{if(recordingStudio.busy||recorder?.state==='recording'){notify('Finish microphone recording before returning to start.');return}if(view==='sample'){$('#stopPreview')?.click();return}if(view==='master'){stopMasteringPlayback();return}engine.stop(true);playhead=0;tick(0);$('#play').textContent='▶'};
  $('#saveProject').onclick=()=>saveProjectFile();
  $('#saveEhs').onclick=savePortableProject;
@@ -798,6 +809,7 @@ function render(){
   stopLibraryPreview();
   if(renderedWorkspace==='sample')stopSampleStudioPreview();
   if(renderedWorkspace==='master')stopMasteringPlayback();
+  if(renderedWorkspace==='loop'&&!['loop','keys','rack'].includes(view)&&engine.playing){engine.stop();notify('Loop playback stopped when leaving Loop Studio.');$('#play').textContent='▶'}
   if(view==='sample'&&engine.playing){playhead=engine.position();engine.stop();$('#play').textContent='▶'}
   renderedWorkspace=view;
  }
@@ -814,9 +826,47 @@ function render(){
   $('.arrangement').scrollLeft=scrollLeft;$('.arrangement').scrollTop=scrollTop;tick(playhead);
  }
  if(view==='sample')renderSampleBatch003();if(view==='master')renderMaster();if(view==='export')renderExport();if(view==='keys')renderKeys();if(view==='rack')renderRack();
- if(view==='recording')recordingStudio.mount($('#main'));
+ if(view==='recording')recordingStudio.mount($('#main'));if(view==='loop')mountLoopStudio();
  mountMobileEditors();
  updateTransportButton();
+}
+function loopLayers(){return project.loopStudio?.layers||[]}
+function loopPlaybackProject(){
+ const layers=loopLayers(),bars=commonLoopBars(layers.map(layer=>layer.bars));
+ return {...project,loop:true,loopStart:0,loopEnd:bars,tracks:project.tracks.map(track=>({...track,clips:(track.clips||[]).filter(clip=>clip.loopStudio&&layers.some(layer=>layer.trackId===track.id))}))};
+}
+function mountLoopStudio(){
+ const root=$('#main');root.innerHTML=renderLoopStudio(project);
+ const choice=root.querySelector('[data-loop-track-choice]');
+ root.querySelector('[data-loop-add]').onclick=()=>{const track=project.tracks.find(item=>item.id===choice.value);if(!track)return notify('Choose an existing Sampler or Drum Rack track first.');project.loopStudio||={version:1,layers:[]};if(!project.loopStudio.layers.some(layer=>layer.trackId===track.id))project.loopStudio.layers.push({trackId:track.id,bars:1,phaseBars:0});save();mountLoopStudio()};
+ root.querySelector('[data-loop-bpm]').onchange=event=>{project.bpm=Math.max(40,Math.min(240,Number(event.target.value)||120));save();if(engine.playing){const beat=engine.position()*project.bpm/60;engine.stop();engine.play(loopPlaybackProject(),buffers,beat*60/project.bpm).catch(error=>notify(error.message))}};
+ root.querySelector('[data-loop-play]').onclick=async()=>{try{if(engine.playing){engine.stop();playhead=0}const playback=loopPlaybackProject();await engine.play(playback,buffers,0);$('#play').textContent='Ⅱ';notify(`Loop transport playing · ${playback.loopEnd} bar common cycle.`)}catch(error){notify(`Loop playback could not start: ${error.message}`)}};
+ root.querySelector('[data-loop-stop]').onclick=()=>{for(const capture of loopCaptures.values())if(capture.startTime!==null){capture.cancel();loopCaptures.delete(capture.track.id)}clearInterval(loopUiTimer);if(engine.playing)engine.stop(true);$('#play').textContent='▶';updateTransportButton()};
+ for(const row of root.querySelectorAll('[data-loop-track]')){
+  const track=project.tracks.find(item=>item.id===row.dataset.loopTrack);if(!track)continue;
+  row.querySelector('[data-loop-bars]').onchange=event=>{try{setLoopLayerLength(project,track,Number(event.target.value));save();mountLoopStudio()}catch(error){notify(error.message)}};
+  row.querySelector('[data-loop-mute]').onchange=event=>{track.mute=event.target.checked;save();if(engine.playing)engine.updatePlayback(loopPlaybackProject(),buffers)};
+  row.querySelector('[data-loop-gain]').oninput=event=>{track.volume=Number(event.target.value);if(engine.playing)engine.syncTracks(loopPlaybackProject().tracks,project.bpm,project.masterFx)};
+  row.querySelector('[data-loop-gain]').onchange=()=>save();
+  row.querySelector('[data-loop-record]').onclick=async()=>{try{
+   await engine.init();if(!engine.playing){await engine.play(loopPlaybackProject(),buffers,0)}
+   let capture=loopCaptures.get(track.id);capture?.dispose();capture=new LoopInstrumentCapture({project,track,bars:loopLayers().find(layer=>layer.trackId===track.id)?.bars||1,bpm:project.bpm,idFactory:uid,onChange:state=>{const target=row.querySelector('[data-loop-state]');if(target)target.textContent=state}});loopCaptures.set(track.id,capture);
+   const now=engine.ctx.currentTime,currentBeat=engine.position()*project.bpm/60,bars=Math.floor(currentBeat/4)+1,countIn=Number(root.querySelector('[data-loop-count-in]').value||0);
+   capture.windowStartBeat=bars*4+countIn*4;capture.windowEndBeat=capture.windowStartBeat+capture.bars*4;capture.start(now+(capture.windowStartBeat-currentBeat)*60/project.bpm);
+   row.querySelector('[data-loop-record]').disabled=true;row.querySelector('[data-loop-finish]').disabled=true;row.querySelector('[data-loop-state]').textContent=`Count-in / waiting · take begins at bar ${capture.windowStartBeat/4+1}`;
+   clearInterval(loopUiTimer);loopUiTimer=setInterval(()=>{if(!engine.ctx||capture.startTime===null)return;const now=engine.ctx.currentTime;row.querySelector('[data-loop-finish]').disabled=now<capture.startTime+capture.bars*4*60/capture.bpm;row.querySelector('[data-loop-state]').textContent=now<capture.startTime?'Counting in':now<capture.startTime+capture.bars*4*60/capture.bpm?'Recording pattern':'Ready to finish take'},50);
+  }catch(error){notify(`Pattern capture could not start: ${error.message}`)}};
+  row.querySelector('[data-loop-finish]').onclick=()=>finishLoopCapture(track.id,false);
+  row.querySelector('[data-loop-undo]').onclick=()=>{if(loopCaptures.get(track.id)?.undo()){save();mountLoopStudio()}else notify('There is no latest loop take to undo.')};
+  row.querySelector('[data-loop-perform]').onclick=()=>{selectedTrack=project.tracks.findIndex(item=>item.id===track.id);navigateWorkspace(track.sampler?'keys':'rack')};
+ }
+}
+function finishLoopCapture(trackId){
+ const capture=loopCaptures.get(trackId);if(!capture||capture.startTime===null)return;
+ const expected=capture.startTime+capture.bars*4*60/capture.bpm;
+ if(engine.ctx.currentTime<expected){notify('Finish becomes available at the quantized loop boundary.');return}
+ capture.finish(expected);clearInterval(loopUiTimer);save();
+ if(view==='loop')mountLoopStudio();notify('Editable instrument loop saved to this project track.');
 }
 function selectArrangementTrack(index){
  selectedTrack=index;

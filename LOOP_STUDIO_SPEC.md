@@ -4,6 +4,24 @@
 QA-02 adds only the shared input event interface; it does not add a second
 sequencer, audio engine, project model, or playback path.
 
+## QA-03 implementation status (2026-12-19)
+
+The current implementation is a limited foundation: a dedicated workspace is
+registered in desktop/mobile navigation; existing Sampler and Drum Rack project
+tracks can be linked as layers; project BPM and the shared AudioEngine transport
+are used; fixed 1/2/3/4/8/16-bar editable instrument pattern capture observes
+the existing PerformanceInputEventStream; and an LCM helper bounds common-cycle
+playback (3+4 bars = 12 bars, with a 64-bar maximum). Loop definitions are
+additive `project.loopStudio` metadata and portable EHS retains that metadata.
+See [QA-03 report](./QA-03_REPORT.md) for what was and was not verified.
+
+This slice does **not** implement microphone/audio-loop capture, an audio
+waveform loop layer, audible metronome/count-in clicks, user-ended loop capture,
+overdub history beyond one instrument take, per-layer pan/effects/solo, direct
+Arrangement transfer, or complete editor/transport undo semantics. The
+performance surface is reached through the existing Piano/Drum Rack workspace.
+Do not treat this implementation as the complete product workflow below.
+
 ## Product workflow
 
 Choose tempo, count-in and loop length; start a quantized capture; perform on

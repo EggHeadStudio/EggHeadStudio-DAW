@@ -72,6 +72,18 @@ Missing offsets default to zero; missing envelope duration uses the clip's norma
 
 Selection, clipboard, insertion marker and panel layout are transient workspace state, not portable project fields. Project loop start/end remain bar-based. The application supplies safe defaults for missing/invalid legacy loop fields without changing the general JSON parser's round-trip behavior.
 
+## Optional Loop Studio definitions (QA-03)
+
+The additive `project.loopStudio` object uses `{version: 1, layers: [...]}`.
+Each current layer entry contains a stable `trackId`, integer `bars` from 1 to
+16, and `phaseBars` in `[0, bars)`. Completed instrument content remains an
+ordinary typed instrument clip and pattern on that referenced project track;
+there is no separate loop audio database. The importer validates the version,
+unique track references, length/phase bounds, and that each referenced track
+exists. Older projects without this optional object load unchanged. The EHS ZIP
+container stays version 1 and project schemas stay 1/2. Future loop metadata
+versions remain unsupported until explicitly migrated.
+
 ## Optional track EQ capabilities (additive, Batch 005B.4)
 
 Track EQ effect `params.bands` entries may include `type` (`peaking`, `lowshelf`

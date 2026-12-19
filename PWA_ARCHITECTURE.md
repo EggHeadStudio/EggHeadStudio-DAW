@@ -40,7 +40,10 @@ uncontrolled clients, for its build version and safety blockers. A missing,
 malformed or timed-out response fails closed. Each client blocks updates during
 recording, sample recording finalization, unsaved Sample Studio edits,
 project changes, sample saves/imports, project import, `.EHS` operations,
-audio/release export, an active edit gesture or playback.
+audio/release export, an active edit gesture or playback. QA-03 also blocks
+updates during Loop Studio instrument capture; its shared transport blocks
+updates while playing, and a committed take is persisted through the normal
+project snapshot.
 
 Only a successful all-client check can call `skipWaiting()`. The worker then
 notifies the checked clients. Each tab reloads only after it asks the activated

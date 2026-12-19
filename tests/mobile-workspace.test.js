@@ -4,7 +4,7 @@ import {MOBILE_WORKSPACES,WorkspaceNavigation} from '../src/mobile-workspace.js'
 import {PianoNoteEditor} from '../src/piano-model.js';
 
 test('mobile workspace catalog exposes all existing production workspaces',()=>{
-  assert.deepEqual(MOBILE_WORKSPACES.map(([key])=>key),['arrange','keys','rack','sample','recording','master','export']);
+  assert.deepEqual(MOBILE_WORKSPACES.map(([key])=>key),['arrange','keys','rack','sample','recording','loop','master','export']);
 });
 test('workspace navigation shares one current location and respects capture guards',()=>{
   const navigation=new WorkspaceNavigation();
