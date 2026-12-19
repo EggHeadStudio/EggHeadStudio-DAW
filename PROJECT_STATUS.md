@@ -6,23 +6,29 @@ Last status update: 2026-12-19
 
 - Current development target: **QA-03 Critical Acceptance Closure**.
   **INCOMPLETE — decision B.** Isolated built Edge runs confirmed build and
-  fixture identities. Packages C, D and E have partial actual-browser evidence;
-  the Loop pause/resume reset defect is fixed locally. Recording Studio still
-  has an unresolved Stop & Save PCM measurement and a retry-recovery timeout.
-  Final rerun: 388/388 Node tests; two matching builds `74a050c46fc3d01df693`,
-  83 assets. Four of five Package A functions passed; the fifth retry recovery
-  timed out. See the [execution ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
+  fixture identities. Packages A, C, D and E now have passing actual-browser
+  subsets; full QA-03 remains incomplete. The Stop & Save pitch discrepancy
+  was traced to zero-crossing measurement; autocorrelation confirmed the saved
+  PCM at 521.74 Hz. Current local build `d33b5ae2058741fd54ff` has 84 assets;
+  Node regression passes 390/390. See the
+  [execution ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
+- Professional Loop continuation adds a responsive live-performance Loop
+  workspace and Free/Fixed microphone timing. Current local build is
+  `d33b5ae2058741fd54ff` (84 assets). Focused Loop tests pass 17/17 and the
+  full suite passes 390/390. Four source cards were captured in actual Edge;
+  Sampler and Drum patterns pass separate live/offline browser checks, while a
+  composed four-source project remains open.
+  See the Loop continuation in the execution ledger.
 - Latest user-confirmed deployed expectation: `515ce5148bbee7add281`. This
   remote identity was not independently queried. Local candidate
-  `74a050c46fc3d01df693` has not been deployed.
+  `d33b5ae2058741fd54ff` has not been deployed.
 - Latest physical-device acceptance: **none for this candidate**. Historical
   iPhone testing remains recorded in prior batch reports and is not erased;
   this candidate's Loop workflow has not been exercised on physical hardware.
-- Remaining critical QA-03 blockers: repeatable Recording Studio retry and
-  interruption/dry-capture acceptance; remaining transport transitions/mixing;
-  all-four-source Loop production/transfer/isolation; and real two-build,
-  multi-client PWA update safety. Offline shell/Loop/WAV and a partial connected
-  export/archive restore have passed locally.
+- Remaining critical QA-03 blockers: full transfer/isolation for a composed
+  four-source Loop project; remaining transport transitions; two-build,
+  multi-client PWA update safety; physical-device acceptance. Connected
+  production/export/restore and offline shell/Loop/WAV passed locally.
   QA-02 and QA-01.4 project/audio integrity requirements remain tracked in the
   connected workflow. Cross-browser, performance and physical-device coverage
   remain sequenced to QA-04/QA-05.

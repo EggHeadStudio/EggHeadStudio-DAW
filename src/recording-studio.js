@@ -115,8 +115,9 @@ export class RecordingStudio{
     this.state='requesting';this.update();
     try{
       const context=await this.engine.init();if(this.state!=='requesting')return;
-      this.capture=new RecordingCapture(context,{onInterrupted:message=>{this.notify(message);this.finish()},onLimit:()=>{this.notify('Five-minute take limit reached; saving captured audio.');this.finish()},onFinished:()=>this.finish()});
-      if(!await this.capture.prepare())return;
+      const capture=this.capture=new RecordingCapture(context,{onInterrupted:message=>{this.notify(message);this.finish()},onLimit:()=>{this.notify('Five-minute take limit reached; saving captured audio.');this.finish()},onFinished:()=>this.finish()});
+      if(!await capture.prepare())return;
+      if(this.capture!==capture||this.state!=='requesting'){capture.cancel();return}
       localStorage.setItem(LAST_DEVICE,this.capture.deviceId);
       this.compensationInfo=this.compensation(this.capture.deviceId);
       this.timing=recordingTiming({contextTime:context.currentTime,position,bpm:project.bpm,sampleRate:context.sampleRate,playbackLatency:this.compensationInfo.seconds,punch,...this.settings()});

@@ -10,6 +10,7 @@
     "qa:connected": "npm exec --yes --package=playwright -- node scripts/run-built-connected-qa.mjs",
     "qa:pwa-offline": "npm exec --yes --package=playwright -- node scripts/run-built-connected-qa.mjs offline",
     "qa:transport": "npm exec --yes --package=playwright -- node scripts/run-built-connected-qa.mjs transport",
+    "qa:loop-audit": "npm exec --yes --package=playwright -- node scripts/run-built-connected-qa.mjs audit",
     "qa:nav-diagnostic": "npm exec --yes --package=playwright -- node scripts/run-built-connected-qa.mjs nav",
     "serve": "python -m http.server 8000"
   },

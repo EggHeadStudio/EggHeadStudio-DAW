@@ -37,6 +37,15 @@ do not populate a physical-device Pass result. Historical user-led iPhone
 results are preserved in earlier batch reports; they are not acceptance of
 this candidate build.
 
+## Current QA-03 viewport follow-up
+
+The professional Loop UI was rendered in built Edge at desktop and 390px mobile
+width. The current mobile page uses stacked cards and retained functional
+controls, but a completion toast overlapped the microphone card in the audit
+capture. The full viewport interaction matrix remains not tested:
+320x740, 360x800, 390x844, 430x932, 768x1024, 1280x900 and 844x390. These are
+browser viewport checks and do not replace the physical-device record above.
+
 ## Test record
 
 - Tester: ______________________________

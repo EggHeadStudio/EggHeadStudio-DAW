@@ -56,7 +56,7 @@ const stopProcessTree=async child=>{
 const hash=async paths=>{
  const digest=createHash('sha256');for(const path of paths)digest.update(path).update('\0').update(await readFile(join(root,path))).update('\0');return digest.digest('hex');
 };
-const fixtureRevision=await hash(['tests/loop-studio-browser.js','tests/run-browser-check.mjs','tests/mobile-production-browser.js','tests/workspace-portable-browser.js','tests/workspace-transport-browser.js','tests/eq-project-browser.js']);
+const fixtureRevision=await hash(['tests/loop-studio-browser.js','tests/run-browser-check.mjs','tests/mobile-production-browser.js','tests/workspace-portable-browser.js','tests/workspace-transport-browser.js','tests/eq-project-browser.js','tests/live-looping-browser.js']);
 const expectedBuild=JSON.parse(await readFile(join(dist,'version.json'),'utf8')).version;
 
 let serverChild;let serverPort;

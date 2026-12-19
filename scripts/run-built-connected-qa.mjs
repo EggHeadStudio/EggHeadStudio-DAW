@@ -26,11 +26,11 @@ try{
  const first=await startServer(),second=await startServer();servers.push(first,second);
  const origin=`http://127.0.0.1:${first.port}`,cleanOrigin=`http://127.0.0.1:${second.port}`;
  const version=await fetch(`${origin}/__qa__/identity.json`).then(response=>response.json());
- const fixtureFiles=['tests/loop-studio-browser.js','tests/run-browser-check.mjs','tests/mobile-production-browser.js','tests/workspace-portable-browser.js','tests/workspace-transport-browser.js','tests/eq-project-browser.js'];
+ const fixtureFiles=['tests/loop-studio-browser.js','tests/run-browser-check.mjs','tests/mobile-production-browser.js','tests/workspace-portable-browser.js','tests/workspace-transport-browser.js','tests/eq-project-browser.js','tests/live-looping-browser.js'];
  const fixtureHash=createHash('sha256');for(const fixture of fixtureFiles){fixtureHash.update(fixture).update('\0').update(await(await import('node:fs/promises')).readFile(join(root,fixture))).update('\0')}
  if(version.testFixtureRevision!==fixtureHash.digest('hex'))throw new Error('Built server fixture revision does not match the connected acceptance fixtures.');
  if(version.buildId!==JSON.parse(await(await import('node:fs/promises')).readFile(join(root,'dist/version.json'),'utf8')).version)throw new Error('Built application identity mismatch.');
- console.log(JSON.stringify({package:mode==='connected'?'D connected production/export/clean-origin integration subset':mode==='offline'?'E offline shell/project/audio/export acceptance subset':'C Loop transport pause/resume acceptance',origin,cleanOrigin,buildId:version.buildId,fixtureRevision:version.testFixtureRevision,sourceRevision:version.sourceRevision,edgePath}));
+ console.log(JSON.stringify({package:mode==='connected'?'D connected production/export/clean-origin integration subset':mode==='offline'?'E offline shell/project/audio/export acceptance subset':mode==='audit'?'QA-03 populated Loop Studio UX audit':mode==='nav'?'QA-03 mobile workspace picker diagnostic':'C Loop transport pause/resume acceptance',origin,cleanOrigin,buildId:version.buildId,fixtureRevision:version.testFixtureRevision,sourceRevision:version.sourceRevision,edgePath}));
  profile=await mkdtemp(join(tmpdir(),'ehs-qa03-connected-'));
  context=await chromium.launchPersistentContext(profile,{executablePath:edgePath,headless:true,acceptDownloads:true,viewport:{width:1280,height:1000},args:['--no-first-run','--no-default-browser-check','--disable-background-networking']});
  const page=context.pages()[0]||await context.newPage();
@@ -62,6 +62,12 @@ try{
   const {runMobileNavigationPickerAcceptance}=await import('../tests/mobile-production-browser.js');
   const result=await runMobileNavigationPickerAcceptance(page);
   console.log(JSON.stringify({package:'D mobile workspace picker dismissal diagnostic',build:version.buildId,fixtureRevision:version.testFixtureRevision,result}));
+ }else if(mode==='audit'){
+  const {mkdir}=await import('node:fs/promises'),result=await page.evaluate(()=>import('/tests/live-looping-browser.js').then(module=>module.createLoopStudioBeforeAuditProject()));await mkdir(join(root,'artifacts'),{recursive:true});
+  await page.setViewportSize({width:1280,height:900});await page.screenshot({path:join(root,'artifacts/qa03-professional-loop-before-desktop.png'),fullPage:true});
+  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(300);await page.screenshot({path:join(root,'artifacts/qa03-professional-loop-before-mobile.png'),fullPage:true});
+  const viewports=[];for(const {width,height}of [{width:320,height:740},{width:360,height:800},{width:390,height:844},{width:430,height:932},{width:768,height:1024},{width:1280,height:900},{width:844,height:390}]){await page.setViewportSize({width,height});await page.waitForTimeout(100);const metrics=await page.evaluate(()=>({documentWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,mainWidth:document.querySelector('#main')?.scrollWidth||0,cardWidth:document.querySelector('.loop-card')?.scrollWidth||0,viewport:innerWidth}));if(metrics.documentWidth>width+1||metrics.bodyWidth>width+1)throw new Error(`Loop Studio horizontal overflow at ${width}x${height}: ${JSON.stringify(metrics)}.`);viewports.push({width,height,...metrics})}
+  console.log(JSON.stringify({package:'QA-03 Loop Studio populated-project before UX audit',build:version.buildId,fixtureRevision:version.testFixtureRevision,result,viewports,desktopScreenshot:'artifacts/qa03-professional-loop-before-desktop.png',mobileScreenshot:'artifacts/qa03-professional-loop-before-mobile.png'}));
  }else if(mode==='connected'){
   const {runMobileProductionAcceptance}=await import('../tests/mobile-production-browser.js');
   const result=await runMobileProductionAcceptance(page,{cleanOrigin,onStage:stage=>console.log(JSON.stringify({stage}))});

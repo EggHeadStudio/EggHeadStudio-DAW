@@ -10,9 +10,13 @@
   the layer's prior Loop source, and the asset remains shared with its library
   and project references.
 - **Microphone / Live Audio:** choose **+ Microphone layer**, optionally select
-  an input, choose fixed length or **Finish at next bar**, then Record. Count-in
-  and capture use the shared AudioContext. Monitoring starts off. Finish waits
-  for the next bar; Emergency Stop ends promptly. Cancel discards only the
+  an input, choose **Fixed length** or **Free Loop**, then Record. Count-in and
+  capture use the shared AudioContext. Fixed length begins at a bar boundary
+  and ends at the selected length. Free Loop aligns its boundaries when Auto
+  Sync is enabled; with Auto Sync off, it starts and finishes at the current
+  audio time, then repeats its original PCM duration independently of the
+  musical layers. Monitoring starts off. Emergency Stop
+  ends promptly. Cancel discards only the
   unfinished take. If saving fails, use Retry Save or Download recovery WAV.
   Captured dry PCM is stored as a normal project audio asset and each take is a
   separate clip.
@@ -20,6 +24,8 @@
   effects remain in the existing Arrangement Device Rack. **Copy to
   Arrangement** creates an independent clip at the selected bar; Loop-only
   audio remains excluded from ordinary Arrangement playback/render until copied.
+- **Overdub** controls the next take: enabled layers add new notes or audio takes;
+  disabled layers replace the previous Loop take. Undo restores the prior state.
 - Each layer displays its current bar and progress against the shared transport.
   The common transport cycle follows the least common multiple of layer lengths;
   instrument layers repeat through that cycle while keeping their own phase.

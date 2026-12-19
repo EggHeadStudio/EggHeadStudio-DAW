@@ -7,12 +7,14 @@ Historical batch reports, audits and design notes are indexed in the
 reports remain in the repository root.
 
 Latest local continuation: [QA-03 Critical Acceptance report](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
-Node regression passes 388/388 and the local candidate builds reproducibly as
-`74a050c46fc3d01df693` (83 assets). Packages C, D and E have partial browser
-evidence; PWA offline playback/export and connected WAV/MP3 plus clean-origin
-archive restore passed. Recording Studio retry/interruption, full four-source
-Loop production/transfer, remaining transport transitions and real two-client
-PWA update safety remain open. The user-confirmed deployment expectation is
+The professional Loop Studio continuation builds as
+`d33b5ae2058741fd54ff` (84 assets), with a responsive live-performance view,
+Free/Fixed microphone capture, Auto Sync, overdub/replace choice and circular
+layer visualizations. Focused Loop tests pass 17/17 and the full Node suite passes
+390/390. Built browser Loop/Recording acceptance, connected WAV/MP3 plus clean-
+origin archive restore, PWA offline playback/export and seven viewport overflow
+checks passed. A composed four-source Loop project, remaining transport
+transitions, physical devices and real two-client PWA update safety remain open. The user-confirmed deployment expectation is
 `515ce5148bbee7add281`; remote identity was not independently verified. See the
 [Loop Studio guide](./LOOP_STUDIO_GUIDE.md),
 [UI/UX audit backlog](./UI_UX_AUDIT_BACKLOG.md) and [project status](./PROJECT_STATUS.md).

@@ -1,5 +1,6 @@
 import {performanceInputEvents} from './performance-input-events.js';
 import {createInstrumentClip,instrumentType,isInstrumentClip,makePatternIndependent,patternForClip} from './instrument-clips.js';
+import {renderProfessionalLoopStudio} from './loop-studio-view.js';
 
 export const LOOP_LENGTHS=Object.freeze([1,2,3,4,8,16]);
 const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -17,14 +18,15 @@ export function loopLayerPhase(positionSeconds,bpm,bars,phaseBars=0){
  const phaseBarsAtTime=(positionSeconds*bpm/240+phaseBars)%bars,barIndex=Math.floor(phaseBarsAtTime);
  return{barIndex,progress:phaseBarsAtTime-barIndex,phaseBars:phaseBarsAtTime};
 }
-export function createLoopPlaybackProject(project){
+export function createLoopPlaybackProject(project,{continuous=false}={}){
  const layers=project.loopStudio?.layers||[],bars=layers.length?commonLoopBars(layers.map(layer=>layer.bars)):4;
- return{...project,loopStudioPlayback:true,loop:true,loopStart:0,loopEnd:bars,tracks:project.tracks.map(track=>{
+ const hasFreeAudio=project.tracks.some(track=>(track.clips||[]).some(clip=>clip.loopStudio&&Number.isFinite(clip.freeDurationSeconds)&&clip.freeDurationSeconds>0));
+ return{...project,loopStudioPlayback:true,loop:continuous&&hasFreeAudio?false:true,loopStart:0,loopEnd:bars,tracks:project.tracks.map(track=>{
   const layer=layers.find(item=>item.trackId===track.id);if(!layer)return{...track,clips:[]};
   const phase=layer.phaseBars||0;
   return{...track,clips:(track.clips||[]).filter(clip=>clip.loopStudio).map(source=>{
    const clip={...source,phaseBars:phase};
-   if(isInstrumentClip(clip)){clip.bar=phase;clip.durationBeats=Math.max(1/960,(bars-phase)*4);clip.offsetBeats=0}
+   if(isInstrumentClip(clip)){clip.bar=phase;clip.durationBeats=continuous&&hasFreeAudio?Infinity:Math.max(1/960,(bars-phase)*4);clip.offsetBeats=0}
    return clip;
   })};
  })};
@@ -43,10 +45,10 @@ export function scheduleLoopMetronome(context,startTime,bpm,{countInBars=0,takeB
 
 /** Captures the already-playing Sampler/Drum Rack voices as editable instrument notes. */
 export class LoopInstrumentCapture{
- constructor({project,track,bars,bpm,idFactory,onChange=()=>{},events=performanceInputEvents}){
+ constructor({project,track,bars,bpm,idFactory,onChange=()=>{},events=performanceInputEvents,overdub=true}){
   if(!project||!track||!['sampler','drumRack'].includes(instrumentType(track)))throw new TypeError('Select a Sampler or Drum Rack track.');
   if(!LOOP_LENGTHS.includes(bars)||!Number.isFinite(bpm)||bpm<40||bpm>240)throw new RangeError('Unsupported loop length or tempo.');
-  this.project=project;this.track=track;this.bars=bars;this.bpm=bpm;this.idFactory=idFactory;this.onChange=onChange;this.startTime=null;this.active=new Map();this.notes=[];this.take=null;this.unsubscribe=events.subscribe(event=>this.handle(event));
+  this.project=project;this.track=track;this.bars=bars;this.bpm=bpm;this.idFactory=idFactory;this.onChange=onChange;this.overdub=Boolean(overdub);this.startTime=null;this.active=new Map();this.notes=[];this.take=null;this.unsubscribe=events.subscribe(event=>this.handle(event));
  }
  start(audioTime){if(!Number.isFinite(audioTime)||audioTime<0)throw new RangeError('Capture start must use AudioContext time.');this.startTime=audioTime;this.onChange('recording')}
  handle(event){
@@ -69,14 +71,15 @@ export class LoopInstrumentCapture{
   const endBeat=Math.min(this.bars*4,beatAtAudioTime(audioTime,this.startTime,this.bpm));
   for(const [key,note]of this.active){this.notes.push({...note,durationBeats:Math.max(1/96,Math.min(this.bars*4-note.beat,endBeat-note.beat)),id:this.idFactory()});this.active.delete(key)}
   this.startTime=null;
-  const before=this.track.patterns?.map(pattern=>({...pattern,notes:pattern.notes.map(note=>({...note}))}))||[];
+  const before=this.track.patterns?.map(pattern=>({...pattern,notes:pattern.notes.map(note=>({...note}))}))||[],clipsBefore=structuredClone(this.track.clips||[]);
+  if(!this.overdub){const replaced=this.track.clips.filter(item=>item.loopStudio&&item.kind==='instrument');this.track.clips=this.track.clips.filter(item=>!replaced.includes(item));const stillUsed=new Set(this.track.clips.filter(isInstrumentClip).map(item=>item.patternId));for(const item of replaced)if(!stillUsed.has(item.patternId))this.track.patterns=this.track.patterns.filter(pattern=>pattern.id!==item.patternId)}
   let clip=this.track.clips.find(item=>item.loopStudio===true&&item.loopBars===this.bars);
   let pattern;
   if(clip){pattern=patternForClip(this.track,clip)}else{clip=createInstrumentClip(this.track,0,this.idFactory,{name:`${this.track.name} ${this.bars}-bar loop`,lengthBeats:this.bars*4});clip.loopStudio=true;clip.loopBars=this.bars;pattern=patternForClip(this.track,clip)}
   const takeId=this.idFactory(),committed=this.notes.map(note=>({id:note.id,takeId,beat:note.beat,midi:note.midi??this.track.drumRack.pads.find(pad=>pad.id===note.padId)?.note??36,durationBeats:note.durationBeats,velocity:note.velocity}));
-  pattern.notes.push(...committed);this.take={takeId,clipId:clip.id,patternId:pattern.id,notes:committed,before};this.notes=[];this.onChange('ready');return this.take;
+  pattern.notes.push(...committed);this.take={takeId,clipId:clip.id,patternId:pattern.id,notes:committed,before,clipsBefore};this.notes=[];this.onChange('ready');return this.take;
  }
- undo(){if(!this.take)return false;const {clipId,patternId,before}=this.take;this.track.patterns=before;const clip=this.track.clips.find(item=>item.id===clipId);if(clip&&!(before||[]).some(pattern=>pattern.id===patternId)){this.track.clips=this.track.clips.filter(item=>item.id!==clipId)}this.take=null;this.onChange('ready');return true}
+ undo(){if(!this.take)return false;const {clipsBefore,patternId,before}=this.take;this.track.patterns=before;this.track.clips=clipsBefore||this.track.clips.filter(item=>item.patternId!==patternId);this.take=null;this.onChange('ready');return true}
  cancel(){this.active.clear();this.notes=[];this.startTime=null;this.onChange('ready')}
  dispose(){this.cancel();this.unsubscribe()}
 }
@@ -137,7 +140,7 @@ export function transferAllLoopLayers(project,{destinationBar=0,durationBars=nul
  return staged.length;
 }
 
-export function renderLoopStudio(project,assets=new Map(),buffers=new Map()){
+function renderLegacyLoopStudio(project,assets=new Map(),buffers=new Map()){
  const layers=project.loopStudio?.layers||[];
  const sampleOptions=assets=>['Factory','My Samples'].map(group=>{const values=[...assets.values()].filter(asset=>group==='Factory'?asset.factory:!asset.factory);return values.length?`<optgroup label="${group}">${values.map(asset=>`<option value="${escapeHTML(asset.id)}">${escapeHTML(asset.name)}</option>`).join('')}</optgroup>`:''}).join('');
  const takeList=track=>{
@@ -148,4 +151,8 @@ export function renderLoopStudio(project,assets=new Map(),buffers=new Map()){
   return`<div class="loop-committed-takes" aria-label="Saved Loop takes"><strong>Saved takes</strong>${takes.map(take=>`<span>${escapeHTML(take.label)} <button type="button" data-loop-take-delete="${escapeHTML(take.id)}">Remove take</button></span>`).join('')}</div>`;
  };
  return `<section class="studio loop-studio"><div class="section-title"><h2>Loop Studio</h2><p>Build repeating layers on the shared project clock. Sample regions repeat at their source pitch to fill each selected musical loop; they are never time-stretched.</p></div><div class="loop-transport"><label>Tempo <input data-loop-bpm type="number" min="40" max="240" value="${project.bpm}"> BPM</label><label>Count-in <select data-loop-count-in><option value="0">Off</option><option value="1" selected>1 bar</option><option value="2">2 bars</option></select></label><span data-loop-state role="status">${layers.length?'Ready':'Create a layer to begin.'}</span><button data-loop-play class="primary">Play loops</button><button data-loop-stop>Stop</button><label>Master <meter data-loop-master-meter min="0" max="1" value="0"></meter><output data-loop-master-level>0.0%</output></label></div><div class="loop-layers">${layers.map(layer=>{const track=project.tracks.find(item=>item.id===layer.trackId);if(!track)return'';const type=instrumentType(track),audio=type==='audio',microphone=layer.sourceType==='microphone',audioClip=(track.clips||[]).find(clip=>clip.loopStudio),assigned=audio?audioClip?.asset:track.sampler?.asset||track.drumRack?.pads.find(pad=>pad.id===track.drumRack.selectedPadId)?.asset||'',buffer=buffers.get(assigned),frameStart=audioClip?.startFrame??Math.round((audioClip?.start||0)*(buffer?.sampleRate||1)),frameEnd=audioClip?.endFrame??Math.round((audioClip?.end||buffer?.duration||0)*(buffer?.sampleRate||1));return `<article class="loop-layer" data-loop-track="${escapeHTML(track.id)}"><div><strong>${escapeHTML(track.name)}</strong><span>${microphone?'Microphone / Live Audio':audio?'Audio Sample':type==='sampler'?'Sampler':'Drum Rack'} · ${layer.bars} bars${microphone?'':assigned&&!buffer?' · Missing or undecoded asset':assigned?'':' · Choose a sample'}</span></div>${microphone?`<label>Input <select data-loop-mic-device><option value="">Default input</option></select></label><label>Capture <select data-loop-capture-mode><option value="fixed">Fixed length</option><option value="user">Finish at next bar</option></select></label><button data-loop-mic-record>Record microphone</button><button data-loop-mic-finish disabled>Finish take</button><button data-loop-mic-stop disabled>Emergency Stop</button><button data-loop-mic-cancel disabled>Cancel</button><button data-loop-undo>Undo take</button><button data-loop-redo>Redo take</button><button data-loop-mic-retry hidden>Retry Save</button><button data-loop-mic-download hidden>Download recovery WAV</button><label>Monitor <input type="checkbox" data-loop-mic-monitor></label><canvas data-loop-mic-waveform aria-label="Live microphone waveform"></canvas><output data-loop-mic-level>Input level 0.0%</output>`:`<label>Sample <select data-loop-sample><option value="">Choose sample</option>${sampleOptions(assets)}</select></label><button data-loop-preview>Preview</button><button data-loop-assign>Assign</button>${audio?`<canvas data-loop-waveform aria-label="Source waveform for ${escapeHTML(track.name)}"></canvas><div class="loop-source-region"><label>Start frame <input data-loop-source-start type="number" min="0" step="1" value="${frameStart}"></label><label>End frame <input data-loop-source-end type="number" min="1" step="1" value="${frameEnd}"></label><button data-loop-source-apply ${buffer?'':'disabled'}>Apply region</button></div>`:''}`}<label>Length <select data-loop-bars>${LOOP_LENGTHS.map(n=>`<option value="${n}" ${n===layer.bars?'selected':''}>${n} bar${n===1?'':'s'}</option>`).join('')}</select></label>${audio?microphone?'':`<button data-loop-record>Record pattern</button><button data-loop-finish disabled>Finish take</button><button data-loop-undo>Undo take</button><button data-loop-redo>Redo take</button>`:`<button data-loop-record>Record pattern</button><button data-loop-finish disabled>Finish take</button><button data-loop-undo>Undo take</button><button data-loop-redo>Redo take</button><button data-loop-perform>${type==='sampler'?'Open piano':'Open pads'}</button>`}<label>Destination bar <input data-loop-destination type="number" min="1" step="1" value="1"></label><button data-loop-transfer>Copy to Arrangement</button><label>Mute <input type="checkbox" data-loop-mute ${track.mute?'checked':''}></label><label>Solo <input type="checkbox" data-loop-solo ${track.solo?'checked':''}></label><label>Gain <input type="range" data-loop-gain min="0" max="1.5" step=".01" value="${track.volume??.85}"></label><label>Pan <input type="range" data-loop-pan min="-1" max="1" step=".01" value="${track.pan??0}"></label><label>Level <meter data-loop-meter min="0" max="1" value="0"></meter><output data-loop-level>0.0%</output></label><span data-loop-state role="status">Ready</span>${takeList(track)}</article>`}).join('')}</div><div class="loop-add"><button data-loop-create="sampler">+ Sampler layer</button><button data-loop-create="drumRack">+ Drum Rack layer</button><button data-loop-create="audio">+ Audio Sample layer</button><button data-loop-create="microphone">+ Microphone layer</button><label>Existing track <select data-loop-track-choice><option value="">Choose a project track</option>${project.tracks.map(track=>`<option value="${escapeHTML(track.id)}">${escapeHTML(track.name)} · ${instrumentType(track)==='audio'?'Audio':instrumentType(track)==='sampler'?'Sampler':'Drum Rack'}</option>`).join('')}</select></label><button data-loop-add>Add layer</button></div><p class="hint">Loop-only material is excluded from Arrangement until you copy it there. Audio source regions are preserved in sample frames and repeated or trimmed at their original pitch to match the chosen musical length. BPM changes alter the loop duration, not source pitch.</p></section>`;
+}
+
+export function renderLoopStudio(project,assets=new Map(),buffers=new Map()){
+ return renderProfessionalLoopStudio(project,assets,buffers,LOOP_LENGTHS);
 }

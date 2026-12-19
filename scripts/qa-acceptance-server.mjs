@@ -21,7 +21,7 @@ const version=JSON.parse(await readFile(resolve(dist,'version.json'),'utf8')).ve
 await stat(resolve(dist,'index.html'));
 const identity={
  buildId:version,
- testFixtureRevision:await digest(['tests/loop-studio-browser.js','tests/run-browser-check.mjs','tests/mobile-production-browser.js','tests/workspace-portable-browser.js','tests/workspace-transport-browser.js','tests/eq-project-browser.js']),
+ testFixtureRevision:await digest(['tests/loop-studio-browser.js','tests/run-browser-check.mjs','tests/mobile-production-browser.js','tests/workspace-portable-browser.js','tests/workspace-transport-browser.js','tests/eq-project-browser.js','tests/live-looping-browser.js']),
  sourceRevision:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),
  testFixture:'/tests/loop-studio-browser.js',
  productionAssetPrefix:`/assets/${version}/src/`

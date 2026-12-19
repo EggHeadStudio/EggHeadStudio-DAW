@@ -6,6 +6,45 @@ sequencer, audio engine, project model, or playback path.
 
 ## QA-03 implementation status (2026-12-19)
 
+### Latest verification — build `d33b5ae2058741fd54ff`
+
+The focused Loop suite passes 17/17 and the full Node suite passes 390/390.
+Built Edge QA passed the Audio Sample, Sampler, Drum Rack, Loop microphone,
+Recording Studio recovery, connected export/archive restore and offline PWA
+subsets. Loop Studio page overflow checks passed at 320x740, 360x800, 390x844,
+430x932, 768x1024, 1280x900 and 844x390. These results supersede the earlier
+388-test/a4bc build notes below. Full acceptance remains open for a composed
+four-source transfer/isolation project, multi-client PWA updates, remaining
+transport transitions and physical-device input.
+
+### Earlier implementation record (historical)
+
+The following paragraphs record the initial implementation slice. Their build
+IDs and test counts are historical; see “Latest verification” above for the
+current candidate and acceptance status.
+
+### Professional Loop Studio UX and live timing update
+
+The current local work adds a responsive card-based performance surface with
+radial source/pattern displays, shared transport, per-layer phase/meter/mute/
+solo/gain/pan, in-card piano/pad focus, individual and all-layer Arrangement
+copy controls, and Free/Fixed microphone capture. Fixed capture and Auto Sync
+align boundaries to the shared bar clock; unsynced Free Loop keeps its recorded
+PCM duration and repeats independently while musical layers continue. The
+Overdub switch now selects additive takes versus replacing the previous Loop
+take, and Stop finalizes active microphone capture. Loop Studio focused tests
+pass (17/17), and an actual built Edge audit produced desktop/mobile populated
+screenshots for build `a4bc5b1867a0e8cd967e`. Current verification is listed
+above.
+
+This remains a partial acceptance candidate. The current browser fixture
+assigns the same synthetic sample to Sampler, Drum Rack and Audio Sample, then
+records one synthetic microphone take; it does not yet create a meaningful
+editable Sampler/Drum arrangement, exercise every Auto Sync/Free transition,
+or establish the end-to-end four-source transfer/isolation matrix. Recording
+Studio physical input, a composed four-source transfer/isolation matrix, the
+multi-client PWA update blockers and physical-device behavior remain open.
+
 The current local slice has a dedicated workspace in desktop/mobile navigation;
 direct Sampler and Drum Rack layer creation; loaded-sample preview and
 assignment; shared AudioContext click scheduling; fixed and user-ended

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {LoopInstrumentCapture,beatAtAudioTime,commonLoopBars,createAudioSampleLoopClip,loopLayerPhase,quantizeBeat,removeLoopTake,scheduleLoopMetronome,setLoopLayerLength,transferAllLoopLayers} from '../src/loop-studio.js';
+import {LoopInstrumentCapture,beatAtAudioTime,commonLoopBars,createAudioSampleLoopClip,createLoopPlaybackProject,loopLayerPhase,quantizeBeat,removeLoopTake,scheduleLoopMetronome,setLoopLayerLength,transferAllLoopLayers} from '../src/loop-studio.js';
 import {clipDurationSeconds,loopClipOccurrences} from '../src/audio.js';
 import {PerformanceInputEventStream} from '../src/performance-input-events.js';
 import {parseProject,serializeProject} from '../src/project-state.js';
@@ -83,6 +83,18 @@ test('audio sample layers keep exact source frames and repeat on independent mus
  assert.deepEqual(loopClipOccurrences(clip,0,26,120,{enabled:true}).map(item=>item.at),[0,6,12,18,24]);
  const four={...clip,loopBars:4,phaseBars:1};assert.deepEqual(loopClipOccurrences(four,0,26,120,{enabled:true}).map(item=>item.at),[2,10,18]);
  assert.deepEqual(loopClipOccurrences(clip,13,14,120,{enabled:true,includeOverlap:true}).map(item=>({at:item.at,skip:item.skip,duration:item.duration})),[{at:12,skip:1,duration:5}]);
+});
+test('Free Loop audio keeps an independent captured period while musical layers continue',()=>{
+ const mic={id:'mic',clips:[{id:'free',kind:'audio',asset:'take',bar:0,start:0,end:2.37,loop:true,loopStudio:true,loopBars:1,freeDurationSeconds:2.37,freePhaseSeconds:5.125}]},instrument=track();
+ const project={bpm:120,loop:true,loopStart:0,loopEnd:4,tracks:[mic,instrument],loopStudio:{version:1,layers:[{trackId:'mic',bars:1},{trackId:'s1',bars:3}]}};
+ const playback=createLoopPlaybackProject(project,{continuous:true});assert.equal(playback.loop,false);assert.equal(clipDurationSeconds(playback.tracks[0].clips[0],120),2.37);
+ assert.deepEqual(loopClipOccurrences(playback.tracks[0].clips[0],4,11,120,{enabled:true}).map(item=>item.at),[5.125,7.495,9.865]);
+ assert.equal(createLoopPlaybackProject(project).loop,true);
+});
+test('instrument overdub off replaces prior Loop notes and undo restores them',()=>{
+ const instrument=track(),ids=(()=>{let n=0;return()=>`overdub-${++n}`})(),oldClip=createInstrumentClip(instrument,0,ids,{lengthBeats:4});oldClip.loopStudio=true;oldClip.loopBars=1;instrument.patterns[0].notes.push({id:'old-note',beat:0,midi:48,durationBeats:.5,velocity:.8});
+ const capture=new LoopInstrumentCapture({project:{tracks:[instrument]},track:instrument,bars:1,bpm:120,idFactory:ids,overdub:false});capture.start(1);capture.handle({type:'noteOn',kind:'note',trackId:instrument.id,pointerId:1,midi:60,velocity:.8,audioTime:1.5});capture.handle({type:'noteOff',kind:'note',trackId:instrument.id,pointerId:1,audioTime:1.75});capture.finish(3);
+ assert.equal(instrument.clips.filter(clip=>clip.loopStudio).length,1);assert.deepEqual(instrument.patterns.at(-1).notes.map(note=>note.midi),[60]);assert.equal(capture.undo(),true);assert.equal(instrument.clips[0].id,oldClip.id);assert.equal(instrument.patterns[0].notes[0].id,'old-note');capture.dispose();
 });
 test('Loop Studio metadata survives project JSON round trip and rejects orphan track references',()=>{
  const instrument=track();createInstrumentClip(instrument,0,(()=>{let n=0;return()=>`clip${++n}`})(),{lengthBeats:12});const project={id:'p',schemaVersion:2,name:'Loop',bpm:120,tracks:[instrument],loopStudio:{version:1,layers:[{trackId:'s1',bars:3,phaseBars:0}]}};

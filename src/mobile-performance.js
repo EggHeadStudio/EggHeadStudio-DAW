@@ -90,10 +90,10 @@ function makePianoKeys(baseMidi,octaves){
  return keys;
 }
 
-export function mountPianoPerformance(root,{track,buffers,engine,tracks,notify,bpm=120,inputEvents=performanceInputEvents}){
- const heading=root.querySelector('.section-title');if(!heading||!track?.sampler)return()=>{};
+export function mountPianoPerformance(root,{track,buffers,engine,tracks,notify,bpm=120,inputEvents=performanceInputEvents,launchButton=null}){
+ const heading=root.querySelector('.section-title');if((!heading&&!launchButton)||!track?.sampler)return()=>{};
  if(root.querySelector('.piano-performance-mode'))return()=>{};
- const launch=document.createElement('button');launch.type='button';launch.className='performance-mode-launch';launch.textContent='Piano Performance Mode';heading.append(launch);
+ const launch=launchButton||document.createElement('button');launch.type='button';launch.classList.add('performance-mode-launch');if(!launchButton){launch.textContent='Piano Performance Mode';heading.append(launch)}
  const panel=document.createElement('section');panel.className='mobile-performance-mode piano-performance-mode';panel.hidden=true;panel.setAttribute('aria-label','Piano Performance Mode');
  panel.innerHTML='<div class="performance-toolbar"><button type="button" data-octave-down aria-label="Octave down">Octave −</button><output data-octave-label></output><button type="button" data-octave-up aria-label="Octave up">Octave +</button><label>Visible octaves <select data-octaves aria-label="Visible piano octaves"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>Touch velocity <input data-velocity type="range" min=".1" max="1" step=".01" value=".85"></label><output data-velocity-label>85%</output><button type="button" data-sustain aria-pressed="false">Sustain Off</button></div><p class="hint">Touch velocity is the selected level; pressure sensitivity is not assumed. Hold a key to sustain a gated/looping sample. One-shot samples play to their natural end.</p><div class="performance-keyboard" role="group" aria-label="Playable sampler keys"></div>';
  root.append(panel);
@@ -140,16 +140,16 @@ export function mountPianoPerformance(root,{track,buffers,engine,tracks,notify,b
   if(!track.sampler.asset||!buffers.has(track.sampler.asset)){notify('Assign and load a sample before playing the Sampler.');return}
   panel.hidden=false;
   void engine.init().catch(error=>notify(`Audio could not start: ${error.message}`));
-  openMobileFocus(panel,{label:'Piano Performance',returnFocus:launch,onClose:()=>{controller.releaseAll();panel.hidden=true}});
+  openMobileFocus(panel,{label:'Piano Performance',returnFocus:launch,onClose:()=>{controller.releaseAll();panel.hidden=true;root.dispatchEvent(new CustomEvent('performancefocusclose',{detail:{trackId:track.id}}))}});
  };
  launch.onclick=open;
  return()=>{launch.remove();panel.remove();controller.releaseAll()};
 }
 
-export function mountDrumPerformance(root,{track,buffers,engine,tracks,notify,onSelectPad,bpm=120,inputEvents=performanceInputEvents}){
- const heading=root.querySelector('.section-title');if(!heading||!track?.drumRack)return()=>{};
+export function mountDrumPerformance(root,{track,buffers,engine,tracks,notify,onSelectPad,bpm=120,inputEvents=performanceInputEvents,launchButton=null}){
+ const heading=root.querySelector('.section-title');if((!heading&&!launchButton)||!track?.drumRack)return()=>{};
  if(root.querySelector('.drum-performance-mode'))return()=>{};
- const launch=document.createElement('button');launch.type='button';launch.className='performance-mode-launch';launch.textContent='Drum Pad Performance Mode';heading.append(launch);
+ const launch=launchButton||document.createElement('button');launch.type='button';launch.classList.add('performance-mode-launch');if(!launchButton){launch.textContent='Drum Pad Performance Mode';heading.append(launch)}
  const panel=document.createElement('section');panel.className='mobile-performance-mode drum-performance-mode';panel.hidden=true;panel.setAttribute('aria-label','Drum Pad Performance Mode');
  panel.innerHTML='<div class="performance-toolbar"><button type="button" data-bank-previous>Previous Bank</button><output data-bank-label></output><button type="button" data-bank-next>Next Bank</button><button type="button" data-edit-pad disabled>Edit selected pad settings</button></div><div class="performance-pad-grid" role="group" aria-label="Drum Rack performance pads"></div>';
  root.append(panel);
@@ -204,7 +204,7 @@ export function mountDrumPerformance(root,{track,buffers,engine,tracks,notify,on
  panel.addEventListener('click',event=>{if(event.target.closest('[data-pad-id]'))event.preventDefault()});
  const open=()=>{
   panel.hidden=false;void engine.init().catch(error=>notify(`Audio could not start: ${error.message}`));
-  openMobileFocus(panel,{label:'Drum Pad Performance',returnFocus:launch,onClose:()=>{controller.releaseAll();panel.hidden=true}});
+  openMobileFocus(panel,{label:'Drum Pad Performance',returnFocus:launch,onClose:()=>{controller.releaseAll();panel.hidden=true;root.dispatchEvent(new CustomEvent('performancefocusclose',{detail:{trackId:track.id}}))}});
  };
  launch.onclick=open;draw();
  return()=>{launch.remove();panel.remove();controller.releaseAll()};
