@@ -7,6 +7,7 @@ import {tmpdir} from 'node:os';
 import {buildStatic} from './build-static.mjs';
 
 const root=resolve('.'),temporary=await mkdtemp(join(tmpdir(),'ehs-pwa-closure-'));
+const artifactDirectory=process.env.EHS_QA_ARTIFACT_DIR||'artifacts';
 const bin=process.env.PATH.split(';').find(path=>path.includes(`${sep}_npx${sep}`)&&path.endsWith(`${sep}node_modules${sep}.bin`));
 if(!bin)throw new Error('Run with npm run qa:pwa-update.');
 const {chromium}=createRequire(resolve(bin,'..','playwright','package.json'))('playwright');
@@ -91,8 +92,8 @@ try{
  assert(JSON.stringify(afterFaults)===JSON.stringify(restored),'Project/audio/Loop identity changed after update.');
  await first.evaluate(()=>navigator.serviceWorker.controller.postMessage({type:'EHS_CLIENT_HEARTBEAT'}));
  await first.waitForFunction(async version=>!(await caches.has(`ehs-shell-${version}`)),buildA.version);
- await mkdir(join(root,'artifacts'),{recursive:true});await first.screenshot({path:join(root,'artifacts/qa03-pwa-update.png'),fullPage:true});
+ await mkdir(join(root,artifactDirectory),{recursive:true});await first.screenshot({path:join(root,artifactDirectory,'qa03-pwa-update.png'),fullPage:true});
  const result={buildA:buildA.version,buildB:buildB.version,fixtureRevision,twoClients:true,failedInstallationRetainedA:true,laterRetainedA:true,checks,oldAssetsRetained:true,approvedActivation:true,identicalProjectAudioTakes:true,safeCacheCleanup:true,identity:restored};
- await writeFile(join(root,'artifacts/qa03-pwa-update.json'),JSON.stringify(result,null,2));log(result);
-}catch(error){await mkdir(join(root,'artifacts'),{recursive:true});if(context)for(const [i,page]of context.pages().entries())await page.screenshot({path:join(root,`artifacts/qa03-pwa-failure-${i}.png`),timeout:5000}).catch(()=>{});console.error(error.stack);process.exitCode=1}
+ await writeFile(join(root,artifactDirectory,'qa03-pwa-update.json'),JSON.stringify(result,null,2));log(result);
+}catch(error){await mkdir(join(root,artifactDirectory),{recursive:true});if(context)for(const [i,page]of context.pages().entries())await page.screenshot({path:join(root,artifactDirectory,`qa03-pwa-failure-${i}.png`),timeout:5000}).catch(()=>{});console.error(error.stack);process.exitCode=1}
 finally{await context?.close();server?.kill();const target=resolve(temporary);if(target.startsWith(resolve(tmpdir())+sep)&&target.includes('ehs-pwa-closure-'))await rm(target,{recursive:true,force:true,maxRetries:3})}

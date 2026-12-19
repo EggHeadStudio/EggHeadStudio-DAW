@@ -1,0 +1,116 @@
+{
+  "build": "7906bf0be867c99d09ec",
+  "fixtureRevision": "ed089247ff61d5544c3fac15807e5a74336f8245d2160ce9288d2b89a95e0cb1",
+  "result": {
+    "limits": {
+      "frequencyErrorHz": 8,
+      "leakageDb": -50,
+      "minimumMicAmplitude": 0.08,
+      "metronomeMinimumDb": -55,
+      "metronomeBinToleranceHz": 32
+    },
+    "loop": {
+      "frames": 96000,
+      "sampleRate": 48000,
+      "signal": 0.17999996569417817,
+      "frequency": 523.25,
+      "leakage": [
+        {
+          "hz": 660,
+          "amplitude": 1.637770354972917e-9,
+          "relativeDb": -160.8203883316074
+        },
+        {
+          "hz": 880,
+          "amplitude": 1.9439030151241549e-10,
+          "relativeDb": -179.3319565789415
+        },
+        {
+          "hz": 1320,
+          "amplitude": 2.0836754362730912e-11,
+          "relativeDb": -198.72884700642356
+        }
+      ]
+    },
+    "free": {
+      "frames": 42752,
+      "sampleRate": 48000,
+      "signal": 0.1799999658318224,
+      "frequency": 523.25,
+      "leakage": [
+        {
+          "hz": 660,
+          "amplitude": 1.656519234092316e-8,
+          "relativeDb": -140.72151879517514
+        },
+        {
+          "hz": 880,
+          "amplitude": 2.152879943714233e-9,
+          "relativeDb": -158.44505221571848
+        },
+        {
+          "hz": 1320,
+          "amplitude": 2.2156841732675017e-10,
+          "relativeDb": -178.19529134282539
+        }
+      ]
+    },
+    "recordingStudio": {
+      "frames": 81568,
+      "sampleRate": 48000,
+      "signal": 0.1799999656551336,
+      "frequency": 523.25,
+      "leakage": [
+        {
+          "hz": 660,
+          "amplitude": 4.2139757789541035e-9,
+          "relativeDb": -152.61160774383688
+        },
+        {
+          "hz": 880,
+          "amplitude": 3.1154416951673064e-10,
+          "relativeDb": -175.23505588600807
+        },
+        {
+          "hz": 1320,
+          "amplitude": 6.04564196080256e-11,
+          "relativeDb": -189.47659997446382
+        }
+      ]
+    },
+    "loopMonitor": {
+      "off": 0,
+      "on": 0.12709500328930032,
+      "after": 0
+    },
+    "studioMonitor": {
+      "off": 0,
+      "on": 0.1273534719042213,
+      "after": 0
+    },
+    "metronomePcm": {
+      "loop": {
+        "880": {
+          "db": -47.98902130126953,
+          "frequencyHz": 878.90625
+        },
+        "1320": {
+          "db": -45.00486373901367,
+          "frequencyHz": 1324.21875
+        }
+      },
+      "recording": {
+        "880": {
+          "db": -47.75837326049805,
+          "frequencyHz": 878.90625
+        },
+        "1320": {
+          "db": -48.22576904296875,
+          "frequencyHz": 1324.21875
+        }
+      }
+    },
+    "streamsReleased": true,
+    "syntheticOnly": true
+  }
+}

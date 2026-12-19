@@ -39,11 +39,17 @@ export function organizeSampleStudio(root){
   save.append(format);
   for(const node of [...wave.children])edit.append(node);
   wave.remove();workflowNav(studio,entries);
+  // Keep the existing preview transport beside the waveform while editing.
+  const preview=stages.get('preview');preview.classList.add('sample-preview-dock');
+  edit.before(preview);
 }
 
 export function organizeRecordingStudio(root,{advancedOpen=false}={}){
   const studio=root.querySelector('.recording-studio'),options=studio.querySelector('.recording-options');
   const backing=studio.querySelector('.recording-backing');backing.id='workflow-backing';
+  backing.open=false;
+  const backingSummary=backing.querySelector('summary');
+  backingSummary.textContent='Backing tracks · choose tracks & levels';
   const advanced=document.createElement('details');advanced.className='recording-advanced';
   advanced.open=advancedOpen;
   advanced.innerHTML='<summary>Advanced recording settings</summary><div class="recording-options"></div>';
@@ -57,12 +63,22 @@ export function organizeRecordingStudio(root,{advancedOpen=false}={}){
   controls.after(root.querySelector('.recording-wave-panel'));
   const heading=document.createElement('h3');heading.textContent='Select backing, arm an Audio track, then Record';heading.className='workflow-instruction';backing.before(heading);
   const recovery=document.createElement('div');recovery.className='recording-recovery';recovery.setAttribute('aria-label','Unsaved take recovery');
+  recovery.setAttribute('role','group');
   recovery.append(root.querySelector('#retryRecordingSave'),root.querySelector('#downloadBufferedTake'));controls.after(recovery);
   const instruction=document.createElement('p');instruction.className='hint';instruction.textContent='Review takes below, then use Open in Arrangement or Sample Studio to continue editing.';
   root.querySelector('.recording-takes').before(instruction);
 }
 
-export function organizeInstrumentStudio(root){
+export function organizeInstrumentStudio(root,{revealNotes=false}={}){
+  const context=root.querySelector('.pattern-controls');
+  if(context?.querySelector('#patternName')){
+    const settings=document.createElement('details');settings.className='pattern-metadata';
+    settings.innerHTML='<summary>Pattern settings</summary><div></div>';
+    for(const id of ['patternName','patternLength','editorUnlink']){
+      const field=root.querySelector(`#${id}`);settings.lastChild.append(field.closest('label')||field);
+    }
+    context.append(settings);
+  }
   const toolbar=root.querySelector('.piano-toolbar');
   if(toolbar){
     const groups=[['Note setup',['pianoGrid','noteLength','noteVelocity']],['View',['timeZoom','keyZoom']],['Note editing',['undoNotes','redoNotes','copyNotes','pasteNotes','duplicateNotes','quantizeNotes','deleteNote']]];
@@ -78,6 +94,29 @@ export function organizeInstrumentStudio(root){
     const editor=document.createElement('section');editor.className='piano-editor';editor.setAttribute('aria-label','Piano Roll editor');
     toolbar.before(editor);editor.append(toolbar,root.querySelector('#pianoScroll'),root.querySelector('#velocityPanel'));
     editor.hidden=root.querySelector('#pianoScroll').hidden;
+    const locate=document.createElement('button');locate.type='button';locate.id='showPatternNotes';locate.textContent='Show notes';
+    const focusNotes=()=>{
+      const scroller=root.querySelector('#pianoScroll'),note=root.querySelector('.piano-note');
+      const lane=note?.closest('.piano-lane')||root.querySelector('.piano-lane[data-midi="60"]');
+      if(lane)scroller.scrollTop=Math.max(0,lane.offsetTop-scroller.clientHeight/2);
+      if(note)scroller.scrollLeft=Math.max(0,parseFloat(note.style.left)-50);
+    };
+    locate.onclick=focusNotes;toolbar.append(locate);
+    if(revealNotes)requestAnimationFrame(()=>{if(root.querySelector('#showPatternNotes')===locate)focusNotes()});
+    const source=root.querySelector('.sample-source'),fx=root.querySelector('.sampler-fx');
+    if(source){
+      const sourceTools=document.createElement('details');sourceTools.className='instrument-source-tools';
+      const summary=document.createElement('summary');summary.textContent=`Sample source · ${source.querySelector('strong').textContent}`;
+      sourceTools.append(summary);source.before(sourceTools);sourceTools.append(source);
+      sourceTools.open=Boolean(root.querySelector('#clearSamplerSample')?.disabled);
+      editor.after(sourceTools);
+    }
+    if(fx){
+      const disclosure=document.createElement('details');disclosure.className='instrument-tone-tools';
+      disclosure.innerHTML='<summary>Instrument tone · filter & delay</summary>';fx.before(disclosure);disclosure.append(fx);editor.after(disclosure);
+    }
+    // The musical editor comes directly after the pattern context.
+    const context=root.querySelector('.pattern-controls');if(context)context.after(editor);
   }
   const rack=root.querySelector('.drum-rack-studio');
   if(rack){
@@ -85,6 +124,12 @@ export function organizeInstrumentStudio(root){
     const heading=document.createElement('p');heading.className='workflow-instruction';heading.textContent='Select Pad > Choose Sample > Edit Steps > Preview';
     rack.querySelector('.drum-pad-grid').before(heading);
     const inspector=rack.querySelector('.selected-pad-editor');inspector.setAttribute('aria-label','Selected pad inspector');
+    const steps=rack.querySelector('.step-scroll'),stepHeading=steps.previousElementSibling;
+    const sequencer=document.createElement('section');sequencer.className='sequencer-workspace';sequencer.setAttribute('aria-label','Step Sequencer');
+    inspector.before(sequencer);sequencer.append(stepHeading,tools,steps);
+    const disclosure=document.createElement('details');disclosure.className='pad-inspector-disclosure';
+    const summary=document.createElement('summary');summary.textContent=inspector.querySelector('h3').textContent+' · settings';
+    disclosure.append(summary);inspector.before(disclosure);disclosure.append(inspector);
     // The existing grid and step rows still reference the same stable pad notes.
     for(const row of rack.querySelectorAll('.step-row')){
       const id=row.dataset.stepRow,pad=rack.querySelector(`[data-pad-id="${CSS.escape(id)}"] .pad-selected`);

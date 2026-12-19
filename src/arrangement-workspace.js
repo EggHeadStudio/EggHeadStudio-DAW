@@ -377,6 +377,7 @@ export function mountArrangementWorkspace(options){
   $('#followPlayhead').onclick=()=>{state.follow=!state.follow;render()};
   for(const [id,key,selector]of [['toggleBrowser','browserOpen','.browser'],['toggleMixer','mixerOpen','.right-mixer'],['toggleDevices','devicesOpen','.bottom-panel']]){
     $( `#${id}`).onclick=()=>{
+      if(id==='toggleMixer'&&matchMedia('(max-width:850px)').matches){state.mobileMixerVisible=!state.mobileMixerVisible;state.mixerOpen=!state.mobileMixerVisible}
       state[key]=!state[key];
       all(selector).forEach(element=>element.hidden=!state[key]);
       if(id==='toggleMixer'){

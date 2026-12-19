@@ -134,7 +134,8 @@ export function wireSamplerUI(root, {track, tracks, assets, buffers, engine, sav
   const mode=root.querySelector('#pianoTouchMode');
   const updateMode=()=>{touchMode=mode.value;root.querySelector('#pianoWorld').dataset.touchMode=touchMode};
   mode.value=touchMode;mode.onchange=updateMode;updateMode();
-  root.querySelector('#pianoGrid').value = String(grid);
+  const gridSelect=root.querySelector('#pianoGrid');
+  gridSelect.value=[...gridSelect.options].find(option=>Number(option.value)===Number(grid))?.value||'0';
   root.querySelector('#pianoGrid').onchange = event => setGrid(+event.target.value);
   root.querySelector('#timeZoom').oninput = event => {pianoZoom=+event.target.value;setGrid(grid)};
   root.querySelector('#keyZoom').oninput = event => {rowZoom=+event.target.value;setGrid(grid)};

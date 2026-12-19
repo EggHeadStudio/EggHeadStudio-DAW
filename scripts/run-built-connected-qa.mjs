@@ -8,6 +8,7 @@ import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 
 const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
+const artifactDirectory=process.env.EHS_QA_ARTIFACT_DIR||'artifacts';
 const edgeCandidates=[process.env.EHS_EDGE_PATH,join(process.env['ProgramFiles(x86)']||'C:\\Program Files (x86)','Microsoft/Edge/Application/msedge.exe'),join(process.env.ProgramFiles||'C:\\Program Files','Microsoft/Edge/Application/msedge.exe')].filter(Boolean);
 let edgePath;for(const candidate of edgeCandidates){try{await access(candidate);edgePath=candidate;break}catch{}}
 if(!edgePath)throw new Error('Microsoft Edge was not found. Set EHS_EDGE_PATH.');
@@ -38,9 +39,9 @@ try{
  context.setDefaultTimeout(20000);context.setDefaultNavigationTimeout(20000);
  if(mode==='closure'||mode==='dry')await page.exposeFunction('__ehsCaptureScreenshot',async label=>{
   if(!/^[a-z-]+$/.test(label))throw new Error('Invalid capture screenshot label');
-  const {mkdir}=await import('node:fs/promises');await mkdir(join(root,'artifacts'),{recursive:true});const previous=page.viewportSize();
-  await page.setViewportSize({width:1280,height:900});await page.screenshot({path:join(root,`artifacts/qa03-${label}-desktop.png`),fullPage:true,timeout:10000});
-  await page.setViewportSize({width:390,height:844});await page.screenshot({path:join(root,`artifacts/qa03-${label}-mobile.png`),fullPage:true,timeout:10000});await page.setViewportSize(previous);
+  const {mkdir}=await import('node:fs/promises');await mkdir(join(root,artifactDirectory),{recursive:true});const previous=page.viewportSize();
+  await page.setViewportSize({width:1280,height:900});await page.screenshot({path:join(root,artifactDirectory,`qa03-${label}-desktop.png`),fullPage:true,timeout:10000});
+  await page.setViewportSize({width:390,height:844});await page.screenshot({path:join(root,artifactDirectory,`qa03-${label}-mobile.png`),fullPage:true,timeout:10000});await page.setViewportSize(previous);
  });
  await page.addInitScript(()=>{if(!globalThis.AudioNode)return;const original=AudioNode.prototype.connect;globalThis.__ehsOfflineTaps=[];globalThis.__ehsAudioAnalyzers=globalThis.__ehsOfflineTaps;AudioNode.prototype.connect=function(destination,...args){if(destination===this.context?.destination&&this instanceof AnalyserNode&&!this.context.__ehsOfflineTap){this.context.__ehsOfflineTap=true;const sum=this.context.createGain(),tap=this.context.createAnalyser();tap.fftSize=8192;original.call(this,sum);original.call(sum,tap);original.call(tap,destination);globalThis.__ehsOfflineTaps.push({context:this.context,tap,analyser:tap});return tap}return original.call(this,destination,...args)}});
  await page.goto(origin,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.startsWith('Ready.'),null,{timeout:20000});
@@ -81,22 +82,22 @@ try{
   if(metrics.rms<.001||metrics.peak>=1||metrics.duration<1)throw new Error(`Offline WAV export was silent, clipped or too short: ${JSON.stringify(metrics)}.`);
   await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});await cdp.detach();
   const evidence={package:'E offline mixed-source shell/factory/user/microphone/Loop/Arrangement/project/archive/WAV',build:first.build,fixtureRevision:version.testFixtureRevision,serviceWorkerVersion:swVersion,offline:true,serverStopped:true,first:{projectId:first.projectId,tracks:first.trackIds.length,assetIds:first.assetIds,loopAcceptance:first.result},restored,factory,arrangementPcm,offlineArchive:{bytes:portableBytes.length,assets:portable.assetFiles.size,factoryEmbedded:true,recordedPcmEmbedded:true},liveMasterPcm:live,download:{name:download.suggestedFilename(),bytes:bytes.length,...metrics}};
-  const {mkdir,writeFile}=await import('node:fs/promises');await mkdir(join(root,'artifacts'),{recursive:true});await writeFile(join(root,'artifacts/qa03-offline.json'),JSON.stringify(evidence,null,2));console.log(JSON.stringify(evidence));
+  const {mkdir,writeFile}=await import('node:fs/promises');await mkdir(join(root,artifactDirectory),{recursive:true});await writeFile(join(root,artifactDirectory,'qa03-offline.json'),JSON.stringify(evidence,null,2));console.log(JSON.stringify(evidence));
  }else if(mode==='safety'){
   const result=await page.evaluate(()=>import('/tests/functional-closure-browser.js').then(module=>module.runPendingLoopFinishSafety()));
-  const {mkdir,writeFile}=await import('node:fs/promises');await mkdir(join(root,'artifacts'),{recursive:true});await writeFile(join(root,'artifacts/qa03-pending-finish-safety.json'),JSON.stringify({build:version.buildId,fixtureRevision:version.testFixtureRevision,result},null,2));console.log(JSON.stringify({build:version.buildId,result}));
+  const {mkdir,writeFile}=await import('node:fs/promises');await mkdir(join(root,artifactDirectory),{recursive:true});await writeFile(join(root,artifactDirectory,'qa03-pending-finish-safety.json'),JSON.stringify({build:version.buildId,fixtureRevision:version.testFixtureRevision,result},null,2));console.log(JSON.stringify({build:version.buildId,result}));
  }else if(mode==='tempo'){
   const result=await page.evaluate(()=>import('/tests/functional-closure-browser.js').then(module=>module.runFirstFreeLoopTempoAcceptance()));
-  const {mkdir,writeFile}=await import('node:fs/promises');await mkdir(join(root,'artifacts'),{recursive:true});await writeFile(join(root,'artifacts/qa03-first-loop-tempo.json'),JSON.stringify({build:version.buildId,fixtureRevision:version.testFixtureRevision,result},null,2));console.log(JSON.stringify({build:version.buildId,result}));
+  const {mkdir,writeFile}=await import('node:fs/promises');await mkdir(join(root,artifactDirectory),{recursive:true});await writeFile(join(root,artifactDirectory,'qa03-first-loop-tempo.json'),JSON.stringify({build:version.buildId,fixtureRevision:version.testFixtureRevision,result},null,2));console.log(JSON.stringify({build:version.buildId,result}));
  }else if(mode==='backing'){
   const result=await page.evaluate(()=>import('/tests/functional-closure-browser.js').then(module=>module.runLoopBackingClosure()));
-  const {mkdir,writeFile}=await import('node:fs/promises');await mkdir(join(root,'artifacts'),{recursive:true});await writeFile(join(root,'artifacts/qa03-backing.json'),JSON.stringify({build:version.buildId,fixtureRevision:version.testFixtureRevision,result},null,2));console.log(JSON.stringify({build:version.buildId,result}));
+  const {mkdir,writeFile}=await import('node:fs/promises');await mkdir(join(root,artifactDirectory),{recursive:true});await writeFile(join(root,artifactDirectory,'qa03-backing.json'),JSON.stringify({build:version.buildId,fixtureRevision:version.testFixtureRevision,result},null,2));console.log(JSON.stringify({build:version.buildId,result}));
  }else if(mode==='dry'){
   const result=await page.evaluate(()=>import('/tests/functional-closure-browser.js').then(module=>module.runDryCaptureClosure()));
-  const {mkdir,writeFile}=await import('node:fs/promises');await mkdir(join(root,'artifacts'),{recursive:true});
-  await writeFile(join(root,'artifacts/qa03-dry-capture.json'),JSON.stringify({build:version.buildId,fixtureRevision:version.testFixtureRevision,result},null,2));console.log(JSON.stringify({build:version.buildId,result}));
+  const {mkdir,writeFile}=await import('node:fs/promises');await mkdir(join(root,artifactDirectory),{recursive:true});
+  await writeFile(join(root,artifactDirectory,'qa03-dry-capture.json'),JSON.stringify({build:version.buildId,fixtureRevision:version.testFixtureRevision,result},null,2));console.log(JSON.stringify({build:version.buildId,result}));
  }else if(mode==='closure'){
-  const {mkdir,writeFile}=await import('node:fs/promises');await mkdir(join(root,'artifacts'),{recursive:true});
+  const {mkdir,writeFile}=await import('node:fs/promises');await mkdir(join(root,artifactDirectory),{recursive:true});
   const composition=await page.evaluate(()=>import('/tests/functional-closure-browser.js').then(module=>module.createFourSourceClosure({composeOnly:true})));
   const {verifyLoopOnlyUiIsolation}=await import('../tests/functional-closure-host.js');
   const uiIsolationBefore=await verifyLoopOnlyUiIsolation(page);
@@ -120,8 +121,8 @@ try{
   const reloaded=await page.evaluate(()=>JSON.parse(localStorage.getItem('pulse-project')));
   if(JSON.stringify(before.tracks)!==JSON.stringify(reloaded.tracks)||JSON.stringify(before.loopStudio)!==JSON.stringify(reloaded.loopStudio))throw new Error('Mixed-source project changed after reload.');
   const reloadedPcm=await page.evaluate(reference=>import('/tests/workspace-portable-browser.js').then(module=>module.inspectWorkspacePcm(reference)),reference);
-  await page.locator('[data-view="loop"]').click();await page.screenshot({path:join(root,'artifacts/qa03-four-source-desktop.png'),fullPage:true});
-  await page.setViewportSize({width:390,height:844});await page.screenshot({path:join(root,'artifacts/qa03-four-source-mobile.png'),fullPage:true});
+  await page.locator('[data-view="loop"]').click();await page.screenshot({path:join(root,artifactDirectory,'qa03-four-source-desktop.png'),fullPage:true});
+  await page.setViewportSize({width:390,height:844});await page.screenshot({path:join(root,artifactDirectory,'qa03-four-source-mobile.png'),fullPage:true});
   await page.goto(cleanOrigin);await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.startsWith('Ready.'));
   if(await page.evaluate(()=>localStorage.getItem('pulse-project')!==null))throw new Error('Restoration origin was not empty');
   await page.locator('#importEhs').setInputFiles(archivePath);
@@ -133,19 +134,19 @@ try{
   if(JSON.stringify(rawSources)!==JSON.stringify(restoredRawSources))throw new Error('Portable source file SHA-256 values differ.');
   const takeRemoval=await page.evaluate(()=>import('/tests/functional-closure-browser.js').then(module=>module.verifyReloadedTakeRemoval()));
   const evidence={build:version.buildId,fixtureRevision:version.testFixtureRevision,result,uiIsolationBefore,uiIsolationAfter,rangeIsolationBefore,rangeIsolationAfter,isolationAfterReload,reloadedPcm,restoredPcm,rawSources,sourceBytesIdentical:true,takeRemoval,archive:download.suggestedFilename(),metadataIdentical:true};
-  await writeFile(join(root,'artifacts/qa03-four-source.json'),JSON.stringify(evidence,null,2));console.log(JSON.stringify(evidence));
+  await writeFile(join(root,artifactDirectory,'qa03-four-source.json'),JSON.stringify(evidence,null,2));console.log(JSON.stringify(evidence));
  }else if(mode==='transport'){
   const result=await page.evaluate(()=>import('/tests/functional-closure-browser.js').then(module=>module.runTransportClosure()));
-  const {mkdir,writeFile}=await import('node:fs/promises');await mkdir(join(root,'artifacts'),{recursive:true});await writeFile(join(root,'artifacts/qa03-transport.json'),JSON.stringify({build:version.buildId,fixtureRevision:version.testFixtureRevision,result},null,2));
+  const {mkdir,writeFile}=await import('node:fs/promises');await mkdir(join(root,artifactDirectory),{recursive:true});await writeFile(join(root,artifactDirectory,'qa03-transport.json'),JSON.stringify({build:version.buildId,fixtureRevision:version.testFixtureRevision,result},null,2));
   console.log(JSON.stringify({package:'C actual twelve-bar Loop transport acceptance',build:version.buildId,fixtureRevision:version.testFixtureRevision,result}));
  }else if(mode==='nav'){
   const {runMobileNavigationPickerAcceptance}=await import('../tests/mobile-production-browser.js');
   const result=await runMobileNavigationPickerAcceptance(page);
   console.log(JSON.stringify({package:'D mobile workspace picker dismissal diagnostic',build:version.buildId,fixtureRevision:version.testFixtureRevision,result}));
  }else if(mode==='audit'){
-  const {mkdir}=await import('node:fs/promises'),result=await page.evaluate(()=>import('/tests/live-looping-browser.js').then(module=>module.createLoopStudioBeforeAuditProject()));await mkdir(join(root,'artifacts'),{recursive:true});
-  await page.setViewportSize({width:1280,height:900});await page.screenshot({path:join(root,'artifacts/qa03-professional-loop-after-desktop.png'),fullPage:true});
-  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(300);await page.screenshot({path:join(root,'artifacts/qa03-professional-loop-after-mobile.png'),fullPage:true});
+  const {mkdir}=await import('node:fs/promises'),result=await page.evaluate(()=>import('/tests/live-looping-browser.js').then(module=>module.createLoopStudioBeforeAuditProject()));await mkdir(join(root,artifactDirectory),{recursive:true});
+  await page.setViewportSize({width:1280,height:900});await page.screenshot({path:join(root,artifactDirectory,'qa03-professional-loop-after-desktop.png'),fullPage:true});
+  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(300);await page.screenshot({path:join(root,artifactDirectory,'qa03-professional-loop-after-mobile.png'),fullPage:true});
   const viewports=[];for(const {width,height}of [{width:320,height:740},{width:360,height:800},{width:390,height:844},{width:430,height:932},{width:768,height:1024},{width:1280,height:900},{width:844,height:390}]){await page.setViewportSize({width,height});await page.waitForTimeout(100);const metrics=await page.evaluate(()=>({documentWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,mainWidth:document.querySelector('#main')?.scrollWidth||0,cardWidth:document.querySelector('.loop-card')?.scrollWidth||0,viewport:innerWidth}));if(metrics.documentWidth>width+1||metrics.bodyWidth>width+1)throw new Error(`Loop Studio horizontal overflow at ${width}x${height}: ${JSON.stringify(metrics)}.`);viewports.push({width,height,...metrics})}
   console.log(JSON.stringify({package:'QA-03 Loop Studio populated-project final UX audit',build:version.buildId,fixtureRevision:version.testFixtureRevision,result,viewports,desktopScreenshot:'artifacts/qa03-professional-loop-after-desktop.png',mobileScreenshot:'artifacts/qa03-professional-loop-after-mobile.png'}));
  }else if(mode==='connected'){
@@ -153,7 +154,7 @@ try{
   const result=await runMobileProductionAcceptance(page,{cleanOrigin,onStage:stage=>console.log(JSON.stringify({stage}))});
   console.log(JSON.stringify({result}));
  }else throw new Error(`Unknown acceptance mode: ${mode}`);
-}catch(error){if(context){try{const page=context.pages()[0],path=join(root,`artifacts/qa03-${mode}-failure.png`);await page?.screenshot({path,fullPage:true,timeout:10000});const dialogTrace=await page?.evaluate(()=>globalThis.__ehsMobileDialogOpenTrace||[]);console.error(JSON.stringify({failureScreenshot:path,mobileDialogOpenTrace:dialogTrace}))}catch{}}console.error(error.stack||error);process.exitCode=1}
+}catch(error){if(context){try{const page=context.pages()[0],path=join(root,artifactDirectory,`qa03-${mode}-failure.png`);await page?.screenshot({path,fullPage:true,timeout:10000});const dialogTrace=await page?.evaluate(()=>globalThis.__ehsMobileDialogOpenTrace||[]);console.error(JSON.stringify({failureScreenshot:path,mobileDialogOpenTrace:dialogTrace}))}catch{}}console.error(error.stack||error);process.exitCode=1}
 finally{
  clearTimeout(watchdog);
  if(context)await context.close().catch(()=>{});

@@ -64,6 +64,10 @@ export function mountMobileShell(root,{navigate,back,blocked,onBlocked}){
   };
   resize();media.addEventListener('change',resize);
   const escape=event=>{
+    if(event.key==='Escape'){
+      const disclosure=event.target.closest('.project-menu[open],.mobile-tempo[open],.library-context[open]');
+      if(disclosure){disclosure.open=false;disclosure.querySelector('summary')?.focus();event.stopPropagation()}
+    }
     if(event.key==='Escape'&&expanded){event.preventDefault();closeExpandedEditor()}
     if(event.key==='Tab'&&expanded){
       const focusable=[...expanded.element.querySelectorAll('button,input,select,textarea,summary,[tabindex="0"]')].filter(element=>!element.disabled&&element.getClientRects().length);
@@ -74,7 +78,14 @@ export function mountMobileShell(root,{navigate,back,blocked,onBlocked}){
     }
   };
   document.addEventListener('keydown',escape);
-  disposeShell=()=>{media.removeEventListener('change',resize);document.removeEventListener('keydown',escape);nav.remove();dialog.remove();tempo.remove()};
+  const outside=event=>{for(const menu of root.querySelectorAll('.project-menu[open],.mobile-tempo[open],.library-context[open]'))if(!menu.contains(event.target)&&getComputedStyle(menu).display!=='contents')menu.open=false};
+  document.addEventListener('pointerdown',outside);
+  const header=root.querySelector('.global-header'),observer=new ResizeObserver(()=>{
+    root.style.setProperty('--app-header-height',`${header.getBoundingClientRect().height}px`);
+    const workspace=root.querySelector('.workspace'),toggle=root.querySelector('#toggleMixer');
+    if(workspace&&toggle)toggle.setAttribute('aria-expanded',String((media.matches?workspace.dataset.mobileMixerVisible:workspace.dataset.mixerVisible)==='true'));
+  });observer.observe(header);
+  disposeShell=()=>{observer.disconnect();media.removeEventListener('change',resize);document.removeEventListener('keydown',escape);document.removeEventListener('pointerdown',outside);nav.remove();dialog.remove();tempo.remove()};
 }
 
 export function syncMobileShell(root,view,{canBack=false,busy=false}={}){

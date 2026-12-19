@@ -18,7 +18,8 @@
     "qa:transport": "npm exec --yes --package=playwright -- node scripts/run-built-connected-qa.mjs transport",
     "qa:loop-audit": "npm exec --yes --package=playwright -- node scripts/run-built-connected-qa.mjs audit",
     "qa:nav-diagnostic": "npm exec --yes --package=playwright -- node scripts/run-built-connected-qa.mjs nav",
-    "serve": "python -m http.server 8000"
+    "serve": "python -m http.server 8000",
+    "qa:ui": "npm exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs after"
   },
   "dependencies": {
     "@breezystack/lamejs": "1.2.7",

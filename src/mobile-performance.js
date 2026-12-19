@@ -167,6 +167,9 @@ export function mountDrumPerformance(root,{track,buffers,engine,tracks,notify,on
  });
  const draw=()=>{
   grid.replaceChildren();
+  const count=drumPadBank(pads,bank,bankSize).length;
+  grid.style.setProperty('--performance-columns',String(Math.min(4,Math.max(1,count))));
+  grid.classList.toggle('performance-small-bank',count<5);
   const page=drumPadBank(pads,bank,bankSize);
   bankLabel.textContent=`Bank ${bank+1} of ${bankCount} · Pads ${bank*bankSize+1}–${bank*bankSize+page.length}`;
   panel.querySelector('[data-bank-previous]').disabled=bank===0;

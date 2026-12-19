@@ -1,5 +1,24 @@
 # Mobile Physical-Device Test Checklist
 
+## QA-04 follow-up (not physically executed)
+
+Use the candidate identity in [QA-04_REPORT.md](./QA-04_REPORT.md). Disposable
+Edge viewport/axe/PCM evidence is not physical-device acceptance.
+
+- [ ] Rotate during Piano/Drum performance and during Sample/Recording capture;
+  no orientation suggestion may cover active controls or an existing dialog.
+- [ ] Reach sticky preview/Stop/Finish controls while scrolled, with browser
+  chrome, safe areas, the software keyboard and installed PWA navigation.
+- [ ] Open/close Project and Tempo, use native text selection/zoom and screen
+  reader navigation, and verify focus returns after dialogs and expanded editors.
+- [ ] Use phone Mixer toggle and selected-track Mixer; verify status, touch
+  targets, actual fader/pan changes and return to Arrangement.
+- [ ] Open source/tone/pattern disclosures; play and edit visible notes; return
+  from Drum performance directly to the selected pad inspector.
+- [ ] Confirm Export's selected Master range, choose Full song, undo the reset,
+  and independently check the downloaded audio duration and portable backup.
+- [ ] Complete the open workspace/device/error state matrix in the QA-04 backlog.
+
 ## QA-03 Loop Studio physical-device acceptance (not yet run)
 
 Current local candidate: `c6a58c625656da29f1b9`. Automated engineering acceptance

@@ -1,0 +1,542 @@
+{
+  "phase": "before",
+  "identity": {
+    "buildId": "c6a58c625656da29f1b9",
+    "testFixtureRevision": "c98d1bcccbddf7889ade046e6f8595c3137f5df106d44e9617c99725b1ebb9e6",
+    "sourceRevision": "f3c524cee59589b31f79389425bf28114ee6acbe",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/c6a58c625656da29f1b9/src/"
+  },
+  "workspaces": [
+    {
+      "name": "loop",
+      "screenshots": [
+        "loop-desktop.png",
+        "loop-mobile.png"
+      ]
+    },
+    {
+      "name": "arrangement",
+      "screenshots": [
+        "arrangement-desktop.png",
+        "arrangement-mobile.png"
+      ]
+    },
+    {
+      "name": "sampler-piano",
+      "screenshots": [
+        "sampler-piano-desktop.png",
+        "sampler-piano-mobile.png"
+      ]
+    },
+    {
+      "name": "keys-performance",
+      "screenshots": [
+        "keys-performance-desktop.png",
+        "keys-performance-mobile.png"
+      ]
+    },
+    {
+      "name": "drum-sequencer",
+      "screenshots": [
+        "drum-sequencer-desktop.png",
+        "drum-sequencer-mobile.png"
+      ]
+    },
+    {
+      "name": "rack-performance",
+      "screenshots": [
+        "rack-performance-desktop.png",
+        "rack-performance-mobile.png"
+      ]
+    },
+    {
+      "name": "recording",
+      "screenshots": [
+        "recording-desktop.png",
+        "recording-mobile.png"
+      ]
+    },
+    {
+      "name": "master",
+      "screenshots": [
+        "master-desktop.png",
+        "master-mobile.png"
+      ]
+    },
+    {
+      "name": "export",
+      "screenshots": [
+        "export-desktop.png",
+        "export-mobile.png"
+      ]
+    },
+    {
+      "name": "sample",
+      "screenshots": [
+        "sample-desktop.png",
+        "sample-mobile.png"
+      ]
+    }
+  ],
+  "matrix": [
+    {
+      "width": 320,
+      "height": 740,
+      "view": "arrange",
+      "scrollWidth": 320,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "view": "loop",
+      "scrollWidth": 320,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "view": "sample",
+      "scrollWidth": 320,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "view": "recording",
+      "scrollWidth": 320,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "view": "master",
+      "scrollWidth": 320,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "view": "export",
+      "scrollWidth": 320,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "view": "arrange",
+      "scrollWidth": 360,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "view": "loop",
+      "scrollWidth": 360,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "view": "sample",
+      "scrollWidth": 360,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "view": "recording",
+      "scrollWidth": 360,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "view": "master",
+      "scrollWidth": 360,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "view": "export",
+      "scrollWidth": 360,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "arrange",
+      "scrollWidth": 390,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "loop",
+      "scrollWidth": 390,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "sample",
+      "scrollWidth": 390,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "recording",
+      "scrollWidth": 390,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "master",
+      "scrollWidth": 390,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "export",
+      "scrollWidth": 390,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "view": "arrange",
+      "scrollWidth": 430,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "view": "loop",
+      "scrollWidth": 430,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "view": "sample",
+      "scrollWidth": 430,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "view": "recording",
+      "scrollWidth": 430,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "view": "master",
+      "scrollWidth": 430,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "view": "export",
+      "scrollWidth": 430,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "arrange",
+      "scrollWidth": 768,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "loop",
+      "scrollWidth": 768,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "sample",
+      "scrollWidth": 768,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "recording",
+      "scrollWidth": 768,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "master",
+      "scrollWidth": 768,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "export",
+      "scrollWidth": 768,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "view": "arrange",
+      "scrollWidth": 844,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "view": "loop",
+      "scrollWidth": 844,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "view": "sample",
+      "scrollWidth": 844,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "view": "recording",
+      "scrollWidth": 844,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "view": "master",
+      "scrollWidth": 844,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "view": "export",
+      "scrollWidth": 844,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "view": "arrange",
+      "scrollWidth": 1280,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "view": "loop",
+      "scrollWidth": 1280,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "view": "sample",
+      "scrollWidth": 1280,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "view": "recording",
+      "scrollWidth": 1280,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "view": "master",
+      "scrollWidth": 1280,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "view": "export",
+      "scrollWidth": 1280,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "arrange",
+      "scrollWidth": 1920,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "loop",
+      "scrollWidth": 1920,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "sample",
+      "scrollWidth": 1920,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "recording",
+      "scrollWidth": 1920,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "master",
+      "scrollWidth": 1920,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "export",
+      "scrollWidth": 1920,
+      "overflow": false,
+      "transportVisible": true
+    }
+  ],
+  "failures": [],
+  "composition": {
+    "freeDuration": 0.72,
+    "autoSyncFrames": 96000,
+    "liveMix": {
+      "frequencies": [
+        110,
+        180,
+        660,
+        523.25
+      ],
+      "maximum": [
+        0.16479396821465056,
+        0.11339297631333921,
+        0.11330472107391104,
+        0.1510181180467433
+      ],
+      "solo": [
+        0.07956857153480404,
+        0.07966752242200613
+      ],
+      "quiet": [
+        0.028062706514748674,
+        0.028062706514748674
+      ],
+      "panLeft": [
+        0.11252431980459747,
+        0
+      ],
+      "panRight": [
+        7.541131686492462e-13,
+        0.11269355574855906
+      ],
+      "muted": [
+        1.8160335434889308e-23,
+        3.3150266587933956e-12
+      ],
+      "allFourSourcesAudible": true,
+      "gainPanMuteSolo": true
+    },
+    "overdubPreserved": true,
+    "replaceUndo": true,
+    "sourceFrequencies": [
+      110,
+      180,
+      660,
+      523.25
+    ],
+    "projectId": "2b6d2b17-012c-4a9d-a31e-6e8e3cd227ac",
+    "tracks": 4,
+    "notes": [
+      {
+        "id": "f10c681b-1929-4f85-ba6e-78114b2010c8",
+        "notes": 6
+      },
+      {
+        "id": "e1d37537-8f0d-4f3d-adfd-61bf8b962795",
+        "notes": 2
+      },
+      {
+        "id": "040cd682-3814-44b0-ac28-181895f91f9b",
+        "notes": 0
+      },
+      {
+        "id": "863c5dea-2bbf-427c-9356-159b0d4da43e",
+        "notes": 0
+      }
+    ],
+    "isolatedPeak": 0,
+    "transferredClips": 7,
+    "atomicUndoRedo": true,
+    "selectedTransfer": true,
+    "existingMaterialPreserved": true
+  }
+}

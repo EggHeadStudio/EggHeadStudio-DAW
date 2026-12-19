@@ -1,8 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFocusPreference,writeFocusPreference} from '../src/mobile-focus.js';
+import {readFocusPreference,writeFocusPreference,shouldSuggestOrientation} from '../src/mobile-focus.js';
 import {drumPadBank,drumPadBankCount,PerformanceInputController} from '../src/mobile-performance.js';
 import {PerformanceInputEventStream} from '../src/performance-input-events.js';
+
+test('orientation suggestions never cover active performance, recording or another modal',()=>{
+ const transition={landscape:true,wasLandscape:false};
+ assert.equal(shouldSuggestOrientation(transition),true);
+ for(const key of ['focused','busy','modal'])assert.equal(shouldSuggestOrientation({...transition,[key]:true}),false);
+ assert.equal(shouldSuggestOrientation({...transition,wasLandscape:true}),false);
+ assert.equal(shouldSuggestOrientation({...transition,landscape:false}),false);
+});
 
 function storage(initial='{}'){
  let value=initial;

@@ -107,7 +107,7 @@ export async function runMobileProductionAcceptance(page,{cleanOrigin,onStage=()
     stage(8,'Assigned original and processed assets to different stable pads');
     await page.locator('#emptyPattern').click();await page.locator('#newPatternLength').selectOption('4');await page.locator('.track-setup button[type=submit]').click();
     for(const [pad,step]of [[0,0],[1,2],[0,4],[1,6]])await page.locator(`[data-step-pad="${pad}"][data-step="${step}"]`).click();
-    await page.locator('#previewPad').click();stage(9,'Four drum hits and pad preview through UI');
+    await page.locator('.pad-inspector-disclosure>summary').click();await page.locator('#previewPad').click();stage(9,'Four drum hits and pad preview through UI');
     await navigate('sample');await page.locator('#makeSampler').click();stage(10,'Created Sampler from same saved processed sample');
     await page.locator('#emptyPattern').click();await page.locator('#newPatternLength').selectOption('4');await page.locator('.track-setup button[type=submit]').click();
     await page.getByRole('button',{name:'Expand Piano Roll',exact:true}).click();
@@ -134,7 +134,7 @@ export async function runMobileProductionAcceptance(page,{cleanOrigin,onStage=()
     await page.locator('.arrangement-edit-menu>summary').click();await page.locator('#clearRange').click();stage(14,'Duplicated two-track section to beats 4-8');
     await navigate('recording');await page.locator('#newRecordingTrack').click();await field('#recordingTrackName','Mobile synthetic take');
     await page.locator('#recordingArm').check();await page.locator('#recordingCountIn').selectOption('1');await field('#recordingPosition',0);
-    await page.locator('[data-backing]').first().uncheck();await page.locator('[data-backing]').first().check();
+    await page.locator('.recording-backing>summary').click();await page.locator('[data-backing]').first().uncheck();await page.locator('[data-backing]').first().check();
     stage(15,'Recording track created, armed, one-bar count-in and backing selected');
     await page.evaluate(()=>{
       const original=navigator.mediaDevices.getUserMedia;

@@ -1,7 +1,10 @@
 // Actual production UI isolation paths; every observation keeps the original DSP.
 export async function verifyLoopOnlyUiIsolation(page,{rangeOnly=false}={}){
  const check=(condition,message)=>{if(!condition)throw new Error(message)};
- const live=()=>page.evaluate(()=>{const tap=[...(globalThis.__ehsAudioAnalyzers||[])].reverse().find(item=>item.context instanceof AudioContext&&item.context.state==='running')?.analyser;if(!tap)throw new Error('Production live Master tap missing');const data=new Float32Array(tap.fftSize);tap.getFloatTimeDomainData(data);return Math.max(...data.map(Math.abs))});
+ const live=async()=>{
+  await page.waitForFunction(()=>globalThis.__ehsAudioAnalyzers?.some(item=>item.context instanceof AudioContext&&item.context.state==='running'),null,{timeout:10000});
+  return page.evaluate(()=>{const tap=[...globalThis.__ehsAudioAnalyzers].reverse().find(item=>item.context instanceof AudioContext&&item.context.state==='running').analyser;const data=new Float32Array(tap.fftSize);tap.getFloatTimeDomainData(data);return Math.max(...data.map(Math.abs))});
+ };
  const outputs=[];
  const exported=async format=>{
   await page.locator('#exportFormat').selectOption(format);
@@ -28,6 +31,7 @@ export async function verifyLoopOnlyUiIsolation(page,{rangeOnly=false}={}){
    Object.defineProperty(navigator.mediaDevices,'getUserMedia',{configurable:true,value:async()=>{const context=[...globalThis.__ehsAudioAnalyzers].reverse().find(item=>item.context instanceof AudioContext&&item.context.state==='running').context,destination=context.createMediaStreamDestination(),oscillator=context.createOscillator(),gain=context.createGain();oscillator.frequency.value=523.25;gain.gain.value=.18;oscillator.connect(gain).connect(destination);oscillator.start();globalThis.__isolationSource=oscillator;return destination.stream}});
   });
   await page.locator('[data-view="recording"]').click();await page.locator('#recordingArm').check();await page.locator('#recordingCountIn').selectOption('0');
+  await page.locator('.recording-advanced>summary').click();
   await page.locator('#recordingMonitor').uncheck();await page.locator('#recordingMetronome').uncheck();await page.locator('#studioRecord').click();
   await page.waitForFunction(()=>globalThis.__isolationCapture?.frames>8192);const backingPeak=await live();check(backingPeak<1e-6,'Loop-only content leaked into Recording Studio backing');await page.locator('#studioCancel').click();
   await page.evaluate(()=>{globalThis.__isolationSource.stop();globalThis.__isolationSource.disconnect()});

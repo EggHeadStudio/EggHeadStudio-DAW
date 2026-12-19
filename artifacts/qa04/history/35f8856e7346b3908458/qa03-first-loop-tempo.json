@@ -1,0 +1,19 @@
+{
+  "build": "35f8856e7346b3908458",
+  "fixtureRevision": "ed089247ff61d5544c3fac15807e5a74336f8245d2160ce9288d2b89a95e0cb1",
+  "result": {
+    "countInHonored": true,
+    "firstFreeDuration": 4.072,
+    "firstPlaybackRms": 0.06815282145488309,
+    "continuingRms": 0.06815280995376423,
+    "secondLayerJoined": true,
+    "globalPlayClicks": 0,
+    "suggestedBpm": 120,
+    "correctedBpm": 100,
+    "correctedBars": 3,
+    "rejectPreservedTempo": true,
+    "confirmationRequired": true,
+    "confirmations": 2,
+    "originalAudioSha256Unchanged": true
+  }
+}

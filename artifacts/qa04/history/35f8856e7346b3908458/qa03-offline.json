@@ -1,0 +1,156 @@
+{
+  "package": "E offline mixed-source shell/factory/user/microphone/Loop/Arrangement/project/archive/WAV",
+  "build": "35f8856e7346b3908458",
+  "fixtureRevision": "ed089247ff61d5544c3fac15807e5a74336f8245d2160ce9288d2b89a95e0cb1",
+  "serviceWorkerVersion": "35f8856e7346b3908458",
+  "offline": true,
+  "serverStopped": true,
+  "first": {
+    "projectId": "ebab1749-610f-4047-b298-14bf02563fe9",
+    "tracks": 4,
+    "assetIds": [
+      "da30c906-ee6c-48f2-b14a-af860bddd91b",
+      "48ab59cd-fe4f-4bad-8cdf-f0f05ed13052",
+      "339dca57-55c6-4cdd-abd2-87e6d2ac1a3b",
+      "7dc3ae6c-6f34-423f-886a-08777fd17483",
+      "87bc8537-ccf0-4e55-906d-8f48efca5d3f",
+      "27e18bf5-422f-4bec-9b15-60b76a28efd6"
+    ],
+    "loopAcceptance": {
+      "freeDuration": 0.7306666666666667,
+      "autoSyncFrames": 96000,
+      "liveMix": {
+        "frequencies": [
+          110,
+          180,
+          660,
+          523.25
+        ],
+        "maximum": [
+          0.1057062733096403,
+          0.11453925464855524,
+          0.11426206312115689,
+          0.1871748370261579
+        ],
+        "solo": [
+          0.07970283475998456,
+          0.07970283475998456
+        ],
+        "quiet": [
+          0.028082383803689506,
+          0.028082383803689506
+        ],
+        "panLeft": [
+          0.11259437187731648,
+          2.2737367544323206e-13
+        ],
+        "panRight": [
+          1.9821977473569286e-12,
+          0.1125628005848669
+        ],
+        "muted": [
+          1.3667266736949394e-23,
+          8.264679425133982e-12
+        ],
+        "allFourSourcesAudible": true,
+        "gainPanMuteSolo": true
+      },
+      "overdubPreserved": true,
+      "replaceUndo": true,
+      "sourceFrequencies": [
+        110,
+        180,
+        660,
+        523.25
+      ],
+      "projectId": "ebab1749-610f-4047-b298-14bf02563fe9",
+      "tracks": 4,
+      "notes": [
+        {
+          "id": "72856af9-cf98-439a-815d-0784a8353ce7",
+          "notes": 6
+        },
+        {
+          "id": "65f9879b-472d-4572-9265-2b185d6c6a65",
+          "notes": 2
+        },
+        {
+          "id": "8ed98c5a-bf5c-4941-8f4d-28e06b87d847",
+          "notes": 0
+        },
+        {
+          "id": "f46160a3-0554-4565-a1fd-7454e1570746",
+          "notes": 0
+        }
+      ],
+      "isolatedPeak": 0,
+      "transferredClips": 7,
+      "atomicUndoRedo": true,
+      "selectedTransfer": true,
+      "existingMaterialPreserved": true
+    }
+  },
+  "restored": {
+    "projectId": "ebab1749-610f-4047-b298-14bf02563fe9",
+    "trackIds": [
+      "72856af9-cf98-439a-815d-0784a8353ce7",
+      "65f9879b-472d-4572-9265-2b185d6c6a65",
+      "8ed98c5a-bf5c-4941-8f4d-28e06b87d847",
+      "f46160a3-0554-4565-a1fd-7454e1570746"
+    ],
+    "assetIds": [
+      "da30c906-ee6c-48f2-b14a-af860bddd91b",
+      "48ab59cd-fe4f-4bad-8cdf-f0f05ed13052",
+      "339dca57-55c6-4cdd-abd2-87e6d2ac1a3b",
+      "7dc3ae6c-6f34-423f-886a-08777fd17483",
+      "87bc8537-ccf0-4e55-906d-8f48efca5d3f",
+      "27e18bf5-422f-4bec-9b15-60b76a28efd6"
+    ],
+    "render": {
+      "frames": 807030,
+      "channels": 2,
+      "sampleRate": 44100,
+      "rms": 0.1289461153757863
+    },
+    "build": "35f8856e7346b3908458"
+  },
+  "factory": {
+    "frames": 31200,
+    "rms": 0.13599150569548088
+  },
+  "arrangementPcm": 0.21217229005394914,
+  "offlineArchive": {
+    "bytes": 1164548,
+    "assets": 6,
+    "factoryEmbedded": true,
+    "recordedPcmEmbedded": true
+  },
+  "liveMasterPcm": {
+    "rms": 0.18679772902932082,
+    "context": "running",
+    "seconds": 8.48,
+    "taps": [
+      {
+        "state": "running",
+        "time": 8.48
+      },
+      {
+        "state": "closed",
+        "time": 18.306031746031746
+      },
+      {
+        "state": "closed",
+        "time": 18.306031746031746
+      }
+    ]
+  },
+  "download": {
+    "name": "QA03_offline_mixed_production_master.wav",
+    "bytes": 4842274,
+    "duration": 18.3,
+    "sampleRate": 48000,
+    "channels": 2,
+    "rms": 0.12724652741367823,
+    "peak": 0.7969592213630676
+  }
+}

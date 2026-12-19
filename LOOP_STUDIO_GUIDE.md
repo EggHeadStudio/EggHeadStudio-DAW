@@ -53,6 +53,12 @@ is boundary alignment; no pitch-preserving warping/time stretching is claimed.
 
 ## Transfer and mix
 
+QA-04 exposes **Select layer** beside the layer name/ring. Select the layers,
+then use **Copy selected layers**. Microphone **Mode** and **Auto Sync** are
+visible above its recording actions; source-device, length, pan, saved takes
+and individual copy remain in the layer settings. New capture clears the prior
+completion message. Rings still display real source waveform/pattern data.
+
 Layer mute/solo/level/pan edit the existing project track. Track effects remain
 in the Arrangement Device Rack; Master processing is shared.
 

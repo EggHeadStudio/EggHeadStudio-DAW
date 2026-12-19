@@ -1,0 +1,96 @@
+{
+  "buildA": "7906bf0be867c99d09ec",
+  "buildB": "21e37f37dcc7398a63f8",
+  "fixtureRevision": "ed089247ff61d5544c3fac15807e5a74336f8245d2160ce9288d2b89a95e0cb1",
+  "twoClients": true,
+  "failedInstallationRetainedA": true,
+  "laterRetainedA": true,
+  "checks": [
+    {
+      "label": "unsaved project",
+      "message": "Update paused: Save or export the project before updating; there are unsaved changes."
+    },
+    {
+      "label": "active playback",
+      "message": "Update paused: Stop audio playback before updating."
+    },
+    {
+      "label": "Loop microphone capture",
+      "message": "Update paused: Finish or cancel the active Loop Studio take first. Stop audio playback before updating."
+    },
+    {
+      "label": "Loop count-in",
+      "message": "Update paused: Finish or cancel the active Loop Studio take first. Stop audio playback before updating."
+    },
+    {
+      "label": "Loop instrument capture",
+      "message": "Update paused: Finish or cancel the active Loop Studio take first. Stop audio playback before updating."
+    },
+    {
+      "label": "Recording Studio capture",
+      "message": "Update paused: Finish or cancel the active recording first. Save or export the project before updating; there are unsaved changes. Stop audio playback before updating."
+    },
+    {
+      "label": "recording finalization",
+      "message": "Update paused: Finish or cancel the active recording first. Save or export the project before updating; there are unsaved changes."
+    },
+    {
+      "label": "buffered recovery",
+      "message": "Update paused: Finish or cancel the active Loop Studio take first. Stop audio playback before updating."
+    },
+    {
+      "label": "active archive",
+      "message": "Update paused: Wait for the .EHS export to finish."
+    }
+  ],
+  "oldAssetsRetained": true,
+  "approvedActivation": true,
+  "identicalProjectAudioTakes": true,
+  "safeCacheCleanup": true,
+  "identity": {
+    "projectId": "41d101af-0750-4013-b5cf-859628b5441e",
+    "trackIds": [
+      "83dd5156-1f8e-4407-b4b8-b0902b1ec974",
+      "6a8b914f-bc63-40d1-8931-ffed735cb4c4",
+      "ba56f381-e5f4-49fa-bf69-8596078312bf",
+      "d435682c-68af-4275-aab6-f91c2e6e7f8a"
+    ],
+    "loopStudio": {
+      "version": 1,
+      "layers": [
+        {
+          "trackId": "83dd5156-1f8e-4407-b4b8-b0902b1ec974",
+          "bars": 1,
+          "phaseBars": 0,
+          "sourceType": "microphone"
+        },
+        {
+          "trackId": "6a8b914f-bc63-40d1-8931-ffed735cb4c4",
+          "bars": 1,
+          "phaseBars": 0,
+          "sourceType": "audioSample"
+        }
+      ]
+    },
+    "takes": [
+      {
+        "id": "951fdabc-2cdf-45d0-9b82-782adbce3894",
+        "asset": "a17c73f0-2e5f-4e92-b574-1fcbc186de3b",
+        "frames": 13056,
+        "sha256": "fa7034d9bd91b36918d8ed1106e3477a2dfd1203bba94c11712cf36bd061453f"
+      },
+      {
+        "id": "c35fe402-ad44-477a-8b8b-3f7d1afda3a7",
+        "asset": "d4208fda-fde8-498d-8b34-0d1f13427ec7",
+        "frames": 12544,
+        "sha256": "c856d78e6eabcec3cfe15e111c11a768f5cc63903c7217b6f47dd89a20c65d66"
+      },
+      {
+        "id": "8d39d8ed-28e6-4405-ac57-7ce6300af239",
+        "asset": "eff89beb-3535-42c2-aa4e-872b5e89932d",
+        "frames": 14368,
+        "sha256": "28733dadf7123967ff770effd4c2fb54b4395f2aa5cf590f0391dfceb23249aa"
+      }
+    ]
+  }
+}

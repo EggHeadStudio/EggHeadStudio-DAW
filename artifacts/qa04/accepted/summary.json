@@ -1,0 +1,261 @@
+{
+  "decision": "B - QA-04 partial completion",
+  "build": "7906bf0be867c99d09ec",
+  "sourceRevision": "f3c524cee59589b31f79389425bf28114ee6acbe",
+  "productionFilesMatchManifest": true,
+  "assets": 87,
+  "files": 97,
+  "deterministic": true,
+  "manifestSha256": "27768be1db5c664537b1f77e4525fd0b5a4e3396bfb842ddd8fc778832fa4bb1",
+  "node": {
+    "tests": 399,
+    "passed": 399
+  },
+  "loop": {
+    "tests": 25,
+    "passed": 25
+  },
+  "ui": {
+    "screenshots": 26,
+    "landscapeScreenshots": 2,
+    "workspaceStates": 13,
+    "viewportChecks": 48,
+    "failures": [],
+    "axeVersion": "4.14.1",
+    "axeViolations": 0,
+    "incompleteChecks": [
+      {
+        "workspace": "loop",
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 10
+          }
+        ]
+      },
+      {
+        "workspace": "arrangement",
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 8
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 19
+          }
+        ]
+      },
+      {
+        "workspace": "sampler-piano",
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 2
+          }
+        ]
+      },
+      {
+        "workspace": "keys-performance",
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 2
+          }
+        ]
+      },
+      {
+        "workspace": "drum-sequencer",
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "workspace": "rack-performance",
+        "incomplete": []
+      },
+      {
+        "workspace": "rack-inspector",
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "workspace": "recording",
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "workspace": "master",
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 21
+          }
+        ]
+      },
+      {
+        "workspace": "export",
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "workspace": "sample",
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 6
+          }
+        ]
+      },
+      {
+        "workspace": "export-range",
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "workspace": "project",
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 8
+          }
+        ]
+      }
+    ],
+    "sampleGeometry": [
+      {
+        "viewport": 1280,
+        "viewportWidth": 884,
+        "zoom": 1,
+        "canvasWidth": 884,
+        "startFrame": 0,
+        "endFrame": 48000,
+        "frames": 48000,
+        "startPixel": 0,
+        "endPixel": 884
+      },
+      {
+        "viewport": 390,
+        "viewportWidth": 370,
+        "zoom": 1,
+        "canvasWidth": 370,
+        "startFrame": 0,
+        "endFrame": 48000,
+        "frames": 48000,
+        "startPixel": 0,
+        "endPixel": 370
+      }
+    ],
+    "engines": {
+      "edge": "159.0.4402.55",
+      "firefox": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\firefox-1586\\firefox\\firefox.exe"
+      },
+      "webkit": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe"
+      }
+    }
+  },
+  "audio": {
+    "loopRestoredMaxError": 0,
+    "loopRestoredRmsError": 0,
+    "sourceBytesIdentical": true,
+    "connectedRestoredMaxError": 0,
+    "connectedRestoredRmsError": 0,
+    "connectedStages": 22,
+    "wavMp3": [
+      {
+        "format": "wav",
+        "name": "Untitled_Project_master.wav",
+        "bytes": 2196280,
+        "frames": 398401,
+        "sampleRate": 48000,
+        "channels": 2,
+        "rms": 0.05131791991829108,
+        "peak": 0.17787115275859833,
+        "recordedToneAmplitude": 0.02708401679719663
+      },
+      {
+        "format": "mp3",
+        "name": "Untitled_Project_master.mp3",
+        "bytes": 333396,
+        "frames": 399986,
+        "sampleRate": 48000,
+        "channels": 2,
+        "rms": 0.05121629182333118,
+        "peak": 0.17785221338272095,
+        "recordedToneAmplitude": 0.026950339161482026
+      }
+    ]
+  },
+  "pwa": {
+    "buildA": "7906bf0be867c99d09ec",
+    "buildB": "21e37f37dcc7398a63f8",
+    "blockers": 9,
+    "twoClients": true,
+    "approvedActivation": true,
+    "identicalProjectAudioTakes": true,
+    "safeCacheCleanup": true,
+    "priorFailedClosedAttempt": "pwa-update.log",
+    "unchangedStandaloneRerun": "pwa-update-rerun.log",
+    "timeoutCauseIsolated": false
+  },
+  "ledgers": {
+    "execution.log": [
+      "closure exit=0",
+      "transport exit=0",
+      "dry exit=0",
+      "backing exit=0",
+      "tempo exit=0",
+      "safety exit=0"
+    ],
+    "connected-execution.log": [
+      "connected exit=0",
+      "offline exit=0",
+      "update exit=1",
+      "update-rerun exit=0"
+    ],
+    "built-execution.log": [
+      "node exit=0",
+      "built exit=0",
+      "interruptions exit=0"
+    ],
+    "ui-execution.log": [
+      "ui exit=0",
+      "ui-geometry exit=0"
+    ]
+  }
+}

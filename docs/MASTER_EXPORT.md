@@ -1,5 +1,16 @@
 # Master Track and Export Range
 
+## QA-04 scope controls
+
+Export Studio identifies **Full song** or **Selected Master range**, including
+the exact beat boundaries and selected program duration. Expected output duration
+also includes the existing effect tail. **Edit Master range** opens the shared
+Master's precise Start/End controls in Arrangement. **Export full song** clears
+the custom range, saves that change and records it in Arrangement Undo history.
+It does not delete clips, source audio or processing settings. Release metadata
+and artwork are in a separate disclosure; Save EHS remains the editable project
+backup operation. See the current QA-04 report for acceptance and remaining UI work.
+
 ## Shared output path
 
 Arrangement's permanent Master row controls the existing shared output bus.

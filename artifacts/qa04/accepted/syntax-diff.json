@@ -1,0 +1,24 @@
+{
+  "syntaxFiles": [
+    "scripts/run-built-connected-qa.mjs",
+    "scripts/run-pwa-update-qa.mjs",
+    "src/app.js",
+    "src/arrangement-workspace.js",
+    "src/loop-studio-view.js",
+    "src/mobile-focus.js",
+    "src/mobile-performance.js",
+    "src/mobile-workspace.js",
+    "src/sample-editor.js",
+    "src/sampler-ui.js",
+    "src/studio-workflows.js",
+    "src/workspace-ui.js",
+    "tests/functional-closure-host.js",
+    "tests/mobile-focus.test.js",
+    "tests/mobile-production-browser.js",
+    "scripts/run-ui-qa.mjs",
+    "scripts/verify-ui-build.mjs",
+    "tests/ui-audit-host.js"
+  ],
+  "diffCheckExit": 0,
+  "warnings": "warning: in the working copy of 'IDEA.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'PROJECT_STATUS.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/run-built-connected-qa.mjs', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/run-pwa-update-qa.mjs', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'src/app.js', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'src/loop-studio-view.js', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/functional-closure-host.js', LF will be replaced by CRLF the next time Git touches it\n"
+}

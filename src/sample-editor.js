@@ -343,10 +343,10 @@ export function wireSampleStudio(root,{editor,engine,bpm=120,notify,onRecord,onS
   activeSampleUiDispose();
   if(activeEditor!==editor){activePreview?.stop();activePreview=null;activeEditor=editor;sampleDeviceUi=null}
   let dragging=false,selectionAnchor=0,zeroSnap=true,looping=false,cursorRaf=0,abOriginal=false,previewSource=null;
-  let disposed=false,request=0,eqViews=[],displayStart=0,displayLength=editor?.frameCount||0;
+  let disposed=false,request=0,eqViews=[],displayStart=0,displayLength=editor?.frameCount||0,waveResizeObserver=null,waveResizeRaf=0;
   const savedDeviceUi=sampleDeviceUi;
   const refreshStructure=()=>{sampleDeviceUi=captureDeviceUi(root);onStructureChange()};
-  activeSampleUiDispose=()=>{disposed=true;request++;cancelAnimationFrame(cursorRaf);eqViews.forEach(view=>view.dispose())};
+  activeSampleUiDispose=()=>{disposed=true;request++;waveResizeObserver?.disconnect();cancelAnimationFrame(waveResizeRaf);cancelAnimationFrame(cursorRaf);eqViews.forEach(view=>view.dispose())};
   const canvas=root.querySelector('#sampleWave'),viewport=root.querySelector('#waveViewport'),cursor=root.querySelector('#sampleCursor');
   root.querySelector('#record').onclick=onRecord;root.querySelector('#finishRecord').onclick=onStopRecord;root.querySelector('#cancelRecord').onclick=onCancelRecord;root.querySelector('#loadSample').onclick=onLoad;root.querySelector('#discardSample').onclick=onDiscardSample;
   if(recording){root.querySelector('#record').disabled=true;root.querySelector('#finishRecord').disabled=false;root.querySelector('#cancelRecord').disabled=false;root.querySelector('#recordState').textContent=`● Recording · ${recordingElapsed.toFixed(1)} s`}
@@ -552,5 +552,16 @@ export function wireSampleStudio(root,{editor,engine,bpm=120,notify,onRecord,onS
     if(activePreview.state==='playing'){setPlaybackState(true,'Playing live preview');animate()}
     else setPlaybackState(false,'Paused');
   }
+  let previousWidth=0,previousHeight=0;
+  waveResizeObserver=new ResizeObserver(([entry])=>{
+    const {width,height}=entry.contentRect;
+    if(disposed||!canvas.isConnected||width<=0||width===previousWidth&&height===previousHeight)return;
+    previousWidth=width;previousHeight=height;
+    // Reparenting into a workflow/focus layout changes real musical geometry.
+    // Keep source frames and zoom, then repaint canvas, handles and ruler together.
+    cancelAnimationFrame(waveResizeRaf);
+    waveResizeRaf=requestAnimationFrame(()=>{if(!disposed&&canvas.isConnected)setZoom(editor.view.zoom,0)});
+  });
+  waveResizeObserver.observe(viewport);
   root.tabIndex=0;refreshSelection();updateHistory();restoreDeviceUi(root,savedDeviceUi);
 }

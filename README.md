@@ -1,21 +1,27 @@
 # EggHeadStudio DAW — Browser DAW (prototype v0.1)
 
+## Current QA-04 UI work
+
+The owner-authorized overhaul is **partially implemented (decision B)** across
+production workspaces. Read [QA-04_REPORT.md](./QA-04_REPORT.md) for current
+candidate evidence and [the backlog](./UI_UX_AUDIT_BACKLOG.md) for continuation.
+Use `npm.cmd run qa:ui` for populated desktop/mobile/landscape screenshots,
+interaction checks and axe-core auditing in disposable Edge profiles.
+No commit, push or deployment has been performed.
+
+
 A static, local-first browser DAW foundation with Arrangement View, sample folder import, multi-track playback, per-track mixer, sample recording/editing, basic master bus and offline WAV rendering. **This is not yet a full Ableton/Ozone equivalent.** Read `IDEA.md` for the full implementation roadmap.
 
 Historical batch reports, audits and design notes are indexed in the
 [documentation archive](./docs/archive/README.md). Current mobile milestone
 reports remain in the repository root.
 
-Latest local candidate: `c6a58c625656da29f1b9` (86 assets). **QA-03 automated functional
-acceptance passed; QA-04 awaits owner review.** Node tests pass 398/398. Actual
-built Edge acceptance covers four-source Loop production/transfer/isolation,
-recording recovery, live timing/mixing, two-client PWA updates, WAV/MP3 and
-clean-origin EHS restore, plus mixed-source offline production with the host
-stopped. Physical-device and comprehensive cross-browser release checks remain
-separate. See the [authoritative QA-03 ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md),
-[Loop guide](./LOOP_STUDIO_GUIDE.md) and [QA-04 backlog](./UI_UX_AUDIT_BACKLOG.md).
-The independently verified deployed build is `c48cef50363dc5aa24ca`; this local
-candidate has not been deployed.
+Latest local UI candidate: `7906bf0be867c99d09ec` (87 versioned assets).
+QA-04 is partially implemented; the current numerical results and exact remaining
+scope are in [QA-04_REPORT.md](./QA-04_REPORT.md). The accepted QA-03 baseline was
+`c6a58c625656da29f1b9`; its [ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md) remains
+historical evidence. The independently fetched deployed build is
+`fe5d0123dd4d1024ba92`. This local UI candidate has not been deployed.
 
 Historical previous continuation: [QA-02](./QA-02_REPORT.md). It verifies the real sample
 import/library and Sample Studio-to-instrument source-browser flows, adds a

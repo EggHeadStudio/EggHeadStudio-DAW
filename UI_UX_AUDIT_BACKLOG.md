@@ -1,9 +1,53 @@
 # EggHeadStudio DAW - QA-04 UI/UX Audit Backlog
 
-Prepared 2026-12-19. QA-04 is **not started**; it awaits owner review of the
-[authoritative QA-03 acceptance ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
-No confirmed critical engineering defect remains from the executed QA-03 tests.
+Updated 2026-12-20. The owner authorized QA-04. Substantive changes span packages
+A–G; the decision is **B — partial completion**. See the single
+[QA-04 report](./QA-04_REPORT.md) for implemented changes, screenshots, current
+regression and limitations. QA-05 has not started. The table below describes
+the remaining full audit scope; it is not a list of new confirmed defects.
 Physical/cross-browser/accessibility/performance release checks remain mandatory.
+
+## Completed and next execution
+
+Implemented: production hierarchy; local autosave/backup context; menu dismissal;
+header-aware sticky/scroll layout; phone Mixer presentation; waveform-adjacent
+Sample preview; compact Recording backing; editor-first Piano and Step layouts;
+Show notes and fractional Grid labels; small performance-bank sizing; selected
+pad inspector return; Loop names/rings/visible selection and mic mode; explicit
+Export range/full scope and reset; orientation prompt guards; confirmed contrast
+and recovery ARIA corrections. Existing audio/project architecture is retained.
+
+Continue the full interaction inventory below, especially B Arrangement gesture
+and folder matrices, all shared devices, D/E precision/multitouch/banks, and G
+release/error/PWA presentation states. H still needs the complete desktop matrix
+and measured representative performance. These remain within QA-04.
+
+Run `npm.cmd run qa:ui`; extend `tests/ui-audit-host.js` with those interactions.
+Use `$env:EHS_QA_ARTIFACT_DIR='artifacts/qa04/accepted'` for connected/PWA runners
+to preserve committed QA-03 artifacts. The report lists exact affected regression
+commands. Never edit fixtures during an acceptance batch. Firefox and WebKit
+launch attempts found absent executables; physical devices were not tested.
+
+### Confirmed remaining presentation findings
+
+- Phone Arrangement still spends several rows on editing/view commands; reduce
+  that density and make sample browsing yield more space to the timeline.
+- Piano and Drum pattern/tool controls still put part of the musical surface
+  below the initial phone viewport. Refine the hierarchy without hiding primary
+  edit actions; retain the existing expanded editors.
+- Loop rings/names are now legible, but multiple phone layers remain tall.
+  Consolidate redundant Ready/status/level lines and retest active/recovery states.
+- Advanced Mastering Input gain remains a full-width stage above the horizontal
+  chain; compact it and review the remaining analysis/module spacing.
+- Sample Studio's loaded-state capture controls and multiple Expand buttons
+  still consume substantial phone height; evaluate progressive disclosure while
+  keeping capture safety and frame endpoints immediately reachable.
+
+These are usability/presentation follow-ups, not established audio/data defects.
+Also retain the PWA safety-confirmation timeout seen during concurrent QA. The
+same final build passed the unchanged standalone two-client update rerun. Its
+cause is not isolated; exercise fail-closed notices/retry under contention without
+relaxing all-client confirmation or forcing reload.
 
 ## Required method for every workspace
 
@@ -34,10 +78,10 @@ and Professional Comic-Tech Lite; do not copy artwork or exact layouts.
 | Drum Rack | Improve loaded/empty pad distinction, sample naming and selected-pad editing. | Stable pad identity through assignment, performance, save/reload. |
 | Step Sequencer | Audit cell size, velocity indication, loop length and horizontal scrolling. | Multiple populated patterns at narrow widths and landscape. |
 | Drum Performance Mode | Balance pad targets, velocity feedback and return-to-workspace controls. | Multi-pointer press/release/cancel without stuck voices. |
-| Loop Studio | Retain circular interface. Improve ring legibility, transfer selection discovery and backing density. Replace a retained completion message when a new take starts. | Populated four-source project, active-capture screenshots, Finish/recovery reachable; no overlay toast. |
+| Loop Studio | Retain circular interface. Improve ring legibility, transfer selection discovery and backing density. Audit busy/recovery messaging and active controls while scrolling through many layers. | Populated four-source project, active-capture screenshots, Finish/recovery reachable; no overlay toast. |
 | Mastering Studio | Improve module density and EQ/FFT/control visibility above fixed navigation. | Real EQ touch hit testing, A/B, live meters and shared processing. |
-| Export Studio | Make full-song versus retained Master range obvious; provide an easy full-range return. | Actual WAV/MP3/range downloads with clear scope/duration and errors. |
-| Project management | Distinguish autosave, JSON download and portable EHS; clarify dirty/snapshot state. | New/discard/cancel, EHS round trip and edits during packaging. |
+| Export Studio | Finish release metadata/artwork/ZIP and progress/cancel/retry/error presentation; verify full-range reset Undo. | Actual WAV/MP3/range downloads with clear scope/duration and errors. |
+| Project management | Complete dirty/snapshot and in-progress archive error-state review after the new autosave/backup clarification. | New/discard/cancel, EHS round trip and edits during packaging. |
 | PWA navigation/update UI | Keep current/available build, Later, blockers and failed/retry notices understandable. | Two tabs, safe/unsafe transitions; keyboard focus and real installed-device follow-up. |
 | Shared rotary/slider/fader controls | Align labels, numeric entry, touch targets and zoom behavior. | Keyboard/touch/typed edits share one authoritative parameter value. |
 | Shared Device Racks | Keep horizontal compact layout and expanded editor behavior consistent. | EQ/FFT and all enabled effects across Arrangement/Sample/Master workspaces. |

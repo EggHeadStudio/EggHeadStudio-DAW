@@ -1,5 +1,20 @@
 # Mobile focus and performance modes
 
+## QA-04 presentation update
+
+Piano Roll and Step Sequencer now precede advanced source/pad settings. Pattern
+metadata, source/tone and selected-pad controls use disclosures. **Show notes**
+reveals the existing notes without changing musical data. Small pad banks adapt
+their columns; a 16-pad bank retains four columns. **Edit selected pad settings**
+returns from performance with that inspector open.
+
+An orientation suggestion is skipped while a focus/performance surface,
+recording, or another modal is active. Rotation alone does not close performance
+or recording. See [QA-04_REPORT.md](./QA-04_REPORT.md) for current emulated
+evidence and the remaining physical/multitouch checks. The QA-03 foundation
+paragraph below is historical; complete mic/metronome/loop functionality is
+described in the current Loop Studio guide and QA-03 acceptance ledger.
+
 ## Loop Studio event capture (QA-03)
 
 Loop Studio can link existing Sampler or Drum Rack tracks. Start a fixed-length

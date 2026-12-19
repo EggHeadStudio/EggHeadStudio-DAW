@@ -20,8 +20,13 @@ export function mountProjectControls(root){
     button.addEventListener('click',()=>{menu.open=false;menu.querySelector('summary').focus()});
   }
   menu.append(body);actions.prepend(menu);
+  const help=document.createElement('small');help.className='project-storage-help';
+  help.textContent='Autosaved in this browser. Save .EHS for a portable backup with audio.';
+  body.prepend(help);
   root.querySelector('nav').setAttribute('aria-label','Workspaces');
   const header=root.querySelector('header');header.classList.add('global-header');
+  const saved=root.querySelector('#projectSaveState');
+  saved.title='Local autosave and portable backup are separate. Browser storage can be cleared; keep an .EHS backup.';
   for(const id of ['toStart','play','stop','loop'])describeControl(root.querySelector(`#${id}`),root.querySelector(`#${id}`).getAttribute('aria-label'));
 }
 
@@ -42,6 +47,9 @@ export function syncArrangementActions(root,track,clip,range){
 }
 
 export function mountArrangementChrome({root,project,selectedTrack,selectedClip,state,addTrack,addEffect,selectContext,moveTrack,selectMaster,onLayout}){
+  root.querySelector('.workspace').dataset.mobileMixerVisible=String(Boolean(state.mobileMixerVisible));
+  root.querySelector('.workspace').dataset.mixerVisible=String(Boolean(state.mixerOpen));
+  root.querySelector('#toggleMixer')?.setAttribute('aria-expanded',String(matchMedia('(max-width:850px)').matches?Boolean(state.mobileMixerVisible):Boolean(state.mixerOpen)));
   const track=project.tracks[selectedTrack],clip=track?.clips.find(item=>item.id===selectedClip),tools=root.querySelector('.editor-tools');
   const edit=createCommandDisclosure('Edit','arrangement-edit-menu'),body=document.createElement('div');body.className='disclosure-body';
   for(const id of ['openPiano','splitClip','duplicateClip','copyClip','pasteClip','linkedDuplicate','unlinkPattern','clearRange','cutRange','deleteRange','setLoopRange','selectLoopRange','playInsertion']){

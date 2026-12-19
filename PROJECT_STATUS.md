@@ -1,28 +1,28 @@
 # EggHeadStudio DAW — Project Status
 
-Last status update: 2026-12-19
+Last status update: 2026-12-20
 
 ## Current checkpoint
 
-**QA-03 automated functional acceptance passed - decision A.** Local candidate
-`c6a58c625656da29f1b9` contains 86 assets; Node regression is 398/398 and focused Loop
-regression is 25/25. The authoritative package results, commands and limits are
-in [QA-03 Critical Acceptance](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
+**QA-04 is implemented in part, decision B.** The owner authorized the
+professional UI/UX overhaul after the accepted QA-03 checkpoint. Substantive
+changes cover shell, Arrangement/Mixer presentation, Sample/Recording studios,
+Sampler/Piano, Drum/Step/performance, circular Loop UI and Export scope.
 
-Git/remote HEAD is `05a8362b2039f6fbad4a9c3b0061e7bd3c35eef3`; this local candidate
-includes uncommitted work. The independently checked deployment is
-`c48cef50363dc5aa24ca`. No commit, push or deployment was performed.
+The single [QA-04 report](./QA-04_REPORT.md) records current candidate identity,
+actual screenshots/interactions, numerical regression and exact remaining work.
+The [UI/UX backlog](./UI_UX_AUDIT_BACKLOG.md) is actionable continuation within
+QA-04. QA-05 has not started. Physical-device, comprehensive cross-browser,
+accessibility and representative performance acceptance remain release gates.
 
-QA-04 may begin **after owner review** and has not started. Its actionable
-workspace audit is in [UI/UX backlog](./UI_UX_AUDIT_BACKLOG.md). Physical-device,
-cross-browser, accessibility and performance release acceptance remain separate
-mandatory checks; unavailable physical Android hardware is not an application
-defect. Historical device and batch records below remain historical.
+Start: clean HEAD f3c524cee59589b31f79389425bf28114ee6acbe. Accepted QA-03 baseline:
+c6a58c625656da29f1b9, 86 assets, 398 Node tests. Independently fetched deployment:
+fe5d0123dd4d1024ba92. QA-04 changes are local and uncommitted; no push/deploy.
+See [QA-03](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md) for historical acceptance.
 
 ## Development
 
-- Review the QA-03 ledger and local diff, then proceed to the agreed QA-04
-  professional UI/UX work when the owner authorizes that phase.
+- Continue the open QA-04 packages and verify their actual production controls.
 - Roadmap: QA-04 - QA-05 Integrated Release Acceptance - REL-01 Commercial
   Readiness - v1.0 Stable - v1.x advanced instruments/effects/automation/MIDI/plugins.
 

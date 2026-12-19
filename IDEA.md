@@ -16,11 +16,13 @@ Historical batch reports, audits and design notes are indexed in the
 reports remain in the repository root; archiving does not change their
 incomplete acceptance status.
 
-## Current QA-03 handoff - 2026-12-19
+## Current QA-04 checkpoint - 2026-12-20
 
 Automated functional acceptance is passed for local build `c6a58c625656da29f1b9`;
 see the single [authoritative ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
-QA-04 Professional UI & UX Overhaul awaits owner review and has not started.
+QA-04 was authorized and now has substantive implementation across the workspaces.
+Its decision is B (partial completion); see [QA-04_REPORT.md](./QA-04_REPORT.md)
+and the actionable UI_UX_AUDIT_BACKLOG.md for the remaining work. QA-05 has not started.
 Older milestone/continuation entries below are historical and do not override
 that current ledger. Physical/cross-browser/accessibility/performance acceptance
 remains mandatory for release.
@@ -765,7 +767,7 @@ across every workspace; QA-05
 Integrated Release Acceptance; REL-01 Release and Commercial Readiness; v1.0
 Stable Release; and v1.x Advanced Instruments, Effects, MIDI and Plugins.
 
-### QA-04 — planned scope, not started
+### QA-04 — original planned scope (historical)
 
 Professional UI & UX Overhaul across **all** workspaces: Arrangement, Mixer,
 Master track, Sample Browser, Sample Studio, Sampler, Piano Roll, Piano
@@ -774,8 +776,8 @@ Studio, Recording Studio, Mastering Studio, Export Studio, project management,
 PWA navigation/update UI, and all shared controls and Device Racks. Acceptance
 must include real desktop and mobile browser use, screenshot inspection, visual
 defect detection, functional interaction, fixes and retesting. CSS/overflow
-checks alone do not satisfy this phase. QA-04 may begin only after the QA-03
-Reliability Gate is reviewed and accepted; it has not started.
+checks alone do not satisfy this phase. The owner has since authorized QA-04;
+current implementation and remaining scope are in QA-04_REPORT.md.
 
 # QA-03 continuation — 2026-12-19
 
@@ -828,7 +830,7 @@ recoverable PCM, produced recovery WAVs, released synthetic streams, and retried
 exactly once. A ten-minute simulated scheduler run met exact 3/4-bar counts.
 Other critical fault cases, complete connected export/clean-origin archive,
 actual PWA update blockers and device acceptance remain open. Decision B; see
-[QA-03 Reliability](./QA-03_RELIABILITY_REPORT.md). QA-04 has not started.
+[QA-03 Reliability](./QA-03_RELIABILITY_REPORT.md). That was a historical checkpoint; QA-04 is now in progress.
 
 Audio Sample Loop layers now reference existing assets and retain exact source
 frames. Microphone Loop capture reuses the Recording Studio AudioWorklet PCM

@@ -4,6 +4,10 @@ let activeFocus=null;
 let disposeMount=()=>{};
 let mountedRoot=null,mountedWorkspace=null;
 
+export function shouldSuggestOrientation({landscape,wasLandscape,focused=false,busy=false,modal=false}){
+ return Boolean(landscape&&!wasLandscape&&!focused&&!busy&&!modal);
+}
+
 export function mobileFocusStage(){
  return activeFocus?.taskNavigation?.querySelector('button[aria-pressed=true]')?.dataset.focusStage||null;
 }
@@ -225,7 +229,8 @@ export function mountMobileFocus(root,{workspace='workspace',onPerformance=null}
  const onOrientation=()=>{
   if(!surface.isConnected||!dialog.isConnected){cleanup();return}
   const next=landscapeMobile();
-  if(next&&!wasLandscape){
+  const busy=Boolean(root.querySelector('#finishRecord:not(:disabled),#studioStop:not(:disabled),[data-loop-capturing="true"]'));
+  if(shouldSuggestOrientation({landscape:next,wasLandscape,focused:Boolean(activeFocus),busy,modal:Boolean(document.querySelector('dialog[open]'))})){
    const saved=preference();
    if(saved==='focus'){onPerformance?onPerformance.open():open();askedWorkspaces.add(workspace)}
    else if(saved!=='continue'&&!askedWorkspaces.has(workspace)){
