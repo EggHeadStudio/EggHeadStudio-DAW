@@ -41,9 +41,11 @@ malformed or timed-out response fails closed. Each client blocks updates during
 recording, sample recording finalization, unsaved Sample Studio edits,
 project changes, sample saves/imports, project import, `.EHS` operations,
 audio/release export, an active edit gesture or playback. QA-03 also blocks
-updates during Loop Studio instrument capture; its shared transport blocks
-updates while playing, and a committed take is persisted through the normal
-project snapshot.
+updates during Loop instrument or microphone capture, microphone finalization
+and pending buffered recovery. Its shared transport blocks updates while
+playing, and committed audio takes are persisted through the normal project
+snapshot. Offline Loop use of factory/user/recorded audio and safe update
+behavior with a pending recovery take still require connected PWA acceptance.
 
 Only a successful all-client check can call `skipWaiting()`. The worker then
 notifies the checked clients. Each tab reloads only after it asks the activated

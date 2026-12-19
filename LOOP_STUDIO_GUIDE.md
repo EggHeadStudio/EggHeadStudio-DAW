@@ -1,5 +1,37 @@
 # Loop Studio quick guide
 
+## Audio Sample and microphone layers (local QA-03 candidate)
+
+- **Audio Sample:** choose **+ Audio Sample layer**, select a Factory or My
+  Samples asset, Preview, then Assign. Select a 1/2/3/4/8/16-bar musical
+  length. The source waveform and Start/End frame controls edit the exact
+  source region. The chosen region repeats at its original pitch until the
+  musical loop ends; it is not time-stretched. Assigning a new sample replaces
+  the layer's prior Loop source, and the asset remains shared with its library
+  and project references.
+- **Microphone / Live Audio:** choose **+ Microphone layer**, optionally select
+  an input, choose fixed length or **Finish at next bar**, then Record. Count-in
+  and capture use the shared AudioContext. Monitoring starts off. Finish waits
+  for the next bar; Emergency Stop ends promptly. Cancel discards only the
+  unfinished take. If saving fails, use Retry Save or Download recovery WAV.
+  Captured dry PCM is stored as a normal project audio asset and each take is a
+  separate clip.
+- Both layer types expose track mute/solo/gain/pan and level metering. Track
+  effects remain in the existing Arrangement Device Rack. **Copy to
+  Arrangement** creates an independent clip at the selected bar; Loop-only
+  audio remains excluded from ordinary Arrangement playback/render until copied.
+- Audio sample regions repeat or trim at their original pitch to fill the loop;
+  there is no time-stretch. The tempo changes loop duration. Microphone takes
+  retain their captured frames/rate and musical bar length; changing project
+  BPM changes the playback duration without pitch shifting.
+
+The synthetic Chromium check measured 440 Hz input PCM at 48 kHz, exact fixed
+96,000-frame capture, a user-ended bar boundary, offline Loop RMS 0.07953,
+Arrangement leakage RMS 0 and transferred-copy RMS 0.07953 in the latest run.
+These are synthetic/offline measurements. Real microphone hardware, live
+speaker output, interruption/storage recovery and the full mobile/PWA workflow
+remain unaccepted; see [QA-03 closure report](./QA-03_AUDIO_CLOSURE_REPORT.md).
+
 ## Current workflow
 
 1. In **Loop Studio**, choose **+ Sampler layer** or **+ Drum Rack layer**.
@@ -24,18 +56,16 @@
    Leaving Loop Studio for another production workspace stops its transport;
    opening the piano/pad workspace keeps playback active.
 
-Layer gain and mute refer to the normal project track. Open the track in
-Arrangement for its existing track effects and full mixer. Tempo remains the
+Instrument capture remains available as described below. Tempo remains the
 project tempo. A bounded common cycle lets independent 3- and 4-bar layers
 realign every 12 bars.
 
 ## Current limits
 
-This remains a partial instrument-pattern implementation. Microphone and
-audio-sample loop layers, per-layer pan/solo, waveform editing, phase display,
-long-run drift checks, and recovery through suspension/device loss remain open.
-Undo/redo is in-memory and has not been validated across project reload. Offline
-audio render metrics passed, but the headless live-output analyser returned
-RMS 0, so no live speaker/device output is claimed. Mobile, physical-device and
-offline PWA acceptance remain incomplete. See the [QA-03 Completion report](./QA-03_COMPLETION_REPORT.md),
+The current candidate is incomplete. Session take history is in-memory and has
+not been validated across project reload. The headless live-output analyser
+had a suspended AudioContext and RMS 0, so live speaker/device output is not
+claimed. Permission delay, device loss, context/visibility interruption,
+storage quota recovery, long-cycle transport timing, mobile, physical-device
+and offline PWA acceptance remain open. See the [QA-03 closure report](./QA-03_AUDIO_CLOSURE_REPORT.md),
 [UI/UX audit backlog](./UI_UX_AUDIT_BACKLOG.md) and [physical-device checklist](./MOBILE_PHYSICAL_DEVICE_TEST_CHECKLIST.md).

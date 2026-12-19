@@ -6,14 +6,15 @@ Historical batch reports, audits and design notes are indexed in the
 [documentation archive](./docs/archive/README.md). Current mobile milestone
 reports remain in the repository root.
 
-Latest continuation: [QA-03 Completion](./QA-03_COMPLETION_REPORT.md). Source
-and built Chromium verified Sampler/Drum Rack instrument capture, automatic
-take commit, in-session undo/redo, loop/Arrangement isolation and explicit
-Arrangement transfer. Offline render metrics were non-silent; the headless live
-output tap read zero. Microphone and audio-sample Loop layers, live/physical
-output, recovery, long-cycle drift, PWA and physical-device acceptance remain
-open. See the [Loop Studio guide](./LOOP_STUDIO_GUIDE.md), [UI/UX audit
-backlog](./UI_UX_AUDIT_BACKLOG.md) and [project status](./PROJECT_STATUS.md).
+Latest local continuation: [QA-03 Audio Loop & Production Closure](./QA-03_AUDIO_CLOSURE_REPORT.md).
+Audio Sample Loop layers and AudioWorklet-backed microphone capture are
+implemented. Source Chromium verified frame-accurate sample regions, synthetic
+fixed/user-ended mic takes, loop playback, isolation, transfer and an in-memory
+portable archive round trip. Offline renders were non-silent. Live output,
+interruption/storage recovery, long-cycle timing, built connected workflow,
+PWA, clean-origin archive restore and physical acceptance remain open. The
+latest user-confirmed deployment remains QA-03. See the [Loop Studio guide](./LOOP_STUDIO_GUIDE.md),
+[UI/UX audit backlog](./UI_UX_AUDIT_BACKLOG.md) and [project status](./PROJECT_STATUS.md).
 
 Previous continuation: [QA-02](./QA-02_REPORT.md). It verifies the real sample
 import/library and Sample Studio-to-instrument source-browser flows, adds a

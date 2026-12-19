@@ -4,27 +4,30 @@ Last status update: 2026-12-19
 
 ## Current checkpoint
 
-- Current development target: **QA-03 Completion — Functional Production Closure**.
-  **INCOMPLETE.** This local continuation verifies Sampler and Drum Rack loop
-  capture, automatic fixed-length commit, user-ended take finishing, Loop
-  undo/redo, loop/Arrangement isolation, and explicit independent-pattern
-  transfer. It also fixes the instrument sample browser crash discovered by
-  the connected UI test. Node tests pass **380/380**. Source and built Chromium
-  checks pass for the verified flows; offline-render RMS was 0.0486 (Sampler
-  loop), 0 (Arrangement leakage), 0.0510 (transferred Arrangement clip), and
-  0.1072 (Drum Rack loop). The headless live-output analyser measured 0, so
-  these render measurements do not certify physical or live speaker output.
-  Two static builds match at `a78057eda894df34a825` (83 assets).
+- Current development target: **QA-03 Audio Loop & Production Closure**.
+  **INCOMPLETE.** Local implementation now includes Audio Sample Loop layers
+  with frame-accurate source regions and shared assets, plus microphone capture
+  through the existing AudioWorklet PCM recorder. The full Node suite passes
+  **383/383**. Source Chromium verified 440 Hz synthetic capture at 48 kHz,
+  fixed 96,000-frame and bar-quantized user-ended takes, take Undo/Redo,
+  permission-denial preservation, transfer and `.EHS` in-memory round trip.
+  Audio Sample offline RMS is 0.11064, 3-bar recurrence RMS 0.11064,
+  Arrangement leakage RMS 0, and copied clip RMS 0.11064. The browser's live
+  output context was suspended and analyser RMS was 0; live output is unresolved.
+  Latest deterministic local build: `b7d55c79fe903d772281` (83 assets; two
+  matching builds).
 - Latest user-confirmed deployed checkpoint: **QA-03** (build ID not provided).
   QA-03.1 and QA-03 Completion work is local and has not been deployed.
-- Latest physical-device acceptance: **none**. Recording Studio received a
-  connected UI/control and Audio-track setup smoke only; microphone acquisition,
-  PCM save/recovery, monitoring, device-loss and real output were not exercised.
-- Remaining QA-03 blockers: microphone and audio-sample Loop layers, live
-  output measurement, 3/4-bar long-run drift and stop/suspend recovery, complete
-  multi-take history across reload, Recording Studio microphone regression,
-  mobile/PWA/clean-origin `.EHS` checks, and physical-device input/output.
-  QA-02 and QA-01.4 acceptance gates remain open.
+- Latest physical-device acceptance: **none for this candidate**. Historical
+  iPhone testing remains recorded in prior batch reports and is not erased;
+  this candidate's Loop workflow has not been exercised on physical hardware.
+- Remaining QA-03 blockers: real live-output PCM (headless tap was suspended),
+  device/permission delay/disconnect/context/visibility/storage recovery paths,
+  multi-take history across reload, long-cycle timing under pause/seek/BPM edits,
+  full Recording Studio microphone regression, full built connected production
+  flow (a focused built Loop UI check passed), clean-origin `.EHS`, WAV/MP3,
+  offline/PWA and the viewport/browser matrix. QA-02 and QA-01.4 acceptance
+  gates remain open.
 
 See [QA-03 Completion report](./QA-03_COMPLETION_REPORT.md), [QA-03.1
 report](./QA-03_1_REPORT.md), [QA-03 history](./QA-03_REPORT.md),
@@ -33,7 +36,8 @@ report](./QA-03_1_REPORT.md), [QA-03 history](./QA-03_REPORT.md),
 
 ## Development
 
-- Continue **QA-03 Completion** only after reviewing the open blockers above.
+- Continue **QA-03 Audio Loop & Production Closure** only after reviewing the
+  open blockers above.
   Do not start QA-04 until this checkpoint is accepted.
 
 - Historical batch ledger (before the user-confirmed QA-03 deployment): completed
@@ -85,8 +89,9 @@ round trip was performed in this continuation. See
 
 1. User-led iPhone Safari / installed iPhone PWA / Windows PWA retest using
    the updated [physical-device checklist](./MOBILE_PHYSICAL_DEVICE_TEST_CHECKLIST.md).
-2. QA-03 Completion — close the microphone/audio-loop and full recording/device
-   acceptance gates documented in [the completion report](./QA-03_COMPLETION_REPORT.md).
+2. QA-03 Audio Loop & Production Closure — close the exact live-output,
+   recovery, timing, connected production and device gates in
+   [the closure report](./QA-03_AUDIO_CLOSURE_REPORT.md).
 3. QA-04 — Arrangement, Mixer, Mastering and Export.
 4. QA-05 — integrated release acceptance.
 5. REL-01 — release and commercial readiness; then stable v1.0.

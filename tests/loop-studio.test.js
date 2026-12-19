@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {LoopInstrumentCapture,beatAtAudioTime,commonLoopBars,quantizeBeat,scheduleLoopMetronome,setLoopLayerLength} from '../src/loop-studio.js';
+import {LoopInstrumentCapture,beatAtAudioTime,commonLoopBars,createAudioSampleLoopClip,quantizeBeat,scheduleLoopMetronome,setLoopLayerLength} from '../src/loop-studio.js';
+import {clipDurationSeconds,loopClipOccurrences} from '../src/audio.js';
 import {PerformanceInputEventStream} from '../src/performance-input-events.js';
 import {parseProject,serializeProject} from '../src/project-state.js';
 import {createInstrumentClip} from '../src/instrument-clips.js';
 import {createPortableProjectArchive,openPortableProjectArchive} from '../src/portable-project.js';
+import {RecordingCapture} from '../src/recording-capture.js';
 
 const track=()=>({id:'s1',name:'Bass',sampler:{rootNote:36},clips:[],patterns:[]});
 test('independent 3 and 4 bar layers realign at a bounded 12 bar cycle',()=>{
@@ -13,6 +15,11 @@ test('independent 3 and 4 bar layers realign at a bounded 12 bar cycle',()=>{
 });
 test('audio clock mapping and quantization use stable beat values',()=>{
  assert.equal(beatAtAudioTime(3,1,120),4);assert.equal(quantizeBeat(1.13,.25),1.25);
+});
+test('microphone PCM stop can be scheduled at an exact quantized frame boundary',async()=>{
+ const calls=[],capture=new RecordingCapture({currentTime:1,sampleRate:48000});capture.state='recording';capture.node={port:{postMessage:data=>{calls.push(data);queueMicrotask(()=>capture.resolveStop({chunks:[],frames:0,sampleRate:48000}))}}};
+ const result=await capture.stopAt(144000);assert.deepEqual(calls,[{type:'stop',stopFrame:144000}]);assert.equal(result.sampleRate,48000);
+ await assert.rejects(capture.stopAt(1.5),/AudioContext sample frame/);
 });
 test('audible count-in clicks are scheduled on the shared audio clock and can be cancelled',()=>{
  const calls=[],node=()=>({frequency:{setValueAtTime:(...args)=>calls.push(['frequency',...args])},gain:{setValueAtTime:(...args)=>calls.push(['gain',...args]),linearRampToValueAtTime:(...args)=>calls.push(['ramp',...args]),exponentialRampToValueAtTime:(...args)=>calls.push(['end',...args])},connect(){return this},start:at=>calls.push(['start',at]),stop:at=>calls.push(['stop',at]),disconnect(){calls.push(['disconnect'])}}),context={destination:{},createOscillator:node,createGain:node};
@@ -41,6 +48,15 @@ test('layer length is persisted on project track reference',()=>{
  const instrument=track(),project={tracks:[instrument]};setLoopLayerLength(project,instrument,3);
  assert.deepEqual(project.loopStudio,{version:1,layers:[{trackId:'s1',bars:3,phaseBars:0}]});
 });
+test('audio sample layers keep exact source frames and repeat on independent musical phases',()=>{
+ const audio={id:'a1',name:'Texture',clips:[],volume:.8,pan:-.2,fx:{effects:[]}},buffer={length:48000,sampleRate:24000},project={tracks:[audio]},clip=createAudioSampleLoopClip(audio,'asset-shared',buffer,3,()=> 'loop-a',120,24120);
+ setLoopLayerLength(project,audio,3);
+ assert.equal(clip.asset,'asset-shared');assert.equal(clip.startFrame,120);assert.equal(clip.endFrame,24120);assert.equal(clip.start,120/24000);assert.equal(clip.end,24120/24000);assert.equal(clip.rate,1);assert.equal(clip.loop,true);
+ assert.equal(clipDurationSeconds(clip,120),6);assert.equal(clipDurationSeconds(clip,60),12);
+ assert.deepEqual(loopClipOccurrences(clip,0,26,120,{enabled:true}).map(item=>item.at),[0,6,12,18,24]);
+ const four={...clip,loopBars:4,phaseBars:1};assert.deepEqual(loopClipOccurrences(four,0,26,120,{enabled:true}).map(item=>item.at),[2,10,18]);
+ assert.deepEqual(loopClipOccurrences(clip,13,14,120,{enabled:true,includeOverlap:true}).map(item=>({at:item.at,skip:item.skip,duration:item.duration})),[{at:12,skip:1,duration:5}]);
+});
 test('Loop Studio metadata survives project JSON round trip and rejects orphan track references',()=>{
  const instrument=track();createInstrumentClip(instrument,0,(()=>{let n=0;return()=>`clip${++n}`})(),{lengthBeats:12});const project={id:'p',schemaVersion:2,name:'Loop',bpm:120,tracks:[instrument],loopStudio:{version:1,layers:[{trackId:'s1',bars:3,phaseBars:0}]}};
  assert.deepEqual(parseProject(serializeProject(project)).loopStudio,project.loopStudio);
@@ -51,4 +67,11 @@ test('portable EHS archive restores Loop Studio layer definitions and editable c
  const project={id:'p',schemaVersion:2,name:'Portable Loop',bpm:120,tracks:[instrument],loopStudio:{version:1,layers:[{trackId:'s1',bars:3,phaseBars:0}]}};
  const archive=await createPortableProjectArchive(project,{assetFiles:new Map()});const restored=await openPortableProjectArchive(archive,{useWorker:false});
  assert.deepEqual(restored.project.loopStudio,project.loopStudio);assert.equal(restored.project.tracks[0].clips[0].durationBeats,12);
+});
+test('audio Loop assets remain shared references and portable frame-exact loop data survives EHS round trip',async()=>{
+ const audio={id:'audio-track',name:'Texture',volume:.8,pan:.25,mute:false,solo:false,clips:[],fx:{effects:[]}},buffer={length:48000,sampleRate:24000};
+ createAudioSampleLoopClip(audio,'source-asset',buffer,3,()=> 'audio-loop',120,24120);
+ const project={id:'audio-loop-project',schemaVersion:1,name:'Audio Loop',bpm:120,tracks:[audio],loopStudio:{version:1,layers:[{trackId:audio.id,bars:3,phaseBars:1}]}};
+ const bytes=new Uint8Array([1,2,3,4]),archive=await createPortableProjectArchive(project,{assetFiles:new Map([['source-asset',new Blob([bytes],{type:'audio/wav'})]])}),restored=await openPortableProjectArchive(archive,{useWorker:false}),clip=restored.project.tracks[0].clips[0];
+ assert.equal(clip.asset,'source-asset');assert.equal(clip.startFrame,120);assert.equal(clip.endFrame,24120);assert.deepEqual(restored.project.loopStudio,project.loopStudio);assert.deepEqual(new Uint8Array(await restored.assetFiles.get('source-asset').arrayBuffer()),bytes);
 });

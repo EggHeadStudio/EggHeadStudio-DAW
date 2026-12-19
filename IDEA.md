@@ -3,6 +3,14 @@
 Version: 1.0 (2026-10-26)  
 Status: Product specification + staged roadmap; repository currently contains **prototype v0.1**, not a finished professional DAW.
 
+**Historical document notice:** this product vision and its original agent plan
+predate the current implementation authority. Current architecture remains
+vanilla JavaScript/HTML/CSS, Web Audio API, AudioWorklet, static GitHub Pages,
+local-first storage and portable `.EHS`; historical suggestions below about a
+React/TypeScript/Vite migration or other architecture are not current
+instructions. Consult `PROJECT_STATUS.md` and the active QA reports for the
+current checkpoint and acceptance state.
+
 Historical batch reports, audits and design notes are indexed in the
 [documentation archive](./docs/archive/README.md). The current 005B.5 mobile
 reports remain in the repository root; archiving does not change their
@@ -758,3 +766,18 @@ Arrangement. Offline render measurements are recorded in
 Loop layers, live/physical output, long-cycle drift, interruption recovery,
 full Recording Studio microphone regression, mobile/PWA and physical-device
 acceptance remain open. QA-03 is incomplete; QA-04 has not been started.
+
+# QA-03 Audio Loop & Production Closure — 2026-12-19 (current local continuation)
+
+Audio Sample Loop layers now reference existing assets and retain exact source
+frames. Microphone Loop capture reuses the Recording Studio AudioWorklet PCM
+path and supports fixed-length/user-ended captures, saved dry PCM, session take
+history and Arrangement copies. Source Chromium verified synthetic 440 Hz
+capture, frame counts, playback/transfer isolation and an in-memory `.EHS`
+round trip; Node tests pass 383/383. Live output remains unresolved because
+the headless output context was suspended and RMS was zero. Device/storage
+recovery, persistent history, long-cycle transport, full production workflow,
+PWA and physical-device acceptance remain open. The earlier product vision and
+batch ledgers above remain historical evidence, not replacement instructions
+for this current implementation state. See
+[QA-03 Audio Closure](./QA-03_AUDIO_CLOSURE_REPORT.md).

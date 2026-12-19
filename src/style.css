@@ -11,4 +11,10 @@
 .loop-layer label,.loop-transport label,.loop-add label{display:flex;align-items:center;gap:.4rem}
 .loop-layer [data-loop-state]{min-width:8rem;color:var(--muted,#aab3c1)}
 .loop-layer input[type=range]{width:6rem}
+.loop-layer [data-loop-waveform]{display:block;flex-basis:100%;width:100%;height:88px;background:var(--surface,#121720);border:1px solid var(--line,#39414d);border-radius:8px}
+.loop-layer [data-loop-mic-waveform]{display:block;flex-basis:100%;width:100%;height:88px;background:var(--surface,#121720);border:1px solid var(--line,#39414d);border-radius:8px}
+.loop-source-region{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;flex-basis:100%}
+.loop-source-region label{font-size:.85rem}
+.loop-source-region input{width:9rem;font-variant-numeric:tabular-nums}
+.loop-layer meter{width:7rem;height:1rem}
 @media(max-width:600px){.loop-layer{align-items:stretch}.loop-layer>div:first-child{flex-basis:100%}.loop-layer button{min-height:44px}.loop-transport [data-loop-state]{flex-basis:100%;order:3}.loop-add label{flex:1;min-width:13rem}}

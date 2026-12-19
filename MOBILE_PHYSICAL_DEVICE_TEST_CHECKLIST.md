@@ -2,22 +2,35 @@
 
 ## QA-03 Loop Studio physical-device acceptance (not yet run)
 
-- [ ] On iPhone and Android, add an existing Sampler layer and Drum Rack layer.
+- [ ] On iPhone and Android, add Audio Sample, Microphone, Sampler and Drum
+  Rack layers; select an input where the browser supports device selection.
+- [ ] Preview/assign Factory and user audio, adjust exact source frames, and
+  verify the selected musical length repeats at original pitch.
+- [ ] Record fixed 1/2/3/4/8/16-bar and user-ended microphone takes; verify
+  count-in, input meter/waveform, dry PCM, bar-quantized finish and default-off
+  monitoring.
 - [ ] Record one-bar and two-bar performances while a prior loop continues.
 - [ ] Verify keyboard/pad multitouch, pointer cancellation and held-note release.
 - [ ] Verify 3-bar plus 4-bar phase realignment after 12 bars.
 - [ ] Stop during capture, rotate the device, background the tab, and confirm
   take state/recovery is explicit and no voices remain stuck.
-- [ ] Verify track mix controls, pattern editing, Arrangement transfer and
-  headphone monitoring with a real microphone and interface.
+- [ ] Verify track mute/solo/gain/pan/effects audibly, pattern/source editing,
+  Arrangement transfer and headphone monitoring with a real microphone and
+  interface.
+- [ ] Deny/delay permission; unplug the input; suspend/background/rotate during
+  capture; trigger storage-full and cancel. Confirm prior takes survive and
+  buffered PCM can be retried/downloaded without duplicate takes.
 - [ ] Repeat in installed/offline PWA after a clean-origin `.EHS` restore.
 
-The current local build supports Sampler/Drum Rack pattern capture, scheduled
-count-in clicks, user-ended or automatic fixed-length completion, take undo/redo,
-and explicit copy to Arrangement. Microphone and audio-sample Loop layers,
-long-run phase measurement, interruption recovery, physical output and physical
-device behavior remain open. Browser-emulated UI checks do not populate a
-physical-device Pass result here.
+The current local candidate also supports Audio Sample layers and
+AudioWorklet-based microphone Loop capture. Chromium synthetic acceptance
+measured dry 440 Hz PCM at 48 kHz, fixed/user-ended bars, Undo/Redo, permission
+denial preservation, offline playback and Arrangement copies. These synthetic
+results do not verify physical latency, live speaker output, device recovery,
+mobile interaction or installed/offline PWA behavior. Browser-emulated checks
+do not populate a physical-device Pass result. Historical user-led iPhone
+results are preserved in earlier batch reports; they are not acceptance of
+this candidate build.
 
 ## Test record
 

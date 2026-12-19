@@ -31,6 +31,13 @@ function validImageBytes(bytes,mime){
   ?bytes.length>=8&&[137,80,78,71,13,10,26,10].every((value,index)=>bytes[index]===value)
   :mime==='image/jpeg'&&bytes.length>=3&&bytes[0]===0xff&&bytes[1]===0xd8&&bytes[2]===0xff;
 }
+function validateSourceFrameRange(clip){
+ const hasRange=clip.startFrame!==undefined||clip.endFrame!==undefined||clip.sourceSampleRate!==undefined;
+ if(!hasRange)return;
+ if(!Number.isSafeInteger(clip.startFrame)||!Number.isSafeInteger(clip.endFrame)||clip.startFrame<0||clip.endFrame<=clip.startFrame||!Number.isFinite(clip.sourceSampleRate)||clip.sourceSampleRate<8000||clip.sourceSampleRate>192000)throw new Error('Project contains invalid sample-frame source boundaries.');
+ const tolerance=.000001/clip.sourceSampleRate;
+ if(Math.abs(clip.start-clip.startFrame/clip.sourceSampleRate)>tolerance||Math.abs(clip.end-clip.endFrame/clip.sourceSampleRate)>tolerance)throw new Error('Project sample-frame boundaries do not match the audio source region.');
+}
 
 function zipCentralDirectory(bytes,{allowDirectories=false,maxArchiveBytes=MAX_EHS_ARCHIVE_BYTES,maxUncompressedBytes=MAX_EHS_UNCOMPRESSED_BYTES,maxEntries=MAX_EHS_FILE_COUNT,maxCompressionRatio=MAX_EHS_COMPRESSION_RATIO}={}){
  if(bytes.byteLength>maxArchiveBytes)throw new RangeError('ZIP archive exceeds the compressed size limit.');
@@ -248,7 +255,7 @@ function validateProjectShape(project,{allowTypedSchemaPromotion=false}={}){
    if(isInstrumentClip(clip)){
     if(instrumentType(track)==='audio')throw new Error('Instrument clips require a Sampler or Drum Rack track.');
     if(clip.asset!==undefined||clip.start!==undefined||clip.end!==undefined)throw new Error('Instrument clips cannot contain audio-clip source fields.');
-   }else if(typeof clip.asset!=='string'||!clip.asset||!Number.isFinite(clip.bar)||clip.bar<0||!Number.isFinite(clip.start)||clip.start<0||!Number.isFinite(clip.end)||clip.end<=clip.start||clip.rate!==undefined&&(!Number.isFinite(clip.rate)||clip.rate<=0||clip.rate>16)||clip.gain!==undefined&&!Number.isFinite(clip.gain))throw new Error('Project contains an invalid audio clip.');
+   }else if(typeof clip.asset!=='string'||!clip.asset||!Number.isFinite(clip.bar)||clip.bar<0||!Number.isFinite(clip.start)||clip.start<0||!Number.isFinite(clip.end)||clip.end<=clip.start||clip.rate!==undefined&&(!Number.isFinite(clip.rate)||clip.rate<=0||clip.rate>16)||clip.gain!==undefined&&!Number.isFinite(clip.gain))throw new Error('Project contains an invalid audio clip.');else validateSourceFrameRange(clip);
    for(const key of ['loopOffset','envelopeOffset','envelopeDuration'])if(clip[key]!==undefined&&(!Number.isFinite(clip[key])||clip[key]<0))throw new Error(`Project contains an invalid clip ${key}.`);
   }
   if(track.patterns!==undefined){

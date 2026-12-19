@@ -7,14 +7,15 @@ export class RecordingCapture{
   constructor(context,{onInterrupted=()=>{},onLimit=()=>{},onFinished=()=>{}}={}){
     this.context=context;this.onInterrupted=onInterrupted;this.onLimit=onLimit;this.onFinished=onFinished;this.state='idle';this.chunks=[];this.frames=0;this.token=0;this.deviceId='';
   }
-  async prepare(){
+  async prepare({deviceId=''}={}){
     if(this.state!=='idle')throw new Error('A recording is already active.');
     if(!this.context.audioWorklet||typeof AudioWorkletNode!=='function')throw new Error('Recording Studio requires AudioWorklet PCM capture. Use Sample Studio recording on an unsupported browser.');
     this.state='requesting';const token=++this.token;
     try{
       await this.context.audioWorklet.addModule(new URL('./recording-processor.js',import.meta.url));
       if(token!==this.token)return false;
-      const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});
+      const audio={echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1};if(deviceId)audio.deviceId={exact:deviceId};
+      const stream=await navigator.mediaDevices.getUserMedia({audio});
       if(token!==this.token){stream.getTracks().forEach(track=>track.stop());return false}
       this.stream=stream;this.deviceId=stream.getAudioTracks()[0]?.getSettings?.().deviceId||'';this.source=this.context.createMediaStreamSource(stream);this.analyser=this.context.createAnalyser();this.analyser.fftSize=1024;
       this.node=new AudioWorkletNode(this.context,'ehs-recording-capture',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});
@@ -45,13 +46,17 @@ export class RecordingCapture{
   }
   setMonitoring(enabled){if(this.monitor)this.monitor.gain.setTargetAtTime(enabled?1:0,this.context.currentTime,.01)}
   stop(){
+    return this.stopAt(Math.ceil((this.context.currentTime+.03)*this.context.sampleRate));
+  }
+  stopAt(stopFrame){
     if(this.state==='complete')return Promise.resolve({chunks:this.chunks,frames:this.frames,sampleRate:this.context.sampleRate,limited:false});
     if(!['recording','stopping'].includes(this.state))return Promise.reject(new Error('No PCM recording is active.'));
+    if(!Number.isSafeInteger(stopFrame)||stopFrame<0)return Promise.reject(new RangeError('Stop boundary must be an AudioContext sample frame.'));
     if(this.pendingStop)return this.pendingStop;
     this.state='stopping';
     this.pendingStop=new Promise(resolve=>{
       this.resolveStop=result=>{clearTimeout(this.stopTimeout);resolve(result)};
-      this.node.port.postMessage({type:'stop',stopFrame:Math.ceil((this.context.currentTime+.03)*this.context.sampleRate)});
+      this.node.port.postMessage({type:'stop',stopFrame});
       this.stopTimeout=setTimeout(()=>{
         this.state='complete';this.release();
         resolve({chunks:this.chunks,frames:this.frames,sampleRate:this.context.sampleRate,interrupted:true});

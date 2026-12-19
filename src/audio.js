@@ -200,9 +200,15 @@ export async function renderSampleEffectChain(buffer,effects,bpm=120){
  source.buffer=buffer;source.connect(graph.input);source.start(0);
  try{return await context.startRendering()}finally{source.disconnect();graph.disconnect()}
 }
-export function clipDurationSeconds(clip,bpm=120){if(isInstrumentClip(clip))return clip.durationBeats*60/bpm;const sourceDuration=Math.max(0,(clip.end-clip.start)/(clip.rate||1));return clip.loop?Math.max(0,Number(clip.duration)||sourceDuration):sourceDuration}
-export function scheduleClipSource(ctx,source,gain,clip,when,skip=0,duration=clipDurationSeconds(clip)){
- const rate=clip.rate||1,total=clip.envelopeDuration??clipDurationSeconds(clip),level=Number(clip.gain??1),envelopeSkip=skip+(clip.envelopeOffset||0);
+export function clipDurationSeconds(clip,bpm=120){if(isInstrumentClip(clip))return clip.durationBeats*60/bpm;if(clip.loopStudio&&Number.isInteger(clip.loopBars))return clip.loopBars*240/bpm;const sourceDuration=Math.max(0,(clip.end-clip.start)/(clip.rate||1));return clip.loop?Math.max(0,Number(clip.duration)||sourceDuration):sourceDuration}
+export function loopClipOccurrences(clip,from,to,bpm,{enabled=false,stopAt=Infinity,includeOverlap=false}={}){
+ if(!enabled||!clip.loopStudio||!Number.isInteger(clip.loopBars)){const at=clip.bar*240/bpm,duration=clipDurationSeconds(clip,bpm),skip=Math.max(0,from-at);return at<to&&at+duration>from&&at<stopAt&&(includeOverlap||at>=from-1e-10)?[{at,skip,duration:Math.min(duration-skip,stopAt-Math.max(at,from))}]:[]}
+ const bar=240/bpm,period=clip.loopBars*bar,phase=(Number(clip.phaseBars)||0)*bar,first=Math.max(0,Math.floor((from-phase)/period)),result=[];
+ for(let cycle=first,at=phase+first*period;at<to&&at<stopAt;cycle++,at=phase+cycle*period){const skip=Math.max(0,from-at);if(at>=from-1e-10||includeOverlap&&at+period>from)result.push({at,skip,duration:Math.min(period-skip,stopAt-Math.max(at,from))})}
+ return result;
+}
+export function scheduleClipSource(ctx,source,gain,clip,when,skip=0,duration=clipDurationSeconds(clip),bpm=120){
+ const rate=clip.rate||1,total=clip.envelopeDuration??clipDurationSeconds(clip,bpm),level=Number(clip.gain??1),envelopeSkip=skip+(clip.envelopeOffset||0);
  let fadeIn=Math.max(0,Number(clip.fadeIn)||0),fadeOut=Math.max(0,Number(clip.fadeOut)||0);
  const fadeTotal=fadeIn+fadeOut;
  if(fadeTotal>total&&fadeTotal>0){const scale=total/fadeTotal;fadeIn*=scale;fadeOut*=scale}
@@ -229,7 +235,7 @@ export function processSample(ctx,buffer,{start=0,end=buffer.duration,gain=1,fad
 export function drawWave(canvas,buffer,color='#79d5c1',start=0,end=buffer?.duration||0){if(!canvas||!buffer)return;const dpr=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth||300,h=canvas.clientHeight||80;canvas.width=w*dpr;canvas.height=h*dpr;const x=canvas.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,w,h);x.strokeStyle=color;x.lineWidth=1;const s=Math.floor(start*buffer.sampleRate),e=Math.min(buffer.length,Math.ceil(end*buffer.sampleRate)),step=Math.max(1,Math.floor((e-s)/w));for(let i=0;i<w;i++){const {minimum:lo,maximum:hi}=getWaveformRangePeaks(buffer,0,s+i*step,Math.min(e,s+(i+1)*step));x.beginPath();x.moveTo(i,(1-hi)*h/2);x.lineTo(i,(1-lo)*h/2);x.stroke()}}
 export function estimateProjectRender(project,buffers){
  const beat=60/project.bpm,bar=beat*4,patternBeats=project.patternBeats||16;
- let end=bar*4;
+ let end=project.loopStudioPlayback&&Number.isFinite(project.loopEnd)?project.loopEnd*bar:bar*4;
  for(const track of project.tracks){
   for(const clip of track.clips){if(isInstrumentClip(clip)||buffers.get(clip.asset))end=Math.max(end,clip.bar*bar+clipDurationSeconds(clip,project.bpm))}
   if(!track.patterns&&(track.sampler?.asset||track.drumRack)&&track.pattern?.notes?.length)end=Math.max(end,bar*(track.drumRack?patternLengthBeats(track)/4:patternBeats/4));
@@ -448,9 +454,10 @@ export class AudioEngine{
    const node=this.trackNodes.get(track.id);
    for(const clip of track.clips){
     const b=buffers.get(clip.asset);if(!b||clip.mute)continue;
-    const at=clip.bar*bar,duration=clipDurationSeconds(clip);if(at>=to||at+duration<=from||(!initial&&at<from))continue;
-     const skip=Math.max(0,from-at),source=this.ctx.createBufferSource(),g=this.ctx.createGain();source.buffer=b;source.playbackRate.value=clip.rate||1;source.connect(g).connect(node.input);
-    const when=contextStart+Math.max(0,at-from),dur=Math.min(duration-skip,stopAt-Math.max(at,from));scheduleClipSource(this.ctx,source,g,clip,when,skip,dur);this.registerSource(source,[g],track.id);
+    const occurrences=loopClipOccurrences(clip,from,to,project.bpm,{enabled:project.loopStudioPlayback,stopAt,includeOverlap:initial});
+    for(const occurrence of occurrences){const source=this.ctx.createBufferSource(),g=this.ctx.createGain();source.buffer=b;source.playbackRate.value=clip.rate||1;source.connect(g).connect(node.input);
+     const when=contextStart+Math.max(0,occurrence.at-from);scheduleClipSource(this.ctx,source,g,clip,when,occurrence.skip,occurrence.duration,project.bpm);this.registerSource(source,[g],track.id);
+    }
    }
    for(const event of instrumentEvents(track,buffers,project.bpm,max/beat,from/beat,to/beat,patternBeats)){
     const voice=scheduleInstrumentEvent(this.ctx,node.input,event,from,to,contextStart,initial,stopAt);
@@ -514,13 +521,15 @@ export class AudioEngine{
    if(signal?.aborted)throw signal.reason||new DOMException('Offline rendering cancelled.','AbortError');
    for(const track of project.tracks){
     for(const clip of track.clips){
-     const when=clip.bar*bar,buffer=buffers.get(clip.asset);
-     if(!buffer||clip.mute||when<from||when>=to)continue;
-     const source=ctx.createBufferSource(),clipGain=ctx.createGain(),duration=clipDurationSeconds(clip);
-     const busInput=voiceBuses.get(track.id).addInput();
-     source.buffer=buffer;source.playbackRate.value=clip.rate||1;source.connect(clipGain).connect(busInput.input);
-     const voice={source,nodes:[clipGain],busInput,endTime:when+duration};voices.add(voice);
-     scheduleClipSource(ctx,source,clipGain,clip,when,0,duration);
+     const buffer=buffers.get(clip.asset);
+     if(!buffer||clip.mute)continue;
+     for(const occurrence of loopClipOccurrences(clip,from,to,project.bpm,{enabled:project.loopStudioPlayback,includeOverlap:from===0})){
+      const source=ctx.createBufferSource(),clipGain=ctx.createGain(),duration=occurrence.duration,when=occurrence.at;
+      const busInput=voiceBuses.get(track.id).addInput();
+      source.buffer=buffer;source.playbackRate.value=clip.rate||1;source.connect(clipGain).connect(busInput.input);
+      const voice={source,nodes:[clipGain],busInput,endTime:when+duration};voices.add(voice);
+      scheduleClipSource(ctx,source,clipGain,clip,when,occurrence.skip,duration,project.bpm);
+     }
     }
     if(from>=end)continue;
     for(const event of instrumentEvents(track,buffers,project.bpm,end/beat,from/beat,Math.min(end,to)/beat,patternBeats)){

@@ -15,12 +15,18 @@ in-session take undo/redo, loop/Arrangement isolation and explicit copy to
 Arrangement with independent pattern data. See
 [QA-03 Completion](./QA-03_COMPLETION_REPORT.md) for measurements and limits.
 
-This slice still does **not** implement microphone/audio-sample loop capture,
-waveform editing, per-layer pan/effects/solo, long-run 3/4-bar drift acceptance,
-interruption recovery, persisted take history, or verified live speaker/device
-output. Offline rendering produced non-silent audio, while the headless live
-master-output analyser read zero. The full product workflow below remains a
-target, not a completed workflow.
+The current local candidate also implements audio sample layers with shared
+asset references, frame-index source regions, repeating musical loops, track
+mix controls and independent Arrangement copies. Microphone layers reuse
+RecordingCapture/AudioWorklet, save original dry PCM, support fixed and
+bar-quantized user-ended takes, permission denial, retry/download recovery
+controls, cancellation and session take Undo/Redo. Synthetic Chromium measured
+48 kHz/440 Hz PCM and non-silent offline Loop/transfer renders. This is partial
+acceptance: device loss, delayed permission, context/visibility/storage
+failures, long-cycle transport behavior, persisted history and the full
+connected production workflow are still open. A headless live-output run had a
+suspended context and analyser RMS 0. See
+[QA-03 closure report](./QA-03_AUDIO_CLOSURE_REPORT.md).
 
 ## Product workflow
 
@@ -56,8 +62,9 @@ pattern scheduling, avoiding duplicate triggering.
 
 Reuse the existing recording AudioWorklet/buffering and recovery path for
 microphone layers. Instrument notes are timestamped events, not microphone
-recordings. Keep scheduling outside UI rerenders and use the audio clock for
-look-ahead scheduling.
+recordings. Audio loops preserve source frame boundaries and shared asset IDs;
+they repeat/trim at 1x source rate and never warp. Keep scheduling outside UI
+rerenders and use the audio clock for look-ahead scheduling.
 
 ## Loop length, phase and quantization
 

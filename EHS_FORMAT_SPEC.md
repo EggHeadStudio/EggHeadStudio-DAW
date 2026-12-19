@@ -76,13 +76,17 @@ Selection, clipboard, insertion marker and panel layout are transient workspace 
 
 The additive `project.loopStudio` object uses `{version: 1, layers: [...]}`.
 Each current layer entry contains a stable `trackId`, integer `bars` from 1 to
-16, and `phaseBars` in `[0, bars)`. Completed instrument content remains an
-ordinary typed instrument clip and pattern on that referenced project track;
-there is no separate loop audio database. The importer validates the version,
-unique track references, length/phase bounds, and that each referenced track
-exists. Older projects without this optional object load unchanged. The EHS ZIP
-container stays version 1 and project schemas stay 1/2. Future loop metadata
-versions remain unsupported until explicitly migrated.
+16, and `phaseBars` in `[0, bars)`. A microphone layer may include
+`sourceType: "microphone"`; audio sample layers use the referenced Audio track
+and ordinary audio clips. Audio clip source regions may persist integer
+`startFrame`, `endFrame` and `sourceSampleRate` alongside compatible seconds
+fields. Captured take metadata remains attached to the ordinary recording clip
+and its audio asset ID. There is no separate Loop audio database. The importer
+validates the version, unique track references, length/phase bounds, source
+frame/rate mapping and that each referenced track exists. Older projects
+without this optional object load unchanged. The EHS ZIP container stays
+version 1 and project schemas stay 1/2. Future loop metadata versions remain
+unsupported until explicitly migrated.
 
 ## Optional track EQ capabilities (additive, Batch 005B.4)
 
