@@ -1,22 +1,37 @@
 # EggHeadStudio DAW - QA-04 UI/UX Audit Backlog
 
-## QA-04.2 continuation
+## QA-04.3 continuation
 
-The permanent lifecycle and stateful-control requirements are in IDEA.md.
-Layer **⋯**, Clear/Remove, ordering, structural Undo/Redo, take ownership isolation,
-recording click choices and explicit Overdub state are implemented. Exact current
-results and remaining scope are in the newest QA-04_REPORT.md section. New evidence
-belongs under `artifacts/qa04/workflow-final/`; retain earlier folders.
+Permanent identity/tokens/components are specified in DESIGN_SYSTEM.md and IDEA.md.
+Implemented in this batch: structural desktop/phone shell, sample edit/save split,
+record/take-review layout, persistent take-edit disclosure, responsive Fit pattern,
+mobile Master device selection, circular Loop tiles/context inspector, continuous
+click, asynchronous Loop confirmation and incremental per-track scheduling.
+See QA-04_REPORT.md and `artifacts/qa04/qa043/` for exact current evidence.
 
-Still open: continuous metronome during ordinary playback; the complete
-cross-workspace state inventory and live parameter checks; all-object lifecycle
-acceptance (including held voices, presets, sidechains, artwork and ranges);
-playback-continuous layer removal/common-cycle phase; active/finalizing/recovery
-and stale-dialog lifecycle matrix; all-source distinguishable isolation through
-every interruption/export/restore case; remaining Arrangement/Piano/Sample/device
-gestures; controlled retained-memory profiling; physical and cross-engine tests.
-Do not treat the shared CSS or the new stopped-transport layer matrix as closing
-those requirements.
+The full mandatory audit remains larger than the executed cases. Continue:
+
+- Complete all-control authoritative owner/transition/persistence/history/reload
+  mapping; DOM inventory alone is not functional verification.
+- Complete every object family's create/select/edit/duplicate/remove/cancel/
+  Undo/Redo/restore matrix, including held voices, presets, sidechains, artwork,
+  ranges, missing assets and stale dialogs during capture/finalizing/recovery.
+- Extend remaining Arrangement/Piano/Sample/device gestures across eight sizes,
+  real mouse/keyboard and verified emulated touch hit targets; cover all EQ and
+  device scalar controls, bypass/order/reset plus live and offline effects.
+- Expand distinct-source dry isolation through every interruption/recovery,
+  export/restore case and count-in/continuous transition combination.
+- Extend live continuity beyond the measured keep-source remove/Undo/order case
+  to all source kinds, clear/take deletion, Redo and common-cycle changes.
+- Finish complete A-G musical journeys and visual active/error/recovery states.
+- Profile retained object/listener/observer/node counts through repeated creation,
+  deletion and project replacement with forced GC; a navigation sample is partial.
+- Complete available-browser and physical iOS/Android, screen-reader, acoustic,
+  low/mid-range performance and installed PWA acceptance.
+
+These are ordinary engineering/acceptance work except genuinely unavailable
+browser engines or hardware. Do not mark QA-04 complete from CSS, screenshot
+existence, no-overflow measurements or a stopped-transport lifecycle matrix.
 
 Updated 2026-12-20. The owner authorized QA-04. Substantive changes span packages
 A–G; the decision is **B — partial completion**. See the single

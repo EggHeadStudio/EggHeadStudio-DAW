@@ -1,6 +1,6 @@
 # Loop Studio Foundation and Product Specification
 
-## QA-04.2 lifecycle and authoritative control states
+## QA-04.3 lifecycle, performance tiles and authoritative control states
 
 The permanent lifecycle and stateful-control requirements are specified in
 [IDEA.md](./IDEA.md). Loop membership owns only `loopStudio` clips and exclusively
@@ -17,11 +17,22 @@ capture/recovery state after confirmation and resolve membership by stable ID.
 There is one visible Add layer disclosure. Source-derived rings and shared-clock
 phase remain real; no new rendering/audio clock or processing engine is added.
 
-Optional `loopStudio.clickMode` is `off`, `count-in` or `take` (legacy/default
+Optional `loopStudio.clickMode` is `off`, `count-in`, `take` or `continuous` (`take` is legacy/default
 behavior); `clickVolume` is finite 0…0.5. Old projects retain their default click.
 Clicks connect only to the AudioContext output and are canceled on capture stop
 or explicit Off; they do not enter dry capture, offline render or portable PCM.
-Continuous transport click remains a QA-04.2 requirement awaiting implementation.
+QA-04.3 implements Continuous through `OutputClick`, driven only by existing
+AudioEngine scheduling windows. It connects to output, not capture or offline
+render. Capture-specific click is disabled in this mode to avoid doubled beats.
+Pending output nodes cancel on Off/Stop and on seek/tempo scheduling reset,
+and disconnect naturally after ending.
+
+Live Loop updates compare immutable per-track musical signatures. Only changed
+tracks release/refill their scheduling horizon; unaffected sources continue.
+When the common cycle changes, transport position is normalized modulo the new
+cycle. Explicit seeks, BPM changes and Arrangement retain their existing reset
+path. Loop confirmation is asynchronous so a musician can wait without blocking
+the lookahead scheduler. Numerical acceptance belongs to QA-04_REPORT.md.
 See the guide for exact user-visible behavior and QA-04_REPORT.md for evidence.
 
 **Implementation phase:** QA-03. Loop Studio is a required pre-1.0 workspace.

@@ -1,0 +1,27 @@
+{
+  "identity": {
+    "buildId": "1000c32ed8f6323eefd4",
+    "testFixtureRevision": "fe0bc896f2324896c36fc180bd4235f293ffdef900d93e93f0e3d86a9c477473",
+    "sourceRevision": "295e2248e8c7a671bd352dee1df49ca02d754a4f",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/1000c32ed8f6323eefd4/src/",
+    "uiFixtureRevision": "814e349d3498ae6e3a0ec78a82865ad3afa151eda5a0e8bc4c8b148bc32af682",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\firefox-1586\\firefox\\firefox.exe"
+      },
+      "webkit": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe"
+      }
+    }
+  },
+  "continuity": [],
+  "click": {},
+  "inventory": [],
+  "failures": [
+    "TypeError: Cannot read properties of undefined (reading 'trackId')\n    at runUiAudit (file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/tests/ui-studio-transform-host.js:39:49)\n    at async file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/scripts/run-ui-qa.mjs:46:256"
+  ]
+}

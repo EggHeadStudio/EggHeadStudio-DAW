@@ -1,5 +1,16 @@
 # PWA update and offline architecture
 
+## QA-04.3 presentation and acceptance
+
+Shared design tokens and studio layout styles are content-versioned shell assets.
+The existing update protocol, active-task blockers, output/capture graphs and
+browser-local data boundary remain in force. A visual redesign does not authorize
+an update reload during playback, recording, recovery, rendering or export.
+Run update acceptance alone after other owned QA browser contexts close. Exact
+current build/results are recorded in QA-04_REPORT.md and artifacts/qa04/qa043/;
+physical installed iOS/Android PWA acceptance remains a separate release check.
+
+
 ## Scope and data boundary
 
 The GitHub Pages build is a static, local-first application. Relative URLs keep

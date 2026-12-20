@@ -1,0 +1,88 @@
+{
+  "identity": {
+    "buildId": "1000c32ed8f6323eefd4",
+    "testFixtureRevision": "f89892c675a0555289cc70cc8b2a5ef01b2bf9eccee3a980b013caf7cc7aeb8d",
+    "sourceRevision": "295e2248e8c7a671bd352dee1df49ca02d754a4f",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/1000c32ed8f6323eefd4/src/",
+    "uiFixtureRevision": "e661c8b2d907057cc9c9e98ebf18f36e6645994085d00fd86129a0e3b2d9489d",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\firefox-1586\\firefox\\firefox.exe"
+      },
+      "webkit": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe"
+      }
+    }
+  },
+  "continuity": {
+    "frames": 111808,
+    "sampleRate": 48000,
+    "minimum10msRms": 0.14042312216554328,
+    "maximum10msRms": 0.14240351698461992,
+    "stopCalls": 0,
+    "operations": [
+      "confirmation held 700 ms",
+      "remove unrelated layer",
+      "Undo",
+      "reorder keeper"
+    ]
+  },
+  "click": {
+    "finishTime": 9.312,
+    "events": [
+      {
+        "frame": 382080,
+        "time": 7.96,
+        "peak": 0.14788906276226044
+      },
+      {
+        "frame": 406080,
+        "time": 8.46,
+        "peak": 0.10621946305036545
+      },
+      {
+        "frame": 430080,
+        "time": 8.96,
+        "peak": 0.10785196721553802
+      },
+      {
+        "frame": 454080,
+        "time": 9.46,
+        "peak": 0.10621946305036545
+      },
+      {
+        "frame": 478080,
+        "time": 9.96,
+        "peak": 0.1473659873008728
+      },
+      {
+        "frame": 502080,
+        "time": 10.46,
+        "peak": 0.10621946305036545
+      },
+      {
+        "frame": 526080,
+        "time": 10.96,
+        "peak": 0
+      }
+    ],
+    "playing": true,
+    "nodes": 1,
+    "intervals": [
+      0.5000000000000009,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "nodesAfterStop": 0
+  },
+  "inventory": [],
+  "failures": [
+    "locator.selectOption: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-loop-click-mode]')\u001b[22m\n\u001b[2m    - locator resolved to <select data-loop-click-mode=\"\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    39 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying select option action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at runUiAudit (C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\tests\\ui-studio-transform-host.js:69:126)\n    at async file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/scripts/run-ui-qa.mjs:46:256"
+  ]
+}

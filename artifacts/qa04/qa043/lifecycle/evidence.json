@@ -1,0 +1,98 @@
+{
+  "identity": {
+    "buildId": "f35ac917013596c1fe73",
+    "testFixtureRevision": "980648c070f03a7abc6b58725f52d387939a8e47ca07a0f675b6faad17e1296b",
+    "sourceRevision": "295e2248e8c7a671bd352dee1df49ca02d754a4f",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/f35ac917013596c1fe73/src/",
+    "uiFixtureRevision": "ce5dc12d55120f5b5ea15f8577d10f3631e39a7b2b47a0cedf8f80305bbcb2e4",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\firefox-1586\\firefox\\firefox.exe"
+      },
+      "webkit": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe"
+      }
+    }
+  },
+  "cases": [],
+  "failures": [
+    "Error: Layer retained\n    at check (file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/tests/ui-loop-lifecycle-host.js:7:56)\n    at runUiAudit (file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/tests/ui-loop-lifecycle-host.js:40:5)\n    at async file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/scripts/run-ui-qa.mjs:46:190"
+  ],
+  "composition": {
+    "freeDuration": 0.72,
+    "autoSyncFrames": 96000,
+    "liveMix": {
+      "frequencies": [
+        110,
+        180,
+        660,
+        523.25
+      ],
+      "maximum": [
+        0.165776652390778,
+        0.11379105962908494,
+        0.11341479615500877,
+        0.14606334087422768
+      ],
+      "solo": [
+        0.07953028834842286,
+        0.07953028834842286
+      ],
+      "quiet": [
+        0.0281087041680244,
+        0.0281087041680244
+      ],
+      "panLeft": [
+        0.11262999248540206,
+        2.2737367544323206e-13
+      ],
+      "panRight": [
+        4.547473508864641e-13,
+        0.11259950473236377
+      ],
+      "muted": [
+        1.0063086471653371e-23,
+        3.357783874005507e-12
+      ],
+      "allFourSourcesAudible": true,
+      "gainPanMuteSolo": true
+    },
+    "overdubPreserved": true,
+    "replaceUndo": true,
+    "sourceFrequencies": [
+      110,
+      180,
+      660,
+      523.25
+    ],
+    "projectId": "f7d2edd6-70b7-4f0d-b4b8-aba05f938f52",
+    "tracks": 4,
+    "notes": [
+      {
+        "id": "6c5d6f27-13f5-45e3-bded-d087c97d153c",
+        "notes": 6
+      },
+      {
+        "id": "904d26a5-f73a-4b01-bbaa-3b18e1edcab9",
+        "notes": 2
+      },
+      {
+        "id": "9ca54602-0e7f-49fa-9e90-4a954c6ec9c4",
+        "notes": 0
+      },
+      {
+        "id": "a726d291-ac82-42c9-8be1-b150034dcd9b",
+        "notes": 0
+      }
+    ],
+    "isolatedPeak": 0,
+    "transferredClips": 7,
+    "atomicUndoRedo": true,
+    "selectedTransfer": true,
+    "existingMaterialPreserved": true
+  }
+}

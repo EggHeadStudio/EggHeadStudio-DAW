@@ -1,5 +1,16 @@
 # Mobile focus and performance modes
 
+## QA-04.3 shared experience
+
+The compact global phone header yields to focused Piano/Drum Performance modes.
+Loop's circle opens contextual settings; Record/Finish/Cancel and recovery stay
+on the performance surface. Opening settings during capture/recovery is guarded.
+The selected pad inspector remains the original editor when returning from pad
+performance. Piano Roll now offers Fit pattern plus explicit time zoom. Shared
+visual rules are authoritative in DESIGN_SYSTEM.md. Emulated touch and measured
+PCM do not replace physical multitouch, rotation or headphone latency acceptance.
+
+
 ## QA-04 presentation update
 
 Piano Roll and Step Sequencer now precede advanced source/pad settings. Pattern

@@ -1,5 +1,24 @@
 # Mobile Physical-Device Test Checklist
 
+## QA-04.3 physical checks - pending
+
+- Inspect the shared shell and all workspaces on real iOS/Android phones/tablets.
+- Check two-column circular Loop targets, context inspector, Done/Escape or Back,
+  visibility of Finish/Emergency/Cancel/recovery while scrolling and rotating.
+- Hold Loop remove confirmation while audio plays; approve/cancel and Undo.
+  Listen for discontinuity while different-length layers change the common cycle.
+- Continuous click: first take, Finish, subsequent overdub, Pause/resume, Stop,
+  count-in, level, Off and BPM; record silence at the input with output active.
+- Test real microphone/headphones for acoustic bleed and monitor feedback.
+- Check Fit pattern note/velocity coordinates, pinch/scroll/draw, held notes,
+  multitouch pads/keys, cancellation, focus and screen-reader labels.
+- Exercise the mobile Master device picker, full-width EQ and precision controls.
+- Measure retained memory, frame pacing, long tasks and audio on representative
+  low/mid-range hardware; test background/interruptions and installed PWA updates.
+
+Desktop Edge emulation is not a pass for this list. See QA-04_REPORT.md.
+
+
 ## QA-04.2 additional physical checks — all pending
 
 - [ ] iPhone Safari, installed iPhone PWA, Android hardware when available,

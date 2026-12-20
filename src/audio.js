@@ -1,3 +1,4 @@
+import {OutputClick} from './output-click.js';
 import {isTrackAudible} from './project-state.js';
 import {createMasteringGraph,DEFAULT_MASTERING_SETTINGS,disposeProcessor,normalizeMasteringSettings} from './mastering.js';
 import {getWaveformRangePeaks} from './waveform.js';
@@ -343,7 +344,7 @@ export class AudioEngine{
   this.sourceNodes.delete(source);
   this.sourceTrackIds.delete(source);
  }
- stop(reset=false){this.offset=reset?0:this.position();this.playing=false;clearInterval(this.timer);if(this.raf!=null)globalThis.cancelAnimationFrame?.(this.raf);for(const source of [...this.sources]){try{source.stop()}catch{}this.releaseSource(source)}this.onTick(this.offset);this.onMeter(this.readMeters())}
+ stop(reset=false){this.outputClick?.cancel();this.offset=reset?0:this.position();this.playing=false;clearInterval(this.timer);if(this.raf!=null)globalThis.cancelAnimationFrame?.(this.raf);for(const source of [...this.sources]){try{source.stop()}catch{}this.releaseSource(source)}this.onTick(this.offset);this.onMeter(this.readMeters())}
  position(){
   const position=this.playing?this.offset+Math.max(0,this.ctx.currentTime-this.startedAt):this.offset;
   const loop=this.transportLoop;
@@ -419,13 +420,38 @@ export class AudioEngine{
   this.timer=setInterval(()=>this.scheduleAhead(),25);
   const tick=()=>{if(this.playing){this.onTick(this.position());this.onMeter(this.readMeters());this.raf=requestAnimationFrame(tick)}};tick();
  }
+ setLoopClick(enabled,volume=.15){
+  this.loopClickSettings={enabled:Boolean(enabled),volume};
+  if(this.ctx){this.outputClick||=new OutputClick(this.ctx);this.outputClick.configure(enabled,volume)}
+ }
  updatePlayback(project,buffers,from,when){
   if(!this.playing)return;
   const signature=JSON.stringify([project.bpm,project.loop,project.loopStart,project.loopEnd,project.patternBeats,project.tracks.map(track=>[track.id,track.clips,track.pattern,track.patterns,track.sampler,track.drumRack])]);
-  this.playbackProject=project;this.playbackBuffers=buffers;
+  const previous=this.playbackProject,previousSignatures=this.loopTrackSignatures;
+  const trackSignature=track=>JSON.stringify([track.clips.map(clip=>{if(clip.loopStudio&&clip.kind==='instrument'){const {durationBeats,...material}=clip;return material}return clip}),track.pattern,track.patterns,track.sampler,track.drumRack]);
+  const nextSignatures=project.loopStudioPlayback?new Map(project.tracks.map(track=>[track.id,trackSignature(track)])):null;
+  const incremental=from===undefined&&previous?.loopStudioPlayback&&project.loopStudioPlayback&&this.playbackTempo===project.bpm&&previousSignatures;
+  this.playbackProject=project;this.playbackBuffers=buffers;this.playbackTempo=project.bpm;this.loopTrackSignatures=nextSignatures;
   if(signature===this.playbackSignature&&from===undefined)return;
   const position=from??this.position(),bar=240/project.bpm,start=project.loopStart*bar,end=project.loopEnd*bar;
   this.transportLoop=project.loop&&Number.isFinite(start)&&Number.isFinite(end)&&end>start?{start,end}:null;
+  if(incremental){
+   const changed=new Set([...previousSignatures.keys(),...nextSignatures.keys()].filter(id=>previousSignatures.get(id)!==nextSignatures.get(id)));
+   for(const id of changed)this.releaseTrackSources(id);
+   const normalize=value=>this.transportLoop?start+((Math.max(start,value)-start)%(end-start)):Math.max(0,value);
+   const now=this.ctx.currentTime,horizon=Math.max(now,this.scheduleTime??now);
+   this.offset=normalize(position);this.startedAt=now;this.scheduleTime=horizon;this.schedulePosition=normalize(this.offset+horizon-now);this.scheduleInitial=false;
+   const edited={...project,tracks:project.tracks.filter(track=>changed.has(track.id))};
+   let cursor=now,at=this.offset,initial=true;
+   while(cursor<horizon-1e-9){
+    const duration=Math.min(horizon-cursor,this.transportLoop?end-at:Infinity);
+    if(duration<=1e-9){at=start;continue}
+    this.scheduleRange(edited,buffers,at,at+duration,cursor,initial,this.transportLoop?end:Infinity);
+    cursor+=duration;at+=duration;initial=false;if(this.transportLoop&&at>=end-1e-9){at=start;initial=true}
+   }
+   this.playbackSignature=signature;this.scheduleAhead();return;
+  }
+  this.outputClick?.cancel();
   this.offset=this.transportLoop&&(position<start||position>=end)?start:Math.max(0,position);
   this.startedAt=Math.max(this.ctx.currentTime,when??this.ctx.currentTime);this.scheduleTime=this.startedAt;this.schedulePosition=this.offset;this.scheduleInitial=true;
   for(const source of [...this.sources]){try{source.stop()}catch{}this.releaseSource(source)}
@@ -448,6 +474,7 @@ export class AudioEngine{
   }
  }
  scheduleRange(project,buffers,from,to,contextStart,initial,stopAt){
+  if(project.loopStudioPlayback&&this.loopClickSettings?.enabled){this.outputClick||=new OutputClick(this.ctx);this.outputClick.configure(true,this.loopClickSettings.volume);this.outputClick.schedule(from,to,contextStart,project.bpm)}
   const tracks=project.loopStudioPlayback?project.tracks.map(track=>loopBackingWindow(track,from,to,project.bpm)):project.tracks.map(track=>({...track,clips:(track.clips||[]).filter(clip=>!clip.loopStudio)}));
   const beat=60/project.bpm,bar=beat*4,patternBeats=project.patternBeats||16;let max=this.transportLoop?.end||0;
   for(const track of tracks){

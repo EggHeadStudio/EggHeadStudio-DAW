@@ -1,0 +1,15 @@
+{
+  "build": "3769ea62ac890b5705ee",
+  "fixtureRevision": "dfd44de097b128a61ba91efb25c69881dd7953e1eb4f9e36921548bf4b3a65cb",
+  "result": {
+    "emergencyFrames": 8704,
+    "sampleRate": 48000,
+    "emergencyCaptureSeconds": 0.18133333333333335,
+    "clockAtEmergency": 6.592,
+    "pendingFinishShortened": true,
+    "cancelPendingPreservedTakes": true,
+    "committedTakes": 2,
+    "priorTakeUnchanged": true,
+    "streamsAndHandlersReleased": true
+  }
+}

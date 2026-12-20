@@ -105,7 +105,7 @@ export async function verifyLiveLoopMix(){
 
 // Hann-window projections, fixed before measurement: mic > .08 amplitude;
 // backing/click leakage < -50 dB relative to mic; frequency error <= 8 Hz.
-export function dryPcmMetrics(buffer,{microphone=523.25,excluded=[660,880,1320]}={}){
+export function dryPcmMetrics(buffer,{microphone=523.25,excluded=[660,770,880,1320]}={}){
  const data=buffer.getChannelData(0),start=Math.min(4096,Math.floor(data.length/8)),length=data.length-start;
  const amplitude=hz=>{let real=0,imaginary=0,weight=0;for(let i=0;i<length;i++){const w=.5-.5*Math.cos(2*Math.PI*i/(length-1)),phase=2*Math.PI*hz*(i+start)/buffer.sampleRate;real+=data[i+start]*Math.cos(phase)*w;imaginary+=data[i+start]*Math.sin(phase)*w;weight+=w}return 2*Math.hypot(real,imaginary)/weight};
  const signal=amplitude(microphone),leakage=excluded.map(hz=>({hz,amplitude:amplitude(hz),relativeDb:20*Math.log10(Math.max(1e-15,amplitude(hz))/signal)}));
@@ -137,6 +137,13 @@ export async function runDryCaptureClosure(){
  // Transfer only the 660 Hz backing; Loop-only recordings stay excluded.
  const audioLayer=project().loopStudio.layers.find(layer=>project().tracks.find(track=>track.id===layer.trackId).name.startsWith('Audio Sample'));
  rowFor(audioLayer.trackId).querySelector('[data-loop-transfer]').click();
+ // Keep the transferred Arrangement backing at 660 Hz; assign a distinct 770 Hz Loop source.
+ const {toWav}=await moduleOf('audio.js'),tone=new OfflineAudioContext(1,48000,48000).createBuffer(1,48000,48000);
+ for(let frame=0;frame<tone.length;frame++)tone.getChannelData(0)[frame]=.2*Math.sin(2*Math.PI*770*frame/48000);
+ const files=new DataTransfer();files.items.add(new File([toWav(tone)],'Distinct Loop 770 Hz.wav',{type:'audio/wav'}));$('#importFiles').files=files.files;$('#importFiles').dispatchEvent(new Event('change',{bubbles:true}));
+ await wait(()=>[...rowFor(audioLayer.trackId).querySelector('[data-loop-sample]').options].some(option=>option.textContent==='Distinct Loop 770 Hz.wav'),'distinct Loop source');
+ const choice=rowFor(audioLayer.trackId).querySelector('[data-loop-sample]');choice.value=[...choice.options].find(option=>option.textContent==='Distinct Loop 770 Hz.wav').value;rowFor(audioLayer.trackId).querySelector('[data-loop-assign]').click();
+ await wait(()=>project().tracks.find(track=>track.id===audioLayer.trackId).clips.some(clip=>clip.loopStudio&&clip.asset===choice.value),'distinct source assigned');
  $('[data-view="recording"]').click();$('#newRecordingTrack').click();$('#recordingArm').click();set('#recordingCountIn','0');$('#recordingMetronome').click();
  metronome.workspace='recording';
  check(!$('#recordingMonitor').checked,'Recording Studio monitoring defaults on');capture=null;$('#studioRecord').click();await wait(()=>studio?.state==='recording'&&capture?.frames>8192,'Studio dry input');
@@ -148,6 +155,7 @@ export async function runDryCaptureClosure(){
  const configurations=[
   {name:'mic-only',mode:'user',click:'off',countIn:0,sync:false,monitor:false,loop:false,backing:false,overdub:false},
   {name:'count-in-only',mode:'user',click:'count-in',countIn:1,sync:false,monitor:false,loop:false,backing:false,overdub:false},
+  {name:'continuous-click',mode:'user',click:'continuous',countIn:0,sync:false,monitor:false,loop:true,backing:true,overdub:false},
   {name:'recording-click',mode:'user',click:'take',countIn:0,sync:false,monitor:false,loop:false,backing:false,overdub:false},
   {name:'loop-playback',mode:'fixed',click:'off',countIn:0,sync:true,monitor:false,loop:true,backing:false,overdub:false},
   {name:'arrangement-backing',mode:'fixed',click:'off',countIn:0,sync:true,monitor:false,loop:false,backing:true,overdub:false},
@@ -253,7 +261,7 @@ export async function runLoopBackingClosure(){
 export async function verifyReloadedTakeRemoval(){
  window.confirm=()=>true;$('[data-view="loop"]').click();
  const before=project(),mic=before.tracks.find(track=>track.clips.some(clip=>clip.loopStudio&&clip.recording)),micTake=mic.clips.find(clip=>clip.loopStudio&&clip.recording),sampler=before.tracks.find(track=>track.sampler),pattern=sampler.patterns.find(pattern=>sampler.clips.some(clip=>clip.loopStudio&&clip.patternId===pattern.id)),takeId=pattern.notes[0].takeId;
- $(`[data-loop-take-delete="${micTake.id}"]`).click();$(`[data-loop-take-delete="${takeId}"]`).click();
+ $(`[data-loop-take-delete="${micTake.id}"]`).click();$('[data-loop-confirm-accept]').click();await wait(()=>!$('.loop-layer-confirm'),'take confirmation closed');$(`[data-loop-take-delete="${takeId}"]`).click();$('[data-loop-confirm-accept]').click();await wait(()=>!$('.loop-layer-confirm'),'take confirmation closed');
  const after=project();check(!after.tracks.find(track=>track.id===mic.id).clips.some(clip=>clip.loopStudio&&clip.id===micTake.id),'Reloaded microphone removal failed');
  check(!after.tracks.find(track=>track.id===sampler.id).patterns.find(item=>item.id===pattern.id).notes.some(note=>note.takeId===takeId),'Reloaded instrument removal failed');
  const arrangements=saved=>saved.tracks.map(track=>({id:track.id,clips:track.clips.filter(clip=>!clip.loopStudio),patterns:(track.patterns||[]).filter(pattern=>track.clips.some(clip=>!clip.loopStudio&&clip.patternId===pattern.id))}));

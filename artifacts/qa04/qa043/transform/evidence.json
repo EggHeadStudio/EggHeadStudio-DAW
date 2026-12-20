@@ -1,0 +1,27 @@
+{
+  "identity": {
+    "buildId": "d88c0100f554212c473e",
+    "testFixtureRevision": "fe0bc896f2324896c36fc180bd4235f293ffdef900d93e93f0e3d86a9c477473",
+    "sourceRevision": "295e2248e8c7a671bd352dee1df49ca02d754a4f",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/d88c0100f554212c473e/src/",
+    "uiFixtureRevision": "19775a35b45072735ceaec803efcb3dbb2eb445179c70a804ac8e8a291416ce1",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\firefox-1586\\firefox\\firefox.exe"
+      },
+      "webkit": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe"
+      }
+    }
+  },
+  "continuity": [],
+  "click": {},
+  "inventory": [],
+  "failures": [
+    "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-loop-track=\"82e645ee-4639-4b63-9b81-7d5d475441bf\"]').locator('[data-loop-inspector-close]')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-loop-inspector-close=\"\">Done</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    37 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at runUiAudit (C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\tests\\ui-studio-transform-host.js:25:54)\n    at async file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/scripts/run-ui-qa.mjs:46:256"
+  ]
+}

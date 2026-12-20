@@ -7,6 +7,8 @@ import {BASE_ROW_HEIGHT,KEY_WIDTH,PITCH_HIGH,PITCH_LOW,RULER_HEIGHT,VELOCITY_LAN
 
 const escapeHTML = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let pianoZoom = 1;
+let fitPattern = true;
+let pianoFitObserver;
 let rowZoom = 1;
 // Highest pitch visible at the top edge, so reopening or zooming keeps the same pitch range in view.
 let topPitch = 76;
@@ -44,7 +46,8 @@ function editorFor(track) {
 function pianoMarkup(track, grid, editor) {
   const patternBeats=track.pattern?.lengthBeats||64;
   const displayStep = grid || .0625;
-  const beatWidth = 40 * pianoZoom;
+  const available=Math.max(160,(globalThis.document?.querySelector('#main')?.clientWidth||800)-100);
+  const beatWidth = fitPattern&&globalThis.document?Math.max(20,Math.min(320,available/patternBeats)):40*pianoZoom;
   const rowHeight = BASE_ROW_HEIGHT * rowZoom;
   const notes = track.pattern?.notes || [];
   const rows = [];
@@ -63,7 +66,7 @@ function pianoMarkup(track, grid, editor) {
     <label>Grid <select id="pianoGrid"><option value="4">1 bar</option><option value="2">1/2 bar</option><option value="1">1/4 note</option><option value=".5">1/8 note</option><option value=".25">1/16 note</option><option value=".125">1/32 note</option><option value=".0625">1/64 note</option><option value="0">Off</option></select></label>
     <label>New note <select id="noteLength"><option value=".0625">1/64</option><option value=".25">1/16</option><option value=".5">1/8</option><option value="1">1/4</option><option value="2">1/2</option><option value="4">1 bar</option><option value="8">2 bars</option></select></label>
     <label>Velocity <input id="noteVelocity" type="range" min=".05" max="1" step=".01" value=".85"></label>
-    <label>Time zoom <input id="timeZoom" type="range" min=".5" max="2.5" step=".1" value="${pianoZoom}"></label>
+    <button id="pianoFitPattern" type="button" aria-pressed="${fitPattern}">Fit pattern</button><label>Time zoom <input id="timeZoom" type="range" min=".5" max="8" step=".1" value="${beatWidth/40}"></label>
     <label>Key zoom <input id="keyZoom" type="range" min=".7" max="1.6" step=".1" value="${rowZoom}"></label>
     <button id="duplicateNotes">Duplicate</button><button id="copyNotes">Copy</button><button id="pasteNotes">Paste</button>
     <button id="quantizeNotes">Quantize</button><button id="undoNotes">Undo</button><button id="redoNotes">Redo</button><button id="deleteNote" ${editor.selected.size?'':'disabled'}>Delete</button><output id="noteSelectionStatus" role="status">${editor.selected.size} selected</output>
@@ -137,7 +140,8 @@ export function wireSamplerUI(root, {track, tracks, assets, buffers, engine, sav
   const gridSelect=root.querySelector('#pianoGrid');
   gridSelect.value=[...gridSelect.options].find(option=>Number(option.value)===Number(grid))?.value||'0';
   root.querySelector('#pianoGrid').onchange = event => setGrid(+event.target.value);
-  root.querySelector('#timeZoom').oninput = event => {pianoZoom=+event.target.value;setGrid(grid)};
+  root.querySelector('#pianoFitPattern').onclick=()=>{fitPattern=true;setGrid(grid)};
+  root.querySelector('#timeZoom').oninput = event => {fitPattern=false;pianoZoom=+event.target.value;setGrid(grid)};
   root.querySelector('#keyZoom').oninput = event => {rowZoom=+event.target.value;setGrid(grid)};
   root.querySelector('#undoNotes').onclick = () => {if(editor.undo()){track.pattern={notes};save();setGrid(grid)}};
   root.querySelector('#redoNotes').onclick = () => {if(editor.redo()){track.pattern={notes};save();setGrid(grid)}};
@@ -193,7 +197,7 @@ export function wireSamplerUI(root, {track, tracks, assets, buffers, engine, sav
 
   const world=root.querySelector('#pianoWorld');
   let gesture=null;
-  const worldBeatWidth=40*pianoZoom,rowHeight=BASE_ROW_HEIGHT*rowZoom;
+  let worldBeatWidth=parseFloat(world.style.getPropertyValue('--beat-width'));const rowHeight=BASE_ROW_HEIGHT*rowZoom;
   const scroller=root.querySelector('#pianoScroll');
   const highlight=midi=>{
     highlightedPitch=midi;
@@ -211,6 +215,20 @@ export function wireSamplerUI(root, {track, tracks, assets, buffers, engine, sav
   const mirror=(from,to)=>from.addEventListener('scroll',()=>{if(syncing)return;syncing=true;to.scrollLeft=from.scrollLeft;syncing=false},{passive:true});
   mirror(scroller,velocityScroll);mirror(velocityScroll,scroller);
   velocityScroll.scrollLeft=scroller.scrollLeft;
+  pianoFitObserver?.disconnect();let fitObserver;
+  const fitToViewport=()=>{
+    if(!world.isConnected){fitObserver?.disconnect();return}
+    if(!fitPattern||scroller.clientWidth<=KEY_WIDTH||gesture)return;
+    worldBeatWidth=Math.max(20,Math.min(320,(scroller.clientWidth-KEY_WIDTH)/patternBeats));
+    const width=KEY_WIDTH+patternBeats*worldBeatWidth;world.style.width=`${width}px`;world.style.setProperty('--beat-width',`${worldBeatWidth}px`);
+    velocityScroll.querySelector('#velocityWorld').style.width=`${width}px`;
+    root.querySelector('#timeZoom').value=String(worldBeatWidth/40);
+    for(const lane of world.querySelectorAll('.piano-lane'))lane.style.setProperty('--grid-width',`${worldBeatWidth*(grid||.0625)}px`);
+    for(const [index,bar]of [...world.querySelectorAll('.piano-ruler-bars>span')].entries()){bar.style.left=`${index*4*worldBeatWidth}px`;bar.style.width=`${4*worldBeatWidth}px`}
+    for(const note of notes){const element=world.querySelector(`[data-note-id="${note.id}"]`),velocity=velocityScroll.querySelector(`[data-velocity-id="${note.id}"]`);if(element){element.style.left=`${note.beat*worldBeatWidth}px`;element.style.width=`${Math.max(8,note.durationBeats*worldBeatWidth)}px`}if(velocity)velocity.style.left=`${KEY_WIDTH+note.beat*worldBeatWidth}px`}
+  };
+  if(typeof ResizeObserver==='function'){fitObserver=new ResizeObserver(fitToViewport);pianoFitObserver=fitObserver;fitObserver.observe(scroller)}
+  fitToViewport();
   velocityPanel.addEventListener('toggle',()=>{velocityOpen=velocityPanel.open;if(velocityOpen)velocityScroll.scrollLeft=scroller.scrollLeft});
   let velocityDrag=null;
   const drawVelocities=()=>{

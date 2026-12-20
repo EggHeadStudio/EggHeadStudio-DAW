@@ -129,7 +129,7 @@ export async function runUiAudit(page,{phase,root,identity,axePath}){
    await page.setViewportSize({width,height});
    for(const view of ['arrange','loop','sample','recording','master','export']){
     await navigate(view);
-    evidence.matrix.push(await page.evaluate(({width,height,view})=>({width,height,view,scrollWidth:document.documentElement.scrollWidth,overflow:document.documentElement.scrollWidth>innerWidth+1,transportVisible:!!document.querySelector('#play')?.getClientRects().length}),{width,height,view}));
+    evidence.matrix.push(await page.evaluate(({width,height,view})=>({width,height,view,scrollWidth:document.documentElement.scrollWidth,overflow:document.documentElement.scrollWidth>innerWidth+1,transportVisible:!!document.querySelector(view==='loop'?'[data-loop-play]':'#play')?.getClientRects().length}),{width,height,view}));
    }
   }
  }finally{await writeFile(join(directory,'evidence.json'),JSON.stringify(evidence,null,2))}

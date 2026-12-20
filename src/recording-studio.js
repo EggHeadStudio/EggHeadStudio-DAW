@@ -27,6 +27,7 @@ export class RecordingStudio{
   }
   mount(root){
     const advancedOpen=Boolean(root.querySelector('.recording-advanced')?.open);
+    const takeEditOpen=new Set([...root.querySelectorAll('[data-take]')].filter(take=>take.querySelector('.take-edit-controls')?.open).map(take=>take.dataset.take));
     this.root=root;const project=this.getProject(),settings=this.settings(),audio=project.tracks.filter(track=>!track.sampler&&!track.drumRack);
     if(!audio.some(track=>track.id===this.trackId)){this.trackId=audio[0]?.id||null;this.armed=false}
     const target=audio.find(track=>track.id===this.trackId),takes=target?.clips.filter(clip=>clip.recording)||[];
@@ -86,7 +87,7 @@ export class RecordingStudio{
     buttons('data-edit-take',clip=>this.openSample(clip.asset));
     buttons('data-delete-take',clip=>{if(!confirm('Delete this take clip? Its original sample remains in the shared library.'))return;target.clips=target.clips.filter(item=>item.id!==clip.id);this.save();this.mount(root)});
     buttons('data-preview-take',clip=>this.previewTake(target,clip).catch(error=>this.notify(error.message)));
-    organizeRecordingStudio(root,{advancedOpen});this.drawTimeline();this.update();
+    organizeRecordingStudio(root,{advancedOpen,takeEditOpen});this.drawTimeline();this.update();
   }
   update(){
     if(!this.root?.querySelector('#studioRecord'))return;

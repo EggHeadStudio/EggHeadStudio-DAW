@@ -1,25 +1,24 @@
 # EggHeadStudio DAW — Browser DAW (prototype v0.1)
 
-## Current QA-04 UI work
+## Current QA-04.3 UI work
 
-QA-04.2 adds visible Loop layer actions (remove/clear/order), shared-history
-Undo/Redo, a single Add layer entry, larger source-derived rings and explicit
-Overdub/Replace state. See [the Loop guide](./LOOP_STUDIO_GUIDE.md) for removal
-ownership and click modes. Digital isolation is measured with synthetic input;
-physical acoustic bleed remains a separate hardware check. The permanent object
-lifecycle and authoritative state rules are in [IDEA.md](./IDEA.md).
+A structural studio redesign now includes the compact desktop rail/transport,
+one-row phone header, waveform-plus-inspector Sample Studio, Recording capture
+and take-review layout, Fit pattern Piano Roll, contextual Drum/Loop editors and
+full-width mobile Master device selection. Shared semantic tokens and permanent
+identity rules are in [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md).
 
-Current continuation evidence is under `artifacts/qa04/workflow-final/`. Run the
-new real mouse/touch lifecycle matrix with
-`npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs workflow-final/lifecycle-review`.
-It uses disposable origins and profiles; use a new phase suffix to retain evidence.
+Loop Studio adds continuous output click using the existing audio scheduler.
+Unchanged layers retain their sources across live edits; asynchronous layer/take
+confirmation keeps scheduling active while you decide. Source/Arrangement
+ownership and dry microphone capture remain protected.
 
-The owner-authorized overhaul is **partially implemented (decision B)** across
-production workspaces. Read [QA-04_REPORT.md](./QA-04_REPORT.md) for current
-candidate evidence and [the backlog](./UI_UX_AUDIT_BACKLOG.md) for continuation.
-Use `npm.cmd run qa:ui` for populated desktop/mobile/landscape screenshots,
-interaction checks and axe-core auditing in disposable Edge profiles.
-No commit, push or deployment has been performed.
+Read [QA-04_REPORT.md](./QA-04_REPORT.md) for the exact build, measured regression,
+inspected screenshots and remaining QA-04 requirements. New evidence is under
+`artifacts/qa04/qa043/`. Run `npm.cmd run qa:ui` for populated captures, or use
+`node scripts/run-ui-qa.mjs qa043/<new-phase>` through npm exec with Playwright
+and axe-core. Phases containing `lifecycle` or `transform` run those named checks.
+No commit, push, deployment or QA-05 has been initiated.
 
 
 A static, local-first browser DAW foundation with Arrangement View, sample folder import, multi-track playback, per-track mixer, sample recording/editing, basic master bus and offline WAV rendering. **This is not yet a full Ableton/Ozone equivalent.** Read `IDEA.md` for the full implementation roadmap.
@@ -28,15 +27,11 @@ Historical batch reports, audits and design notes are indexed in the
 [documentation archive](./docs/archive/README.md). Current mobile milestone
 reports remain in the repository root.
 
-Latest local UI candidate: `15d61d1eded0d7b9074a` (88 versioned assets).
-Continuation evidence: [QA-04_REPORT.md](./QA-04_REPORT.md). The first QA-04 candidate was
-`7906bf0be867c99d09ec` (87 versioned assets).
-QA-04 is partially implemented; the current numerical results and exact remaining
-scope are in [QA-04_REPORT.md](./QA-04_REPORT.md). The accepted QA-03 baseline was
-`c6a58c625656da29f1b9`; its [ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md) remains
-historical evidence. The independently fetched deployed build is
-`1209a5a235a4499eb31d` (rechecked during the completion continuation).
-This local UI candidate has not been deployed by this execution.
+Current candidate identity is maintained in [QA-04_REPORT.md](./QA-04_REPORT.md)
+and generated `dist/version.json`. Earlier QA-04.2 local build was
+`363796a2a45f1466003d`; the independently fetched public version during QA-04.3
+was `b5f864097102ef7671c8`. These are different builds. The accepted QA-03
+[ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md) remains historical evidence.
 
 Historical previous continuation: [QA-02](./QA-02_REPORT.md). It verifies the real sample
 import/library and Sample Studio-to-instrument source-browser flows, adds a

@@ -1,3 +1,4 @@
+import {mountLoopTiles} from './loop-tiles.js';
 import {AudioEngine,uid,encodeWav,toWav,download,processSample,drawWave,createTrackEffect,clipDurationSeconds,estimateProjectRender} from './audio.js';
 import {detectPitch,snapBeats} from './music.js';
 import {renderSamplerHTML,wireSamplerUI} from './sampler-ui.js';
@@ -20,7 +21,7 @@ import {addId3v23Metadata,addWavInfoMetadata,normalizeReleaseMetadata,validateRe
 import {mountArrangementWorkspace} from './arrangement-workspace.js';
 import {showTrackSetup} from './track-ui.js';
 import {mountTrackActions} from './track-actions.js';
-import {editLoopLayer,openLoopLayerMenu} from './loop-layer-actions.js';
+import {editLoopLayer,openLoopLayerMenu,confirmLoopLayerEdit} from './loop-layer-actions.js';
 import {RecordingStudio} from './recording-studio.js';
 import {LoopInstrumentCapture,commonLoopBars,createAudioSampleLoopClip,createLoopPlaybackProject,loopLayerPhase,removeLoopTake,renderLoopStudio,setLoopLayerLength,scheduleLoopMetronome,transferAllLoopLayers} from './loop-studio.js';
 import {RecordingCapture,describeCaptureError} from './recording-capture.js';
@@ -97,7 +98,7 @@ const recordingStudio=new RecordingStudio({engine,getProject:()=>project,assets,
  openArrangement:(trackId,clipId)=>{selectedTrack=project.tracks.findIndex(track=>track.id===trackId);selectedClip=clipId;view='arrange';render()},
  onBusy:busy=>{for(const element of document.querySelectorAll('header button,header input,nav button'))element.disabled=busy;const stop=$('#stop');if(stop)stop.disabled=false;syncMobileShell(app,view,{canBack:workspaceNavigation.history.length>0,busy})}
 });
-const loopCaptures=new Map(),loopEditHistory=new Map();let loopUiTimer=0,loopMeterTimer=0,loopMicSession=null;
+const loopCaptures=new Map(),loopEditHistory=new Map(),loopMonitorSettings=new Map();let loopUiTimer=0,loopMeterTimer=0,loopMicSession=null;
 const loopCaptureActive=()=>[...loopCaptures.values()].some(capture=>capture.startTime!==null)||Boolean(loopMicSession?.busy||loopMicSession?.pending);
 engine.onError=error=>{notify(error.message);if($('#play'))$('#play').textContent='▶';if(recordingStudio.busy)recordingStudio.finish()};
 async function toggleWorkspacePlayback(){
@@ -126,6 +127,7 @@ function updateTransportButton(){
  const playing=view==='sample'?sampleStudioPreviewPlaying():view==='master'?Boolean(masteringPlayback):engine.playing;
  const workspace=view==='sample'?'sample preview':view==='master'?'mastering preview':view==='recording'?'backing tracks':view==='loop'?'loops':'Arrangement';
  const text=playing?'Ⅱ':'▶',label=`${playing?'Pause':'Play'} ${workspace}`;
+ play.setAttribute('aria-pressed',String(playing));const loop=$('#loop');loop?.setAttribute('aria-pressed',String(Boolean(project.loop)));loop?.classList.toggle('active',Boolean(project.loop));
  if(play.textContent!==text)play.textContent=text;
  if(play.title!==label){play.title=label;play.setAttribute('aria-label',label)}
 }
@@ -502,7 +504,7 @@ function wireShell(){
  $('#elapsedTime').textContent=formatTransportTime(engine.position());
  $('#projectName').onchange=e=>{project.name=e.target.value;save()};
  $('#bpm').onchange=async e=>{if(recordingStudio.busy||loopCaptureActive()){e.target.value=project.bpm;return notify('Finish or cancel recording before changing tempo.')}const playing=engine.playing,beat=(playing?engine.position():playhead)*project.bpm/60;project.bpm=Math.max(40,Math.min(240,+e.target.value||120));const nextPosition=beat*60/project.bpm;if(playing)engine.stop();playhead=nextPosition;engine.offset=nextPosition;const playback=view==='loop'?loopPlaybackProject():project;engine.syncTracks(playback.tracks,project.bpm,project.masterFx);save();render();if(playing)try{await engine.play(playback,buffers,playhead)}catch(error){notify(error.message)}};
- $('#loop').onclick=()=>{checkpointArrangement();project.loop=!project.loop;save();$('#loop').classList.toggle('active',project.loop);if(view==='arrange')render()};
+ $('#loop').onclick=()=>{checkpointArrangement();project.loop=!project.loop;save();$('#loop').classList.toggle('active',project.loop);$('#loop').setAttribute('aria-pressed',String(project.loop));if(view==='arrange')render()};
  $('#newProject').onclick=openNewProjectDialog;
  $('#play').onclick=()=>toggleWorkspacePlayback().catch(error=>notify(error.message));
  $('#stop').onclick=()=>{if(recordingStudio.busy){if(recordingStudio.state==='requesting')recordingStudio.cancel();else recordingStudio.finish();return}if(view==='loop'&&loopMicSession?.busy){requestLoopMicStop(loopMicSession,'emergency');return}if(view==='loop'){for(const capture of loopCaptures.values())if(capture.startTime!==null){capture.metronomeStop?.();capture.dispose();loopCaptures.delete(capture.track.id)}clearInterval(loopUiTimer)}if(view==='sample'){$('#stopPreview')?.click();return}if(view==='master'){stopMasteringPlayback();return}const wasPlaying=engine.playing;engine.stop(!wasPlaying);playhead=engine.offset;$('#play').textContent='▶';tick(playhead)};
@@ -856,6 +858,7 @@ function render(){
   restoreDeviceUi($('#main'),deviceUi);
   $('.arrangement').scrollLeft=scrollLeft;$('.arrangement').scrollTop=scrollTop;tick(playhead);
  }
+ if(view!=='loop')engine.setLoopClick(false,project.loopStudio?.clickVolume??.15);
  if(view==='sample')renderSampleBatch003();if(view==='master')renderMaster();if(view==='export')renderExport();if(view==='keys')renderKeys();if(view==='rack')renderRack();
  if(view==='recording')recordingStudio.mount($('#main'));if(view==='loop')mountLoopStudio();
  mountMobileEditors();
@@ -933,7 +936,7 @@ async function startLoopMicrophoneCapture(track,row){
   session.bpm=bpm;session.bars=bars;session.mode=fixed?'fixed':'free';session.autoSync=autoSync;session.startBeat=startBeat;session.startTime=session.context.currentTime+delay;session.startPosition=engine.position()+delay;session.startFrame=Math.round(session.startTime*session.context.sampleRate);
   const endFrame=fixed?Math.round((session.startTime+bars*4*60/bpm)*session.context.sampleRate):null,maxFrames=fixed?endFrame-session.startFrame:Math.round(16*4*60/bpm*session.context.sampleRate);
   session.capture.begin(session.startFrame,endFrame,maxFrames);session.capture.setMonitoring(row.querySelector('[data-loop-mic-monitor]').checked);
-  session.state=countInBars?'Counting in':'Armed';session.metronomeStop=scheduleLoopMetronome(session.context,session.startTime-countInBars*4*60/bpm,bpm,{countInBars,takeBars:fixed?bars:16,mode:project.loopStudio?.clickMode||'take',volume:project.loopStudio?.clickVolume??.15});
+  session.state=countInBars?'Counting in':'Armed';session.metronomeStop=scheduleLoopMetronome(session.context,session.startTime-countInBars*4*60/bpm,bpm,{countInBars,takeBars:fixed?bars:16,mode:project.loopStudio?.clickMode==='continuous'?'off':project.loopStudio?.clickMode||'take',volume:project.loopStudio?.clickVolume??.15});
   session.onVisibility=()=>{if(document.hidden){session.state='Recovery required · tab hidden; buffered PCM retained';updateLoopMicControls(session);requestLoopMicStop(session,'visibility')}};
   session.onContext=()=>{if(session.context.state!=='running'){session.state='Recovery required · audio context suspended; resume to finalize buffered PCM';updateLoopMicControls(session);requestLoopMicStop(session,'suspension')}};
   document.addEventListener('visibilitychange',session.onVisibility);session.context.addEventListener('statechange',session.onContext);
@@ -964,6 +967,7 @@ async function requestLoopMicStop(session,reason='finish'){
 }
 function cancelLoopMicrophoneCapture(session){if(!session?.busy||!confirm('Discard this unfinished microphone Loop take? Saved takes are unchanged.'))return;session.cancelled=true;session.capture?.cancel();session.metronomeStop?.();clearInterval(session.timer);document.removeEventListener('visibilitychange',session.onVisibility);session.context?.removeEventListener('statechange',session.onContext);session.busy=false;session.state='Cancelled';loopMicSession=null;updateTransportButton();if(view==='loop')mountLoopStudio();notify('Unfinished microphone take cancelled; previously saved loops are unchanged.')}
 function mountLoopStudio(){
+ engine.setLoopClick(project.loopStudio?.clickMode==='continuous',project.loopStudio?.clickVolume??.15);
  clearInterval(loopMeterTimer);
  const root=$('#main');root.innerHTML=renderLoopStudio(project,assets,buffers);
  const updateBacking=()=>{
@@ -982,11 +986,11 @@ function mountLoopStudio(){
  root.addEventListener('performancefocusclose',event=>{const capture=loopCaptures.get(event.detail?.trackId);if(view==='loop'&&capture?.startTime===null)mountLoopStudio()});
  loopMeterTimer=setInterval(()=>{if(view!=='loop'||!root.isConnected){clearInterval(loopMeterTimer);return}syncLoopSafetyDock(root);const loopPlaying=engine.playing,meters=engine.playing?engine.readMeters():{},masterPeak=meters.master?Math.max(meters.master.leftPeak||0,meters.master.rightPeak||0):0,masterMeter=root.querySelector('[data-loop-master-meter]'),masterLabel=root.querySelector('[data-loop-master-level]'),playButton=root.querySelector('[data-loop-play]');if(masterMeter)masterMeter.value=Math.min(1,masterPeak);if(masterLabel)masterLabel.textContent=`${(masterPeak*100).toFixed(1)}%`;if(playButton){playButton.innerHTML=loopPlaying?'Ⅱ <span>Pause</span>':'▶ <span>Play</span>';playButton.setAttribute('aria-label',loopPlaying?'Pause loops':'Play loops');playButton.setAttribute('aria-pressed',String(loopPlaying))}for(const row of root.querySelectorAll('[data-loop-track]')){const state=row.querySelector('[data-loop-state]');if(state&&row.dataset.capturing!=='true'){const track=project.tracks.find(track=>track.id===row.dataset.loopTrack),text=loopPlaying&&track?.clips.some(clip=>clip.loopStudio)?'Playing':'Ready';if(state.textContent!==text)state.textContent=text}const value=meters[row.dataset.loopTrack],peak=value?Math.max(value.leftPeak||0,value.rightPeak||0):0,meter=row.querySelector('[data-loop-meter]'),label=row.querySelector('[data-loop-level]'),phaseOutput=row.querySelector('[data-loop-phase]'),progress=row.querySelector('[data-loop-progress]'),layer=project.loopStudio?.layers.find(item=>item.trackId===row.dataset.loopTrack);if(meter)meter.value=Math.min(1,peak);if(label)label.textContent=`${(peak*100).toFixed(1)}%`;if(phaseOutput){if(loopPlaying&&layer){const free=project.tracks.find(track=>track.id===layer.trackId)?.clips.filter(clip=>clip.loopStudio&&clip.freeDurationSeconds).at(-1),phase=free?{progress:(Math.max(0,engine.position()-(free.freePhaseSeconds||0))%free.freeDurationSeconds)/free.freeDurationSeconds}:loopLayerPhase(engine.position(),project.bpm,layer.bars,layer.phaseBars||0);phaseOutput.textContent=free?`Free ${free.freeDurationSeconds.toFixed(2)} s - ${Math.round(phase.progress*100)}%`:`Bar ${phase.barIndex+1}/${layer.bars} - ${Math.round(phase.progress*100)}%`;if(progress)progress.style.strokeDashoffset=String(276.46*(1-phase.progress))}else{phaseOutput.textContent='';if(progress)progress.style.strokeDashoffset='276.46'}}}},60);
  root.querySelector('[data-loop-click-mode]').onchange=event=>{
-  project.loopStudio||={version:1,layers:[]};project.loopStudio.clickMode=event.target.value;
+  project.loopStudio||={version:1,layers:[]};project.loopStudio.clickMode=event.target.value;engine.setLoopClick(event.target.value==='continuous',project.loopStudio.clickVolume??.15);
   if(event.target.value==='off'){loopMicSession?.metronomeStop?.();for(const capture of loopCaptures.values())capture.metronomeStop?.()}
   save();
  };
- root.querySelector('[data-loop-click-volume]').onchange=event=>{project.loopStudio||={version:1,layers:[]};project.loopStudio.clickVolume=Number(event.target.value);save()};
+ root.querySelector('[data-loop-click-volume]').onchange=event=>{project.loopStudio||={version:1,layers:[]};project.loopStudio.clickVolume=Number(event.target.value);engine.setLoopClick(project.loopStudio.clickMode==='continuous',project.loopStudio.clickVolume);save()};
  const choice=root.querySelector('[data-loop-track-choice]');
  root.querySelector('[data-loop-history-undo]').onclick=undoArrangement;root.querySelector('[data-loop-history-undo]').disabled=!arrangementHistory.undoStack.length;
  root.querySelector('[data-loop-history-redo]').onclick=redoArrangement;root.querySelector('[data-loop-history-redo]').disabled=!arrangementHistory.redoStack.length;
@@ -1015,14 +1019,14 @@ function mountLoopStudio(){
    };
   });
   const track=project.tracks.find(item=>item.id===row.dataset.loopTrack);if(!track)continue;
-  row.querySelectorAll('[data-loop-take-delete]').forEach(button=>button.onclick=()=>{if(navigationBlocked()||loopCaptureActive()||recordingStudio.pending)return navigationWarning();if(!confirm('Remove this committed Loop take? Other takes and shared audio assets remain unchanged.'))return;if(navigationBlocked()||loopCaptureActive()||recordingStudio.pending)return navigationWarning();arrangementHistory.checkpoint(project.tracks,project,true);const removed=removeLoopTake(track,button.dataset.loopTakeDelete);if(!removed)return notify('This saved take is no longer available.');save();mountLoopStudio();notify(`Removed one saved Loop take (${removed} ${removed===1?'clip or note':'notes'}).`)});
+  row.querySelectorAll('[data-loop-take-delete]').forEach(button=>button.onclick=async()=>{if(navigationBlocked()||loopCaptureActive()||recordingStudio.pending)return navigationWarning();if(!await confirmLoopLayerEdit(track.name,'take',row.querySelector('[data-loop-layer-menu]')))return;if(navigationBlocked()||loopCaptureActive()||recordingStudio.pending)return navigationWarning();arrangementHistory.checkpoint(project.tracks,project,true);const removed=removeLoopTake(track,button.dataset.loopTakeDelete);if(!removed)return notify('This saved take is no longer available.');save();mountLoopStudio();notify(`Removed one saved Loop take (${removed} ${removed===1?'clip or note':'notes'}).`)});
   row.querySelector('[data-loop-layer-menu]').onclick=event=>{
    const current=project.loopStudio.layers.findIndex(layer=>layer.trackId===track.id);
-   openLoopLayerMenu(event.currentTarget,{name:track.name,index:current,count:project.loopStudio.layers.length,onAction:action=>{
+   openLoopLayerMenu(event.currentTarget,{name:track.name,index:current,count:project.loopStudio.layers.length,onAction:async action=>{
     const blocked=()=>navigationBlocked()||loopCaptureActive()||recordingStudio.pending;
     if(blocked())return navigationWarning();
     if(action==='edit'){openTrackSetup(instrumentType(track),track);return}
-    if(['clear','remove'].includes(action)&&!confirm(`${action==='remove'?'Remove layer':'Clear Loop material from'} "${track.name}"? Project track, Arrangement copies and shared samples are kept. Undo is available.`))return;
+    if(['clear','remove'].includes(action)&&!await confirmLoopLayerEdit(track.name,action,row.querySelector('[data-loop-layer-menu]')))return;
     if(blocked()||!project.loopStudio.layers.some(layer=>layer.trackId===track.id))return navigationWarning();
     arrangementHistory.checkpoint(project.tracks,project,true);
     if(!editLoopLayer(project,track.id,action))return;
@@ -1031,13 +1035,14 @@ function mountLoopStudio(){
     notify(action==='remove'?'Loop layer removed. Project track and shared samples kept.':action==='clear'?'Loop material cleared. Layer and shared samples kept.':'Layer order updated.');
    }});
   };
+  const monitorControl=row.querySelector('[data-loop-mic-monitor]');if(monitorControl)monitorControl.checked=loopMonitorSettings.get(track.id)||false;
   const isAudio=!track.sampler&&!track.drumRack;
   const audioClip=track.clips.find(clip=>clip.loopStudio),audioBuffer=buffers.get(audioClip?.asset);
   if(isAudio&&audioBuffer&&row.querySelector('[data-loop-waveform]'))drawWave(row.querySelector('[data-loop-waveform]'),audioBuffer,track.color,audioClip.start,audioClip.end);
   const history=loopEditHistory.get(track.id),undoButton=row.querySelector('[data-loop-undo]'),redoButton=row.querySelector('[data-loop-redo]');if(undoButton)undoButton.disabled=!history?.undo.length;if(redoButton)redoButton.disabled=!history?.redo.length;
   const sampleChoice=row.querySelector('[data-loop-sample]');
   if(sampleChoice){row.querySelector('[data-loop-preview]').onclick=()=>{if(!sampleChoice.value)return notify('Choose a loaded sample first.');previewAsset(sampleChoice.value)};
-   row.querySelector('[data-loop-assign]').onclick=async()=>{const id=sampleChoice.value;if(!id)return notify('Choose a sample first.');const button=row.querySelector('[data-loop-assign]');button.disabled=true;try{await assets.get(id)?.load?.();const buffer=buffers.get(id);if(!buffer)throw new Error('This sample could not be decoded. Choose another sample.');if(isAudio){const bars=loopLayers().find(layer=>layer.trackId===track.id)?.bars||1;createAudioSampleLoopClip(track,id,buffer,bars,uid)}else if(track.sampler){track.sampler.asset=id;track.sampler.start=0;track.sampler.end=buffer.duration;track.sampler.rootNote??=60}else{const pad=track.drumRack.pads.find(item=>item.id===track.drumRack.selectedPadId)||track.drumRack.pads[0];pad.asset=id;pad.name=assets.get(id)?.name.replace(/\.[^.]+$/,'')||pad.name;track.drumRack.selectedPadId=pad.id}save();mountLoopStudio();notify(`Sample assigned to ${track.name}.`)}catch(error){notify(`Sample could not be loaded: ${error.message}`)}finally{button.disabled=false}};
+   row.querySelector('[data-loop-assign]').onclick=async()=>{const id=sampleChoice.value;if(!id)return notify('Choose a sample first.');const button=row.querySelector('[data-loop-assign]');button.disabled=true;try{await assets.get(id)?.load?.();if(!project.tracks.includes(track)||!loopLayers().some(layer=>layer.trackId===track.id))return;const buffer=buffers.get(id);if(!buffer)throw new Error('This sample could not be decoded. Choose another sample.');if(isAudio){const bars=loopLayers().find(layer=>layer.trackId===track.id)?.bars||1;createAudioSampleLoopClip(track,id,buffer,bars,uid)}else if(track.sampler){track.sampler.asset=id;track.sampler.start=0;track.sampler.end=buffer.duration;track.sampler.rootNote??=60}else{const pad=track.drumRack.pads.find(item=>item.id===track.drumRack.selectedPadId)||track.drumRack.pads[0];pad.asset=id;pad.name=assets.get(id)?.name.replace(/\.[^.]+$/,'')||pad.name;track.drumRack.selectedPadId=pad.id}save();if(view==='loop')mountLoopStudio();notify(`Sample assigned to ${track.name}.`)}catch(error){notify(`Sample could not be loaded: ${error.message}`)}finally{button.disabled=false}};
   }
   const micSession=loopMicSession?.track.id===track.id?loopMicSession:null;if(micSession)updateLoopMicControls(micSession);
   row.querySelector('[data-loop-mic-record]')?.addEventListener('click',()=>startLoopMicrophoneCapture(track,row));
@@ -1046,7 +1051,7 @@ function mountLoopStudio(){
   row.querySelector('[data-loop-mic-cancel]')?.addEventListener('click',()=>cancelLoopMicrophoneCapture(loopMicSession));
   row.querySelector('[data-loop-mic-retry]')?.addEventListener('click',()=>saveLoopMicTake(loopMicSession,loopMicSession?.pending));
   row.querySelector('[data-loop-mic-download]')?.addEventListener('click',()=>{const bytes=loopMicSession?.pending?.wavBytes;if(!bytes)return;const url=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'})),link=document.createElement('a');link.href=url;link.download=`${loopMicSession.pending.name}.wav`;link.click();setTimeout(()=>URL.revokeObjectURL(url),10000)});
-  row.querySelector('[data-loop-mic-monitor]')?.addEventListener('change',event=>loopMicSession?.track.id===track.id&&loopMicSession.capture?.setMonitoring(event.target.checked));
+  row.querySelector('[data-loop-mic-monitor]')?.addEventListener('change',event=>{loopMonitorSettings.set(track.id,event.target.checked);if(loopMicSession?.track.id===track.id)loopMicSession.capture?.setMonitoring(event.target.checked)});
   row.querySelector('[data-loop-source-apply]')?.addEventListener('click',()=>{const clip=track.clips.find(item=>item.loopStudio),buffer=buffers.get(clip?.asset);if(!clip||!buffer)return notify('Assign and decode a sample before editing its source region.');const start=Number(row.querySelector('[data-loop-source-start]').value),end=Number(row.querySelector('[data-loop-source-end]').value);try{if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end>buffer.length||end<=start)throw new RangeError('Choose a valid sample-frame range.');clip.startFrame=start;clip.endFrame=end;clip.sourceSampleRate=buffer.sampleRate;clip.start=start/buffer.sampleRate;clip.end=end/buffer.sampleRate;save();mountLoopStudio();notify(`Source region set to frames ${start}–${end}.`)}catch(error){notify(error.message)}});
   row.querySelector('[data-loop-bars]').onchange=event=>{try{setLoopLayerLength(project,track,Number(event.target.value));save();mountLoopStudio()}catch(error){notify(error.message)}};
   row.querySelector('[data-loop-mute]').onchange=event=>{track.mute=event.target.checked;save();if(engine.playing)engine.updatePlayback(loopPlaybackProject(),buffers)};
@@ -1061,7 +1066,7 @@ function mountLoopStudio(){
    let capture=loopCaptures.get(track.id);capture?.dispose();capture=new LoopInstrumentCapture({project,track,bars:loopLayers().find(layer=>layer.trackId===track.id)?.bars||1,bpm:project.bpm,idFactory:uid,overdub:Boolean(track.loopOverdub),onChange:state=>{row.dataset.capturing=String(state==='recording');row.dataset.captureState='waiting';const target=row.querySelector('[data-loop-state]');if(target)target.textContent=state}});loopCaptures.set(track.id,capture);
    const now=engine.ctx.currentTime,currentBeat=engine.position()*project.bpm/60,bars=Math.floor(currentBeat/4)+1,countIn=Number(root.querySelector('[data-loop-count-in]').value||0);
    capture.windowStartBeat=bars*4+countIn*4;capture.windowEndBeat=capture.windowStartBeat+capture.bars*4;capture.historyBefore={patterns:structuredClone(track.patterns||[]),clips:structuredClone(track.clips||[])};capture.start(now+(capture.windowStartBeat-currentBeat)*60/project.bpm);
-   capture.metronomeStop=scheduleLoopMetronome(engine.ctx,capture.startTime-countIn*4*60/project.bpm,project.bpm,{countInBars:countIn,takeBars:capture.bars,mode:project.loopStudio?.clickMode||'take',volume:project.loopStudio?.clickVolume??.15});
+   capture.metronomeStop=scheduleLoopMetronome(engine.ctx,capture.startTime-countIn*4*60/project.bpm,project.bpm,{countInBars:countIn,takeBars:capture.bars,mode:project.loopStudio?.clickMode==='continuous'?'off':project.loopStudio?.clickMode||'take',volume:project.loopStudio?.clickVolume??.15});
    row.querySelector('[data-loop-record]').disabled=true;row.querySelector('[data-loop-finish]').disabled=false;row.querySelector('[data-loop-state]').textContent=`Count-in / waiting · take begins at bar ${capture.windowStartBeat/4+1}`;
    clearInterval(loopUiTimer);loopUiTimer=setInterval(()=>{if(!engine.ctx||capture.startTime===null)return;const now=engine.ctx.currentTime,expected=capture.startTime+capture.bars*4*60/capture.bpm;if(now>=expected){const state=row.querySelector('[data-loop-state]');if(state)state.textContent='Saving fixed-length take';if(!capture.finishTimer)capture.finishTimer=setTimeout(()=>finishLoopCapture(track.id,true),500);return}const state=row.querySelector('[data-loop-state]');row.dataset.captureState=now<capture.startTime?'waiting':'recording';if(state)state.textContent=now<capture.startTime?'Counting in':'Recording pattern'},25);
   }catch(error){row.dataset.capturing='false';notify(`Pattern capture could not start: ${error.message}`)}});
@@ -1077,6 +1082,7 @@ function mountLoopStudio(){
   const performanceButton=row.querySelector('[data-loop-perform]');
   if(performanceButton)performanceButton.addEventListener('click',()=>{selectedTrack=project.tracks.findIndex(item=>item.id===track.id);if(track.sampler)mountPianoPerformance(root,{track,buffers,engine,tracks:project.tracks,notify,bpm:project.bpm,launchButton:performanceButton});else mountDrumPerformance(root,{track,buffers,engine,tracks:project.tracks,notify,bpm:project.bpm,launchButton:performanceButton});performanceButton.onclick?.()});
  }
+ mountLoopTiles(root,{selectedId:project.tracks[selectedTrack]?.id,onSelect:id=>{selectedTrack=project.tracks.findIndex(track=>track.id===id)},blocked:()=>loopCaptureActive()||Boolean(recordingStudio.pending),notify});
 }
 function finishLoopCapture(trackId,automatic=false){
  const capture=loopCaptures.get(trackId);if(!capture||capture.startTime===null)return;

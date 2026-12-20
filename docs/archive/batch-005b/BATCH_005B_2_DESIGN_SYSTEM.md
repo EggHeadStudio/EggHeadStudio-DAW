@@ -1,5 +1,9 @@
 # Batch 005B.2 - Comic-Tech Lite design system
 
+Historical implementation note. The current authoritative identity, shared token
+source and composition rules are in [DESIGN_SYSTEM.md](../../../DESIGN_SYSTEM.md).
+
+
 This is the implemented vanilla-JavaScript foundation, not a new UI framework.
 The source of truth is [workspace.css](../../../src/workspace.css). Existing workspaces,
 native controls, parameter state, audio routing and local-first project storage

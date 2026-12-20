@@ -32,8 +32,8 @@ export async function runUiAudit(page,{phase,root,identity,axePath}){
     const action=async(name,accept)=>{
      await menu();const button=page.locator(`[data-loop-layer-action="${name}"]`);
      if(accept===undefined)return activate(button,touch);
-     const pending=page.waitForEvent('dialog'),click=activate(button,touch);const dialog=await pending;
-     if(accept)await dialog.accept();else await dialog.dismiss();await click;
+     await activate(button,touch);await page.locator('.loop-layer-confirm').waitFor({state:'visible'});
+     await activate(page.locator(accept?'[data-loop-confirm-accept]':'[data-loop-confirm-cancel]'),touch);await page.locator('.loop-layer-confirm').waitFor({state:'detached'});
     };
     await action('remove',false);check(material(await read())===material(before),'Cancel changed project');
     await action('remove',true);let removed=await read();
@@ -55,9 +55,10 @@ export async function runUiAudit(page,{phase,root,identity,axePath}){
   await activate(first.locator('[data-loop-layer-menu]'),true);await activate(page.locator('[data-loop-layer-action="later"]'),true);
   const reordered=await read();check(reordered.loopStudio.layers[1].trackId===ids[0],'Reorder failed');
   await activate(page.locator('[data-loop-history-undo]'),true);check(material(await read())===material(baseline),'Reorder Undo differs');
+  await activate(first.locator('[data-loop-inspect]'),true);
   const overdub=first.locator('[data-loop-overdub]'),was=await overdub.getAttribute('aria-pressed');await activate(overdub,true);
   check(await overdub.getAttribute('aria-pressed')!==was,'Overdub state stale');check((await overdub.innerText()).includes(was==='true'?'Replace':'On'),'Overdub label stale');
-  await activate(overdub,true);
+  await activate(overdub,true);await activate(first.locator('[data-loop-inspector-close]'),true);
   await activate(first.locator('[data-loop-layer-menu]'),true);await page.screenshot({path:join(directory,'layer-menu-mobile.png')});
   await page.keyboard.press('Escape');check(await first.locator('[data-loop-layer-menu]').evaluate(el=>document.activeElement===el),'Menu focus not returned');
   if(axePath){await page.addScriptTag({path:axePath});evidence.accessibility=await page.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}});return r.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});check(!evidence.accessibility.length,'Accessibility violations')}

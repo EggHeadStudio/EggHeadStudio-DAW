@@ -1,5 +1,16 @@
 # Mobile Arrangement Gestures
 
+## QA-04.3 layout notes
+
+Desktop uses the shared workspace rail and wider track-name column. Existing
+musical coordinate conversion uses measured lane geometry; no fixed sidebar
+subtraction is introduced. New pattern remains in the visible track action menu.
+Phone gestures, focus editors and shared history retain their production paths.
+Fit pattern in Piano Roll derives both note/velocity layout and pointer conversion
+from the same beat width. Exact acceptance and untested gesture combinations are
+recorded in QA-04_REPORT.md; this is not all-gesture certification.
+
+
 ## Track actions
 
 Use the visible **⋯** beside a track name for Rename / track color, Open Mixer,

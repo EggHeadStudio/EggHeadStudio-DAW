@@ -4,14 +4,15 @@ Last status update: 2026-12-20
 
 ## Current checkpoint
 
-QA-04.2 continuation starts from clean `ee6c1afddb8f0030d6c89ce9fd9a29a343b98b29`.
-Loop layer lifecycle, recording click configuration, explicit Overdub state and
-shared toggle presentation are implemented. The new mouse/touch matrix covers
-all four layer sources at eight viewport sizes; the dry PCM suite now includes
-eight extra configurations. Final candidate identity, actual results and open
-requirements are recorded at the top of QA-04_REPORT.md. Earlier checkpoint
-identities below are historical. The decision remains B until the whole mandatory
-interaction, state-control, lifecycle and release matrix is complete.
+QA-04.3 starts from clean `295e2248e8c7a671bd352dee1df49ca02d754a4f`.
+Substantial structural changes span the shared shell, Arrangement, Sample,
+Recording, Piano/Drum, Loop, Mastering and Export presentation. Continuous Loop
+click and incremental live Loop scheduling are implemented. The authoritative
+[QA-04 report](./QA-04_REPORT.md) records the current candidate, numerical audio
+checks, actual screenshot inspection, regression and exact remaining scope.
+The permanent identity specification is [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md).
+Evidence belongs under `artifacts/qa04/qa043/`. Earlier checkpoint identities
+below are historical, not the current build. QA-05 remains subject to owner review.
 
 **QA-04 is implemented in part, decision B.** The owner authorized the
 professional UI/UX overhaul after the accepted QA-03 checkpoint. Substantive

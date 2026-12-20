@@ -1,6 +1,15 @@
 # Loop Studio guide
 
-## QA-04.2 layer actions and recording click
+## QA-04.3 performance tiles and continuous click
+
+The circle selects a layer and opens its contextual inspector. Done or Escape
+returns to the performance grid. Source, region, timing, monitoring, Overdub,
+saved takes and transfer selection remain the original controls in that layer.
+Phone performance uses two columns. Transfer selection is independent of the
+selected editor. Layer and saved-take confirmation dialogs allow audio to keep
+running while you decide; capture/recovery guards are rechecked after approval.
+
+## Layer actions and recording click
 
 Open **＋ Add layer** for Microphone, Audio Sample, Sampler, Drum Rack or an
 existing project track. Assign samples explicitly; nothing is picked at random.
@@ -16,8 +25,7 @@ Each layer has a visible **⋯** menu beside its name:
   Redo edit** restores/reapplies the edit during this session. These controls use
   the shared Arrangement history, including other edits in that history.
 
-An individual saved take can still be removed inside **Source, timing and edit
-controls**. Capture, finalizing and buffered-recovery guards protect layer/take
+An individual saved take can still be removed inside the circle's contextual inspector. Capture, finalizing and buffered-recovery guards protect layer/take
 destruction. Removing a take from a pattern shared with Arrangement isolates
 the Loop pattern before editing its notes.
 
@@ -26,12 +34,15 @@ pressed state. Replace affects Loop takes; Overdub adds a new take. Its state is
 stored on the project track. Ordinary toggle changes no longer leave a redundant
 Overdub explanation row.
 
-**Timing / recording click** contains count-in, Auto Sync and click level:
-**Off**, **Count-in only**, or **During recording**. Count-in still delays capture
+**Timing / click** contains count-in, Auto Sync and click level:
+**Off**, **Count-in only**, **During recording**, or **Continuous**. Count-in still delays capture
 when click is Off. Free recording click can run to the existing 16-bar capture
-limit. Changing the mode/level applies to the next take; Off stops scheduled
-clicks immediately. Continuous click during ordinary Loop playback is not yet
-implemented. Do not interpret “During recording” as an always-on transport click.
+limit. Capture-specific mode/level changes apply to the next take; Off stops
+scheduled clicks immediately. Continuous follows the existing Loop transport
+through recording, Finish and automatic playback, with its own immediate level
+control. Pause/Stop and seek/tempo scheduling reset cancel pending output nodes.
+It uses the same AudioContext scheduler and never enters saved PCM or exports.
+
 
 Dry capture is `MediaStreamSource → AudioWorklet`; metronome and backing output
 are not connected to its input. Monitoring is a separate, initially silent
@@ -41,7 +52,7 @@ microphone acoustically even when the digital routes are isolated. Synthetic
 browser tests cannot certify acoustic isolation on real hardware.
 
 Current engineering results and release boundaries are in the
-[QA-03 acceptance ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
+[QA-04 report](./QA-04_REPORT.md).
 
 ## Record and layer
 

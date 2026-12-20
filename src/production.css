@@ -1,6 +1,5 @@
 /* QA-04 production hierarchy. Musical geometry and parameter state remain in
    their existing components; these rules govern the surrounding workspace. */
-:root{--surface-canvas:#11151b;--surface:#1a2028;--surface-raised:#252d37;--border-subtle:#343e4a;--accent:#8de1d0;--blue:#8ebdf5}
 .global-header{background:#1b222b;border-bottom-color:#36414d}
 .primary:hover{background:#b4f2e4;color:#10231f;border-color:#b4f2e4}
 .workspace .arrangement-loop>span{color:#e0e8f2}

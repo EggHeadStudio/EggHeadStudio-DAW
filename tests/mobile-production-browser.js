@@ -133,7 +133,7 @@ export async function runMobileProductionAcceptance(page,{cleanOrigin,onStage=()
     project=await read();check(project.tracks.every(track=>track.clips.length===2&&track.clips[1].bar===1),'Mixed section duplication failed.');
     await page.locator('.arrangement-edit-menu>summary').click();await page.locator('#clearRange').click();stage(14,'Duplicated two-track section to beats 4-8');
     await navigate('recording');await page.locator('#newRecordingTrack').click();await field('#recordingTrackName','Mobile synthetic take');
-    await page.locator('#recordingArm').check();await page.locator('#recordingCountIn').selectOption('1');await field('#recordingPosition',0);
+    await page.locator('#recordingArm').check();await page.locator('#recordingCountIn').selectOption('1');await page.locator('.recording-advanced>summary').click();await field('#recordingPosition',0);
     await page.locator('.recording-backing>summary').click();await page.locator('[data-backing]').first().uncheck();await page.locator('[data-backing]').first().check();
     stage(15,'Recording track created, armed, one-bar count-in and backing selected');
     await page.evaluate(()=>{
@@ -154,7 +154,7 @@ export async function runMobileProductionAcceptance(page,{cleanOrigin,onStage=()
     await page.evaluate(async()=>{globalThis.ehs5cMic.oscillator.stop();await globalThis.ehs5cMic.context.close()});
     stage(16,'Synthetic 523.25 Hz microphone captured over backing, live meter, Stop & Save');
     const takeId=await page.locator('[data-take]').getAttribute('data-take');
-    await page.locator(`[data-preview-take="${takeId}"]`).click();
+    await page.locator(`[data-preview-take="${takeId}"]`).click();await page.locator(`[data-take="${takeId}"] .take-edit-controls>summary`).click();
     for(const [key,value]of [['start',.1],['end',1.8],['fadeIn',.05],['fadeOut',.1],['gain',.8],['bar',.5]])await field(`[data-take-value="${takeId}"][data-key="${key}"]`,value);
     await page.locator(`[data-activate-take="${takeId}"]`).click();
     await page.locator('#studioRecord').click();await page.waitForFunction(()=>document.querySelector('.recording-studio').dataset.recordingState==='count-in');
@@ -173,11 +173,13 @@ export async function runMobileProductionAcceptance(page,{cleanOrigin,onStage=()
     await navigate('master');
     const pickerAfterMasterNavigation=await page.locator('.mobile-workspace-picker').evaluate(dialog=>dialog.open);check(!pickerAfterMasterNavigation,'Selecting Mastering did not dismiss the workspace picker.');
     await page.locator('#masterMode').selectOption('advanced');
-    await page.locator('#masterMultibandEnabled').check();await page.locator('#masterImagerEnabled').check();await page.locator('#masterLimiterEnabled').check();
-    await numeric('[data-master-param="imager.width"]',.8);
-    // At 390 px the range is the visible control; the shared numeric companion is intentionally hidden.
-    await page.locator('[data-master-param="multiband.bands.0.threshold"]').evaluate(input=>{input.value='-24';input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}))});
-    await numeric('[data-master-param="limiter.ceiling"]',-1.5);await numeric('[data-master-param="outputGainDb"]',-2);
+    const masterDevice=key=>page.locator('.master-device-choice').selectOption(key);
+    await masterDevice('multiband');await page.locator('#masterMultibandEnabled').check();
+    // The selected mobile device exposes its actual range; use that visible control.
+    const threshold=page.locator('[data-master-param="multiband.bands.0.threshold"]');await threshold.focus();await threshold.press('End');for(let i=0;i<24;i++)await threshold.press('PageDown');await threshold.press('Tab');check(Math.abs(Number(await threshold.inputValue())+24)<.001,'Visible multiband threshold keyboard edit failed');
+    await masterDevice('imager');await page.locator('#masterImagerEnabled').check();await numeric('[data-master-param="imager.width"]',.8);
+    await masterDevice('limiter');await page.locator('#masterLimiterEnabled').check();await numeric('[data-master-param="limiter.ceiling"]',-1.5);
+    await masterDevice('output');await numeric('[data-master-param="outputGainDb"]',-2);await masterDevice('eq');
     await page.locator('#renderMasterPreview').click();await page.waitForFunction(()=>document.querySelector('#masterRenderStatus').textContent.startsWith('Rendered'),null,{timeout:90000});
     await page.locator('#masterLevelMatch').uncheck();await page.locator('#masterPlay').click();
     await page.waitForFunction(()=>document.querySelector('.mastering-studio').auditionSession?.graph);

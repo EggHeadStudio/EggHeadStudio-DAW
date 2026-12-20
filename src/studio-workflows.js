@@ -47,9 +47,13 @@ export function organizeSampleStudio(root){
     disclosure.innerHTML='<summary>Record / import another sample</summary>';capture.firstElementChild.remove();
     disclosure.append(...capture.childNodes);capture.append(disclosure);
   }
+  const layout=document.createElement('div');layout.className='sample-production-layout';
+  const surface=document.createElement('div');surface.className='sample-edit-surface';
+  const inspector=document.createElement('aside');inspector.className='sample-production-inspector';inspector.setAttribute('aria-label','Sample processing and save');
+  stages.get('capture').after(layout);layout.append(surface,inspector);surface.append(preview,edit);inspector.append(save,process);save.querySelector('h3').textContent='Save / assign';process.querySelector('h3').textContent='Processing';
 }
 
-export function organizeRecordingStudio(root,{advancedOpen=false}={}){
+export function organizeRecordingStudio(root,{advancedOpen=false,takeEditOpen=new Set()}={}){
   const studio=root.querySelector('.recording-studio'),options=studio.querySelector('.recording-options');
   const backing=studio.querySelector('.recording-backing');backing.id='workflow-backing';
   backing.open=false;
@@ -59,7 +63,7 @@ export function organizeRecordingStudio(root,{advancedOpen=false}={}){
   advanced.open=advancedOpen;
   advanced.innerHTML='<summary>Advanced recording settings</summary><div class="recording-options"></div>';
   const body=advanced.querySelector('.recording-options');
-  for(const id of ['recordingOffset','recordingMonitor','recordingClickVolume'])body.append(root.querySelector(`#${id}`).closest('label'));
+  for(const id of ['recordingOffset','recordingMonitor','recordingClickVolume','recordingPosition'])body.append(root.querySelector(`#${id}`).closest('label'));
   body.append(root.querySelector('#monitorStatus'),root.querySelector('#compensationHint'));
   advanced.append(root.querySelector('.recording-punch'),root.querySelector('.recording-calibration'));
   options.after(advanced);
@@ -72,6 +76,21 @@ export function organizeRecordingStudio(root,{advancedOpen=false}={}){
   recovery.append(root.querySelector('#retryRecordingSave'),root.querySelector('#downloadBufferedTake'));controls.after(recovery);
   const instruction=document.createElement('p');instruction.className='hint';instruction.textContent='Review takes below, then use Open in Arrangement or Sample Studio to continue editing.';
   root.querySelector('.recording-takes').before(instruction);
+  const takes=root.querySelector('.recording-takes'),review=document.createElement('aside');review.className='recording-review';review.setAttribute('aria-label','Take review');
+  const reviewTitle=document.createElement('h3');reviewTitle.textContent='Take review';review.append(reviewTitle,instruction,takes);
+  const capture=document.createElement('section');capture.className='recording-capture-stage';capture.setAttribute('aria-label','Recording workspace');
+  const layout=document.createElement('div');layout.className='recording-production-layout';studio.querySelector('.section-title').after(layout);layout.append(capture,review);
+  for(const node of [...studio.children])if(node!==layout&&!node.classList.contains('section-title'))capture.append(node);
+  const oldTakeHeading=[...capture.querySelectorAll(':scope>h3')].find(el=>el.textContent==='Takes');
+  if(oldTakeHeading){const help=document.createElement('details');help.innerHTML='<summary>About takes</summary>';if(oldTakeHeading.nextElementSibling?.classList.contains('hint'))help.append(oldTakeHeading.nextElementSibling);review.append(help);oldTakeHeading.remove()}
+  const longHelp=capture.querySelector(':scope>.hint');
+  if(longHelp){const help=document.createElement('details');help.className='recording-session-guide';help.innerHTML='<summary>Input / monitoring help</summary>';help.append(longHelp);advanced.after(help);const concise=document.createElement('p');concise.className='hint';concise.textContent='Use headphones. Monitoring starts off; only the microphone is recorded.';backing.before(concise)}
+  heading.remove();
+  for(const take of takes.querySelectorAll('article')){
+   const edit=document.createElement('details');edit.open=takeEditOpen.has(take.dataset.take);edit.className='take-edit-controls';edit.innerHTML='<summary>Edit / remove take</summary>';
+   for(const control of take.querySelectorAll('[data-take-value],[data-mute-take],[data-delete-take]'))edit.append(control.closest('label')||control);
+   take.append(edit);
+  }
 }
 
 export function organizeInstrumentStudio(root,{revealNotes=false}={}){
@@ -146,6 +165,10 @@ export function organizeInstrumentStudio(root,{revealNotes=false}={}){
     const disclosure=document.createElement('details');disclosure.className='pad-inspector-disclosure';
     const summary=document.createElement('summary');summary.textContent=inspector.querySelector('h3').textContent+' · settings';
     disclosure.append(summary);inspector.before(disclosure);disclosure.append(inspector);
+    const playing=document.createElement('section');playing.className='drum-playing-surface';playing.setAttribute('aria-label','Drum pads');
+    const layout=document.createElement('div');layout.className='drum-instrument-layout';
+    rack.querySelector('.drum-pad-grid').before(layout);layout.append(playing,disclosure);playing.append(rack.querySelector('.drum-pad-grid'),rack.querySelector('.drum-pad-actions'));
+    if(!matchMedia('(max-width:850px)').matches)disclosure.open=true;
     // The existing grid and step rows still reference the same stable pad notes.
     for(const row of rack.querySelectorAll('.step-row')){
       const id=row.dataset.stepRow,pad=rack.querySelector(`[data-pad-id="${CSS.escape(id)}"] .pad-selected`);
@@ -154,6 +177,7 @@ export function organizeInstrumentStudio(root,{revealNotes=false}={}){
   }
 }
 
+let selectedMasterDevice='eq';
 export function organizeMasteringStudio(root,settings,focusKey){
   const studio=root.querySelector('.mastering-studio'),chain=root.querySelector('.master-advanced');
   const input=stage(chain,'master-input','Input');
@@ -184,10 +208,15 @@ export function organizeMasteringStudio(root,settings,focusKey){
     const title={eq:'Master Parametric EQ',saturation:'Master Saturation',imager:'Master Stereo Image',multiband:'Master Multiband',output:'Master Output',limiter:'Master Limiter'}[key];
     mountDeviceShell(module,{id:`master-${key}`,type:key==='imager'?'utility':key,title});
   }
+  const choice=document.createElement('select');choice.className='master-device-choice';choice.setAttribute('aria-label','Master device');
+  for(const module of modules.children){const option=document.createElement('option');option.value=module.dataset.masterStage;option.textContent={input:'Input',eq:'Parametric EQ',saturation:'Saturation',imager:'Stereo image',multiband:'Multiband',output:'Output',limiter:'Limiter'}[module.dataset.masterStage]||module.dataset.masterStage;choice.append(option)}
+  choice.value=selectedMasterDevice;
+  const selectDevice=()=>{selectedMasterDevice=choice.value;for(const module of modules.children)module.classList.toggle('master-device-selected',module.dataset.masterStage===selectedMasterDevice)};
+  choice.onchange=selectDevice;selectDevice();modules.before(choice);
   root.querySelector('.master-module-grid').remove();
   root.querySelector('.master-chain-order ol').hidden=true;
   const analysis=stage(studio,'master-analysis','Analysis & audition');
-  analysis.append(root.querySelector('.master-monitor-panel'),root.querySelector('.master-meters'));
+  analysis.append(root.querySelector('.master-monitor-panel'),root.querySelector('.master-meters'));chain.after(analysis);
   for(const input of root.querySelectorAll('[data-master-param]')){
     if(input.dataset.masterParam.startsWith('eq.'))continue;
     const path=input.dataset.masterParam,defaults=path.split('.').reduce((value,key)=>value?.[key],DEFAULT_MASTERING_SETTINGS);

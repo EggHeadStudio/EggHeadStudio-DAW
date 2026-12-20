@@ -1,5 +1,18 @@
 # EGGHEADSTUDIO DAW — COMPLETE PRODUCT VISION AND AGENT DEVELOPMENT PLAN
 
+## Permanent visual identity (QA-04.3)
+
+EggHeadStudio must have an original, recognizable and coherent Professional
+Comic-Tech Lite identity, refined toward minimalism and professional usability.
+Preserve the official logo and application icons unchanged. External DAWs teach
+workflow principles and ergonomics; never copy their exact layouts, artwork or
+distinctive identity. All workspaces share semantic palettes, typography,
+iconography, controls, device shells, spacing, navigation, dialogs and state
+presentation. Distinct functional musical surfaces remain part of one system.
+Shared tokens and reusable components take precedence over contradictory local
+styling. Actual desktop/mobile screenshot inspection and interaction acceptance
+are required. The authoritative specification is [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md).
+
 ## Permanent workflow requirements (QA-04.2)
 
 **EVERY USER-CREATED OBJECT MUST HAVE A DISCOVERABLE LIFECYCLE.** Creating,

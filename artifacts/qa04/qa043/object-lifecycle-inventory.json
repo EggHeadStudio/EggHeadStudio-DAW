@@ -1,0 +1,303 @@
+{
+  "build": "3769ea62ac890b5705ee",
+  "decision": "B",
+  "scope": "Evidence map, not all-object acceptance certification",
+  "objects": [
+    {
+      "object": "Project",
+      "entry": "Project menu / New / Save EHS / import",
+      "status": "partial",
+      "scope": "New/import/portable restore measured; full dirty/recovery/stale-dialog lifecycle not closed",
+      "evidence": [
+        "release-connected.log",
+        "release-closure.log",
+        "release-offline.log"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    },
+    {
+      "object": "Audio / Sampler / Drum project tracks",
+      "entry": "Arrangement track menu",
+      "status": "partial",
+      "scope": "Creation and project restore measured; source/unit lifecycle coverage exists; full browser deletion matrix not rerun here",
+      "evidence": [
+        "release-connected.log",
+        "node-final.log"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    },
+    {
+      "object": "Permanent Master bus",
+      "entry": "Arrangement Master / Mastering",
+      "status": "partial",
+      "scope": "Protected permanent bus; full context/control lifecycle not closed",
+      "evidence": [
+        "node-final.log",
+        "release-ui/evidence.json"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "Verify permanent bus protection through import, history and project replacement",
+        "Complete applicable device/control states; bus creation/deletion is not a user action"
+      ],
+      "protected": true
+    },
+    {
+      "object": "Arrangement clips and copied sections",
+      "entry": "Arrangement clip/edit menus",
+      "status": "partial",
+      "scope": "Instrument/audio transfer, section duplication and project persistence measured; all gesture/history/remove states remain open",
+      "evidence": [
+        "release-connected.log",
+        "release-closure.log"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    },
+    {
+      "object": "Instrument patterns",
+      "entry": "Pattern selector/settings / track menu",
+      "status": "partial",
+      "scope": "Created, performed, transferred as independent pattern and restored; every unlink/delete/reuse state not audited",
+      "evidence": [
+        "release-connected.log",
+        "release-closure.log"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    },
+    {
+      "object": "Piano notes and velocity",
+      "entry": "Piano Roll / Edit / zoom",
+      "status": "partial",
+      "scope": "Two touch notes/velocity and actual sample playback measured; full remove/cancel/duplicate/history/zoom matrix remains open",
+      "evidence": [
+        "release-connected.log",
+        "node-final.log"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    },
+    {
+      "object": "Drum pads and steps",
+      "entry": "Drum Rack selected pad inspector / Step editor",
+      "status": "partial",
+      "scope": "Two assets assigned, four steps performed and pressed state bound to notes; all pad remove/bank/held-voice cases open",
+      "evidence": [
+        "release-connected.log",
+        "node-final.log"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    },
+    {
+      "object": "Loop membership and material",
+      "entry": "Layer circle / visible menu",
+      "status": "partial",
+      "scope": "Four source families at eight viewports: cancel, clear, remove, Undo/Redo, order, Arrangement preservation; extended active/recovery matrix remains open",
+      "evidence": [
+        "release-lifecycle/evidence.json",
+        "release-transform/evidence.json"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    },
+    {
+      "object": "Saved Loop takes",
+      "entry": "Layer contextual take list",
+      "status": "partial",
+      "scope": "Individual mic/instrument removal after reload; copied Arrangement ownership preserved; every active/recovery case open",
+      "evidence": [
+        "release-closure.log",
+        "release-built.log"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    },
+    {
+      "object": "Recording Studio takes",
+      "entry": "Take review / Edit / remove take",
+      "status": "partial",
+      "scope": "Create, preview, trim/fade/gain/place/activate and canceled second capture measured; ordinary deletion/history matrix not closed",
+      "evidence": [
+        "release-connected.log",
+        "release-built.log"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    },
+    {
+      "object": "Buffered recovery PCM",
+      "entry": "Recording/Loop recovery actions",
+      "status": "partial",
+      "scope": "Quota failure, recovery WAV, retry exactly once, interruptions and source cleanup measured; all object-state combinations remain open",
+      "evidence": [
+        "release-built.log"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    },
+    {
+      "object": "User sample assets",
+      "entry": "Sample Library / source picker",
+      "status": "partial",
+      "scope": "Import, processed copy, assignment, byte-identical EHS restore measured; reference-aware deletion/folder lifecycle matrix open",
+      "evidence": [
+        "release-connected.log",
+        "release-closure.log"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    },
+    {
+      "object": "Factory sample assets",
+      "entry": "Factory Library",
+      "status": "partial",
+      "scope": "Offline decoding and embedding measured; immutable factory ownership preserved; complete browser action audit open",
+      "evidence": [
+        "release-offline.log",
+        "node-final.log"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "Verify immutable factory ownership and references across project/error states",
+        "Factory deletion is not required; user-created instances need their own lifecycle"
+      ],
+      "protected": true
+    },
+    {
+      "object": "Library folders / imported packs",
+      "entry": "Sample Browser",
+      "status": "not tested",
+      "scope": "Not individually lifecycle-audited in this batch",
+      "evidence": [],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    },
+    {
+      "object": "Track / Sample / Master effects",
+      "entry": "Device shell / effect rack",
+      "status": "partial",
+      "scope": "EQ add/live edit, mastering devices and render paths measured; every family add/remove/reorder/bypass/reset/context matrix open",
+      "evidence": [
+        "release-connected.log",
+        "node-final.log"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    },
+    {
+      "object": "Sidechain and backing references",
+      "entry": "Device source selector / Loop Backing",
+      "status": "partial",
+      "scope": "Backing selection/mix/clock measured; sidechain all-state source deletion/restoration UI matrix open",
+      "evidence": [
+        "release-backing.log",
+        "node-final.log"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    },
+    {
+      "object": "User presets",
+      "entry": "Existing device/Master preset controls",
+      "status": "not tested",
+      "scope": "Not individually lifecycle-audited in this batch",
+      "evidence": [],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    },
+    {
+      "object": "Release metadata / artwork",
+      "entry": "Export release information",
+      "status": "partial",
+      "scope": "Visible UI inspected; removal/replacement/stale async/restore lifecycle not verified",
+      "evidence": [
+        "release-ui/evidence.json"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    },
+    {
+      "object": "Master / selection ranges",
+      "entry": "Arrangement range controls / Export scope",
+      "status": "partial",
+      "scope": "Mixed section duplication and Export Full song reset measured; all history/range combinations remain open",
+      "evidence": [
+        "release-connected.log",
+        "release-ui/evidence.json"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    },
+    {
+      "object": "Exported WAV / MP3 / EHS / release files",
+      "entry": "Export Studio / Project menu",
+      "status": "partial",
+      "scope": "WAV/MP3 independently decoded and EHS restored; release package/artwork/error matrix remains open",
+      "evidence": [
+        "release-connected.log",
+        "release-closure.log",
+        "release-offline.log"
+      ],
+      "fullMandatoryLifecycleClosed": false,
+      "remainingTransitions": [
+        "all applicable capture/finalizing/recovery/error and stale dialog states",
+        "complete applicable create/select/edit/duplicate/remove/cancel/history/reload/portable restore matrix"
+      ]
+    }
+  ]
+}

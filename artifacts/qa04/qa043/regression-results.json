@@ -1,0 +1,1404 @@
+{
+  "decision": "B - QA-04 partial completion",
+  "build": "3769ea62ac890b5705ee",
+  "startingRevision": "295e2248e8c7a671bd352dee1df49ca02d754a4f",
+  "criticalFixtureRevision": "dfd44de097b128a61ba91efb25c69881dd7953e1eb4f9e36921548bf4b3a65cb",
+  "commands": {
+    "built8": {
+      "exitCode": 0,
+      "log": "release-built.log"
+    },
+    "ui": {
+      "exitCode": 0,
+      "log": "release-ui.log"
+    },
+    "transform": {
+      "exitCode": 0,
+      "log": "release-transform.log"
+    },
+    "closure": {
+      "exitCode": 0,
+      "log": "release-closure.log"
+    },
+    "dry": {
+      "exitCode": 0,
+      "log": "release-dry.log"
+    },
+    "transport": {
+      "exitCode": 0,
+      "log": "release-transport.log"
+    },
+    "backing": {
+      "exitCode": 0,
+      "log": "release-backing.log"
+    },
+    "tempo": {
+      "exitCode": 0,
+      "log": "release-tempo.log"
+    },
+    "safety": {
+      "exitCode": 0,
+      "log": "release-safety.log"
+    },
+    "connected": {
+      "exitCode": 0,
+      "log": "release-connected.log"
+    },
+    "offline": {
+      "exitCode": 0,
+      "log": "release-offline.log"
+    },
+    "lifecycle": {
+      "exitCode": 0,
+      "log": "release-lifecycle.log"
+    },
+    "pwa-update": {
+      "exitCode": 0,
+      "log": "release-pwa-update.log"
+    }
+  },
+  "node": {
+    "tests": 414,
+    "pass": 414,
+    "fail": 0,
+    "log": "node-final.log"
+  },
+  "loopNode": {
+    "tests": 25,
+    "pass": 25,
+    "fail": 0,
+    "log": "loop-final.log"
+  },
+  "deterministicBuild": {
+    "build": "3769ea62ac890b5705ee",
+    "assets": 93,
+    "files": 103,
+    "byteIdentical": true,
+    "manifestSha256": "eca3088475d6362a2f881ec23a6bacc5b5cc5772674723f6ee7f8c7594c0472a",
+    "manifest": [
+      [
+        ".nojekyll",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/assets/factory-samples/bass/saw-bass-c2.wav",
+        "cac7c9cc12712963d40bbcec87b8b3904110c077b263483bc408c15554f03fe1"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/assets/factory-samples/bass/sub-bass-c2.wav",
+        "43f72ae07d8e49ae549cb789cc96a3b708ca2b2129c9b7ab6763622400903089"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/assets/factory-samples/drums/clap.wav",
+        "a6c75f96a611057a779eec0e3f5154d3320b8acf4e63542084c4dd1327e96c8b"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/assets/factory-samples/drums/closed-hat.wav",
+        "ed16dbf4d006351e0e08b9d2ed4327e2b54fd7da7b0ecb7ac5a924e0c6883f95"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/assets/factory-samples/drums/kick.wav",
+        "fba934165694f704e53f4a9d49024afd7579a55e8ed3805e3caf0ecac3424e83"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/assets/factory-samples/drums/open-hat.wav",
+        "fa8bcbc1ffb444d6db78ef882d71df11c103c23d9d3ce4465b65e2bdcdd031d2"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/assets/factory-samples/drums/snare.wav",
+        "4a686d874333ef8d1d7d9cce1134802f3c608fef6660997b2a5818d03c28557f"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/assets/factory-samples/synth/pluck-c4.wav",
+        "4ef225dff4112e277617e883ee620f072a00617716ec84e0d2e81d9c0876f84b"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/assets/factory-samples/synth/soft-saw-c4.wav",
+        "dddf30861f2e2a47320b2438253b19d54171baba32b5b5e489bda30aec607b87"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/app.js",
+        "a3885cc75aab501f6baa115adfe64b2e8bfdd340527222f17fa8af4f78b1a69c"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/archive-worker.js",
+        "c7cf2bd9d8e21d76f34c0ab3e7a27674463c8015679517cfc40f5b6670ec4bab"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/archive-zip.js",
+        "8349afe12a9a4a2da8e75a89144b510572346121941cfd443a5d37d974ee7fdb"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/arrangement-workspace.js",
+        "f1983b4944edf332d47b1694d66f5c152844df90a2db6ca9d271e79e58de1917"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/arrangement.css",
+        "37ef30428027a6a96dcc6b82764ce19aef7ff62d31c871774c36a241b978509d"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/arrangement.js",
+        "39dd8426c4f46960486c563adaac15327f86c3ce92219d56c7f5b2870c3752ec"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/audio.js",
+        "ec708bae9c5d3ae8731807f364411c75d80f7b84658e64ac04bb70c77bbe1448"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/build-identity.js",
+        "6c512fcc422df3a7b60e049d7e6df591ee4e42247df449d8bfed3a48a05c6b1d"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/design-tokens.css",
+        "bf83f228ef1c5ca1b038b21a32ece03243d5f71f234d7ff12cf1cf382ebaee69"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/device-ui.js",
+        "083931d6ee322dc9e993c0e6f50dce6dde1823bf314843c0d7c9c61f2071a098"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/drum-pads.js",
+        "e1039a07b1db849816757846ec518109ce283b42081cf5c1d5189979d625e76c"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/drum-rack-ui.js",
+        "7b10b4b78bd8916016cdcd47c85e1a6650dc89584e1278bb67c468942020617a"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/eq-analyzer.js",
+        "44be19cb6c08202d830956112fbb1eddb99d1aceec0db03639ab3224fe76ae16"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/eq-model.js",
+        "4a9af654a01a2ecd426831a1b9aa61d522f2a6b9c49c9291f62af5051b05eec8"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/eq-visualizer.js",
+        "827a4cad146be5bfa2d15d29d15fb2e0d4d445b99c000ec7309182c08d4eef2f"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/eq-workspace.js",
+        "76cc4e10f3316d7ec6a35b4d71ecf3db0455edfaa07f5473ca601678793dcf77"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/export-dsp.js",
+        "7cd11ca496d18e6e5b4f0091974a09f8508105f5ca0dcdf212b198807109f1cc"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/export-worker.js",
+        "e5f54b321963324481ed6ac0e2c4bed9fc5b8ec3cfaac56c122f1f87363e8cf0"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/export.js",
+        "4150a18819d6c28c7472c62eee6122084328a7e94e02b6da2c9f16a815f6b389"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/factory-library.js",
+        "bb9c93a04175d902b08963e1cb7aadc72ec901315f367c9da0bf683f4e7d6f59"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/instrument-clips.js",
+        "f57b2cbc0e730723f224d199aa7f86ca82414bf5dcf5f88cc42082bf88116592"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/instrument-playback.js",
+        "f92df61604356551de39d3be594d2d531fd8d065e849e985624454f5c39f5d1e"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/instrument-source.js",
+        "575d19ce82930a377e3ada3ed162a3f144bfed062f20a96f40ca34eaadc97e9d"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/loop-backing.js",
+        "7c145561c9973734eaaceceff8b88fb9d639e86100659adb3de37d63d02f1d25"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/loop-layer-actions.js",
+        "f1eeb568b1f04850c8981e3daa5e2514f9bdd1fa6e6b01732dd06400f8625c8f"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/loop-studio-view.js",
+        "806d7d2cbe16f0fd155c67f5119b01d1a52c5673313ad4cb46a4a6ac923ad9d5"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/loop-studio.js",
+        "5760a52425bb48068128a12d0ec150a6c513f23e232e6b3b0b04bb5509310458"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/loop-tempo.js",
+        "e8074860ea118166a1356f1da8a2f2e0f52749e09f475ed2f3f6f578261f9283"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/loop-tiles.js",
+        "595e4e3ab1fbe05108fa7005237d2e84944c8263b23969913b15512499f83dc2"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/master-waveform.js",
+        "37dd5b5f97a30e857d21e421949904d0cf020f4a9d736207b17cd04dc121714e"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/mastering-analysis-worker.js",
+        "618fdfd5f6c4114ccb8789efc41edd23c9032b3bd6492b2d7e8a7a6b9bb18c78"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/mastering-dsp.js",
+        "7ddbba5247497785158a721197e8e5280330794103064b8e25c7910fcc4bb2a8"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/mastering-processor.js",
+        "d77de733ad48d1208977d103c9ba51815b4d52f73558a02034c292a86bb0809d"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/mastering.js",
+        "61b59fa37f4ab00dfca8a529c6b0f85f2104691529c247458caefc267061f785"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/meter-ui.js",
+        "99e46163e74c831ce74e0c9f97dd041c39ceebe1c39606fdcc0fad0aa62a738e"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/mobile-focus.js",
+        "83c0740c9bcc1bd46bdc0aa03c2f16e95ea8339b2f5bfcd88b72dcb5114d365a"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/mobile-performance.js",
+        "1e2320cb83e951709f6e2585ac1203d4f287899bd10e3fffba937a4ddeb5574b"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/mobile-workspace.js",
+        "ae98bac9f01f7ac40f942882d95cba60e5dab00cf413a6361e81f4a7465d141d"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/mobile.css",
+        "3dd0cd6ef96ed7017f55c8eb00fe5191692a8372ebc023ad77f3d66311d33b2f"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/music.js",
+        "b6c85256ef92d0c218d42e9bbb37f64e8974c7179e98469bdfc37c0bf57c6366"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/offline-scheduler.js",
+        "5c0b175eccd3cca7e1660f28e924d3b1d525d3ee5ecb1353babe4bb6914dc722"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/ordered-audio-bus.js",
+        "0d45d15b6850570225a225dd4b8031853d30e3f0f8c35cc3a0c1994afecb3d66"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/output-click.js",
+        "041fd58ea3f415e43523951ddbb3ed0b0ef905afaa5c741b1b90c7c3c75cd772"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/pattern-editor.js",
+        "697570a85fe51d2802e691670a37ca4c081c40594e36ed033e9d5e45f502e4f3"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/performance-input-events.js",
+        "42113018a7388c2455fcbd988b91510cee3b911eac18a5dce5ca3485eadff09f"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/piano-layout.js",
+        "c34afb598069c11069f5edc04a47b88236bd212db70291221ac74ce086751625"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/piano-model.js",
+        "abdd746d6119a74c2684a5c5bd0870bedf6b140eb5ccfce500bebabede6404fe"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/portable-project.js",
+        "a14ad20d8f9ed835cc8d88ba19dd7b4ed48acfc92cef2fd09aa71fc0c5d9af85"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/production.css",
+        "0a5c19e1db4499d01d73847d2363952fd3e270194a999d15a4b23c0a421ddef2"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/project-state.js",
+        "3e15c8a2efd2032d22bf154e339440be3676b98f88bb982adbd3a51d5961c051"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/project-storage.js",
+        "57b5e0c432da185b3da9428334b767d133a267d7c4abd3411e54693fd9f379f8"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/pwa-updates.js",
+        "2c97a3a02ced4d9b62ca00805af30754819d0e8e990ef79db7d2a3b7548cca22"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/recording-capture.js",
+        "f29c68901a62f112a03bdde65aa25cc5a9efac58f860909c72feed16a70ac28b"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/recording-model.js",
+        "374ce4f5acc5664b4915a401ae600215e871bccf545d14bbcc59e4a52fe17018"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/recording-processor.js",
+        "f94314cf8c65a4d25200f2e5e801f0fedd6235f41a0a63b3819751f28f5c3ce5"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/recording-session.js",
+        "be7acf028e1d599724e81487085a48ebc5f4b140f6338c327472f5241259c4ea"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/recording-studio.js",
+        "d066d592f8a7762b8d2aa919a4399f9ab4f292a779c1203360052648d48c4a39"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/release-metadata.js",
+        "1b41db10f19cf0a3dc44e1ae39b45618d346b12182b23aadbe4dc1d1832333b6"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/sample-dsp.js",
+        "9e376a75ab8061fef21e69f10b60f8c7419409c4eb9567247930ba84bda25fae"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/sample-editor.js",
+        "6c444dfcc2b79adde6f43f6b45b86685f8790808641307ad23f309f59044a405"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/sample-library.js",
+        "4497811666a65f54ce68287a52b46d79630f4dc4709be330db2fac7fa59653a9"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/sample-lifecycle.js",
+        "c46e9407320ca53d4044e46a7069a05e6733e77fdc88aaff40d26c34c447a250"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/sample-preview.js",
+        "3e1eb5814f708239ce61d00e188bdd08c7669cc4018bc1553e037b77520b7a0e"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/sampler-ui.js",
+        "33f7354418a2358faae0a2d02178b57637e9572ab6f9dc526774ed0463574b41"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/sampler.css",
+        "44a8f2a46da7f304c65f9b65eec956e25022f0c7bf140eaca8f621fd68ed35e0"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/sidechain-processor.js",
+        "e81b0cc5849a292d91990a96c61a38564b30eb51cda401d7c785bd1ffa8cd649"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/studio-workflows.js",
+        "ae5c36b811f93ecf9121d775a011160e3123825c68a98e9623dbfad957411d26"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/studio.css",
+        "0f71e718f2a4c71373c9ee5eb748f2efc22d19f8ac712bdabd17a10431d27bd2"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/style.css",
+        "2a5eecaf4ef17efe92671f12551d4c69aadc49de9f6b800fc7059f0fbd1615cb"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/timeline.js",
+        "69e3513cc7aee0d7c6075ea2ab6e137c195c942b4d16aef6336a3187dbfec3c0"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/track-actions.js",
+        "c15a92896cb96f79814d0ac897395f4488349a43582e3850785ea6dfefb606f5"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/track-ui.js",
+        "b2f045915d3f98694944a366f03bd35bbd15e52631768450db66a638bfd1f1bf"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/transport-shortcuts.js",
+        "e164308f971d1805544d8199d6cb7de2b36deca09a6c9f53c96d3e4bdb7b479b"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/ui-controls.js",
+        "94394ae1b9faa8ab8342e9d2c455e62551ba65c03e0ff643c4700bec75bc85ac"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/waveform.js",
+        "96092953643622d75ed084440e4b4ec526f7b50a56864e2544e538e9a952684e"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/workspace-layout.js",
+        "037a88fbf740d3a6b33b679550dc0e83df3570bd46d27ff64d5db1d7a048e2db"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/workspace-ui.js",
+        "4a514924f04f3757fc93ea3f6864a9eb85f1d47e759f9694ead0e47878261011"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/src/workspace.css",
+        "cce8c76ce860c2b7ecfe7946fefdf04470767b36d59f33c9b2bbe9af027e0316"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/vendor/fflate/fflate.js",
+        "8cc1f687e0159e977addb6b85e274dbd11e622cf151f4fcb7b85d49622ea43e7"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/vendor/fflate/LICENSE.txt",
+        "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/vendor/lamejs/lamejs.js",
+        "1c5f944911ccf2f6e29ab36c2e568363210ab16f50c0d76077060f40ecf91d28"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/vendor/lamejs/LGPL-3.0.txt",
+        "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/vendor/lamejs/README.md",
+        "3010f84b007390012c2db4ce8316e67138d4dc246218bc7ae05eb04bb3f020e6"
+      ],
+      [
+        "assets/3769ea62ac890b5705ee/vendor/lamejs/UPSTREAM-LICENSE-NOTICE.txt",
+        "cd144ca132e3842b01f5ed2d6f3a32141e24a1cc15e115aa5f19a2294ce0a379"
+      ],
+      [
+        "icons/apple-touch-icon.png",
+        "73be0d4b8dfa8f6371ab819bd4c384fa772d4882f4aed7060cdc6ecd5c8ac4e9"
+      ],
+      [
+        "icons/icon-1024.png",
+        "e428a74ebf4031e1d1df096f746b8174ed9d44335ab900389234496c9ba64997"
+      ],
+      [
+        "icons/icon-192.png",
+        "9b8e72ed65c185f3eb54810c6f4dbfea20570b1ddcf55a3bc15dd53112d53e97"
+      ],
+      [
+        "icons/icon-512.png",
+        "336ac472744a30d7ada8fc0c2e51aad0981e114e033a7bb7aa95c1b51da62225"
+      ],
+      [
+        "icons/icon-maskable-512.png",
+        "3b03e466d15dfde1057f303922139fde019e2ab00cb713d9c420b6033a573a91"
+      ],
+      [
+        "index.html",
+        "d1c1b134d7177fbfb1b37b683bcdca20a60b83acae1165c0643cf34fc1ad55ae"
+      ],
+      [
+        "manifest.webmanifest",
+        "3b8370dbbbe83822cd23c07b52aab19f590e4c90df3bcd0e628f87cd42c96d5a"
+      ],
+      [
+        "service-worker.js",
+        "5dee3e91334d17af331e16568517ecf0551042814502026ca218f71d2fe33880"
+      ],
+      [
+        "version.json",
+        "5104f3b5fb01dc3a791f9d42cc15af7f3f8318d9ccbaccc82fc2f7a041a5e635"
+      ]
+    ]
+  },
+  "ui": {
+    "states": 13,
+    "layouts": 48,
+    "axeViolations": 0,
+    "failures": []
+  },
+  "loopLifecycle": {
+    "cases": 32,
+    "failures": []
+  },
+  "continuity": {
+    "frames": 110912,
+    "sampleRate": 48000,
+    "minimum10msRms": 0.12639804429538973,
+    "maximum10msRms": 0.128115357467468,
+    "stopCalls": 0,
+    "operations": [
+      "confirmation held 700 ms",
+      "remove 4-bar layer: common cycle 12 to 3 bars",
+      "Undo",
+      "reorder keeper"
+    ]
+  },
+  "cycleBefore": {
+    "start": 0,
+    "end": 24
+  },
+  "cycleAfterRemoval": {
+    "start": 0,
+    "end": 6
+  },
+  "click": {
+    "finishTime": 34.861333333333334,
+    "events": [
+      {
+        "frame": 1474560,
+        "time": 30.72,
+        "peak": 0.14788906276226044
+      },
+      {
+        "frame": 1498560,
+        "time": 31.22,
+        "peak": 0.10652454197406769
+      },
+      {
+        "frame": 1522560,
+        "time": 31.72,
+        "peak": 0.1077868863940239
+      },
+      {
+        "frame": 1546560,
+        "time": 32.22,
+        "peak": 0.10652454197406769
+      },
+      {
+        "frame": 1570560,
+        "time": 32.72,
+        "peak": 0.14788906276226044
+      },
+      {
+        "frame": 1594560,
+        "time": 33.22,
+        "peak": 0.10652454197406769
+      },
+      {
+        "frame": 1618560,
+        "time": 33.72,
+        "peak": 0.1077868863940239
+      },
+      {
+        "frame": 1642560,
+        "time": 34.22,
+        "peak": 0.10652454197406769
+      },
+      {
+        "frame": 1666560,
+        "time": 34.72,
+        "peak": 0.14788906276226044
+      },
+      {
+        "frame": 1690560,
+        "time": 35.22,
+        "peak": 0.10652454197406769
+      },
+      {
+        "frame": 1714560,
+        "time": 35.72,
+        "peak": 0.1077868863940239
+      },
+      {
+        "frame": 1738560,
+        "time": 36.22,
+        "peak": 0.10652454197406769
+      }
+    ],
+    "playing": true,
+    "nodes": 0,
+    "intervals": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "nodesAfterStop": 0,
+    "nodesAfterOff": 0,
+    "tempoChange": {
+      "oldNodesRetained": false,
+      "events": [
+        {
+          "frame": 1822880,
+          "time": 37.97666666666667,
+          "peak": 0.10251391679048538
+        },
+        {
+          "frame": 1834880,
+          "time": 38.22666666666667,
+          "peak": 0.1077868863940239
+        },
+        {
+          "frame": 1846880,
+          "time": 38.47666666666667,
+          "peak": 0.10251391679048538
+        },
+        {
+          "frame": 1858880,
+          "time": 38.72666666666667,
+          "peak": 0.14457978308200836
+        },
+        {
+          "frame": 1870880,
+          "time": 38.97666666666667,
+          "peak": 0.10251391679048538
+        }
+      ],
+      "intervals": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  },
+  "pianoFit": [
+    {
+      "viewport": 390,
+      "world": 368,
+      "viewportWidth": 368,
+      "beatWidth": 78
+    },
+    {
+      "viewport": 844,
+      "world": 822,
+      "viewportWidth": 822,
+      "beatWidth": 191.5
+    },
+    {
+      "viewport": 1280,
+      "world": 1104,
+      "viewportWidth": 1104,
+      "beatWidth": 262
+    }
+  ],
+  "forcedGcNavigationMemory": {
+    "method": "CDP forced GC before/after 30 real navigation clicks; not physical-device acceptance",
+    "before": {
+      "usedSize": 5990176,
+      "totalSize": 6963200,
+      "embedderHeapUsedSize": 24322960,
+      "backingStorageSize": 4988312
+    },
+    "after": {
+      "usedSize": 6292116,
+      "totalSize": 7225344,
+      "embedderHeapUsedSize": 27249520,
+      "backingStorageSize": 4988371
+    }
+  },
+  "dryCapture": {
+    "cases": 9,
+    "worstLeakageDb": -134.40489052959524,
+    "limits": {
+      "frequencyErrorHz": 8,
+      "leakageDb": -50,
+      "minimumMicAmplitude": 0.08,
+      "metronomeMinimumDb": -55,
+      "metronomeBinToleranceHz": 32
+    }
+  },
+  "closure": {
+    "build": "3769ea62ac890b5705ee",
+    "fixtureRevision": "dfd44de097b128a61ba91efb25c69881dd7953e1eb4f9e36921548bf4b3a65cb",
+    "result": {
+      "freeDuration": 0.7013333333333334,
+      "autoSyncFrames": 96000,
+      "liveMix": {
+        "frequencies": [
+          110,
+          180,
+          660,
+          523.25
+        ],
+        "maximum": [
+          0.14328865224825962,
+          0.11574178509981085,
+          0.11373203522076993,
+          0.20372520369117902
+        ],
+        "solo": [
+          0.0795174695037049,
+          0.0795174695037049
+        ],
+        "quiet": [
+          0.028074846126330242,
+          0.028074846126330242
+        ],
+        "panLeft": [
+          0.11263714522128677,
+          2.2737367544323206e-13
+        ],
+        "panRight": [
+          1.311100572214718e-12,
+          0.11267063138836855
+        ],
+        "muted": [
+          2.998458410983306e-23,
+          2.6565721695719426e-12
+        ],
+        "allFourSourcesAudible": true,
+        "gainPanMuteSolo": true
+      },
+      "overdubPreserved": true,
+      "replaceUndo": true,
+      "sourceFrequencies": [
+        110,
+        180,
+        660,
+        523.25
+      ],
+      "projectId": "982a4d24-6759-49ca-92cf-9112b4a5fd07",
+      "tracks": 4,
+      "notes": [
+        {
+          "id": "d1063dc5-8165-4c15-8524-57443760e375",
+          "notes": 6
+        },
+        {
+          "id": "20040782-f318-4fea-bf71-4445b01a3a36",
+          "notes": 2
+        },
+        {
+          "id": "02ac9562-1129-44c4-bd4a-18c9f8f9c1eb",
+          "notes": 0
+        },
+        {
+          "id": "aeb8d705-796a-4bf8-9da5-d9bbff556156",
+          "notes": 0
+        }
+      ],
+      "isolatedPeak": 0,
+      "transferredClips": 7,
+      "atomicUndoRedo": true,
+      "selectedTransfer": true,
+      "existingMaterialPreserved": true
+    },
+    "uiIsolationBefore": {
+      "waveform": {
+        "peak": 0,
+        "frames": 366031
+      },
+      "arrangementPeak": 3.1471360878390884e-36,
+      "backingPeak": 0,
+      "outputs": [
+        {
+          "format": "wav",
+          "rms": 5.55504756910657e-08,
+          "peak": 2.0693136093541398e-07,
+          "seconds": 8.300020833333333
+        },
+        {
+          "format": "mp3",
+          "rms": 0,
+          "peak": 0,
+          "seconds": 8.333041666666666
+        }
+      ],
+      "thresholds": {
+        "renderPeak": 1e-08,
+        "livePeak": 1e-06,
+        "exportRms": 1e-06,
+        "exportPeak": 1e-05
+      }
+    },
+    "uiIsolationAfter": {
+      "waveform": {
+        "peak": 0,
+        "frames": 366031
+      },
+      "arrangementPeak": 0,
+      "backingPeak": 0,
+      "outputs": [
+        {
+          "format": "wav",
+          "rms": 5.540797737211806e-08,
+          "peak": 2.083047832002194e-07,
+          "seconds": 8.300020833333333
+        },
+        {
+          "format": "mp3",
+          "rms": 0,
+          "peak": 0,
+          "seconds": 8.333041666666666
+        }
+      ],
+      "thresholds": {
+        "renderPeak": 1e-08,
+        "livePeak": 1e-06,
+        "exportRms": 1e-06,
+        "exportPeak": 1e-05
+      }
+    },
+    "rangeIsolationBefore": {
+      "masterRange": true,
+      "outputs": [
+        {
+          "format": "wav",
+          "rms": 5.562801944344347e-08,
+          "peak": 2.0608779038866487e-07,
+          "seconds": 2.3
+        }
+      ]
+    },
+    "rangeIsolationAfter": {
+      "masterRange": true,
+      "outputs": [
+        {
+          "format": "wav",
+          "rms": 5.5627086225849087e-08,
+          "peak": 2.1231478797290038e-07,
+          "seconds": 2.3
+        }
+      ]
+    },
+    "isolationAfterReload": {
+      "frames": 366031,
+      "sampleRate": 44100,
+      "channels": 2,
+      "assets": 6,
+      "sourcePcmIdentical": true,
+      "maxError": 0,
+      "rmsError": 0,
+      "rms": 0,
+      "peak": 0,
+      "bitIdentical": true,
+      "maximumAllowedError": 0.0001,
+      "maximumAllowedRmsError": 1e-06
+    },
+    "reloadedPcm": {
+      "frames": 807030,
+      "sampleRate": 44100,
+      "channels": 2,
+      "assets": 6,
+      "sourcePcmIdentical": true,
+      "maxError": 0,
+      "rmsError": 0,
+      "rms": 0.11924389742682116,
+      "peak": 0.614200234413147,
+      "bitIdentical": true,
+      "maximumAllowedError": 0.0001,
+      "maximumAllowedRmsError": 1e-06
+    },
+    "restoredPcm": {
+      "frames": 807030,
+      "sampleRate": 44100,
+      "channels": 2,
+      "assets": 6,
+      "sourcePcmIdentical": true,
+      "maxError": 0,
+      "rmsError": 0,
+      "rms": 0.11924389742682116,
+      "peak": 0.614200234413147,
+      "bitIdentical": true,
+      "maximumAllowedError": 0.0001,
+      "maximumAllowedRmsError": 1e-06
+    },
+    "rawSources": [
+      {
+        "id": "303ede6c-4eb0-487b-b5c6-8acb7aa1541f",
+        "sha256": "074f614b9294dd49c024034bf0f55ccb3ec7a910c3cb77b8dcab05e341a26757",
+        "bytes": 96044
+      },
+      {
+        "id": "9894f472-1bc6-42ce-89a9-c6c3828a04f4",
+        "sha256": "d212f16ab9f6569f30e7bc0ab364486b030e9155dc9d094840ec30a1d11ebee6",
+        "bytes": 96044
+      },
+      {
+        "id": "7859643b-7885-45df-8e81-4fd1bf83e81f",
+        "sha256": "bdf72d2e198643b7e7cc3019e0eeba70fe010fc828464403783ac142720afc85",
+        "bytes": 96044
+      },
+      {
+        "id": "f9d07a9d-f6dd-45c5-8a7f-86b9b470ec8d",
+        "sha256": "b7cc778bd8c0c09eddecb2e9ac2019f5d57b8bce8cbd175e85523b49898cae91",
+        "bytes": 384044
+      },
+      {
+        "id": "a3862efb-a708-45ff-9266-25d45c9f288e",
+        "sha256": "043c34ddd93410b2fbcae70abc94ebc7c4d7d8d16a5fba61f98d7ed7800872c3",
+        "bytes": 134700
+      },
+      {
+        "id": "f32d8ba4-5517-4e98-a9c2-41fadbd684c8",
+        "sha256": "cd3ad797fa808a51eb97869defffe5b6938b8b055fd755bb2dc687767f88bff2",
+        "bytes": 384044
+      }
+    ],
+    "sourceBytesIdentical": true,
+    "takeRemoval": {
+      "microphone": true,
+      "instrument": true,
+      "arrangementCopiesPreserved": true,
+      "unrelatedTracksPreserved": true
+    },
+    "archive": "Untitled_Project__.ehs",
+    "metadataIdentical": true
+  },
+  "connected": {
+    "passed": true,
+    "failures": [],
+    "uiFindings": [],
+    "steps": [
+      {
+        "number": 1,
+        "detail": "Visible source loaded at 390x844"
+      },
+      {
+        "number": 2,
+        "detail": "New Project via Project menu"
+      },
+      {
+        "number": 3,
+        "detail": "Imported four-second stereo 1 kHz source via file picker"
+      },
+      {
+        "number": 4,
+        "detail": "Both waveform handles, exact 0.25-3.75 s selection and zoom/fit"
+      },
+      {
+        "number": 5,
+        "detail": "Gain/EQ changed during active preview without restarting source; A/B"
+      },
+      {
+        "number": 6,
+        "detail": "Processed sample saved as new asset"
+      },
+      {
+        "number": 7,
+        "detail": "Created Rack from saved processed sample"
+      },
+      {
+        "number": 8,
+        "detail": "Assigned original and processed assets to different stable pads"
+      },
+      {
+        "number": 9,
+        "detail": "Four drum hits and pad preview through UI"
+      },
+      {
+        "number": 10,
+        "detail": "Created Sampler from same saved processed sample"
+      },
+      {
+        "number": 11,
+        "detail": "Touch-authored two-note melody and velocity editing"
+      },
+      {
+        "number": 12,
+        "detail": "Independent Rack and Sampler clips arranged at beat zero"
+      },
+      {
+        "number": 13,
+        "detail": "Selected beats 0-4 across both instrument tracks"
+      },
+      {
+        "number": 14,
+        "detail": "Duplicated two-track section to beats 4-8"
+      },
+      {
+        "number": 15,
+        "detail": "Recording track created, armed, one-bar count-in and backing selected"
+      },
+      {
+        "number": 16,
+        "detail": "Synthetic 523.25 Hz microphone captured over backing, live meter, Stop & Save"
+      },
+      {
+        "number": 17,
+        "detail": "Previewed, trimmed, faded, gained, moved and activated saved take; second count-in cancelled without losing take"
+      },
+      {
+        "number": 18,
+        "detail": "Take mixed through selected-track mobile Mixer and EQ device"
+      },
+      {
+        "number": 19,
+        "detail": "Mobile master modules, touch EQ, actual FFT 996.09375 Hz, live A/B and final analysis: -19.7 LUFS, -14.7 dBTP (4\u00d7 estimate)"
+      },
+      {
+        "number": 20,
+        "detail": "Downloaded and independently decoded mastered WAV/MP3; recorded-take contribution measured"
+      },
+      {
+        "number": 21,
+        "detail": "Downloaded same-project .EHS: 1846531 bytes"
+      },
+      {
+        "number": 22,
+        "detail": "Empty-origin assets, clip/pattern/take/effect/master settings, source PCM hashes and numerical render verified"
+      }
+    ],
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "tracks": 3,
+    "outputs": [
+      {
+        "format": "wav",
+        "name": "Untitled_Project_master.wav",
+        "bytes": 2196280,
+        "frames": 398401,
+        "sampleRate": 48000,
+        "channels": 2,
+        "rms": 0.05135263412632573,
+        "peak": 0.18451637029647827,
+        "recordedToneAmplitude": 0.02717516192372122
+      },
+      {
+        "format": "mp3",
+        "name": "Untitled_Project_master.mp3",
+        "bytes": 333396,
+        "frames": 399986,
+        "sampleRate": 48000,
+        "channels": 2,
+        "rms": 0.05125146965925464,
+        "peak": 0.18447573482990265,
+        "recordedToneAmplitude": 0.02699510689573117
+      }
+    ],
+    "recordingSignal": {
+      "differenceRms": 0.00784902128235408,
+      "recordings": 1
+    },
+    "archiveBytes": 1846531,
+    "originalPcm": {
+      "frames": 366031,
+      "sampleRate": 44100,
+      "channels": 2,
+      "rms": 0.051353048793699646,
+      "peak": 0.184437096118927
+    },
+    "repeated": {
+      "frames": 366031,
+      "sampleRate": 44100,
+      "channels": 2,
+      "assets": 3,
+      "sourcePcmIdentical": true,
+      "maxError": 0,
+      "rmsError": 0,
+      "rms": 0.051353048793699646,
+      "peak": 0.184437096118927,
+      "bitIdentical": true,
+      "maximumAllowedError": 0.0001,
+      "maximumAllowedRmsError": 1e-06
+    },
+    "restored": {
+      "frames": 366031,
+      "sampleRate": 44100,
+      "channels": 2,
+      "assets": 3,
+      "sourcePcmIdentical": true,
+      "maxError": 0,
+      "rmsError": 0,
+      "rms": 0.051353048793699646,
+      "peak": 0.184437096118927,
+      "bitIdentical": true,
+      "maximumAllowedError": 0.0001,
+      "maximumAllowedRmsError": 1e-06
+    },
+    "initial": {
+      "autosave": null,
+      "assets": 0
+    },
+    "pageErrors": []
+  },
+  "offline": {
+    "package": "E offline mixed-source shell/factory/user/microphone/Loop/Arrangement/project/archive/WAV",
+    "build": "3769ea62ac890b5705ee",
+    "fixtureRevision": "dfd44de097b128a61ba91efb25c69881dd7953e1eb4f9e36921548bf4b3a65cb",
+    "serviceWorkerVersion": "3769ea62ac890b5705ee",
+    "offline": true,
+    "serverStopped": true,
+    "first": {
+      "projectId": "eef79c8e-7d95-4255-b0aa-b0171b03cfcb",
+      "tracks": 4,
+      "assetIds": [
+        "bf5857a8-0fde-4f4a-a742-7e322eed95b9",
+        "e7f932c9-0a47-404a-9546-d1ba5021e0e4",
+        "5b204d00-3d21-41ee-8d94-0af3046bd44e",
+        "c16ad6e6-deac-46f4-bb75-08237ca868c7",
+        "e9aa5cde-8425-4d48-81bb-ac20b7ff713e",
+        "c064e402-1e52-4ad0-9ba6-6f22a296c7b0"
+      ],
+      "loopAcceptance": {
+        "freeDuration": 0.7386666666666667,
+        "autoSyncFrames": 96000,
+        "liveMix": {
+          "frequencies": [
+            110,
+            180,
+            660,
+            523.25
+          ],
+          "maximum": [
+            0.16520766854445157,
+            0.11336018326930057,
+            0.11443325771207875,
+            0.1660737537880307
+          ],
+          "solo": [
+            0.07959285271314756,
+            0.07959285271314756
+          ],
+          "quiet": [
+            0.02813303995639736,
+            0.02806294116582001
+          ],
+          "panLeft": [
+            0.11245361461274657,
+            2.2737367544323206e-13
+          ],
+          "panRight": [
+            1.0664770706679132e-12,
+            0.11273302718262353
+          ],
+          "muted": [
+            5.803441716277106e-23,
+            5.276880187896892e-12
+          ],
+          "allFourSourcesAudible": true,
+          "gainPanMuteSolo": true
+        },
+        "overdubPreserved": true,
+        "replaceUndo": true,
+        "sourceFrequencies": [
+          110,
+          180,
+          660,
+          523.25
+        ],
+        "projectId": "eef79c8e-7d95-4255-b0aa-b0171b03cfcb",
+        "tracks": 4,
+        "notes": [
+          {
+            "id": "2ea280d2-6ec4-4ec2-832c-b4a08d20b477",
+            "notes": 6
+          },
+          {
+            "id": "1f4acfc1-7737-4777-b728-1056aad5bb47",
+            "notes": 2
+          },
+          {
+            "id": "bfb5be06-5391-4007-b21e-0ac639971c8e",
+            "notes": 0
+          },
+          {
+            "id": "0b1792f9-8c31-4712-8f05-60a92e2aa910",
+            "notes": 0
+          }
+        ],
+        "isolatedPeak": 0,
+        "transferredClips": 7,
+        "atomicUndoRedo": true,
+        "selectedTransfer": true,
+        "existingMaterialPreserved": true
+      }
+    },
+    "restored": {
+      "projectId": "eef79c8e-7d95-4255-b0aa-b0171b03cfcb",
+      "trackIds": [
+        "2ea280d2-6ec4-4ec2-832c-b4a08d20b477",
+        "1f4acfc1-7737-4777-b728-1056aad5bb47",
+        "bfb5be06-5391-4007-b21e-0ac639971c8e",
+        "0b1792f9-8c31-4712-8f05-60a92e2aa910"
+      ],
+      "assetIds": [
+        "bf5857a8-0fde-4f4a-a742-7e322eed95b9",
+        "e7f932c9-0a47-404a-9546-d1ba5021e0e4",
+        "5b204d00-3d21-41ee-8d94-0af3046bd44e",
+        "c16ad6e6-deac-46f4-bb75-08237ca868c7",
+        "e9aa5cde-8425-4d48-81bb-ac20b7ff713e",
+        "c064e402-1e52-4ad0-9ba6-6f22a296c7b0"
+      ],
+      "render": {
+        "frames": 807030,
+        "channels": 2,
+        "sampleRate": 44100,
+        "rms": 0.10235372716938314
+      },
+      "build": "3769ea62ac890b5705ee"
+    },
+    "factory": {
+      "frames": 31200,
+      "rms": 0.13599150569548088
+    },
+    "arrangementPcm": 0.20629379025801964,
+    "offlineArchive": {
+      "bytes": 1166069,
+      "assets": 6,
+      "factoryEmbedded": true,
+      "recordedPcmEmbedded": true
+    },
+    "liveMasterPcm": {
+      "rms": 0.1333777563098759,
+      "context": "running",
+      "seconds": 4.290666666666667,
+      "taps": [
+        {
+          "state": "running",
+          "time": 4.290666666666667
+        },
+        {
+          "state": "closed",
+          "time": 18.306031746031746
+        },
+        {
+          "state": "closed",
+          "time": 18.306031746031746
+        }
+      ]
+    },
+    "download": {
+      "name": "QA03_offline_mixed_production_master.wav",
+      "bytes": 4842274,
+      "duration": 18.3,
+      "sampleRate": 48000,
+      "channels": 2,
+      "rms": 0.09924250361147197,
+      "peak": 0.7157769203186035
+    }
+  },
+  "pwa": {
+    "buildA": "3769ea62ac890b5705ee",
+    "buildB": "acc0ec2f68bcceb90af6",
+    "fixtureRevision": "dfd44de097b128a61ba91efb25c69881dd7953e1eb4f9e36921548bf4b3a65cb",
+    "twoClients": true,
+    "failedInstallationRetainedA": true,
+    "laterRetainedA": true,
+    "checks": [
+      {
+        "label": "unsaved project",
+        "message": "Update paused: Save or export the project before updating; there are unsaved changes."
+      },
+      {
+        "label": "active playback",
+        "message": "Update paused: Stop audio playback before updating."
+      },
+      {
+        "label": "Loop microphone capture",
+        "message": "Update paused: Finish or cancel the active Loop Studio take first. Stop audio playback before updating."
+      },
+      {
+        "label": "Loop count-in",
+        "message": "Update paused: Finish or cancel the active Loop Studio take first. Stop audio playback before updating."
+      },
+      {
+        "label": "Loop instrument capture",
+        "message": "Update paused: Finish or cancel the active Loop Studio take first. Stop audio playback before updating."
+      },
+      {
+        "label": "Recording Studio capture",
+        "message": "Update paused: Finish or cancel the active recording first. Save or export the project before updating; there are unsaved changes. Stop audio playback before updating."
+      },
+      {
+        "label": "recording finalization",
+        "message": "Update paused: Finish or cancel the active recording first. Save or export the project before updating; there are unsaved changes."
+      },
+      {
+        "label": "buffered recovery",
+        "message": "Update paused: Finish or cancel the active Loop Studio take first. Stop audio playback before updating."
+      },
+      {
+        "label": "active archive",
+        "message": "Update paused: Wait for the .EHS export to finish."
+      }
+    ],
+    "oldAssetsRetained": true,
+    "approvedActivation": true,
+    "identicalProjectAudioTakes": true,
+    "safeCacheCleanup": true,
+    "identity": {
+      "projectId": "32961bec-5157-4292-bc5a-3865bfc53f34",
+      "trackIds": [
+        "3c0405b6-63ce-4515-b13b-49228317e0d0",
+        "fb00f6c9-6c1d-41b3-b4db-3f6994c8b42a",
+        "77a6a449-bca6-43a8-bb3e-4ff0ee49ccb2",
+        "798fab03-a0fe-482a-822a-3fdbc649ea52"
+      ],
+      "loopStudio": {
+        "version": 1,
+        "layers": [
+          {
+            "trackId": "3c0405b6-63ce-4515-b13b-49228317e0d0",
+            "bars": 1,
+            "phaseBars": 0,
+            "sourceType": "microphone"
+          },
+          {
+            "trackId": "fb00f6c9-6c1d-41b3-b4db-3f6994c8b42a",
+            "bars": 1,
+            "phaseBars": 0,
+            "sourceType": "audioSample"
+          }
+        ]
+      },
+      "takes": [
+        {
+          "id": "6f435f0f-5e26-45f6-b0ed-919f7eedb25b",
+          "asset": "4bc7c915-052a-48b4-89f4-9171b48a56f3",
+          "frames": 13056,
+          "sha256": "7a3acd3b2162fe5229b23794d09f56d559e84f809d731328aa9f74e301ff1835"
+        },
+        {
+          "id": "45f93258-599b-4cf4-be95-4bfab7bafa93",
+          "asset": "056b2867-2445-45b0-8fb7-275437bedb39",
+          "frames": 12928,
+          "sha256": "a3f67260b80fd2f16da281bfa0acdefe1cc0026657450e7fe033d65923c72486"
+        },
+        {
+          "id": "410fc856-73e7-42c0-a63c-54ab07c4a32b",
+          "asset": "70d79f84-c774-400f-81f1-34e460545e5c",
+          "frames": 13857,
+          "sha256": "f3fde6df08f68f5e568717acdb6e3ab2d1815c76ffa54df627365739a53b31d4"
+        }
+      ]
+    }
+  },
+  "exploratoryPerformance": [
+    {
+      "build": "2841d36a9f76cca7b767",
+      "medianSwitchMs": 51.9499999997206,
+      "longTasks": 4,
+      "loops": [
+        {
+          "count": 4,
+          "medianFrameMs": 16.699999999999818,
+          "maximumFrameMs": 17
+        },
+        {
+          "count": 8,
+          "medianFrameMs": 16.699999999999818,
+          "maximumFrameMs": 19.90000000000009
+        },
+        {
+          "count": 16,
+          "medianFrameMs": 16.699999999999818,
+          "maximumFrameMs": 17.100000000000136
+        }
+      ]
+    },
+    {
+      "build": "6b19258b194e32072130",
+      "medianSwitchMs": 30.449999999720603,
+      "longTasks": 0,
+      "loops": [
+        {
+          "count": 4,
+          "medianFrameMs": 16.699999999999818,
+          "maximumFrameMs": 17
+        },
+        {
+          "count": 8,
+          "medianFrameMs": 16.699999999999818,
+          "maximumFrameMs": 17.300000000000182
+        },
+        {
+          "count": 16,
+          "medianFrameMs": 16.699999999999818,
+          "maximumFrameMs": 17.399999999999977
+        }
+      ]
+    }
+  ],
+  "inventories": {
+    "controls": "control-state-inventory.json",
+    "objects": "object-lifecycle-inventory.json",
+    "visualInspection": "visual-inspection.json",
+    "gallery": "visual-review.html"
+  },
+  "remaining": "Full owner/transition, object lifecycle/state, device/gesture, production journey, retained-object and hardware matrices; see QA-04_REPORT.md.",
+  "diffCheck": {
+    "exitCode": 0,
+    "log": "diff-warnings.log"
+  },
+  "ownedQaBrowserProcessesAfterRuns": 0
+}

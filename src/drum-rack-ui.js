@@ -21,7 +21,7 @@ export function renderDrumRackHTML(track, assets) {
     <h3>Step Sequencer <span class="hint">${length} beats; ${visible.length} pad row${visible.length===1?'':'s'}; synced to project tempo</span></h3>
     <div class="step-scroll"><div class="step-grid" style="--step-count:${steps}">
       <div class="step-heading">PAD${Array.from({length:steps},(_,i)=>`<span>${i+1}</span>`).join('')}</div>
-      ${visible.map((pad,index)=>`<div class="step-row" data-step-row="${escapeHTML(pad.id)}"><span class="step-pad-label" title="${escapeHTML(pad.asset?assets.get(pad.asset)?.name||'Missing sample':'No sample assigned')}">${escapeHTML(pad.name)}<small>${pad.asset?escapeHTML(assets.get(pad.asset)?.name||'Missing sample'):'No sample'}</small></span>${Array.from({length:steps},(_,step)=>{const beat=step*length/steps,active=(track.pattern?.notes||[]).some(note=>note.midi===pad.note&&Math.abs(note.beat-beat)<.001);return `<button class="drum-step ${active?'step-active':''}" data-step-pad="${index}" data-step="${step}" aria-label="${escapeHTML(pad.name)}, step ${step+1}"></button>`}).join('')}</div>`).join('')}
+      ${visible.map((pad,index)=>`<div class="step-row" data-step-row="${escapeHTML(pad.id)}"><span class="step-pad-label" title="${escapeHTML(pad.asset?assets.get(pad.asset)?.name||'Missing sample':'No sample assigned')}">${escapeHTML(pad.name)}<small>${pad.asset?escapeHTML(assets.get(pad.asset)?.name||'Missing sample'):'No sample'}</small></span>${Array.from({length:steps},(_,step)=>{const beat=step*length/steps,active=(track.pattern?.notes||[]).some(note=>note.midi===pad.note&&Math.abs(note.beat-beat)<.001);return `<button class="drum-step ${active?'step-active':''}" data-step-pad="${index}" data-step="${step}" aria-pressed="${active}" aria-label="${escapeHTML(pad.name)}, step ${step+1}"></button>`}).join('')}</div>`).join('')}
     </div></div>
   </section>`;
 }
@@ -100,7 +100,7 @@ export function wireDrumRackUI(root,{track,assets,buffers,engine,tracks,save,not
     const found=notes.findIndex(note=>note.midi===pad.note&&Math.abs(note.beat-beat)<.001);
     const velocity=Number(root.querySelector('#rackVelocity').value);if(!Number.isFinite(velocity)||velocity<.01||velocity>1)return notify('Step velocity must be between 0.01 and 1.');
     checkpoint();if(found>=0)notes.splice(found,1);else notes.push({id:crypto.randomUUID(),midi:pad.note,beat,durationBeats:length/steps,velocity,padId:pad.id});
-    notes.sort((a,b)=>a.beat-b.beat);save();button.classList.toggle('step-active',found<0);
+    notes.sort((a,b)=>a.beat-b.beat);save();button.classList.toggle('step-active',found<0);button.setAttribute('aria-pressed',String(found<0));
   });
   root.addEventListener('keydown',event=>{
     if(event.target.matches('input,select')||event.ctrlKey||event.metaKey||event.altKey)return;

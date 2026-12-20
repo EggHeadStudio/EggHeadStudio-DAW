@@ -1,5 +1,262 @@
 # QA-04 — Professional UI & UX Overhaul
 
+## QA-04.3 - structural studio redesign and engineering closure - 2026-12-20
+
+**B - QA-04 PARTIAL COMPLETION.** This batch makes substantial structural and
+functional changes. The complete mandatory all-control, all-object and all-state
+matrices remain open; the implemented subset is not QA-04 acceptance A. No QA-05,
+commit, push or deployment has been initiated. Earlier sections are historical.
+
+### Identity and evidence
+
+- Starting clean HEAD: `295e2248e8c7a671bd352dee1df49ca02d754a4f`.
+- Original local build: `363796a2a45f1466003d`, 89 versioned assets.
+- Independently fetched public build: `b5f864097102ef7671c8`; it differs.
+- Current candidate: **`3769ea62ac890b5705ee`**, 93 assets, 103 generated files.
+- Two independent builds are byte-identical; manifest SHA-256:
+  `eca3088475d6362a2f881ec23a6bacc5b5cc5772674723f6ee7f8c7594c0472a`.
+- New evidence root: `artifacts/qa04/qa043/`. Read each artifact's identity.
+  Intermediate candidates include `fab26d775a123bd23862`, `f35ac917013596c1fe73`,
+  `92f067e02291dce1bf2d`, `a058d02ff0d70527aa6c`, `6b19258b194e32072130`
+  and `667744cdf53ceebc8e3b`.
+- Windows / Node 24.20.0 / Edge 159.0.4402.72. Disposable origins/profiles only;
+  synthetic microphone, no personal projects/browser data. No AGENTS.md found.
+
+### Implemented changes
+
+1. `design-tokens.css` is the canonical shared semantic token source. Root token
+   duplication in workspace/production styles is removed. `studio.css` composes
+   a neutral charcoal, restrained turquoise, compact Professional Comic-Tech Lite
+   shell. Official logo/icons are unchanged. DESIGN_SYSTEM.md and IDEA.md state
+   the permanent original-identity and application-wide consistency requirements.
+2. Desktop uses a compact transport plus a workspace rail. Phone uses one header
+   row with Project and Tempo disclosures and existing bottom navigation. Loop
+   uses its own performance transport, avoiding duplicated global Play/Stop.
+3. Arrangement gains vertical timeline space and wider desktop track names. The
+   existing track menu retains New pattern; hiding its duplicate inline button
+   does not remove creation. Lane pointer conversion remains measured geometry.
+4. Sample Studio places its actual edit/preview waveform beside Save/assign and
+   processing on desktop. Phone puts Save ahead of long processing controls.
+   Recording puts capture next to take review, collapses lengthy help/advanced
+   placement, and keeps each take editor open across its individual value edits.
+5. Piano's Fit pattern uses the same beat scale for notes, velocity and pointer
+   conversion, and adapts to viewport changes with one replaced ResizeObserver.
+   Explicit time zoom remains available. Drum pads have contextual selected-pad
+   editing; step buttons now expose authoritative `aria-pressed` state.
+6. Loop tiles expose source-derived circles as actual selection/inspector buttons,
+   compact two-column phone performance, direct Record/mix actions and one Add
+   entry. One selected inspector holds the original bound source/timing/take/
+   monitoring/transfer controls. Done/Escape returns focus. Capture/recovery
+   guards protect contextual edits. Transfer selection remains independent.
+7. Monitoring choice survives harmless Loop remounts in session; reload still
+   defaults input monitoring off. Actual transport state drives pressed labels.
+   Async sample loading checks surviving track/membership and cannot remount Loop
+   over a workspace the musician entered while decoding.
+8. Continuous click uses AudioEngine's existing AudioContext scheduling windows,
+   not a second timer/clock. Capture-specific click is off in this mode. Output
+   nodes cancel on Off/Stop and disconnect naturally. Saved PCM/offline/export
+   input routing is untouched. An ended callback cannot delete a replacement
+   click at the same sample frame after a level change.
+9. Immutable per-track Loop signatures identify actual material changes. Updating
+   one layer releases/refills only that track, preserving unaffected scheduled
+   sources. Derived instrument projection horizon does not count as a material
+   edit. Common-cycle position normalizes modulo the new cycle. Explicit seeks,
+   BPM changes and Arrangement retain their established full-reset path. That
+   reset now cancels old click lookahead before scheduling replacement windows;
+   dedicated seek/tempo unit cases cover cancellation.
+10. Loop layer/take confirmation uses asynchronous native HTML dialogs. Waiting
+    for a musician's decision no longer blocks the 150 ms lookahead scheduler.
+    Guards recheck after approval. Original track/shared PCM/Arrangement copies
+    and structural history ownership remain protected.
+11. Mobile Mastering selects one original full-width device instead of a clipped
+    horizontal chain. Device selection persists through parameter rerenders.
+    The processing chain precedes long analysis readouts; real EQ/FFT/DSP remain.
+    All workspaces share shell, controls, spacing and semantic state styling.
+
+### Actual visual inspection and iteration
+
+Before captures: `qa043/before/`, 13 populated states, desktop/phone pairs and
+performance landscapes. Captures were opened, not just generated. Findings:
+stacked navigation/header, truncated desktop track names, large idle Loop cards,
+long Recording instructions above Record, narrow Piano patterns in mostly empty
+surfaces, processing above Save and clipped mobile Master devices.
+
+Development and after captures were opened repeatedly. The first redesign
+revealed a nested Sample grid constraining the waveform, an inherited 150 px
+Loop gain flex basis making cards tall, a BPM input clipping 120 to 12, and a
+concatenated Master device label. Those were corrected. A later rotation review
+found Fit pattern retaining desktop width; its observed geometry is now updated
+when the musical viewport changes. Take review lost its disclosure after every
+value edit; stable take IDs now restore its open state.
+
+Reference principles: Ableton's timeline/device hierarchy and economy, Loopy's
+clear circular performance objects, Note/Koala's contextual mobile musical tasks,
+and the owner's Cubasis/Logic mixer density. Original EggHeadStudio artwork and
+semantics are retained. Official manual links are in DESIGN_SYSTEM.md.
+
+The full active/finalizing/error/recovery visual matrix is **not** claimed from
+these populated screenshots. Phone workflow still has long contextual editors;
+full device interaction and lifecycle acceptance remains below.
+
+### Harness corrections
+
+- UI transport visibility now checks the actual Loop primary control in Loop;
+  global Play is deliberately hidden there. The visibility assertion remains.
+- Loop deletion tests now approve/cancel actual async HTML confirmation and wait
+  for dialog closure, preserving all ownership/history assertions. An initial
+  immediate state read failed because approval resolves on the close event.
+- Connected mobile tests explicitly open advanced placement/take editing and
+  select each actual Master device before changing its visible control. Range
+  keyboard editing replaces the former direct value mutation for multiband.
+- Distinct-source dry acceptance waits for asynchronous 770 Hz assignment before
+  navigation. That exposed and led to fixing the production stale-remount race.
+- Transform fixture initially tried editor controls from performance launch;
+  those are distinct supported surfaces. Later acceptance uses the Arrangement
+  clip's actual Enter-to-edit path. Failed development artifacts are retained.
+
+### Remaining requirements and acceptance boundary
+
+Ordinary executable QA-04 work remains: all-control owner/transition/Undo/reload
+mapping; every object's complete lifecycle under active/finalizing/recovery and
+stale-dialog conditions; every device parameter/EQ type and all gestures across
+contexts/viewports; all A-G production journeys and visual error states;
+distinct-source isolation through every recovery/export/restore combination;
+live continuity for every source/clear/take/Redo case; controlled retained-object,
+listener/observer/audio-node profiling through creation/removal/project switches.
+A navigation memory sample and partial DOM inventory do not close these gates.
+
+Firefox and WebKit launch attempts report unavailable installed executables in
+UI evidence. No physical iOS/Android, real microphone/headphone/speaker bleed,
+screen reader or representative low/mid-range performance acceptance was run.
+Those hardware/engine limits do not explain the unexecuted engineering above.
+
+No new policy workaround was attempted. Previously restricted cleanup targets
+listed in the historical QA-04.2 section were left untouched. Newly owned QA
+runners close their own contexts/profiles. Baseline reconstruction stays in the
+QA-04.3 evidence directory for reproducibility.
+
+### Final measured results and command ledger
+
+All final runtime gates below use **`3769ea62ac890b5705ee`** and critical fixture revision
+`dfd44de097b128a61ba91efb25c69881dd7953e1eb4f9e36921548bf4b3a65cb`. Their latest explicit exit codes are in
+`qa043/exit-codes.txt`; raw structured results are in `regression-results.json`.
+Failed development iterations remain retained, clearly separate from `release-*`.
+
+| Gate / actual command | Result | Exit |
+| --- | --- | --- |
+| `npm.cmd test` | **414/414**, baseline 407/407 | 0 |
+| `node --test tests/loop-studio.test.js` | **25/25** | 0 |
+| `npm.cmd run build`; `node scripts/verify-ui-build.mjs` | Two byte-identical builds, 93 assets / 103 files | 0 |
+| `node scripts/run-built-qa.mjs <eight methods below>` | **8/8** built-app audio, storage, transport and interruption methods | 0 |
+| Connected runner `closure` | Four source families; transfer, history, reload/EHS restore and ownership | 0 |
+| Connected runner `dry` | Loop/Recording dry capture plus **9** configurations, distinct backing/Loop/click | 0 |
+| Connected runner `transport` | Twelve bars, 3/4-bar layers, Free phase, pause/resume, BPM, suspension/cleanup | 0 |
+| Connected runner `backing` | Off/whole/range/repeat/selection/independent level/shared clock | 0 |
+| Connected runner `tempo` | First Free loop auto playback, second layer joins, suggestion reject/accept | 0 |
+| Connected runner `safety` | Emergency shortens pending finish; Cancel preserves previous takes | 0 |
+| Connected runner `connected` | **22/22** phone production/export/clean-origin stages | 0 |
+| Connected runner `offline` | Actual host stopped; shell, factory/user/mic audio, EHS and WAV | 0 |
+| UI runner `qa043/release-ui` | **13** populated states; **48** size/workspace layouts, no overflow/missing transport; **0** automated axe violations | 0 |
+| UI runner `qa043/release-transform` | Actual source PCM continuity, continuous click/BPM, responsive Fit, 8-workspace DOM inventory and forced-GC navigation sample | 0 |
+| UI runner `qa043/release-lifecycle` | **32** four-source/eight-viewport mouse/touch lifecycle cases; reload and axe pass | 0 |
+| `scripts/run-pwa-update-qa.mjs` | Standalone after other QA browsers closed; two clients, nine blockers, failure/Later/approved activation/cache/audio identity | 0 |
+
+Connected commands run through:
+`npm.cmd exec --yes --package=playwright -- node scripts/run-built-connected-qa.mjs <mode>`.
+UI commands run through:
+`npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs <phase>`.
+PWA uses the same Playwright npm exec prefix. Connected/PWA/build-verification runs
+set `EHS_QA_ARTIFACT_DIR=artifacts/qa04/qa043`. No acceptance bound was relaxed.
+
+The eight built methods were `runAudioSampleLoopAcceptance`,
+`runLoopInstrumentCaptureSmoke`, `runLoopDrumCaptureSmoke`,
+`runLoopMicrophoneStorageRecoveryAcceptance`,
+`runRecordingStudioFaultRecoveryAcceptance`,
+`runLoopTransportPauseResumeAcceptance`, `runLoopCaptureInterruptionAcceptance`
+and `runRecordingStudioInterruptionAcceptance`.
+
+### Audio and actual interaction evidence
+
+- **Live continuity:** 110,912 frames at 48 kHz, 10 ms window
+  RMS **0.126398 to 0.128115**, **0** calls stopping the
+  observed unchanged source. Actual engine cycle changed **24 to 6 seconds**
+  (12 to 3 bars at 120 BPM). Observation spans 700 ms waiting for confirmation,
+  removing the 4-bar layer, Undo and reordering the keeper. The test branches
+  real production track input into the existing PCM worklet for observation;
+  it does not replace playback DSP. This is one sustained-source case, not every
+  source/removal/state combination.
+- **Continuous click:** actual output PCM persists through microphone Finish.
+  Observed beats are 0.500000 s apart at 120 BPM and 0.250000 s after 240 BPM.
+  Pending click node counts after Stop and Off are **0**. Dedicated unit tests
+  verify explicit seek/tempo reset cancellation and stale ended-callback safety.
+- **Dry PCM:** mic remains **523.25 Hz**, amplitude about **0.18**. Separate
+  Arrangement **660 Hz**, Loop **770 Hz** and click **880/1320 Hz** are excluded.
+  Worst measured leakage across base takes plus nine configurations is
+  **-134.40 dB**, against unchanged **below -50 dB** requirement. Monitoring
+  off/on/off branch PCM and input stream cleanup pass. Synthetic digital
+  isolation does not certify physical acoustic bleed.
+- **Project integrity:** current four-source reload and empty-origin EHS restore
+  both have **max error 0 / RMS error 0**, identical source bytes and preserved
+  Arrangement copies on individual Loop take removal. Thresholds remain max
+  `1e-4` / RMS `1e-6`. Loop-only ordinary waveform/Arrangement/export isolation
+  remains below its existing gates; WAV dither is treated by its existing RMS
+  threshold. No tolerance was widened.
+- **Phone workflow:** WAV and MP3 were actually downloaded and independently
+  decoded at 48 kHz; recorded mic contribution remains measurable. Real FFT
+  observed **996.09375 Hz** for the 1 kHz source. EQ, A/B, mastering devices,
+  take editing, section duplication and clean-origin archive restore are actual
+  UI actions. Repeated/restored render comparison is bit-identical.
+- **Fit geometry:** after actual viewport changes, Piano world/scroller widths
+  match at **368/368**, **822/822**, **1104/1104 px** for viewport widths
+  390 / 844 / 1280. Time/pointer/velocity share the observed beat width.
+- **PWA:** actual A `3769ea62ac890b5705ee` to isolated test B `acc0ec2f68bcceb90af6`.
+  Installation failure and Later retain A; nine task blockers prevent reload;
+  approved activation retains project/audio/take identities and cleans caches
+  safely. These isolated test updates are not a deployment. `dist` retains A.
+
+### Inventories, visual audit and performance limits
+
+`control-state-inventory.json` contains **1123 rendered control instances**
+from eight workspaces, including checked/pressed/disabled/visibility snapshots.
+It is not a count of unique parameters. Individual authoritative owners and the
+complete transition/history/reload matrix are explicitly **not yet traced**;
+named verified interactions link to actual evidence. The 20-family
+`object-lifecycle-inventory.json` likewise distinguishes partial verification,
+protected buses/factory assets and untested preset/artwork/library cases.
+
+`visual-inspection.json` records opened before/after desktop and phone images
+for Arrangement, Sample, Recording, Piano, Drum, Loop, Master and Export.
+Latest captures are `release-ui/`; the comparison gallery is
+[visual-review.html](./artifacts/qa04/qa043/visual-review.html). The source-derived
+performance key/pad screenshots and actual PCM checks are also retained.
+Axe has zero reported violations in the executed contexts; that does not prove
+complete keyboard, screen-reader, cognition or physical-touch accessibility.
+
+Exploratory desktop comparison: archive-normalized starting HEAD build
+`2841d36a9f76cca7b767` versus intermediate UI-equivalent build
+`6b19258b194e32072130`: median switch **51.95 to 30.45 ms**,
+long tasks **4 to 0**. 4/8/16-loop rAF medians were **16.7 ms**
+in both; worst interval was 19.9 ms before / 17.4 ms after. These are exploratory
+single-machine samples, without CPU throttling or physical hardware; other QA
+contexts overlapped, so this is not an isolated causal performance benchmark.
+The archived baseline uses the recorded starting HEAD and has a different hash
+from the original checked-out baseline bytes; it is not claimed byte-identical
+with initial `363796a2a45f1466003d`. Inputs/build logs are retained; extracted
+baseline source/dist copies are Git-ignored.
+
+Current forced-GC navigation sample: JS heap **5,990,176 to
+6,292,116 bytes** after 30 real switches (**+301,940 bytes**).
+Embedder heap and backing storage are recorded separately. This does not close
+retained-object/listener/observer/audio-node profiling or prove absence of leaks.
+
+**Next QA-04 work:** trace and exercise the remaining control owners/transitions
+and all-object lifecycle states, then complete device/gesture/error/journey and
+retained-object matrices listed above and in UI_UX_AUDIT_BACKLOG.md. Review this
+concrete visual/audio candidate before QA-05. No automatic release action follows.
+
+
+
+
 ## QA-04.2 workflow and mandatory addendum — 2026-12-20
 
 **B — QA-04 PARTIAL COMPLETION.** Loop lifecycle and presentation changes are

@@ -30,3 +30,17 @@ export function openLoopLayerMenu(trigger,{name,index,count,onAction}){
  dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close()}});
  document.body.append(dialog);dialog.showModal();
 }
+
+/** Async confirmation keeps the shared scheduler running while the musician decides. */
+export function confirmLoopLayerEdit(name,action,returnFocus){
+ return new Promise(resolve=>{
+  const dialog=document.createElement('dialog');dialog.className='track-action-dialog loop-layer-confirm';
+  const title=document.createElement('h2');title.id='loop-confirm-title';title.textContent=action==='remove'?'Remove layer?':action==='take'?'Remove saved take?':'Clear Loop material?';dialog.setAttribute('aria-labelledby',title.id);
+  const text=document.createElement('p');text.textContent=`${name}: project track, Arrangement copies and shared samples are kept. Undo edit restores this change.`;
+  const cancel=document.createElement('button');cancel.type='button';cancel.dataset.loopConfirmCancel='';cancel.textContent='Cancel';
+  const accept=document.createElement('button');accept.type='button';accept.dataset.loopConfirmAccept='';accept.textContent=action==='remove'?'Remove layer':action==='take'?'Remove take':'Clear Loop material';
+  let approved=false;cancel.onclick=()=>dialog.close();accept.onclick=()=>{approved=true;dialog.close()};
+  dialog.addEventListener('close',()=>{dialog.remove();if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});resolve(approved)},{once:true});
+  dialog.append(title,text,cancel,accept);document.body.append(dialog);dialog.showModal();cancel.focus();
+ });
+}
