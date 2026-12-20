@@ -1,0 +1,11 @@
+{
+  "failedAttempt": {
+    "test": "structural history restores a removed layer and its exact material atomically",
+    "reason": "The initial minimal unit fixture omitted normal project loop/loopStart/loopEnd/masterFx fields. History restored its documented defaults, so deep-equality failed. Fixture completed with normal fields; subsequent 407/407 suite passes. No production history behavior was weakened."
+  },
+  "visualCorrections": [
+    "Initial centered mobile card placed primary controls too low; restored compact phone header with larger source ring.",
+    "Intermediate idle microphone ring retained waiting color; final CSS requires active capture.",
+    "Audio Sample Overdub was displayed without a record action; removed this ineffective toggle."
+  ]
+}

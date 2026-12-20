@@ -1,5 +1,19 @@
 # EggHeadStudio Portable Project (`.ehs`) Format
 
+## Optional QA-04.2 Loop recording-click settings
+
+`project.loopStudio.clickMode`, when present, is `off`, `count-in` or `take`.
+`project.loopStudio.clickVolume`, when present, is finite and between 0 and 0.5.
+Missing values retain the existing during-take click and 0.15 level. These are
+recording/output preferences, not new audio assets or processing baked into PCM.
+The portable format version stays 1; old projects without these fields still load.
+
+Loop layer removal changes membership and Loop-owned material, not project-track
+identity or shared IndexedDB files. Exports include referenced audio as before;
+unreferenced local library audio is not implicitly added to an EHS. Undo history
+is session-scoped and is not part of the archive. Refer to LOOP_STUDIO_GUIDE.md
+for Clear, Remove and individual take semantics.
+
 Version 1 is a ZIP-compatible, self-contained project archive. It is generated and opened locally by the static browser application; it does not require a server or account.
 
 ## Archive layout

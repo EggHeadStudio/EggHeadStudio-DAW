@@ -1,5 +1,21 @@
 # Mobile Physical-Device Test Checklist
 
+## QA-04.2 additional physical checks — all pending
+
+- [ ] iPhone Safari, installed iPhone PWA, Android hardware when available,
+  Windows browser and installed PWA: perform four-source layering, Find **⋯**,
+  cancel/remove/clear a layer, remove a saved take, Undo/Redo, reorder, reload and
+  restore EHS. Verify Arrangement copies and shared samples remain audible.
+- [ ] Headphones and device speakers separately: record with click Off,
+  Count-in only and During recording; backing/other loops off/on; monitoring
+  off/on. Listen to the saved dry take and exported WAV/MP3. Record acoustic bleed
+  separately from digital leakage; do not infer physical isolation from synthesis.
+- [ ] Check red recording, amber waiting/count-in, finalizing and buffered
+  recovery with the safety dock while scrolling, rotating and using a keyboard.
+  Try stale open deletion menus in each protected state; verify focus return.
+- [ ] Check active/inactive/disabled toggle labels with VoiceOver/TalkBack,
+  keyboard and reduced motion; confirm all important controls remain reachable.
+
 ## QA-04 follow-up (not physically executed)
 
 ### Track management continuation (2026-12-20; physical checks pending)

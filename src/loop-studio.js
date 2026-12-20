@@ -35,12 +35,13 @@ export function createLoopPlaybackProject(project,{continuous=false}={}){
 }
 
 /** Schedule a count-in and one full take of click audio against the shared AudioContext clock. */
-export function scheduleLoopMetronome(context,startTime,bpm,{countInBars=0,takeBars=1,volume=.15}={}){
+export function scheduleLoopMetronome(context,startTime,bpm,{countInBars=0,takeBars=1,volume=.15,mode='take'}={}){
  if(!context||!Number.isFinite(startTime)||!Number.isFinite(bpm)||bpm<40||bpm>240||!Number.isInteger(countInBars)||countInBars<0||countInBars>2||!LOOP_LENGTHS.includes(takeBars)||!Number.isFinite(volume)||volume<0||volume>.5)throw new RangeError('Invalid loop metronome settings.');
- const beat=60/bpm,nodes=[];
- for(let index=0;index<(countInBars+takeBars)*4;index++){
+ if(!['off','count-in','take'].includes(mode))throw new RangeError('Invalid loop metronome mode.');
+ const beat=60/bpm,nodes=[],beats=mode==='off'?0:(countInBars+(mode==='take'?takeBars:0))*4;
+ for(let index=0;index<beats;index++){
   const at=startTime+index*beat,accent=index%4===0,osc=context.createOscillator(),gain=context.createGain();
-  osc.type='sine';osc.frequency.setValueAtTime(accent?1320:880,at);gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(volume*(accent?1:.72),at+.002);gain.gain.exponentialRampToValueAtTime(.0001,at+.045);osc.connect(gain).connect(context.destination);osc.start(at);osc.stop(at+.05);nodes.push(osc,gain);
+  osc.type='sine';osc.frequency.setValueAtTime(accent?1320:880,at);gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(volume*(accent?1:.72),at+.002);gain.gain.exponentialRampToValueAtTime(.0001,at+.045);osc.connect(gain).connect(context.destination);osc.start(at);osc.stop(at+.05);nodes.push(osc,gain);osc.onended=()=>{osc.disconnect();gain.disconnect()};
  }
  return ()=>{for(const node of nodes){try{node.stop?.();node.disconnect()}catch{}}};
 }
@@ -107,13 +108,18 @@ export function createAudioSampleLoopClip(track,assetId,buffer,bars,idFactory,so
 }
 
 /** Remove one persisted microphone clip or instrument note group without touching other takes. */
-export function removeLoopTake(track,takeId){
+export function removeLoopTake(track,takeId,idFactory=()=>crypto.randomUUID()){
  if(!track||typeof takeId!=='string'||!takeId)return 0;
  const clipIndex=(track.clips||[]).findIndex(clip=>clip.loopStudio&&clip.recording&&clip.id===takeId);
  if(clipIndex>=0){track.clips.splice(clipIndex,1);return 1}
  let removed=0;
- for(const pattern of track.patterns||[]){
+ for(let pattern of [...(track.patterns||[])]){
   if(!(track.clips||[]).some(clip=>clip.loopStudio&&clip.patternId===pattern.id))continue;
+  if(!pattern.notes.some(note=>note.takeId===takeId))continue;
+  if(track.clips.some(clip=>!clip.loopStudio&&clip.patternId===pattern.id)){
+   const originalId=pattern.id;pattern={...structuredClone(pattern),id:idFactory()};track.patterns.push(pattern);
+   for(const clip of track.clips)if(clip.loopStudio&&clip.patternId===originalId)clip.patternId=pattern.id;
+  }
   const before=pattern.notes.length;pattern.notes=pattern.notes.filter(note=>note.takeId!==takeId);removed+=before-pattern.notes.length;
  }
  return removed;

@@ -111,7 +111,7 @@ export function dryPcmMetrics(buffer,{microphone=523.25,excluded=[660,880,1320]}
  const signal=amplitude(microphone),leakage=excluded.map(hz=>({hz,amplitude:amplitude(hz),relativeDb:20*Math.log10(Math.max(1e-15,amplitude(hz))/signal)}));
  let frequency=microphone,best=0;for(let hz=microphone-8;hz<=microphone+8;hz+=.25){const value=amplitude(hz);if(value>best){best=value;frequency=hz}}
  check(signal>.08&&leakage.every(item=>item.relativeDb< -50)&&Math.abs(frequency-microphone)<=8,`Dry PCM contamination ${JSON.stringify({signal,frequency,leakage})}`);
- return{frames:buffer.length,sampleRate:buffer.sampleRate,signal,frequency,leakage};
+ return{frames:buffer.length,sampleRate:buffer.sampleRate,signal,frequency,leakage,rms:Math.sqrt(data.reduce((sum,value)=>sum+value*value,0)/data.length),peak:data.reduce((peak,value)=>Math.max(peak,Math.abs(value)),0)};
 }
 
 export async function runDryCaptureClosure(){
@@ -143,8 +143,40 @@ export async function runDryCaptureClosure(){
  const studioMonitor=await monitoring($('#recordingMonitor'));await sleep(700);$('#studioStop').click();await wait(()=>studio.state==='idle','Studio dry saved');
  const take=project().tracks.find(track=>track.id===studio.trackId).clips.find(clip=>clip.recording),recordingStudio=dryPcmMetrics(await decoded(take));
  check(capture.stream.getTracks().every(track=>track.readyState==='ended'),'Dry input stream leaked');
+ const isolationMatrix=[];
+ $('[data-view="loop"]').click();set('[data-loop-bpm]','240');
+ const configurations=[
+  {name:'mic-only',mode:'user',click:'off',countIn:0,sync:false,monitor:false,loop:false,backing:false,overdub:false},
+  {name:'count-in-only',mode:'user',click:'count-in',countIn:1,sync:false,monitor:false,loop:false,backing:false,overdub:false},
+  {name:'recording-click',mode:'user',click:'take',countIn:0,sync:false,monitor:false,loop:false,backing:false,overdub:false},
+  {name:'loop-playback',mode:'fixed',click:'off',countIn:0,sync:true,monitor:false,loop:true,backing:false,overdub:false},
+  {name:'arrangement-backing',mode:'fixed',click:'off',countIn:0,sync:true,monitor:false,loop:false,backing:true,overdub:false},
+  {name:'all-sources-monitor-off',mode:'fixed',click:'take',countIn:1,sync:true,monitor:false,loop:true,backing:true,overdub:true},
+  {name:'all-sources-monitor-on',mode:'user',click:'take',countIn:0,sync:false,monitor:true,loop:true,backing:true,overdub:true},
+  {name:'free-synced-replace',mode:'user',click:'count-in',countIn:1,sync:true,monitor:false,loop:true,backing:true,overdub:false}
+ ];
+ for(const configuration of configurations){
+  for(const other of document.querySelectorAll('[data-loop-track]')){
+   const mute=other.querySelector('[data-loop-mute]'),audible=configuration.loop&&other.dataset.loopTrack===audioLayer.trackId;
+   if(mute.checked===audible)mute.click();
+  }
+  for(const control of document.querySelectorAll('[data-loop-backing-track]'))control.checked=control.dataset.loopBackingTrack===audioLayer.trackId;
+  set('[data-loop-backing-mode]',configuration.backing?'whole':'off');
+  set('[data-loop-click-mode]',configuration.click);set('[data-loop-count-in]',String(configuration.countIn));
+  row().querySelector('[data-loop-capture-mode]').value=configuration.mode;
+  const sync=row().querySelector('[data-loop-layer-sync]');if(sync.checked!==configuration.sync)sync.click();
+  const monitor=row().querySelector('[data-loop-mic-monitor]');if(monitor.checked!==configuration.monitor)monitor.click();
+  const overdub=row().querySelector('[data-loop-overdub]');if((overdub.getAttribute('aria-pressed')==='true')!==configuration.overdub)overdub.click();
+  const previous=savedTakes().at(-1)?.id;capture=null;row().querySelector('[data-loop-mic-record]').click();
+  await wait(()=>capture?.state==='recording'&&capture.frames>8192,`Isolation ${configuration.name} capture`);
+  if(configuration.mode==='user'){await sleep(1100);row().querySelector('[data-loop-mic-finish]').click()}
+  await wait(()=>!row().querySelector('[data-loop-mic-record]').disabled&&savedTakes().at(-1)?.id!==previous,`Isolation ${configuration.name} saved`);
+  isolationMatrix.push({...configuration,...dryPcmMetrics(await decoded(savedTakes().at(-1)))});
+  check(capture.stream.getTracks().every(track=>track.readyState==='ended'),'Isolation stream leaked');
+ }
+ $('[data-loop-stop]').click();
  const metronomePcm=metronome.stop();for(const workspace of ['loop','recording'])for(const hz of [880,1320])check(metronomePcm[workspace][hz].db> -55,`No audible ${workspace} metronome PCM at ${hz} Hz`);
- return{limits:{frequencyErrorHz:8,leakageDb:-50,minimumMicAmplitude:.08,metronomeMinimumDb:-55,metronomeBinToleranceHz:32},loop,free,recordingStudio,loopMonitor,studioMonitor,metronomePcm,streamsReleased:true,syntheticOnly:true};
+ return{limits:{frequencyErrorHz:8,leakageDb:-50,minimumMicAmplitude:.08,metronomeMinimumDb:-55,metronomeBinToleranceHz:32},loop,free,recordingStudio,loopMonitor,studioMonitor,isolationMatrix,metronomePcm,streamsReleased:true,syntheticOnly:true};
 }
 
 function startMetronomePcmObservation(){

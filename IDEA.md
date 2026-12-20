@@ -1,5 +1,28 @@
 # EGGHEADSTUDIO DAW — COMPLETE PRODUCT VISION AND AGENT DEVELOPMENT PLAN
 
+## Permanent workflow requirements (QA-04.2)
+
+**EVERY USER-CREATED OBJECT MUST HAVE A DISCOVERABLE LIFECYCLE.** Creating,
+importing, assigning or duplicating an object requires visible edit and
+remove/clear/disconnect/reset actions appropriate to that object. Contextual
+menus and selected-object inspectors are acceptable; shortcuts, hover and
+undocumented gestures alone are insufficient. Permanent buses and factory
+assets remain protected. Removing an instance must preserve shared source PCM
+and unrelated references. Destructive actions require appropriate confirmation,
+capture/recovery guards and coherent history.
+
+**EVERY STATEFUL CONTROL MUST COMMUNICATE ITS CURRENT STATE DIRECTLY, CLEARLY
+AND CONSISTENTLY.** Render authoritative parameters through native checked state
+or `aria-pressed`/selected state. Inactive is neutral, active is restrained
+turquoise/green, recording is red, waiting/count-in is amber; disabled is distinct
+from inactive. Preserve labels, focus, keyboard operation and reduced motion.
+Do not add indicator LEDs to one-shot actions. State must survive navigation,
+history and persistence wherever the underlying parameter does.
+
+These are requirements, not a declaration that the entire audit has passed.
+The current implementation and remaining acceptance scope are recorded in
+[QA-04_REPORT.md](./QA-04_REPORT.md).
+
 Version: 1.0 (2026-10-26)  
 Status: Product specification + staged roadmap; repository currently contains **prototype v0.1**, not a finished professional DAW.
 

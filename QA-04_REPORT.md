@@ -1,5 +1,320 @@
 # QA-04 — Professional UI & UX Overhaul
 
+## QA-04.2 workflow and mandatory addendum — 2026-12-20
+
+**B — QA-04 PARTIAL COMPLETION.** Loop lifecycle and presentation changes are
+implemented, with additional dry-recording isolation and real mouse/touch
+acceptance. The complete all-object, all-control and error-state matrices in the
+two QA-04.2 instructions are not closed. No QA-05, commit, push or deployment.
+The earlier continuation below remains historical evidence.
+
+### Identity and scope
+
+- Start: clean `ee6c1afddb8f0030d6c89ce9fd9a29a343b98b29`; no AGENTS.md found.
+- Original built baseline: `15d61d1eded0d7b9074a`.
+- Deployment independently fetched using `Invoke-RestMethod` on the public
+  `version.json`: `58c68b8c46b8e40e2f8f`. It differs from the original local build;
+  owner screenshots are not automatically regressions in the local candidate.
+- Current source build: **`363796a2a45f1466003d`**, 89 versioned assets.
+- Evidence: `artifacts/qa04/workflow-final/`. Earlier runs used intermediate
+  candidates `b036409a8d99f1724d7f` and `505943c70f8de1302f32`; read each artifact's
+  embedded identity. Final verification results are recorded below after the run.
+- Windows/Node/Edge, disposable origins/profiles, synthetic microphone only.
+  Firefox/WebKit availability errors are retained in UI evidence. No physical
+  phone, real microphone, screen reader or representative hardware acceptance.
+- Current observed runtime: Node 24.20.0, Edge 159.0.4402.72. Automatic approval
+  review rejected cleanup of the resolved, explicitly checked disposable build
+  directory with **"blocked by policy"**. No workaround was attempted. Residue:
+  `C:\Users\mfi0alta\AppData\Local\Temp\ehs-qa042-candidate-G41P02` (99 built
+  application files, no ordinary browser data). Its UI processes have closed.
+  The three earlier restricted directories described in the historical section
+  were not touched. Repository `dist` contains the same final application build.
+
+### Confirmed findings and implementation
+
+1. The actual populated baseline had no visible Loop layer removal action.
+   `loop-layer-actions.js` now supplies a named native modal via a visible **⋯**
+   on each layer. It exposes track settings, earlier/later, Clear and Remove.
+   Escape/backdrop/Cancel dismiss; focus returns to the trigger where retained.
+2. Clear removes only Loop clips and exclusively referenced Loop patterns.
+   Remove additionally removes membership. Project tracks, ordinary Arrangement
+   clips, backing selections, transferred copies and shared audio assets remain.
+   Named confirmation is cancellable. Structural shared history restores exact
+   material/membership/order; visible Undo edit/Redo edit use that history.
+3. Layer/take destructive actions and layer creation recheck capture, finalizing
+   and pending recovery guards. Committed take removal now checkpoints structural
+   history. A pattern referenced by Arrangement is isolated before deleting its
+   Loop take notes; the shared Arrangement pattern is left unchanged.
+4. One Add layer disclosure replaces four permanent add buttons. Desktop uses a
+   responsive multi-card performance grid with larger real source rings; small
+   phones use a compact two-part card header. The existing waveform/event and
+   phase calculation paths remain. Timing/click settings are in one disclosure.
+5. Overdub now reads **Overdub: On** or **Replace take**, updates `aria-pressed`
+   and its accessible explanation from `track.loopOverdub`, and no longer adds a
+   persistent duplicate status explanation. Unrecordable Audio Sample cards no
+   longer show the ineffective Overdub toggle. Stateful buttons with existing
+   semantic pressed state share restrained active/inactive presentation; native
+   checkboxes retain checked state. This is not completion of the full inventory.
+6. Microphone and instrument cards derive waiting/recording presentation from
+   actual capture state. Waiting is amber; recording is red; finalizing/recovery
+   remain named. A screenshot caught a stale amber idle ring; selectors now
+   require active capture. The existing named safety dock and capture engine remain.
+7. Recording click now offers Off, Count-in only, During recording and level.
+   Optional fields are validated on project import. Defaults preserve old projects.
+   Off cancels scheduled nodes immediately; Free capture schedules to its existing
+   16-bar limit. Naturally ended click nodes disconnect. Continuous click during
+   ordinary Loop playback remains **unimplemented**; the UI labels this truthfully.
+8. Both permanent design rules are added to IDEA.md and relevant guides. They
+   are requirements, not blanket certification of current object/control coverage.
+
+### Microphone integrity investigation
+
+The inspected production route is:
+
+```text
+getUserMedia (EC/NS/AGC false)
+  → MediaStreamSource → RecordingCapture AudioWorklet → saved raw PCM
+                      → input analyser
+                      → monitor gain (initially 0) → output
+metronome oscillators → output
+Arrangement / other Loop layers → existing AudioEngine → output
+```
+
+No output/backing/click node is connected to the recording worklet input. No
+capture routing was changed without evidence of digital contamination. The
+production dry test decodes saved IndexedDB assets and measures their time-domain
+RMS/peak and frequency components. Input is 523.25 Hz; excluded signals are
+660/880/1320 Hz. Existing output observation separately confirms audible click;
+monitor branches are measured off/on/off. Tests run through production capture,
+not an offline imitation of its input graph.
+
+Intermediate build `505943c70f8de1302f32` passed original Fixed/Free/Recording
+Studio plus eight added configurations: mic only; count-in only; recording
+click; Loop playback; Arrangement backing; all sources monitoring off; all
+sources monitoring on; synced Free replacement. All measured 523.25 Hz, input
+amplitude about 0.18, peak 0.180000007; worst excluded component about −149.81 dB
+relative to mic (required < −50 dB). Monitoring off/on/off was 0 / ~0.127 / 0 RMS.
+All input streams ended. Full raw values and frame counts are in `dry.log` and
+`qa03-dry-capture.json`. Final candidate rerun is recorded in final verification.
+
+These are synthetic digital measurements. They neither reproduce nor rule out
+speaker-to-microphone acoustic bleed on the owner's hardware. Concise headphone
+guidance is visible in mic setup; no automatic speech processing was enabled.
+The extended fixture uses 660 Hz for both backing and the other audio Loop, so
+the combined test does not distinguish those two contributors independently.
+The complete distinguishable-source interruption/recovery/export matrix remains
+open; existing separate recovery/export regressions do not close that new matrix.
+
+### Lifecycle inventory and acceptance boundaries
+
+“Existing” identifies source affordances, not newly executed exhaustive proof.
+Factory assets, the permanent Master and required DSP stay protected.
+
+| Object | Visible lifecycle entry | History/ownership and current acceptance |
+| --- | --- | --- |
+| Ordinary tracks | Arrangement **⋯** / track editor | Existing structural history; prior 24-case evidence retained; held voices/full current matrix open |
+| Audio/instrument clips | Timeline selection / Edit | Existing duplicate/delete/trim/history; full gesture matrix open |
+| Patterns | Pattern settings / duplicate / clear | Existing clear/edit; complete independent pattern removal/discoverability audit open |
+| Piano notes | Selection / Delete / Undo | Existing editor; precision, multi-selection and full device matrix open |
+| Drum steps | Step toggle / Clear pattern / Undo | Existing; full touch/velocity/history matrix open |
+| Drum pads | Selected pad inspector / Remove Pad | Existing keep/delete referenced-notes dialog; held-note removal and bank matrix open |
+| Pad sample assignment | Clear Sample / Reset Pad Settings | Existing; preserves source; held-voice acceptance open |
+| Sampler assignment | Clear Sample / source settings | Existing; preserves source; held-note replacement acceptance open |
+| Loop layer | Per-layer **⋯** / Clear / Remove / order | New stopped-transport four-source × eight-size UI matrix; shared structural Undo/Redo |
+| Loop saved take | Source/timing/edit / Saved takes / Remove | Guarded, checkpointed; shared-pattern isolation added; full capture-state matrix open |
+| Recording take | Review / edit / Delete Take | Existing source-retaining removal; full stale-action/recovery lifecycle audit open |
+| User samples/folders | Browser contextual **⋯** | Existing rename/move/remove and factory protection; complete referenced-delete UI matrix open |
+| Track/Sample/Master effects | Existing device header / bypass / remove / reset | Shared chain ownership retained; full parameter/context/preset matrix open |
+| Mastering modules | Existing module controls | Permanent/optional distinction and every preset/order/reset combination need full acceptance |
+| User presets | Existing save/load controls | Complete discoverable removal/reset inventory and UI acceptance open |
+| Sidechain assignment | Existing source selector | Disconnect/reset and referenced-track deletion need complete current UI acceptance |
+| Backing selection | Arrangement Backing / Off / track choices | Existing state retained when Loop layer removed; full state/history matrix open |
+| Master range | Full song / range / Reset | Existing range/history foundation; browser reset Undo/Redo proof still open |
+| Release artwork/metadata | Export editor | Full replace/remove/reset, ZIP, cancellation/failure/retry matrix open |
+
+The new matrix performs native confirmation Cancel/accept, Clear, Remove,
+Undo/Redo, protects ordinary clips/unrelated tracks and reloads exact metadata.
+It also tests reorder Undo, explicit Overdub state, Escape/focus and axe checks.
+All four sources at 320×740, 360×800, 390×844, 430×932, 768×1024, 844×390,
+1280×900 and 1920×1080 passed on intermediate `505943c70f8de1302f32` (32 cases).
+Small viewports use CDP touch with `elementFromPoint` hit checks; desktop uses
+normal Playwright mouse clicks. It does **not** certify deletion during playback,
+all capture/recovery states, EHS removal restoration, or physical touch behavior.
+
+### Screenshots, references and performance
+
+- Before: `workflow-final/before/loop-mobile.png` and `loop-desktop.png`, inspected.
+- Intermediate: `lifecycle/`, `lifecycle-final/`; inspected mobile and desktop.
+  These led to compact transport adjustments and the stale-ring fix.
+- Final: `current-workspaces/` and `lifecycle-accepted/` (embedded final identity).
+  Viewport captures supplement populated workspace captures; document overflow
+  alone is not treated as interaction acceptance.
+- Existing 4/8/16-layer benchmark evidence remains historical. This continuation
+  has not completed controlled retained-memory profiling or representative-phone
+  performance. No leak/no-leak or performance-improvement claim is made from raw
+  heap figures. New menus have scoped DOM listeners and remove themselves on close;
+  no new observer, timer or animation loop was introduced.
+
+Official references accessed during this execution (principles, not copied assets):
+
+| Reference | Principle inspected / disposition |
+| --- | --- |
+| [Loopy Pro manual](https://loopypro.com/manual/) | Loop-centric controls and actions; larger source-derived rings and per-layer actions |
+| [Ableton Note manual](https://www.ableton.com/en/note/manual/) | Mobile instrument/clip workflow reference; no wholesale layout imitation |
+| [Cubasis inspector](https://www.steinberg.help/r/cubasis/3.8/en/cubasis/topics/inspector_x.html) | Secondary track settings belong in context/inspector |
+| [Ableton Live mixer](https://www.ableton.com/en/live-manual/12/the-mixer/) | Explicit track controls and contextual mixer access |
+| [Logic Pro iPad metronome](https://support.apple.com/en-az/guide/logicpro-ipad/lpipb46f43b3/ipados) | Distinguish count-in/click and headphone guidance; continuous transport click remains open here |
+| [FL Studio Mobile audio recording](https://ww2.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FL%20Studio%20Mobile_Playlist.htm) | Input setup and headphone guidance |
+| [Koala manual](https://manual.koalasampler.com/) | Sample/sequence/performance task separation; source screen/sequence documentation reviewed |
+| [REAPER guide index](https://www.reaper.fm/userguide.php) | Index accessed; full guide/application audit not executed, no design claim attributed to it |
+| [BandLab metronome](https://help.bandlab.com/hc/en-us/articles/115002960274-Using-the-Metronome) | Discoverable click settings/volume/count-in and acoustic bleed guidance |
+
+### Exact remaining engineering and acceptance
+
+1. Implement continuous metronome during ordinary Loop playback with the shared
+   transport clock; verify Off cancels immediately and no click enters exports.
+2. Complete stateful-control enumeration across every listed workspace. Verify
+   authoritative on/off/disabled/armed/count-in/recording/finalizing/recovery
+   states after keyboard/touch, navigation, Undo/Redo, EHS and preset changes.
+   Shared CSS and the Overdub check alone do not satisfy that requirement.
+3. Complete every inventory row above, including preset/pattern lifecycle gaps,
+   capture-finalizing-recovery/stale-dialog guards, empty/existing-track layers,
+   saved takes, full selected/all transfer, clean-origin EHS and offline removal.
+4. Test and, where needed, preserve unaffected sustained playback and phase when
+   removing/clearing a layer or changing the common cycle. The existing shared
+   `save()`/`updatePlayback()` can reschedule sources; the stopped matrix does not
+   prove gap-free continuity. Session Loop take history also needs combined
+   structural-removal/Undo interaction acceptance.
+5. Finish the distinguishable-input isolation matrix across Emergency Stop,
+   Stop/Save, quota recovery, saved playback, transfer, EHS and WAV/MP3. Existing
+   separate regressions and the new eight configurations are not its full closure.
+6. Complete Arrangement clip/pinch/pan/tiny-grid/cross-track/device-resize
+   gestures; Piano precision/multi-selection; Sample zoom/scrub/focus/rotation;
+   held-note/pad source removal; all EQ bands/filter types/shared control fine
+   adjustment/cancel/presets/live DSP; Master range reset browser Undo/Redo;
+   artwork/metadata/quality/ZIP and export/project error/cancel/retry workflows.
+7. Capture actual count-in, Recording, overdubbing, finalizing and buffered-recovery
+   screenshots at desktop/phone/landscape, including the named safety dock and
+   controls while scrolled. Run full production scenarios A–G through actual UI.
+8. Controlled retained-memory/listener/audio-node profiling through repeated
+   creation/removal/navigation/performance and 4/8/16-layer playback; investigate
+   historical PWA concurrency timeout only with evidence. Physical/cross-engine,
+   screen-reader and representative-device performance release gates remain.
+
+### Final verification
+
+All following final checks used application **363796a2a45f1466003d**. Browser fixtures
+were frozen during execution. After the last presentation fixes, the complete
+required audio/project regression was rerun; intermediate results remain intact.
+
+| Final check | Result / evidence |
+| --- | --- |
+| Node | 407/407, including five new lifecycle/ownership tests; verified/node.log |
+| Loop Node | 25/25, including count-in-only/Off/cancellation assertions |
+| Changed JS syntax / diff whitespace | All checked files passed; diff exit 0 |
+| Two production builds | Same 363796a2a45f1466003d, 89 assets |
+| Independent deterministic outputs | 99 byte-identical files; verified/deterministic-build.json |
+| Populated UI | 13 workspace states, 48 size/layout cases, no recorded failures |
+| New layer lifecycle UI | 32/32 cases, 24 actual CDP touch + 8 mouse, exact cancel/remove/clear/Undo/Redo; lifecycle-accepted/evidence.json |
+| Accessibility automation | 0 axe violations in checked populated/mobile scope; no screen-reader claim |
+| Built production smoke/recovery | All five default methods passed; verified/built.log |
+| Additional interruption methods | All three passed; verified/interruptions.log |
+| Closure / transport / dry / backing / tempo / safety | All six exit 0 |
+| Connected production | 22/22 stages; actual WAV/MP3 decode and empty-origin EHS restore |
+| Restored rendered PCM | Max error 0, RMS error 0; original source hashes identical |
+| Offline | Server stopped, mixed-source shell/audio/factory/EHS/WAV passed |
+| Standalone PWA update | A 363796a2a45f1466003d to B f8b702d17206dcee6f92; two clients, nine blockers, failed-install/Later retention, approved activation and safe cache cleanup; takes/audio unchanged |
+
+Content manifest SHA-256:
+`57377ce4716e2441d74f23f1ad1ce8e0ef0e47efd70810f9da4264128408ab82`.
+Critical browser fixture revision:
+`5e9641e34a0405b66d7fc33fa6978c0e65d9f5df6d0430dea5cad7603b880a6e`.
+Machine-readable aggregation: `artifacts/qa04/workflow-final/summary.json`.
+Exit-code ledgers and raw logs are under `verified/`.
+
+Final dry saved-PCM measurements (all required leakage < -50 dB and frequency
+error within 8 Hz; no thresholds changed):
+
+| Configuration | Frames | RMS | Frequency Hz | Worst excluded dB / mic |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed baseline | 96000 | 0.127279 | 523.25 | -160.86 |
+| Free baseline | 42752 | 0.125662 | 523.25 | -140.68 |
+| Recording Studio | 81184 | 0.127279 | 523.25 | -151.01 |
+| mic-only | 67200 | 0.125878 | 523.25 | -149.10 |
+| count-in-only | 66688 | 0.127281 | 523.25 | -146.50 |
+| recording-click | 72576 | 0.126204 | 523.25 | -157.90 |
+| loop-playback | 96000 | 0.127279 | 523.25 | -160.85 |
+| arrangement-backing | 96000 | 0.127279 | 523.25 | -160.68 |
+| all-sources-monitor-off | 96000 | 0.127279 | 523.25 | -160.87 |
+| all-sources-monitor-on | 70016 | 0.126168 | 523.25 | -151.07 |
+| free-synced-replace | 96000 | 0.127279 | 523.25 | -160.88 |
+
+Peak was 0.180000007 in every configuration. All reported frequencies were
+523.25 Hz. The worst excluded component over all eleven measurements was
+-140.68 dB relative to mic. Monitor off/on/off was
+0 / approximately 0.127 / 0 RMS. These are digital synthetic results only.
+
+Exact final commands (PowerShell; log redirection and exit-code capture are
+recorded in the ledgers). The UI commands invoke the same runner as qa:ui with a
+new phase to preserve historical artifacts instead of overwriting its default
+`artifacts/qa04/after` output:
+
+```powershell
+$env:EHS_QA_ARTIFACT_DIR='artifacts/qa04/workflow-final/verified'
+npm.cmd test
+node --test tests/loop-studio.test.js
+npm.cmd run build
+npm.cmd run build
+node scripts/verify-ui-build.mjs
+# UI used the separately built byte-identical candidate while preliminary dist tests ran:
+$env:EHS_UI_QA_DIST=(Get-Content artifacts/qa04/workflow-final/candidate-build.json -Raw -Encoding UTF8 | ConvertFrom-Json).output
+npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs workflow-final/current-workspaces
+npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs workflow-final/lifecycle-accepted
+npm.cmd run qa:built
+node scripts/run-built-qa.mjs runLoopCaptureInterruptionAcceptance runRecordingStudioInterruptionAcceptance runSyntheticMicrophoneLoopAcceptance
+npm.cmd run qa:closure
+npm.cmd run qa:transport
+npm.cmd run qa:dry-capture
+npm.cmd run qa:loop-backing
+npm.cmd run qa:loop-tempo
+npm.cmd run qa:loop-safety
+npm.cmd run qa:connected
+npm.cmd run qa:pwa-offline
+# After every other browser runner closed:
+npm.cmd run qa:pwa-update
+git --no-pager diff --check
+```
+
+Syntax checks used `node --check` for app.js, loop-studio.js,
+loop-studio-view.js, loop-layer-actions.js, project-state.js, the changed/new
+browser and Node fixtures, and run-ui-qa.mjs. A minimal new unit fixture initially
+omitted normal project loop/Master fields and failed deep equality; it was
+completed without weakening production history or assertions. This attempt and
+visual corrections are retained in `development-observations.json`.
+
+All owned browser/server runners closed; a final process query found no owned
+QA Node/Edge processes. The blocked disposable build cleanup noted above remains.
+No automatic commit, push or deployment occurred.
+
+Continuation: implement the exact open requirements above, extend
+`tests/ui-loop-lifecycle-host.js` and the existing relevant workspace fixtures
+with those missing interactions, then build and run with a fresh phase, e.g.:
+
+```powershell
+$env:EHS_UI_QA_DIST='dist'
+$env:EHS_QA_ARTIFACT_DIR='artifacts/qa04/workflow-final/continuation'
+npm.cmd run build
+npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs workflow-final/lifecycle-continuation
+```
+
+That command currently reruns only the implemented matrix; it cannot substitute
+for adding the missing active-capture, playback, lifecycle and control cases.
+The acceptance decision remains **B**, regardless of the passed regression.
+
+---
+
+## Historical: previous QA-04 completion continuation
+
 ## Completion continuation — 2026-12-20
 
 **B — QA-04 PARTIAL COMPLETION.** The owner-reported mobile deletion defect is

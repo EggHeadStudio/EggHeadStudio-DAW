@@ -2,6 +2,18 @@
 
 ## Current QA-04 UI work
 
+QA-04.2 adds visible Loop layer actions (remove/clear/order), shared-history
+Undo/Redo, a single Add layer entry, larger source-derived rings and explicit
+Overdub/Replace state. See [the Loop guide](./LOOP_STUDIO_GUIDE.md) for removal
+ownership and click modes. Digital isolation is measured with synthetic input;
+physical acoustic bleed remains a separate hardware check. The permanent object
+lifecycle and authoritative state rules are in [IDEA.md](./IDEA.md).
+
+Current continuation evidence is under `artifacts/qa04/workflow-final/`. Run the
+new real mouse/touch lifecycle matrix with
+`npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs workflow-final/lifecycle-review`.
+It uses disposable origins and profiles; use a new phase suffix to retain evidence.
+
 The owner-authorized overhaul is **partially implemented (decision B)** across
 production workspaces. Read [QA-04_REPORT.md](./QA-04_REPORT.md) for current
 candidate evidence and [the backlog](./UI_UX_AUDIT_BACKLOG.md) for continuation.

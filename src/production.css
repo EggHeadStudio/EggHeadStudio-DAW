@@ -88,6 +88,20 @@
 .loop-add,.loop-transfer-all{border-radius:5px!important;padding:10px!important;background:var(--surface)}
 .loop-studio-pro .loop-sync-note{margin:0;font-size:11px}
 button:disabled{cursor:default}
+/* Authoritative aria/native state supplies the same visual language across workspaces. */
+button[aria-pressed=false]{border-color:var(--border-subtle);background:#252d37;color:var(--text)}
+button[aria-pressed=true]{border-color:#64cfc2;background:#21483f;color:#e5fff9;box-shadow:inset 0 -2px #64cfc2}
+button[aria-pressed]::before{content:'';display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#89939c}
+button[aria-pressed=true]::before{background:#75e6d0}
+button:disabled{opacity:.5;box-shadow:none}
+input[type=checkbox]{accent-color:#64cfc2}
+.loop-layer-title{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.loop-layer-title button{flex:none;min-width:44px;min-height:44px;padding:0;font-size:24px}
+.loop-layer-title strong{min-width:0}
+.loop-add-choices{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-top:10px}
+.loop-add>summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.loop-history{display:flex;gap:6px}
+.loop-layer-dialog button{display:block;width:100%;min-height:44px;margin-top:8px}
 .track-menu-trigger{flex:none;min-width:32px;min-height:32px;padding:0;font-size:23px;line-height:1}
 .track-action-dialog{width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:16px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px}
 .track-action-dialog::backdrop{background:#0009}
@@ -266,4 +280,51 @@ button:disabled{cursor:default}
  .loop-studio-pro .loop-card{gap:5px;padding:8px}
  .loop-studio-pro .loop-card-actions .loop-gain{min-width:90px;flex:1;display:flex;gap:5px;align-items:center}
  .loop-studio-pro .loop-card-actions .loop-gain input{min-width:60px;width:100%}
+}
+
+/* Loop performance cards: real source rings remain central at every density. */
+.loop-studio-pro .loop-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start;gap:12px}
+.loop-studio-pro .loop-card-header{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:6px}
+.loop-studio-pro .loop-card-heading{width:100%}
+.loop-studio-pro .loop-ring{grid-column:1;grid-row:auto;width:156px;height:156px}
+.loop-studio-pro .loop-card-state{grid-column:1;grid-row:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
+.loop-studio-pro .loop-card-state [data-loop-phase]{text-align:center}
+.loop-studio-pro .loop-card-actions{justify-content:center}
+.loop-studio-pro .loop-card-actions .loop-gain{flex-basis:100%}
+.loop-studio-pro .loop-card-state .loop-meter-label{margin:0}
+.loop-card[data-capturing=true] .loop-record-button{background:#702f3d;border-color:#fb9ca7;color:#fff;opacity:1}
+.loop-card[data-capturing=true] .loop-ring-track{stroke:#f27d91}
+@media(max-width:599px){
+ .loop-studio-pro .loop-card-grid{grid-template-columns:minmax(0,1fr)}
+ .loop-studio-pro .loop-ring{width:144px;height:144px}
+}
+
+.loop-studio-pro .loop-transport{display:grid;grid-template-columns:1fr;gap:6px}
+.loop-studio-pro .loop-transport-main{order:0;gap:6px}
+.loop-studio-pro .loop-history{order:1}
+.loop-studio-pro .loop-transport-meter{order:2}
+.loop-studio-pro .loop-click-settings label{display:inline-flex;align-items:center;gap:6px;margin:6px}
+.loop-studio-pro label:has(>input[type=checkbox]){background:#252d37;border-color:var(--border-subtle);color:var(--text)}
+.loop-studio-pro label:has(>input[type=checkbox]:checked){background:#21483f;border-color:#64cfc2;color:#e5fff9}
+@media(max-width:599px){
+ .loop-studio-pro .loop-transport{grid-template-columns:1fr auto;padding:8px}
+ .loop-studio-pro .loop-transport-main{grid-column:1/-1}
+ .loop-studio-pro .loop-transport-main>label{margin:0;gap:3px;font-size:11px}
+ .loop-studio-pro .loop-transport-main input[data-loop-bpm]{width:60px}
+ .loop-studio-pro .loop-transport-meter{width:auto;min-width:0;font-size:10px}
+ .loop-studio-pro .loop-transport-meter meter{width:65px}
+ .loop-studio-pro .loop-history button{min-height:36px;font-size:11px;padding:5px 8px}
+ .loop-studio-pro .loop-card-header{grid-template-columns:minmax(0,1fr) 128px}
+ .loop-studio-pro .loop-ring{grid-column:2;grid-row:1;width:128px;height:128px}
+ .loop-studio-pro .loop-card-state{grid-column:1/-1}
+ .loop-studio-pro .loop-card-type{display:block;font-size:10px}
+}
+
+.loop-card[data-capturing=true][data-capture-state=waiting] .loop-record-button{background:#57451f;border-color:#e6c46e}
+.loop-card[data-capturing=true][data-capture-state=waiting] .loop-ring-track{stroke:#e6c46e}
+.loop-card[data-capturing=true][data-capture-state=finalizing] .loop-ring-track,.loop-card[data-capturing=true][data-capture-state=recovery] .loop-ring-track{stroke:#efac76}
+
+@media(min-width:600px){
+ .loop-studio-pro .loop-transport{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+ .loop-studio-pro .loop-transport-meter{min-width:120px;width:auto}
 }

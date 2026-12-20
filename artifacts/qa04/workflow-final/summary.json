@@ -1,0 +1,147 @@
+{
+  "decision": "B - QA-04 PARTIAL COMPLETION",
+  "mandatoryScopeComplete": false,
+  "build": "363796a2a45f1466003d",
+  "sourceRevision": "ee6c1afddb8f0030d6c89ce9fd9a29a343b98b29",
+  "fixtureRevision": "5e9641e34a0405b66d7fc33fa6978c0e65d9f5df6d0430dea5cad7603b880a6e",
+  "node": {
+    "tests": 407,
+    "passed": 407
+  },
+  "loop": {
+    "tests": 25,
+    "passed": 25
+  },
+  "core": {
+    "loop": 0,
+    "node": 0,
+    "diff": 0,
+    "determinism": 0
+  },
+  "built": {
+    "built": 0,
+    "interruptions": 0
+  },
+  "regression": [
+    {
+      "exitCode": 0,
+      "command": "npm.cmd run qa:closure",
+      "log": "artifacts/qa04/workflow-final/verified/qa-closure.log"
+    },
+    {
+      "exitCode": 0,
+      "command": "npm.cmd run qa:transport",
+      "log": "artifacts/qa04/workflow-final/verified/qa-transport.log"
+    },
+    {
+      "exitCode": 0,
+      "command": "npm.cmd run qa:dry-capture",
+      "log": "artifacts/qa04/workflow-final/verified/qa-dry-capture.log"
+    },
+    {
+      "exitCode": 0,
+      "command": "npm.cmd run qa:loop-backing",
+      "log": "artifacts/qa04/workflow-final/verified/qa-loop-backing.log"
+    },
+    {
+      "exitCode": 0,
+      "command": "npm.cmd run qa:loop-tempo",
+      "log": "artifacts/qa04/workflow-final/verified/qa-loop-tempo.log"
+    },
+    {
+      "exitCode": 0,
+      "command": "npm.cmd run qa:loop-safety",
+      "log": "artifacts/qa04/workflow-final/verified/qa-loop-safety.log"
+    },
+    {
+      "exitCode": 0,
+      "command": "npm.cmd run qa:connected",
+      "log": "artifacts/qa04/workflow-final/verified/qa-connected.log"
+    },
+    {
+      "exitCode": 0,
+      "command": "npm.cmd run qa:pwa-offline",
+      "log": "artifacts/qa04/workflow-final/verified/qa-pwa-offline.log"
+    }
+  ],
+  "pwa": {
+    "command": "npm.cmd run qa:pwa-update",
+    "exitCode": 0
+  },
+  "determinism": {
+    "assets": 89,
+    "files": 99,
+    "byteIdentical": true,
+    "manifestSha256": "57377ce4716e2441d74f23f1ad1ce8e0ef0e47efd70810f9da4264128408ab82"
+  },
+  "ui": {
+    "workspaces": 13,
+    "layoutCases": 48,
+    "lifecycleCases": 32,
+    "touchCases": 24,
+    "mouseCases": 8,
+    "axeViolations": 0,
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\firefox-1586\\firefox\\firefox.exe"
+      },
+      "webkit": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe"
+      }
+    }
+  },
+  "dry": {
+    "measurements": 11,
+    "allFrequencies": [
+      523.25,
+      523.25,
+      523.25,
+      523.25,
+      523.25,
+      523.25,
+      523.25,
+      523.25,
+      523.25,
+      523.25,
+      523.25
+    ],
+    "worstLeakageDb": -140.68213037869918,
+    "limits": {
+      "frequencyErrorHz": 8,
+      "leakageDb": -50,
+      "minimumMicAmplitude": 0.08,
+      "metronomeMinimumDb": -55,
+      "metronomeBinToleranceHz": 32
+    },
+    "syntheticOnly": true
+  },
+  "restoredPcm": {
+    "frames": 807030,
+    "sampleRate": 44100,
+    "channels": 2,
+    "assets": 6,
+    "sourcePcmIdentical": true,
+    "maxError": 0,
+    "rmsError": 0,
+    "rms": 0.10148195055415425,
+    "peak": 0.6042984127998352,
+    "bitIdentical": true,
+    "maximumAllowedError": 0.0001,
+    "maximumAllowedRmsError": 0.000001
+  },
+  "pwaUpdate": {
+    "buildA": "363796a2a45f1466003d",
+    "buildB": "f8b702d17206dcee6f92",
+    "clients": 2,
+    "blockers": 9,
+    "identicalProjectAudioTakes": true
+  },
+  "cleanup": {
+    "activeQaProcesses": 0,
+    "blockedDirectory": "C:\\Users\\mfi0alta\\AppData\\Local\\Temp\\ehs-qa042-candidate-G41P02",
+    "reason": "Automatic approval review: blocked by policy; no workaround attempted."
+  }
+}

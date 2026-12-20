@@ -1,5 +1,45 @@
 # Loop Studio guide
 
+## QA-04.2 layer actions and recording click
+
+Open **＋ Add layer** for Microphone, Audio Sample, Sampler, Drum Rack or an
+existing project track. Assign samples explicitly; nothing is picked at random.
+Each layer has a visible **⋯** menu beside its name:
+
+- **Rename / track settings** opens the existing track editor.
+- **Move earlier/later** changes presentation order and keeps source IDs/phase.
+- **Clear Loop material** keeps the layer and its project track.
+- **Remove layer** clears its Loop material and removes Loop membership. The
+  project track, ordinary Arrangement clips, transferred patterns and shared
+  audio assets remain. Deleting the project track is a separate Arrangement action.
+- Both destructive choices name the track and ask for confirmation. **Undo edit /
+  Redo edit** restores/reapplies the edit during this session. These controls use
+  the shared Arrangement history, including other edits in that history.
+
+An individual saved take can still be removed inside **Source, timing and edit
+controls**. Capture, finalizing and buffered-recovery guards protect layer/take
+destruction. Removing a take from a pattern shared with Arrangement isolates
+the Loop pattern before editing its notes.
+
+The button reads **Replace take** or **Overdub: On**, with matching accessible
+pressed state. Replace affects Loop takes; Overdub adds a new take. Its state is
+stored on the project track. Ordinary toggle changes no longer leave a redundant
+Overdub explanation row.
+
+**Timing / recording click** contains count-in, Auto Sync and click level:
+**Off**, **Count-in only**, or **During recording**. Count-in still delays capture
+when click is Off. Free recording click can run to the existing 16-bar capture
+limit. Changing the mode/level applies to the next take; Off stops scheduled
+clicks immediately. Continuous click during ordinary Loop playback is not yet
+implemented. Do not interpret “During recording” as an always-on transport click.
+
+Dry capture is `MediaStreamSource → AudioWorklet`; metronome and backing output
+are not connected to its input. Monitoring is a separate, initially silent
+output branch. Echo cancellation, noise suppression and automatic gain control
+remain explicitly disabled. Use headphones: device speakers can enter a physical
+microphone acoustically even when the digital routes are isolated. Synthetic
+browser tests cannot certify acoustic isolation on real hardware.
+
 Current engineering results and release boundaries are in the
 [QA-03 acceptance ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md).
 

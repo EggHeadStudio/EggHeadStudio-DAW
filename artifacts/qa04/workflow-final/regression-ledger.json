@@ -1,0 +1,42 @@
+﻿[
+    {
+        "exitCode":  0,
+        "command":  "npm.cmd run qa:built",
+        "log":  "artifacts/qa04/workflow-final/qa-built.log"
+    },
+    {
+        "exitCode":  0,
+        "command":  "npm.cmd run qa:closure",
+        "log":  "artifacts/qa04/workflow-final/qa-closure.log"
+    },
+    {
+        "exitCode":  0,
+        "command":  "npm.cmd run qa:transport",
+        "log":  "artifacts/qa04/workflow-final/qa-transport.log"
+    },
+    {
+        "exitCode":  0,
+        "command":  "npm.cmd run qa:loop-backing",
+        "log":  "artifacts/qa04/workflow-final/qa-loop-backing.log"
+    },
+    {
+        "exitCode":  0,
+        "command":  "npm.cmd run qa:loop-tempo",
+        "log":  "artifacts/qa04/workflow-final/qa-loop-tempo.log"
+    },
+    {
+        "exitCode":  0,
+        "command":  "npm.cmd run qa:loop-safety",
+        "log":  "artifacts/qa04/workflow-final/qa-loop-safety.log"
+    },
+    {
+        "exitCode":  0,
+        "command":  "npm.cmd run qa:connected",
+        "log":  "artifacts/qa04/workflow-final/qa-connected.log"
+    },
+    {
+        "exitCode":  0,
+        "command":  "npm.cmd run qa:pwa-offline",
+        "log":  "artifacts/qa04/workflow-final/qa-pwa-offline.log"
+    }
+]

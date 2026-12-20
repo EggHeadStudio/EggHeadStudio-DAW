@@ -1,5 +1,23 @@
 # EggHeadStudio DAW - QA-04 UI/UX Audit Backlog
 
+## QA-04.2 continuation
+
+The permanent lifecycle and stateful-control requirements are in IDEA.md.
+Layer **⋯**, Clear/Remove, ordering, structural Undo/Redo, take ownership isolation,
+recording click choices and explicit Overdub state are implemented. Exact current
+results and remaining scope are in the newest QA-04_REPORT.md section. New evidence
+belongs under `artifacts/qa04/workflow-final/`; retain earlier folders.
+
+Still open: continuous metronome during ordinary playback; the complete
+cross-workspace state inventory and live parameter checks; all-object lifecycle
+acceptance (including held voices, presets, sidechains, artwork and ranges);
+playback-continuous layer removal/common-cycle phase; active/finalizing/recovery
+and stale-dialog lifecycle matrix; all-source distinguishable isolation through
+every interruption/export/restore case; remaining Arrangement/Piano/Sample/device
+gestures; controlled retained-memory profiling; physical and cross-engine tests.
+Do not treat the shared CSS or the new stopped-transport layer matrix as closing
+those requirements.
+
 Updated 2026-12-20. The owner authorized QA-04. Substantive changes span packages
 A–G; the decision is **B — partial completion**. See the single
 [QA-04 report](./QA-04_REPORT.md) for implemented changes, screenshots, current

@@ -94,6 +94,9 @@ test('audible count-in clicks are scheduled on the shared audio clock and can be
  assert.deepEqual(calls.filter(item=>item[0]==='start').map(item=>item[1]),[10,10.5,11,11.5,12,12.5,13,13.5]);
  cancel();assert.equal(calls.filter(item=>item[0]==='disconnect').length,16);
  assert.throws(()=>scheduleLoopMetronome(context,10,120,{countInBars:3}),/Invalid loop metronome/);
+ calls.length=0;scheduleLoopMetronome(context,10,120,{countInBars:1,mode:'count-in'});assert.equal(calls.filter(item=>item[0]==='start').length,4);
+ calls.length=0;scheduleLoopMetronome(context,10,120,{countInBars:1,mode:'off'});assert.equal(calls.length,0);
+ assert.throws(()=>scheduleLoopMetronome(context,10,120,{mode:'invalid'}),/mode/);
 });
 test('capture pairs overlapping same-pitch notes by pointer identity and preserves editable notes',()=>{
  const events=new PerformanceInputEventStream(),instrument=track(),project={tracks:[instrument]},ids=(()=>{let n=0;return()=>`id${++n}`})();

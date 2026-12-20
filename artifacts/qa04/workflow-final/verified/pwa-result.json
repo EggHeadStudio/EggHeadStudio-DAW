@@ -1,0 +1,4 @@
+﻿{
+    "command":  "npm.cmd run qa:pwa-update",
+    "exitCode":  0
+}
