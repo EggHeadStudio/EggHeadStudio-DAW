@@ -1,0 +1,2503 @@
+{
+  "identity": {
+    "buildId": "2e0f0f5d3c7308f2cf56",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "46353d688246c93b1361f487fd7e0dea9f569d63",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/2e0f0f5d3c7308f2cf56/src/",
+    "uiFixtureRevision": "fef1a58594dc75519123d885c3634e54b0eaf1bacbc5b29a6428a500dd7178cc",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "phase": "qa044/reviewed/completion",
+  "deletions": [
+    {
+      "width": 320,
+      "height": 740,
+      "name": "Sampler 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "name": "Drum Rack 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "name": "Audio Sample 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "name": "Microphone 2",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "name": "Sampler 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "name": "Drum Rack 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "name": "Audio Sample 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "name": "Microphone 2",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "name": "Sampler 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "name": "Drum Rack 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "name": "Audio Sample 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "name": "Microphone 2",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "name": "Sampler 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "name": "Drum Rack 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "name": "Audio Sample 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "name": "Microphone 2",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "name": "Sampler 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "name": "Drum Rack 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "name": "Audio Sample 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "name": "Microphone 2",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "name": "Sampler 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "name": "Drum Rack 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "name": "Audio Sample 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "name": "Microphone 2",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    }
+  ],
+  "failures": [],
+  "performance": {
+    "method": "Desktop Edge, two animation frames after actual workspace click; no CPU throttling; memory is usedJSHeapSize without forced GC",
+    "switches": [
+      {
+        "view": "arrange",
+        "cycle": 0,
+        "milliseconds": 9.100000001490116,
+        "heap": 54910641
+      },
+      {
+        "view": "loop",
+        "cycle": 0,
+        "milliseconds": 29.799999997019768,
+        "heap": 54910641
+      },
+      {
+        "view": "sample",
+        "cycle": 0,
+        "milliseconds": 27.19999999552965,
+        "heap": 57040933
+      },
+      {
+        "view": "recording",
+        "cycle": 0,
+        "milliseconds": 30.600000001490116,
+        "heap": 57040933
+      },
+      {
+        "view": "master",
+        "cycle": 0,
+        "milliseconds": 37.69999999552965,
+        "heap": 57703908
+      },
+      {
+        "view": "export",
+        "cycle": 0,
+        "milliseconds": 22.5,
+        "heap": 57703908
+      },
+      {
+        "view": "arrange",
+        "cycle": 1,
+        "milliseconds": 32.80000000447035,
+        "heap": 58469950
+      },
+      {
+        "view": "loop",
+        "cycle": 1,
+        "milliseconds": 21.799999997019768,
+        "heap": 58469950
+      },
+      {
+        "view": "sample",
+        "cycle": 1,
+        "milliseconds": 29.5,
+        "heap": 59129450
+      },
+      {
+        "view": "recording",
+        "cycle": 1,
+        "milliseconds": 31.100000001490116,
+        "heap": 59129450
+      },
+      {
+        "view": "master",
+        "cycle": 1,
+        "milliseconds": 30.600000001490116,
+        "heap": 59489782
+      },
+      {
+        "view": "export",
+        "cycle": 1,
+        "milliseconds": 32,
+        "heap": 59489782
+      },
+      {
+        "view": "arrange",
+        "cycle": 2,
+        "milliseconds": 31.299999997019768,
+        "heap": 60189105
+      },
+      {
+        "view": "loop",
+        "cycle": 2,
+        "milliseconds": 24.299999997019768,
+        "heap": 60189105
+      },
+      {
+        "view": "sample",
+        "cycle": 2,
+        "milliseconds": 31.5,
+        "heap": 60829557
+      },
+      {
+        "view": "recording",
+        "cycle": 2,
+        "milliseconds": 31.69999999552965,
+        "heap": 60829557
+      },
+      {
+        "view": "master",
+        "cycle": 2,
+        "milliseconds": 31.899999998509884,
+        "heap": 61190735
+      },
+      {
+        "view": "export",
+        "cycle": 2,
+        "milliseconds": 31,
+        "heap": 61190735
+      }
+    ],
+    "loops": [
+      {
+        "count": 4,
+        "intervals": [
+          11.699999997019745,
+          16.700000000000045,
+          16.5,
+          16.799999999999955,
+          16.700000000000045,
+          16.799999999999955,
+          16.5,
+          16.800000000000068,
+          16.59999999999991,
+          16.600000000000136,
+          16.799999999999955,
+          16.5,
+          16.59999999999991,
+          16.799999999999955,
+          16.700000000000045,
+          16.600000000000136,
+          16.699999999999818,
+          16.5,
+          16.700000000000045,
+          16.799999999999955,
+          16.5,
+          16.800000000000182,
+          16.59999999999991,
+          16.799999999999955,
+          16.600000000000136,
+          16.5,
+          16.699999999999818,
+          16.700000000000045,
+          16.600000000000136,
+          16.699999999999818,
+          16.700000000000045,
+          16.600000000000136,
+          16.59999999999991,
+          17,
+          16.40000000000009,
+          16.799999999999955,
+          19.899999999999864,
+          13.5,
+          16.700000000000045,
+          16.600000000000136,
+          16.699999999999818,
+          16.800000000000182,
+          16.5,
+          16.799999999999955,
+          16.5,
+          16.59999999999991,
+          16.799999999999955,
+          16.700000000000045,
+          16.600000000000136,
+          16.699999999999818,
+          16.5,
+          16.800000000000182,
+          16.59999999999991,
+          16.799999999999955,
+          16.799999999999955,
+          16.5,
+          16.600000000000136,
+          16.700000000000045,
+          16.799999999999955,
+          16.59999999999991,
+          16.5,
+          17,
+          16.5,
+          16.700000000000045,
+          16.700000000000045,
+          16.700000000000045,
+          16.399999999999864,
+          16.90000000000009,
+          16.5,
+          16.59999999999991,
+          16.90000000000009,
+          16.600000000000136,
+          16.59999999999991,
+          16.799999999999727,
+          16.5,
+          16.90000000000009,
+          16.40000000000009,
+          16.90000000000009,
+          16.5,
+          16.799999999999727,
+          16.5,
+          16.700000000000273,
+          17,
+          16.299999999999727,
+          16.800000000000182,
+          16.59999999999991,
+          16.59999999999991,
+          16.700000000000273,
+          16.699999999999818,
+          16.700000000000273,
+          16.59999999999991,
+          16.699999999999818,
+          16.700000000000273,
+          16.59999999999991,
+          16.699999999999818,
+          17.300000000000182,
+          16.09999999999991,
+          16.59999999999991,
+          16.59999999999991,
+          17,
+          17.200000000000273,
+          15.799999999999727,
+          16.800000000000182,
+          17.40000000000009,
+          16.5,
+          16.09999999999991,
+          17.5,
+          16.5,
+          16,
+          17,
+          16.199999999999818,
+          17.100000000000364,
+          17,
+          16.199999999999818,
+          16.59999999999991,
+          16.40000000000009,
+          16.800000000000182,
+          16.5,
+          17.699999999999818,
+          16.40000000000009
+        ],
+        "heap": 39547198,
+        "cards": 4
+      },
+      {
+        "count": 8,
+        "intervals": [
+          11.5,
+          16.700000000000045,
+          16.699999999999932,
+          16.700000000000045,
+          16.5,
+          16.899999999999977,
+          16.700000000000045,
+          16.5,
+          16.699999999999932,
+          16.700000000000045,
+          16.799999999999955,
+          16.5,
+          16.600000000000023,
+          16.899999999999977,
+          16.600000000000023,
+          16.5,
+          16.799999999999955,
+          16.600000000000023,
+          16.600000000000023,
+          16.700000000000045,
+          16.699999999999932,
+          16.800000000000068,
+          16.699999999999932,
+          16.700000000000045,
+          16.399999999999977,
+          16.799999999999955,
+          16.799999999999955,
+          16.600000000000136,
+          16.59999999999991,
+          16.700000000000045,
+          16.59999999999991,
+          16.700000000000045,
+          16.700000000000045,
+          16.799999999999955,
+          16.5,
+          16.600000000000136,
+          16.699999999999818,
+          16.600000000000136,
+          16.700000000000045,
+          16.5,
+          17,
+          16.399999999999864,
+          16.799999999999955,
+          16.700000000000045,
+          16.5,
+          16.799999999999955,
+          16.700000000000045,
+          16.600000000000136,
+          16.699999999999818,
+          16.600000000000136,
+          16.59999999999991,
+          16.600000000000136,
+          16.699999999999818,
+          16.90000000000009,
+          16.59999999999991,
+          16.5,
+          16.90000000000009,
+          16.5,
+          16.59999999999991,
+          16.700000000000045,
+          16.90000000000009,
+          16.5,
+          16.899999999999864,
+          16.40000000000009,
+          16.59999999999991,
+          16.90000000000009,
+          16.5,
+          16.700000000000045,
+          16.700000000000045,
+          16.699999999999818,
+          16.800000000000182,
+          16.59999999999991,
+          16.59999999999991,
+          16.800000000000182,
+          16.59999999999991,
+          16.700000000000045,
+          16.5,
+          16.700000000000045,
+          16.59999999999991,
+          16.700000000000045,
+          16.799999999999955,
+          16.40000000000009,
+          16.699999999999818,
+          16.700000000000045,
+          16.700000000000045,
+          16.800000000000182,
+          16.59999999999991,
+          16.59999999999991,
+          16.699999999999818,
+          16.600000000000364,
+          16.799999999999727,
+          16.700000000000273,
+          16.59999999999991,
+          16.699999999999818,
+          16.59999999999991,
+          16.700000000000273,
+          16.699999999999818,
+          16.59999999999991,
+          16.800000000000182,
+          16.59999999999991,
+          16.59999999999991,
+          16.90000000000009,
+          16.5,
+          16.800000000000182,
+          16.5,
+          16.699999999999818,
+          16.59999999999991,
+          16.800000000000182,
+          16.5,
+          16.699999999999818,
+          16.600000000000364,
+          16.5,
+          16.799999999999727,
+          16.800000000000182,
+          16.59999999999991,
+          16.800000000000182,
+          16.699999999999818,
+          16.59999999999991,
+          16.700000000000273,
+          16.699999999999818
+        ],
+        "heap": 54532549,
+        "cards": 8
+      },
+      {
+        "count": 16,
+        "intervals": [
+          -4.499999997019813,
+          17.800000000000068,
+          15.699999999999932,
+          16.800000000000068,
+          16.600000000000023,
+          16.5,
+          16.799999999999955,
+          17,
+          16.399999999999977,
+          16.5,
+          16.600000000000023,
+          16.799999999999955,
+          16.600000000000023,
+          16.600000000000023,
+          16.799999999999955,
+          16.600000000000023,
+          16.600000000000023,
+          16.799999999999955,
+          16.700000000000045,
+          16.700000000000045,
+          16.59999999999991,
+          16.600000000000023,
+          16.700000000000045,
+          16.699999999999932,
+          16.600000000000136,
+          16.59999999999991,
+          16.700000000000045,
+          16.700000000000045,
+          16.799999999999955,
+          16.5,
+          16.700000000000045,
+          16.59999999999991,
+          16.799999999999955,
+          16.600000000000136,
+          16.699999999999818,
+          16.600000000000136,
+          16.700000000000045,
+          16.59999999999991,
+          16.90000000000009,
+          16.399999999999864,
+          16.700000000000045,
+          16.799999999999955,
+          16.5,
+          16.90000000000009,
+          16.5,
+          16.700000000000045,
+          16.699999999999818,
+          16.700000000000045,
+          16.600000000000136,
+          16.699999999999818,
+          16.90000000000009,
+          16.40000000000009,
+          16.5,
+          16.799999999999955,
+          16.899999999999864,
+          16.5,
+          16.600000000000136,
+          16.59999999999991,
+          16.700000000000045,
+          16.700000000000045,
+          16.799999999999955,
+          16.40000000000009,
+          16.899999999999864,
+          16.600000000000136,
+          16.59999999999991,
+          16.700000000000045,
+          16.799999999999955,
+          16.5,
+          16.700000000000045,
+          16.799999999999955,
+          16.59999999999991,
+          16.700000000000045,
+          16.600000000000136,
+          16.799999999999955,
+          16.5,
+          16.700000000000045,
+          16.5,
+          16.899999999999864,
+          16.600000000000136,
+          16.59999999999991,
+          16.799999999999955,
+          16.700000000000045,
+          16.5,
+          16.799999999999955,
+          16.600000000000136,
+          16.59999999999991,
+          16.800000000000182,
+          16.5,
+          16.699999999999818,
+          16.800000000000182,
+          16.59999999999991,
+          16.699999999999818,
+          16.800000000000182,
+          16.59999999999991,
+          16.59999999999991,
+          16.59999999999991,
+          16.90000000000009,
+          16.40000000000009,
+          17.5,
+          16.800000000000182,
+          15.799999999999727,
+          17.5,
+          16.200000000000273,
+          16.399999999999636,
+          16.600000000000364,
+          16.699999999999818,
+          16.59999999999991,
+          16.800000000000182,
+          16.699999999999818,
+          16.5,
+          16.59999999999991,
+          16.800000000000182,
+          16.59999999999991,
+          16.59999999999991,
+          17.200000000000273,
+          16.09999999999991,
+          16.800000000000182,
+          16.699999999999818,
+          16.5,
+          16.800000000000182
+        ],
+        "heap": 48836314,
+        "cards": 16
+      }
+    ],
+    "longTasks": []
+  },
+  "project": {
+    "freeDuration": 0.7093333333333334,
+    "autoSyncFrames": 96000,
+    "liveMix": {
+      "frequencies": [
+        110,
+        180,
+        660,
+        523.25
+      ],
+      "maximum": [
+        0.16749369124740562,
+        0.11376626091706186,
+        0.11517174193207544,
+        0.18199357463205298
+      ],
+      "solo": [
+        0.07966660651766408,
+        0.07966660651766408
+      ],
+      "quiet": [
+        0.028065399384290205,
+        0.028065399384290205
+      ],
+      "panLeft": [
+        0.11245637227522494,
+        3.2155493553843715e-13
+      ],
+      "panRight": [
+        3.4929806806160777e-12,
+        0.1124533299981643
+      ],
+      "muted": [
+        2.6688595020733664e-23,
+        2.083993259251796e-11
+      ],
+      "allFourSourcesAudible": true,
+      "gainPanMuteSolo": true
+    },
+    "overdubPreserved": true,
+    "replaceUndo": true,
+    "sourceFrequencies": [
+      110,
+      180,
+      660,
+      523.25
+    ],
+    "projectId": "9bc4f322-faa0-433d-adb6-c083410486f0",
+    "tracks": 4,
+    "notes": [
+      {
+        "id": "15af5c0e-58c7-4c2a-9cc1-28d8163c526b",
+        "notes": 6
+      },
+      {
+        "id": "d2d65edc-a3cc-495a-8bf9-1242a53bbee0",
+        "notes": 2
+      },
+      {
+        "id": "4994d2d7-5284-442f-b5e0-72182629167d",
+        "notes": 0
+      },
+      {
+        "id": "517b1277-4d13-4f3d-908e-12347d6335dd",
+        "notes": 0
+      }
+    ],
+    "isolatedPeak": 0,
+    "transferredClips": 7,
+    "atomicUndoRedo": true,
+    "selectedTransfer": true,
+    "existingMaterialPreserved": true
+  },
+  "deletion": {
+    "text": "▾\nSampler 1\n⋯\nM\nS",
+    "deleteVisible": false,
+    "menuVisible": true
+  },
+  "original": {
+    "id": "9bc4f322-faa0-433d-adb6-c083410486f0",
+    "schemaVersion": 2,
+    "name": "Untitled Project",
+    "bpm": 120,
+    "loop": false,
+    "loopStart": 0,
+    "loopEnd": 4,
+    "patternBeats": 64,
+    "tracks": [
+      {
+        "id": "15af5c0e-58c7-4c2a-9cc1-28d8163c526b",
+        "name": "Sampler 1",
+        "color": "#a58bdb",
+        "volume": 0.85,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "clips": [
+          {
+            "id": "31ac8b7f-f36c-4e5a-b139-97126bdd57f3",
+            "kind": "instrument",
+            "patternId": "5992cefa-0aa3-4ec8-9910-874401f719c8",
+            "bar": 0,
+            "durationBeats": 4,
+            "offsetBeats": 0,
+            "loop": true,
+            "gain": 1,
+            "loopStudio": true,
+            "loopBars": 1
+          },
+          {
+            "id": "5df8b40c-602e-4578-a60b-90750061e33c",
+            "kind": "instrument",
+            "patternId": "eee7d570-647b-4e8b-bab2-31e5641220c3",
+            "bar": 7,
+            "durationBeats": 8,
+            "offsetBeats": 0,
+            "loop": true,
+            "gain": 1
+          },
+          {
+            "id": "fa5f5c35-e875-4f01-97c4-c3ead6a92fb2",
+            "kind": "instrument",
+            "patternId": "25b68fd0-cf64-411e-942a-568339e66d0c",
+            "bar": 1,
+            "durationBeats": 16,
+            "offsetBeats": 0,
+            "loop": true,
+            "gain": 1
+          }
+        ],
+        "fx": {
+          "effects": [
+            {
+              "id": "07d2df52-bd66-4d5d-ad27-8ec55fd0b641",
+              "type": "compressor",
+              "enabled": true,
+              "params": {
+                "threshold": -24,
+                "ratio": 4,
+                "attack": 0.01,
+                "release": 0.2,
+                "knee": 12,
+                "makeup": 0,
+                "sidechain": {
+                  "enabled": true,
+                  "sourceTrackId": "4994d2d7-5284-442f-b5e0-72182629167d",
+                  "position": "pre",
+                  "ghost": false,
+                  "detectorGain": 0,
+                  "lowCut": 0
+                }
+              }
+            }
+          ]
+        },
+        "patterns": [
+          {
+            "id": "5992cefa-0aa3-4ec8-9910-874401f719c8",
+            "name": "Sampler 1 1-bar loop",
+            "lengthBeats": 4,
+            "notes": [
+              {
+                "id": "44976ea7-138e-41f9-98b2-71d53988e85b",
+                "takeId": "fb35028d-eeea-4294-b64e-76c06c01aa1d",
+                "beat": 0,
+                "midi": 60,
+                "durationBeats": 0.5,
+                "velocity": 0.85
+              },
+              {
+                "id": "cbd82ec0-f91d-4e6a-9d5f-41c83a26d910",
+                "takeId": "16b382e4-df68-4b8b-8f33-568aa155dc8f",
+                "beat": 0,
+                "midi": 60,
+                "durationBeats": 0.5,
+                "velocity": 0.85
+              }
+            ]
+          },
+          {
+            "id": "eee7d570-647b-4e8b-bab2-31e5641220c3",
+            "name": "Sampler 1 1-bar loop copy",
+            "lengthBeats": 4,
+            "notes": [
+              {
+                "id": "997a33b6-b9e2-46db-aaf8-7d404955d678",
+                "takeId": "fb35028d-eeea-4294-b64e-76c06c01aa1d",
+                "beat": 0,
+                "midi": 60,
+                "durationBeats": 0.5,
+                "velocity": 0.85
+              },
+              {
+                "id": "012ace8a-7984-4700-b2be-b03860997c2a",
+                "takeId": "16b382e4-df68-4b8b-8f33-568aa155dc8f",
+                "beat": 0,
+                "midi": 60,
+                "durationBeats": 0.5,
+                "velocity": 0.85
+              }
+            ]
+          },
+          {
+            "id": "25b68fd0-cf64-411e-942a-568339e66d0c",
+            "name": "Sampler 1 1-bar loop copy",
+            "lengthBeats": 4,
+            "notes": [
+              {
+                "id": "fa15c87f-da31-4569-884c-48bd1635f691",
+                "takeId": "fb35028d-eeea-4294-b64e-76c06c01aa1d",
+                "beat": 0,
+                "midi": 60,
+                "durationBeats": 0.5,
+                "velocity": 0.85
+              },
+              {
+                "id": "70f52f58-b426-422c-b04c-e3458ca60ed4",
+                "takeId": "16b382e4-df68-4b8b-8f33-568aa155dc8f",
+                "beat": 0,
+                "midi": 60,
+                "durationBeats": 0.5,
+                "velocity": 0.85
+              }
+            ]
+          }
+        ],
+        "sampler": {
+          "asset": "89914867-b09e-4c54-98c5-8ea0928aa738",
+          "rootNote": 60,
+          "start": 0,
+          "end": 1,
+          "mode": "melodic",
+          "detected": null,
+          "confidence": null
+        },
+        "loopOverdub": false
+      },
+      {
+        "id": "d2d65edc-a3cc-495a-8bf9-1242a53bbee0",
+        "name": "Drum Rack 1",
+        "color": "#db8a70",
+        "volume": 0.85,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "clips": [
+          {
+            "id": "8288e236-52b9-47ac-ad65-0d999bb397df",
+            "kind": "instrument",
+            "patternId": "655dbe4f-b708-46b6-aa22-a22b78f10d4b",
+            "bar": 0,
+            "durationBeats": 4,
+            "offsetBeats": 0,
+            "loop": true,
+            "gain": 1,
+            "loopStudio": true,
+            "loopBars": 1
+          },
+          {
+            "id": "394c71dc-8c0d-44be-806a-e3a72ec5e28d",
+            "kind": "instrument",
+            "patternId": "2316a3ef-14bf-4939-9d35-6e32099444f3",
+            "bar": 1,
+            "durationBeats": 16,
+            "offsetBeats": 0,
+            "loop": true,
+            "gain": 1
+          }
+        ],
+        "fx": {
+          "filterType": "lowpass",
+          "cutoff": 20000,
+          "resonance": 0.7,
+          "delay": 0,
+          "delayTime": 0.25,
+          "feedback": 0.25,
+          "effects": []
+        },
+        "patterns": [
+          {
+            "id": "655dbe4f-b708-46b6-aa22-a22b78f10d4b",
+            "name": "Drum Rack 1 1-bar loop",
+            "lengthBeats": 4,
+            "notes": [
+              {
+                "id": "8d7950db-d37d-4996-8117-23193bb8c35a",
+                "takeId": "e473e94d-998f-4735-a676-dadfc2d6d4a2",
+                "padId": "688785e9-e75c-49e5-9261-bc9d65ae161b",
+                "beat": 0,
+                "midi": 36,
+                "durationBeats": 0.5,
+                "velocity": 1
+              }
+            ]
+          },
+          {
+            "id": "2316a3ef-14bf-4939-9d35-6e32099444f3",
+            "name": "Drum Rack 1 1-bar loop copy",
+            "lengthBeats": 4,
+            "notes": [
+              {
+                "id": "52607453-51fb-4c0d-bbbc-518abaa7118c",
+                "takeId": "e473e94d-998f-4735-a676-dadfc2d6d4a2",
+                "padId": "688785e9-e75c-49e5-9261-bc9d65ae161b",
+                "beat": 0,
+                "midi": 36,
+                "durationBeats": 0.5,
+                "velocity": 1
+              }
+            ]
+          }
+        ],
+        "drumRack": {
+          "steps": 16,
+          "pads": [
+            {
+              "id": "688785e9-e75c-49e5-9261-bc9d65ae161b",
+              "name": "Closure 180 Hz",
+              "note": 36,
+              "asset": "ccbbb667-b4a3-4aa0-8242-b53d62223a77",
+              "volume": 1,
+              "pitch": 0,
+              "pan": 0,
+              "mute": false
+            }
+          ],
+          "visibleCount": 1,
+          "selectedPadId": "688785e9-e75c-49e5-9261-bc9d65ae161b"
+        }
+      },
+      {
+        "id": "4994d2d7-5284-442f-b5e0-72182629167d",
+        "name": "Audio Sample 1",
+        "color": "#77bdb2",
+        "volume": 0.85,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "clips": [
+          {
+            "id": "06e7d505-f5a6-4c3c-8401-91b502cae085",
+            "kind": "audio",
+            "asset": "b6c24f8d-40a3-4066-b976-6ccf43a280e1",
+            "bar": 0,
+            "start": 0.0028541666666666667,
+            "end": 0.9817291666666667,
+            "startFrame": 137,
+            "endFrame": 47123,
+            "sourceSampleRate": 48000,
+            "rate": 1,
+            "gain": 1,
+            "loop": true,
+            "loopStudio": true,
+            "loopBars": 1,
+            "phaseBars": 0
+          },
+          {
+            "id": "077ff9d7-6580-4651-8a32-eec700c2ed32",
+            "kind": "audio",
+            "asset": "b6c24f8d-40a3-4066-b976-6ccf43a280e1",
+            "bar": 1,
+            "start": 0.0028541666666666667,
+            "end": 0.9817291666666667,
+            "startFrame": 137,
+            "endFrame": 47123,
+            "sourceSampleRate": 48000,
+            "rate": 1,
+            "gain": 1,
+            "loop": true,
+            "duration": 8
+          }
+        ],
+        "pattern": {
+          "notes": []
+        },
+        "fx": {
+          "filterType": "lowpass",
+          "cutoff": 20000,
+          "resonance": 0.7,
+          "delay": 0,
+          "delayTime": 0.25,
+          "feedback": 0.25,
+          "effects": []
+        }
+      },
+      {
+        "id": "517b1277-4d13-4f3d-908e-12347d6335dd",
+        "name": "Microphone 2",
+        "color": "#77bdb2",
+        "volume": 0.85,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "clips": [
+          {
+            "id": "c9e66a2e-be94-4302-8680-d546bf67656e",
+            "asset": "339868f0-6db2-4864-9947-cc5b99b191f2",
+            "bar": 0,
+            "start": 0,
+            "end": 2,
+            "rate": 1,
+            "gain": 1,
+            "fadeIn": 0,
+            "fadeOut": 0,
+            "mute": false,
+            "recording": {
+              "takeId": "c9e66a2e-be94-4302-8680-d546bf67656e",
+              "groupId": "517b1277-4d13-4f3d-908e-12347d6335dd-loop-c9e66a2e-be94-4302-8680-d546bf67656e",
+              "name": "Microphone 2 Take 1",
+              "positionSeconds": 0,
+              "startFrame": 124800,
+              "sampleRate": 48000,
+              "frames": 96000,
+              "offsetMs": 0,
+              "inputLatency": 0,
+              "outputLatency": 0
+            },
+            "kind": "audio",
+            "startFrame": 0,
+            "endFrame": 96000,
+            "sourceSampleRate": 48000,
+            "loop": true,
+            "loopStudio": true,
+            "loopBars": 1,
+            "phaseBars": 0
+          },
+          {
+            "id": "5d50f0d7-a958-4f91-bd9a-1ad78bf290ff",
+            "asset": "9eeee033-2a4a-4190-9b2d-22df9fc593c7",
+            "bar": 0,
+            "start": 0,
+            "end": 0.7093333333333334,
+            "rate": 1,
+            "gain": 1,
+            "fadeIn": 0,
+            "fadeOut": 0,
+            "mute": false,
+            "recording": {
+              "takeId": "5d50f0d7-a958-4f91-bd9a-1ad78bf290ff",
+              "groupId": "517b1277-4d13-4f3d-908e-12347d6335dd-loop-5d50f0d7-a958-4f91-bd9a-1ad78bf290ff",
+              "name": "Microphone 2 Take 2",
+              "positionSeconds": 0,
+              "startFrame": 616832,
+              "sampleRate": 48000,
+              "frames": 34048,
+              "offsetMs": 0,
+              "inputLatency": 0,
+              "outputLatency": 0
+            },
+            "kind": "audio",
+            "startFrame": 0,
+            "endFrame": 34048,
+            "sourceSampleRate": 48000,
+            "loop": true,
+            "loopStudio": true,
+            "loopBars": 1,
+            "phaseBars": 0,
+            "freeDurationSeconds": 0.7093333333333334,
+            "freePhaseSeconds": 1.1313333333333335
+          },
+          {
+            "id": "22f4d508-180a-4d40-a9e9-45e3bcc9071e",
+            "asset": "2f99fb9c-542a-4f4a-8b44-f2e87d85cd8c",
+            "bar": 0,
+            "start": 0,
+            "end": 2,
+            "rate": 1,
+            "gain": 1,
+            "fadeIn": 0,
+            "fadeOut": 0,
+            "mute": false,
+            "recording": {
+              "takeId": "22f4d508-180a-4d40-a9e9-45e3bcc9071e",
+              "groupId": "517b1277-4d13-4f3d-908e-12347d6335dd-loop-22f4d508-180a-4d40-a9e9-45e3bcc9071e",
+              "name": "Microphone 2 Take 3",
+              "positionSeconds": 0,
+              "startFrame": 892800,
+              "sampleRate": 48000,
+              "frames": 96000,
+              "offsetMs": 0,
+              "inputLatency": 0,
+              "outputLatency": 0
+            },
+            "kind": "audio",
+            "startFrame": 0,
+            "endFrame": 96000,
+            "sourceSampleRate": 48000,
+            "loop": true,
+            "loopStudio": true,
+            "loopBars": 1,
+            "phaseBars": 0
+          },
+          {
+            "id": "9d3c55d6-e86c-42e3-8f3f-7de1cdf6cd83",
+            "asset": "339868f0-6db2-4864-9947-cc5b99b191f2",
+            "bar": 1,
+            "start": 0,
+            "end": 2,
+            "rate": 1,
+            "gain": 1,
+            "fadeIn": 0,
+            "fadeOut": 0,
+            "mute": false,
+            "recording": {
+              "takeId": "c9e66a2e-be94-4302-8680-d546bf67656e",
+              "groupId": "517b1277-4d13-4f3d-908e-12347d6335dd-loop-c9e66a2e-be94-4302-8680-d546bf67656e",
+              "name": "Microphone 2 Take 1",
+              "positionSeconds": 0,
+              "startFrame": 124800,
+              "sampleRate": 48000,
+              "frames": 96000,
+              "offsetMs": 0,
+              "inputLatency": 0,
+              "outputLatency": 0
+            },
+            "kind": "audio",
+            "startFrame": 0,
+            "endFrame": 96000,
+            "sourceSampleRate": 48000,
+            "loop": true,
+            "duration": 8
+          },
+          {
+            "id": "a0f46fb0-0c97-426e-b11c-c00860ae1657",
+            "asset": "9eeee033-2a4a-4190-9b2d-22df9fc593c7",
+            "bar": 1,
+            "start": 0,
+            "end": 0.7093333333333334,
+            "rate": 1,
+            "gain": 1,
+            "fadeIn": 0,
+            "fadeOut": 0,
+            "mute": false,
+            "recording": {
+              "takeId": "5d50f0d7-a958-4f91-bd9a-1ad78bf290ff",
+              "groupId": "517b1277-4d13-4f3d-908e-12347d6335dd-loop-5d50f0d7-a958-4f91-bd9a-1ad78bf290ff",
+              "name": "Microphone 2 Take 2",
+              "positionSeconds": 0,
+              "startFrame": 616832,
+              "sampleRate": 48000,
+              "frames": 34048,
+              "offsetMs": 0,
+              "inputLatency": 0,
+              "outputLatency": 0
+            },
+            "kind": "audio",
+            "startFrame": 0,
+            "endFrame": 34048,
+            "sourceSampleRate": 48000,
+            "loop": true,
+            "freeDurationSeconds": 0.7093333333333334,
+            "freePhaseSeconds": 1.1313333333333335,
+            "duration": 8,
+            "loopOffset": 0.2873333333333332
+          },
+          {
+            "id": "d1a60e2d-9245-479b-90fc-46f2ec5b191b",
+            "asset": "2f99fb9c-542a-4f4a-8b44-f2e87d85cd8c",
+            "bar": 1,
+            "start": 0,
+            "end": 2,
+            "rate": 1,
+            "gain": 1,
+            "fadeIn": 0,
+            "fadeOut": 0,
+            "mute": false,
+            "recording": {
+              "takeId": "22f4d508-180a-4d40-a9e9-45e3bcc9071e",
+              "groupId": "517b1277-4d13-4f3d-908e-12347d6335dd-loop-22f4d508-180a-4d40-a9e9-45e3bcc9071e",
+              "name": "Microphone 2 Take 3",
+              "positionSeconds": 0,
+              "startFrame": 892800,
+              "sampleRate": 48000,
+              "frames": 96000,
+              "offsetMs": 0,
+              "inputLatency": 0,
+              "outputLatency": 0
+            },
+            "kind": "audio",
+            "startFrame": 0,
+            "endFrame": 96000,
+            "sourceSampleRate": 48000,
+            "loop": true,
+            "duration": 8
+          }
+        ],
+        "pattern": {
+          "notes": []
+        },
+        "fx": {
+          "filterType": "lowpass",
+          "cutoff": 20000,
+          "resonance": 0.7,
+          "delay": 0,
+          "delayTime": 0.25,
+          "feedback": 0.25,
+          "effects": []
+        },
+        "loopOverdub": true
+      }
+    ],
+    "masterSettings": {
+      "eq": 0,
+      "threshold": -12,
+      "makeup": 0,
+      "volume": 1
+    },
+    "masterFx": {
+      "effects": []
+    },
+    "modifiedAt": "2026-12-20T21:00:00.992Z",
+    "releaseMetadata": {
+      "title": "Untitled Project",
+      "artist": "",
+      "albumArtist": "",
+      "album": "",
+      "genre": "",
+      "releaseDate": "",
+      "trackNumber": "",
+      "discNumber": "",
+      "composer": "",
+      "producer": "",
+      "copyright": "",
+      "comments": "",
+      "isrc": "",
+      "bpm": 120,
+      "musicalKey": ""
+    },
+    "mastering": {
+      "mode": "basic",
+      "preset": "Clean / Transparent",
+      "eq": {
+        "enabled": true,
+        "lowCut": 20,
+        "highCut": 20000,
+        "bands": [
+          {
+            "type": "lowshelf",
+            "frequency": 80,
+            "gain": 0,
+            "q": 0.707,
+            "enabled": true
+          },
+          {
+            "type": "peaking",
+            "frequency": 180,
+            "gain": 0,
+            "q": 1,
+            "enabled": true
+          },
+          {
+            "type": "peaking",
+            "frequency": 600,
+            "gain": 0,
+            "q": 1,
+            "enabled": true
+          },
+          {
+            "type": "peaking",
+            "frequency": 1800,
+            "gain": 0,
+            "q": 1,
+            "enabled": true
+          },
+          {
+            "type": "peaking",
+            "frequency": 6000,
+            "gain": 0,
+            "q": 1,
+            "enabled": true
+          },
+          {
+            "type": "highshelf",
+            "frequency": 12000,
+            "gain": 0,
+            "q": 0.707,
+            "enabled": true
+          }
+        ]
+      },
+      "saturation": {
+        "enabled": false,
+        "drive": 1.5,
+        "mix": 0.15
+      },
+      "imager": {
+        "enabled": false,
+        "width": 1
+      },
+      "multiband": {
+        "enabled": false,
+        "crossovers": [
+          250,
+          2500
+        ],
+        "bands": [
+          {
+            "enabled": true,
+            "solo": false,
+            "threshold": -24,
+            "ratio": 2,
+            "attack": 0.01,
+            "release": 0.15,
+            "knee": 6,
+            "makeup": 0,
+            "outputGain": 0
+          },
+          {
+            "enabled": true,
+            "solo": false,
+            "threshold": -22,
+            "ratio": 2,
+            "attack": 0.01,
+            "release": 0.15,
+            "knee": 6,
+            "makeup": 0,
+            "outputGain": 0
+          },
+          {
+            "enabled": true,
+            "solo": false,
+            "threshold": -20,
+            "ratio": 2,
+            "attack": 0.005,
+            "release": 0.12,
+            "knee": 6,
+            "makeup": 0,
+            "outputGain": 0
+          }
+        ]
+      },
+      "chainOrder": [
+        "eq",
+        "saturation",
+        "imager",
+        "multiband"
+      ],
+      "chainBypass": false,
+      "limiter": {
+        "enabled": false,
+        "ceiling": -1,
+        "lookaheadMs": 5,
+        "release": 0.1
+      },
+      "inputGainDb": 0,
+      "outputGainDb": 0
+    },
+    "exportSettings": {
+      "format": "wav",
+      "bitDepth": 24,
+      "bitrate": 320,
+      "sampleRate": 44100,
+      "channels": 2,
+      "mastering": true,
+      "dither": true,
+      "advanced": false
+    },
+    "loopStudio": {
+      "version": 1,
+      "layers": [
+        {
+          "trackId": "15af5c0e-58c7-4c2a-9cc1-28d8163c526b",
+          "bars": 1,
+          "phaseBars": 0,
+          "sourceType": "audioSample"
+        },
+        {
+          "trackId": "d2d65edc-a3cc-495a-8bf9-1242a53bbee0",
+          "bars": 1,
+          "phaseBars": 0,
+          "sourceType": "audioSample"
+        },
+        {
+          "trackId": "4994d2d7-5284-442f-b5e0-72182629167d",
+          "bars": 1,
+          "phaseBars": 0,
+          "sourceType": "audioSample"
+        },
+        {
+          "trackId": "517b1277-4d13-4f3d-908e-12347d6335dd",
+          "bars": 1,
+          "phaseBars": 0,
+          "sourceType": "microphone",
+          "autoSync": true
+        }
+      ],
+      "backing": {
+        "mode": "whole",
+        "startBar": 0,
+        "endBar": 4,
+        "repeat": true,
+        "level": 0.4,
+        "trackIds": [
+          "15af5c0e-58c7-4c2a-9cc1-28d8163c526b",
+          "d2d65edc-a3cc-495a-8bf9-1242a53bbee0",
+          "4994d2d7-5284-442f-b5e0-72182629167d",
+          "517b1277-4d13-4f3d-908e-12347d6335dd"
+        ]
+      }
+    }
+  },
+  "pcm": {
+    "frames": 807030,
+    "sampleRate": 44100,
+    "channels": 2,
+    "assets": 6,
+    "sourcePcmIdentical": true,
+    "maxError": 0,
+    "rmsError": 0,
+    "rms": 0.08799736248943195,
+    "peak": 0.39838314056396484,
+    "bitIdentical": true,
+    "maximumAllowedError": 0.0001,
+    "maximumAllowedRmsError": 0.000001
+  },
+  "effects": [
+    {
+      "type": "eq",
+      "id": "a0f9ce2f-635a-44f1-9b03-be3626664baf",
+      "bypass": true,
+      "fold": true,
+      "reorder": true,
+      "controls": 0
+    },
+    {
+      "type": "compressor",
+      "id": "805d38af-7066-44c5-bc67-b7c48eea4e9c",
+      "bypass": true,
+      "fold": true,
+      "reorder": true,
+      "scalar": [
+        {
+          "min": "-60",
+          "max": "0",
+          "keyboardValue": "-59",
+          "parameter": "threshold"
+        },
+        {
+          "min": "1",
+          "max": "20",
+          "keyboardValue": "1.5",
+          "parameter": "ratio"
+        },
+        {
+          "min": "0.001",
+          "max": "1",
+          "keyboardValue": "0.002",
+          "parameter": "attack"
+        },
+        {
+          "min": "0.01",
+          "max": "2",
+          "keyboardValue": "0.02",
+          "parameter": "release"
+        },
+        {
+          "min": "0",
+          "max": "40",
+          "keyboardValue": "1",
+          "parameter": "knee"
+        },
+        {
+          "min": "-24",
+          "max": "24",
+          "keyboardValue": "-23.5",
+          "parameter": "makeup"
+        }
+      ],
+      "controls": 6
+    },
+    {
+      "type": "delay",
+      "id": "d7b09870-3bd7-4da7-91fb-4b7ea3817d19",
+      "bypass": true,
+      "fold": true,
+      "reorder": true,
+      "scalar": [
+        {
+          "min": "10",
+          "max": "2000",
+          "keyboardValue": "20",
+          "parameter": "time"
+        },
+        {
+          "min": "0",
+          "max": "0.85",
+          "keyboardValue": "0.01",
+          "parameter": "feedback"
+        },
+        {
+          "min": "0",
+          "max": "1",
+          "keyboardValue": "0.01",
+          "parameter": "mix"
+        }
+      ],
+      "controls": 3
+    },
+    {
+      "type": "reverb",
+      "id": "cb3ddef3-612f-4baf-8998-76df74d5c938",
+      "bypass": true,
+      "fold": true,
+      "reorder": true,
+      "scalar": [
+        {
+          "min": "0.1",
+          "max": "5",
+          "keyboardValue": "0.2",
+          "parameter": "decay"
+        },
+        {
+          "min": "0",
+          "max": "250",
+          "keyboardValue": "1",
+          "parameter": "predelay"
+        },
+        {
+          "min": "0",
+          "max": "1",
+          "keyboardValue": "0.01",
+          "parameter": "mix"
+        }
+      ],
+      "controls": 3
+    },
+    {
+      "type": "saturation",
+      "id": "1e5bdd3f-15f3-4509-bab3-b7824ca0243a",
+      "bypass": true,
+      "fold": true,
+      "reorder": true,
+      "scalar": [
+        {
+          "min": "1",
+          "max": "20",
+          "keyboardValue": "1.1",
+          "parameter": "drive"
+        },
+        {
+          "min": "0",
+          "max": "1",
+          "keyboardValue": "0.01",
+          "parameter": "mix"
+        }
+      ],
+      "controls": 2
+    },
+    {
+      "type": "utility",
+      "id": "7144627a-7a29-4651-bc31-b2530d02621d",
+      "bypass": true,
+      "fold": true,
+      "reorder": true,
+      "scalar": [
+        {
+          "min": "-60",
+          "max": "24",
+          "keyboardValue": "-59.5",
+          "parameter": "gain"
+        },
+        {
+          "min": "-1",
+          "max": "1",
+          "keyboardValue": "-0.99",
+          "parameter": "pan"
+        },
+        {
+          "min": "0",
+          "max": "2",
+          "keyboardValue": "0.01",
+          "parameter": "width"
+        }
+      ],
+      "controls": 3
+    },
+    {
+      "type": "limiter",
+      "id": "c0d2e95e-3532-4ebd-8936-b53ada1354f3",
+      "bypass": true,
+      "fold": true,
+      "reorder": true,
+      "scalar": [
+        {
+          "min": "-12",
+          "max": "0",
+          "keyboardValue": "-11.9",
+          "parameter": "threshold"
+        }
+      ],
+      "controls": 1
+    }
+  ],
+  "performanceInstruments": [
+    {
+      "view": "keys",
+      "multiPointer": true,
+      "cancel": true,
+      "peak": 0.07069535553455353,
+      "octaves": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "view": "rack",
+      "multiPointer": true,
+      "cancel": true,
+      "peak": 0.19903510808944702,
+      "banks": 2
+    }
+  ],
+  "menuAccessibility": {
+    "version": "4.14.1",
+    "violations": []
+  },
+  "finalProject": {
+    "id": "9bc4f322-faa0-433d-adb6-c083410486f0",
+    "schemaVersion": 2,
+    "name": "Untitled Project",
+    "bpm": 120,
+    "loop": false,
+    "loopStart": 0,
+    "loopEnd": 4,
+    "patternBeats": 64,
+    "tracks": [
+      {
+        "id": "15af5c0e-58c7-4c2a-9cc1-28d8163c526b",
+        "name": "Sampler 1",
+        "color": "#a58bdb",
+        "volume": 0.85,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "clips": [
+          {
+            "id": "31ac8b7f-f36c-4e5a-b139-97126bdd57f3",
+            "kind": "instrument",
+            "patternId": "5992cefa-0aa3-4ec8-9910-874401f719c8",
+            "bar": 0,
+            "durationBeats": 4,
+            "offsetBeats": 0,
+            "loop": true,
+            "gain": 1,
+            "loopStudio": true,
+            "loopBars": 1
+          },
+          {
+            "id": "5df8b40c-602e-4578-a60b-90750061e33c",
+            "kind": "instrument",
+            "patternId": "eee7d570-647b-4e8b-bab2-31e5641220c3",
+            "bar": 7,
+            "durationBeats": 8,
+            "offsetBeats": 0,
+            "loop": true,
+            "gain": 1
+          },
+          {
+            "id": "fa5f5c35-e875-4f01-97c4-c3ead6a92fb2",
+            "kind": "instrument",
+            "patternId": "25b68fd0-cf64-411e-942a-568339e66d0c",
+            "bar": 1,
+            "durationBeats": 16,
+            "offsetBeats": 0,
+            "loop": true,
+            "gain": 1
+          }
+        ],
+        "fx": {
+          "effects": [
+            {
+              "id": "07d2df52-bd66-4d5d-ad27-8ec55fd0b641",
+              "type": "compressor",
+              "enabled": true,
+              "params": {
+                "threshold": -24,
+                "ratio": 4,
+                "attack": 0.01,
+                "release": 0.2,
+                "knee": 12,
+                "makeup": 0,
+                "sidechain": {
+                  "enabled": true,
+                  "sourceTrackId": "4994d2d7-5284-442f-b5e0-72182629167d",
+                  "position": "pre",
+                  "ghost": false,
+                  "detectorGain": 0,
+                  "lowCut": 0
+                }
+              }
+            }
+          ]
+        },
+        "patterns": [
+          {
+            "id": "5992cefa-0aa3-4ec8-9910-874401f719c8",
+            "name": "Sampler 1 1-bar loop",
+            "lengthBeats": 4,
+            "notes": [
+              {
+                "id": "44976ea7-138e-41f9-98b2-71d53988e85b",
+                "takeId": "fb35028d-eeea-4294-b64e-76c06c01aa1d",
+                "beat": 0,
+                "midi": 60,
+                "durationBeats": 0.5,
+                "velocity": 0.85
+              },
+              {
+                "id": "cbd82ec0-f91d-4e6a-9d5f-41c83a26d910",
+                "takeId": "16b382e4-df68-4b8b-8f33-568aa155dc8f",
+                "beat": 0,
+                "midi": 60,
+                "durationBeats": 0.5,
+                "velocity": 0.85
+              }
+            ]
+          },
+          {
+            "id": "eee7d570-647b-4e8b-bab2-31e5641220c3",
+            "name": "Sampler 1 1-bar loop copy",
+            "lengthBeats": 4,
+            "notes": [
+              {
+                "id": "997a33b6-b9e2-46db-aaf8-7d404955d678",
+                "takeId": "fb35028d-eeea-4294-b64e-76c06c01aa1d",
+                "beat": 0,
+                "midi": 60,
+                "durationBeats": 0.5,
+                "velocity": 0.85
+              },
+              {
+                "id": "012ace8a-7984-4700-b2be-b03860997c2a",
+                "takeId": "16b382e4-df68-4b8b-8f33-568aa155dc8f",
+                "beat": 0,
+                "midi": 60,
+                "durationBeats": 0.5,
+                "velocity": 0.85
+              }
+            ]
+          },
+          {
+            "id": "25b68fd0-cf64-411e-942a-568339e66d0c",
+            "name": "Sampler 1 1-bar loop copy",
+            "lengthBeats": 4,
+            "notes": [
+              {
+                "id": "fa15c87f-da31-4569-884c-48bd1635f691",
+                "takeId": "fb35028d-eeea-4294-b64e-76c06c01aa1d",
+                "beat": 0,
+                "midi": 60,
+                "durationBeats": 0.5,
+                "velocity": 0.85
+              },
+              {
+                "id": "70f52f58-b426-422c-b04c-e3458ca60ed4",
+                "takeId": "16b382e4-df68-4b8b-8f33-568aa155dc8f",
+                "beat": 0,
+                "midi": 60,
+                "durationBeats": 0.5,
+                "velocity": 0.85
+              }
+            ]
+          }
+        ],
+        "sampler": {
+          "asset": "89914867-b09e-4c54-98c5-8ea0928aa738",
+          "rootNote": 60,
+          "start": 0,
+          "end": 1,
+          "mode": "melodic",
+          "detected": null,
+          "confidence": null
+        },
+        "loopOverdub": false
+      },
+      {
+        "id": "d2d65edc-a3cc-495a-8bf9-1242a53bbee0",
+        "name": "Drum Rack 1",
+        "color": "#db8a70",
+        "volume": 0.85,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "clips": [
+          {
+            "id": "8288e236-52b9-47ac-ad65-0d999bb397df",
+            "kind": "instrument",
+            "patternId": "655dbe4f-b708-46b6-aa22-a22b78f10d4b",
+            "bar": 0,
+            "durationBeats": 4,
+            "offsetBeats": 0,
+            "loop": true,
+            "gain": 1,
+            "loopStudio": true,
+            "loopBars": 1
+          },
+          {
+            "id": "394c71dc-8c0d-44be-806a-e3a72ec5e28d",
+            "kind": "instrument",
+            "patternId": "2316a3ef-14bf-4939-9d35-6e32099444f3",
+            "bar": 1,
+            "durationBeats": 16,
+            "offsetBeats": 0,
+            "loop": true,
+            "gain": 1
+          }
+        ],
+        "fx": {
+          "filterType": "lowpass",
+          "cutoff": 20000,
+          "resonance": 0.7,
+          "delay": 0,
+          "delayTime": 0.25,
+          "feedback": 0.25,
+          "effects": []
+        },
+        "patterns": [
+          {
+            "id": "655dbe4f-b708-46b6-aa22-a22b78f10d4b",
+            "name": "Drum Rack 1 1-bar loop",
+            "lengthBeats": 4,
+            "notes": [
+              {
+                "id": "8d7950db-d37d-4996-8117-23193bb8c35a",
+                "takeId": "e473e94d-998f-4735-a676-dadfc2d6d4a2",
+                "padId": "688785e9-e75c-49e5-9261-bc9d65ae161b",
+                "beat": 0,
+                "midi": 36,
+                "durationBeats": 0.5,
+                "velocity": 1
+              }
+            ]
+          },
+          {
+            "id": "2316a3ef-14bf-4939-9d35-6e32099444f3",
+            "name": "Drum Rack 1 1-bar loop copy",
+            "lengthBeats": 4,
+            "notes": [
+              {
+                "id": "52607453-51fb-4c0d-bbbc-518abaa7118c",
+                "takeId": "e473e94d-998f-4735-a676-dadfc2d6d4a2",
+                "padId": "688785e9-e75c-49e5-9261-bc9d65ae161b",
+                "beat": 0,
+                "midi": 36,
+                "durationBeats": 0.5,
+                "velocity": 1
+              }
+            ]
+          }
+        ],
+        "drumRack": {
+          "steps": 16,
+          "pads": [
+            {
+              "id": "688785e9-e75c-49e5-9261-bc9d65ae161b",
+              "name": "Closure 180 Hz",
+              "note": 36,
+              "asset": "ccbbb667-b4a3-4aa0-8242-b53d62223a77",
+              "volume": 1,
+              "pitch": 0,
+              "pan": 0,
+              "mute": false
+            }
+          ],
+          "visibleCount": 1,
+          "selectedPadId": "688785e9-e75c-49e5-9261-bc9d65ae161b"
+        }
+      },
+      {
+        "id": "4994d2d7-5284-442f-b5e0-72182629167d",
+        "name": "Audio Sample 1",
+        "color": "#77bdb2",
+        "volume": 0.85,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "clips": [
+          {
+            "id": "06e7d505-f5a6-4c3c-8401-91b502cae085",
+            "kind": "audio",
+            "asset": "b6c24f8d-40a3-4066-b976-6ccf43a280e1",
+            "bar": 0,
+            "start": 0.0028541666666666667,
+            "end": 0.9817291666666667,
+            "startFrame": 137,
+            "endFrame": 47123,
+            "sourceSampleRate": 48000,
+            "rate": 1,
+            "gain": 1,
+            "loop": true,
+            "loopStudio": true,
+            "loopBars": 1,
+            "phaseBars": 0
+          },
+          {
+            "id": "077ff9d7-6580-4651-8a32-eec700c2ed32",
+            "kind": "audio",
+            "asset": "b6c24f8d-40a3-4066-b976-6ccf43a280e1",
+            "bar": 1,
+            "start": 0.0028541666666666667,
+            "end": 0.9817291666666667,
+            "startFrame": 137,
+            "endFrame": 47123,
+            "sourceSampleRate": 48000,
+            "rate": 1,
+            "gain": 1,
+            "loop": true,
+            "duration": 8
+          }
+        ],
+        "pattern": {
+          "notes": []
+        },
+        "fx": {
+          "filterType": "lowpass",
+          "cutoff": 20000,
+          "resonance": 0.7,
+          "delay": 0,
+          "delayTime": 0.25,
+          "feedback": 0.25,
+          "effects": []
+        }
+      },
+      {
+        "id": "517b1277-4d13-4f3d-908e-12347d6335dd",
+        "name": "Microphone 2",
+        "color": "#77bdb2",
+        "volume": 0.85,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "clips": [
+          {
+            "id": "c9e66a2e-be94-4302-8680-d546bf67656e",
+            "asset": "339868f0-6db2-4864-9947-cc5b99b191f2",
+            "bar": 0,
+            "start": 0,
+            "end": 2,
+            "rate": 1,
+            "gain": 1,
+            "fadeIn": 0,
+            "fadeOut": 0,
+            "mute": false,
+            "recording": {
+              "takeId": "c9e66a2e-be94-4302-8680-d546bf67656e",
+              "groupId": "517b1277-4d13-4f3d-908e-12347d6335dd-loop-c9e66a2e-be94-4302-8680-d546bf67656e",
+              "name": "Microphone 2 Take 1",
+              "positionSeconds": 0,
+              "startFrame": 124800,
+              "sampleRate": 48000,
+              "frames": 96000,
+              "offsetMs": 0,
+              "inputLatency": 0,
+              "outputLatency": 0
+            },
+            "kind": "audio",
+            "startFrame": 0,
+            "endFrame": 96000,
+            "sourceSampleRate": 48000,
+            "loop": true,
+            "loopStudio": true,
+            "loopBars": 1,
+            "phaseBars": 0
+          },
+          {
+            "id": "5d50f0d7-a958-4f91-bd9a-1ad78bf290ff",
+            "asset": "9eeee033-2a4a-4190-9b2d-22df9fc593c7",
+            "bar": 0,
+            "start": 0,
+            "end": 0.7093333333333334,
+            "rate": 1,
+            "gain": 1,
+            "fadeIn": 0,
+            "fadeOut": 0,
+            "mute": false,
+            "recording": {
+              "takeId": "5d50f0d7-a958-4f91-bd9a-1ad78bf290ff",
+              "groupId": "517b1277-4d13-4f3d-908e-12347d6335dd-loop-5d50f0d7-a958-4f91-bd9a-1ad78bf290ff",
+              "name": "Microphone 2 Take 2",
+              "positionSeconds": 0,
+              "startFrame": 616832,
+              "sampleRate": 48000,
+              "frames": 34048,
+              "offsetMs": 0,
+              "inputLatency": 0,
+              "outputLatency": 0
+            },
+            "kind": "audio",
+            "startFrame": 0,
+            "endFrame": 34048,
+            "sourceSampleRate": 48000,
+            "loop": true,
+            "loopStudio": true,
+            "loopBars": 1,
+            "phaseBars": 0,
+            "freeDurationSeconds": 0.7093333333333334,
+            "freePhaseSeconds": 1.1313333333333335
+          },
+          {
+            "id": "22f4d508-180a-4d40-a9e9-45e3bcc9071e",
+            "asset": "2f99fb9c-542a-4f4a-8b44-f2e87d85cd8c",
+            "bar": 0,
+            "start": 0,
+            "end": 2,
+            "rate": 1,
+            "gain": 1,
+            "fadeIn": 0,
+            "fadeOut": 0,
+            "mute": false,
+            "recording": {
+              "takeId": "22f4d508-180a-4d40-a9e9-45e3bcc9071e",
+              "groupId": "517b1277-4d13-4f3d-908e-12347d6335dd-loop-22f4d508-180a-4d40-a9e9-45e3bcc9071e",
+              "name": "Microphone 2 Take 3",
+              "positionSeconds": 0,
+              "startFrame": 892800,
+              "sampleRate": 48000,
+              "frames": 96000,
+              "offsetMs": 0,
+              "inputLatency": 0,
+              "outputLatency": 0
+            },
+            "kind": "audio",
+            "startFrame": 0,
+            "endFrame": 96000,
+            "sourceSampleRate": 48000,
+            "loop": true,
+            "loopStudio": true,
+            "loopBars": 1,
+            "phaseBars": 0
+          },
+          {
+            "id": "9d3c55d6-e86c-42e3-8f3f-7de1cdf6cd83",
+            "asset": "339868f0-6db2-4864-9947-cc5b99b191f2",
+            "bar": 1,
+            "start": 0,
+            "end": 2,
+            "rate": 1,
+            "gain": 1,
+            "fadeIn": 0,
+            "fadeOut": 0,
+            "mute": false,
+            "recording": {
+              "takeId": "c9e66a2e-be94-4302-8680-d546bf67656e",
+              "groupId": "517b1277-4d13-4f3d-908e-12347d6335dd-loop-c9e66a2e-be94-4302-8680-d546bf67656e",
+              "name": "Microphone 2 Take 1",
+              "positionSeconds": 0,
+              "startFrame": 124800,
+              "sampleRate": 48000,
+              "frames": 96000,
+              "offsetMs": 0,
+              "inputLatency": 0,
+              "outputLatency": 0
+            },
+            "kind": "audio",
+            "startFrame": 0,
+            "endFrame": 96000,
+            "sourceSampleRate": 48000,
+            "loop": true,
+            "duration": 8
+          },
+          {
+            "id": "a0f46fb0-0c97-426e-b11c-c00860ae1657",
+            "asset": "9eeee033-2a4a-4190-9b2d-22df9fc593c7",
+            "bar": 1,
+            "start": 0,
+            "end": 0.7093333333333334,
+            "rate": 1,
+            "gain": 1,
+            "fadeIn": 0,
+            "fadeOut": 0,
+            "mute": false,
+            "recording": {
+              "takeId": "5d50f0d7-a958-4f91-bd9a-1ad78bf290ff",
+              "groupId": "517b1277-4d13-4f3d-908e-12347d6335dd-loop-5d50f0d7-a958-4f91-bd9a-1ad78bf290ff",
+              "name": "Microphone 2 Take 2",
+              "positionSeconds": 0,
+              "startFrame": 616832,
+              "sampleRate": 48000,
+              "frames": 34048,
+              "offsetMs": 0,
+              "inputLatency": 0,
+              "outputLatency": 0
+            },
+            "kind": "audio",
+            "startFrame": 0,
+            "endFrame": 34048,
+            "sourceSampleRate": 48000,
+            "loop": true,
+            "freeDurationSeconds": 0.7093333333333334,
+            "freePhaseSeconds": 1.1313333333333335,
+            "duration": 8,
+            "loopOffset": 0.2873333333333332
+          },
+          {
+            "id": "d1a60e2d-9245-479b-90fc-46f2ec5b191b",
+            "asset": "2f99fb9c-542a-4f4a-8b44-f2e87d85cd8c",
+            "bar": 1,
+            "start": 0,
+            "end": 2,
+            "rate": 1,
+            "gain": 1,
+            "fadeIn": 0,
+            "fadeOut": 0,
+            "mute": false,
+            "recording": {
+              "takeId": "22f4d508-180a-4d40-a9e9-45e3bcc9071e",
+              "groupId": "517b1277-4d13-4f3d-908e-12347d6335dd-loop-22f4d508-180a-4d40-a9e9-45e3bcc9071e",
+              "name": "Microphone 2 Take 3",
+              "positionSeconds": 0,
+              "startFrame": 892800,
+              "sampleRate": 48000,
+              "frames": 96000,
+              "offsetMs": 0,
+              "inputLatency": 0,
+              "outputLatency": 0
+            },
+            "kind": "audio",
+            "startFrame": 0,
+            "endFrame": 96000,
+            "sourceSampleRate": 48000,
+            "loop": true,
+            "duration": 8
+          }
+        ],
+        "pattern": {
+          "notes": []
+        },
+        "fx": {
+          "filterType": "lowpass",
+          "cutoff": 20000,
+          "resonance": 0.7,
+          "delay": 0,
+          "delayTime": 0.25,
+          "feedback": 0.25,
+          "effects": []
+        },
+        "loopOverdub": true
+      }
+    ],
+    "masterSettings": {
+      "eq": 0,
+      "threshold": -12,
+      "makeup": 0,
+      "volume": 1
+    },
+    "masterFx": {
+      "effects": []
+    },
+    "modifiedAt": "2026-12-20T21:00:00.992Z",
+    "releaseMetadata": {
+      "title": "Untitled Project",
+      "artist": "",
+      "albumArtist": "",
+      "album": "",
+      "genre": "",
+      "releaseDate": "",
+      "trackNumber": "",
+      "discNumber": "",
+      "composer": "",
+      "producer": "",
+      "copyright": "",
+      "comments": "",
+      "isrc": "",
+      "bpm": 120,
+      "musicalKey": ""
+    },
+    "mastering": {
+      "mode": "basic",
+      "preset": "Clean / Transparent",
+      "eq": {
+        "enabled": true,
+        "lowCut": 20,
+        "highCut": 20000,
+        "bands": [
+          {
+            "type": "lowshelf",
+            "frequency": 80,
+            "gain": 0,
+            "q": 0.707,
+            "enabled": true
+          },
+          {
+            "type": "peaking",
+            "frequency": 180,
+            "gain": 0,
+            "q": 1,
+            "enabled": true
+          },
+          {
+            "type": "peaking",
+            "frequency": 600,
+            "gain": 0,
+            "q": 1,
+            "enabled": true
+          },
+          {
+            "type": "peaking",
+            "frequency": 1800,
+            "gain": 0,
+            "q": 1,
+            "enabled": true
+          },
+          {
+            "type": "peaking",
+            "frequency": 6000,
+            "gain": 0,
+            "q": 1,
+            "enabled": true
+          },
+          {
+            "type": "highshelf",
+            "frequency": 12000,
+            "gain": 0,
+            "q": 0.707,
+            "enabled": true
+          }
+        ]
+      },
+      "saturation": {
+        "enabled": false,
+        "drive": 1.5,
+        "mix": 0.15
+      },
+      "imager": {
+        "enabled": false,
+        "width": 1
+      },
+      "multiband": {
+        "enabled": false,
+        "crossovers": [
+          250,
+          2500
+        ],
+        "bands": [
+          {
+            "enabled": true,
+            "solo": false,
+            "threshold": -24,
+            "ratio": 2,
+            "attack": 0.01,
+            "release": 0.15,
+            "knee": 6,
+            "makeup": 0,
+            "outputGain": 0
+          },
+          {
+            "enabled": true,
+            "solo": false,
+            "threshold": -22,
+            "ratio": 2,
+            "attack": 0.01,
+            "release": 0.15,
+            "knee": 6,
+            "makeup": 0,
+            "outputGain": 0
+          },
+          {
+            "enabled": true,
+            "solo": false,
+            "threshold": -20,
+            "ratio": 2,
+            "attack": 0.005,
+            "release": 0.12,
+            "knee": 6,
+            "makeup": 0,
+            "outputGain": 0
+          }
+        ]
+      },
+      "chainOrder": [
+        "eq",
+        "saturation",
+        "imager",
+        "multiband"
+      ],
+      "chainBypass": false,
+      "limiter": {
+        "enabled": false,
+        "ceiling": -1,
+        "lookaheadMs": 5,
+        "release": 0.1
+      },
+      "inputGainDb": 0,
+      "outputGainDb": 0
+    },
+    "exportSettings": {
+      "format": "wav",
+      "bitDepth": 24,
+      "bitrate": 320,
+      "sampleRate": 44100,
+      "channels": 2,
+      "mastering": true,
+      "dither": true,
+      "advanced": false
+    },
+    "loopStudio": {
+      "version": 1,
+      "layers": [
+        {
+          "trackId": "15af5c0e-58c7-4c2a-9cc1-28d8163c526b",
+          "bars": 1,
+          "phaseBars": 0,
+          "sourceType": "audioSample"
+        },
+        {
+          "trackId": "d2d65edc-a3cc-495a-8bf9-1242a53bbee0",
+          "bars": 1,
+          "phaseBars": 0,
+          "sourceType": "audioSample"
+        },
+        {
+          "trackId": "4994d2d7-5284-442f-b5e0-72182629167d",
+          "bars": 1,
+          "phaseBars": 0,
+          "sourceType": "audioSample"
+        },
+        {
+          "trackId": "517b1277-4d13-4f3d-908e-12347d6335dd",
+          "bars": 1,
+          "phaseBars": 0,
+          "sourceType": "microphone",
+          "autoSync": true
+        }
+      ],
+      "backing": {
+        "mode": "whole",
+        "startBar": 0,
+        "endBar": 4,
+        "repeat": true,
+        "level": 0.4,
+        "trackIds": [
+          "15af5c0e-58c7-4c2a-9cc1-28d8163c526b",
+          "d2d65edc-a3cc-495a-8bf9-1242a53bbee0",
+          "4994d2d7-5284-442f-b5e0-72182629167d",
+          "517b1277-4d13-4f3d-908e-12347d6335dd"
+        ]
+      }
+    }
+  }
+}

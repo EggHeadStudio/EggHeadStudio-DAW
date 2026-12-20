@@ -1,0 +1,443 @@
+{
+  "build": "2e0f0f5d3c7308f2cf56",
+  "scope": "Scoped passing paths are not certification of every required state, object operation or integration. Ordinary remaining work is explicit.",
+  "journeys": [
+    {
+      "id": "J1",
+      "name": "Sample producer",
+      "status": "partial",
+      "covered": "Real import/edit/process/save/instrument/Arrangement path; library organization separately exercised.",
+      "remaining": "Link library organization into that same continuous producer path.",
+      "evidence": [
+        "reviewed/journeys/evidence.json",
+        "reviewed/source-acceptance.json"
+      ],
+      "gate": "R06"
+    },
+    {
+      "id": "J2",
+      "name": "Beat producer",
+      "status": "scoped-pass",
+      "covered": "UI-authored Drum/Sampler patterns, Arrangement duplicate, Mixer, measured WAV/MP3.",
+      "evidence": [
+        "reviewed/journeys/evidence.json"
+      ]
+    },
+    {
+      "id": "J3",
+      "name": "Vocal producer",
+      "status": "scoped-pass-synthetic-input",
+      "covered": "Actual backing/count-in/AudioWorklet, take trim/fade/gain/activation, track EQ, Mastering/A-B and independently decoded export.",
+      "remaining": "Full protected-state/history integration remains R01/R05; physical input remains mandatory.",
+      "evidence": [
+        "reviewed/journeys/evidence.json",
+        "reviewed/recording-states/evidence.json"
+      ]
+    },
+    {
+      "id": "J4",
+      "name": "Live looping",
+      "status": "scoped-pass",
+      "covered": "Four-source actual capture, overdub/replace/history, removal, mix, Arrangement transfer and portable/render comparison; continuous keeper operations separately measured.",
+      "remaining": "Every family/operation/protected-state combination remains R05.",
+      "evidence": [
+        "reviewed/qa03-four-source.json",
+        "reviewed/lifecycle/evidence.json",
+        "reviewed/transform/evidence.json"
+      ]
+    },
+    {
+      "id": "J5",
+      "name": "Complete song through all studios",
+      "status": "open",
+      "remaining": "One same UI-authored song including both Loop and Recording alongside the other studios; current connected song and Loop fixture are separate.",
+      "gate": "R06",
+      "evidence": []
+    },
+    {
+      "id": "J6",
+      "name": "Project portability and continue editing",
+      "status": "scoped-pass",
+      "covered": "Empty-origin portable restore with source PCM and settings comparison; 8-size actual production editing continues on that restored song.",
+      "evidence": [
+        "reviewed/journeys/evidence.json",
+        "reviewed/qa03-four-source.json"
+      ]
+    },
+    {
+      "id": "J7",
+      "name": "Offline musician",
+      "status": "partial",
+      "covered": "Actual host stopped, versioned shell/factory/stored microphone PCM, playback, editing, portable save and independently decoded WAV.",
+      "remaining": "Start and save a NEW recording after the host stops. Supported Edge input is available; this is executable test work.",
+      "evidence": [
+        "reviewed/qa03-offline.json"
+      ],
+      "gate": "R07"
+    }
+  ],
+  "connectedSong": {
+    "passed": true,
+    "failures": [],
+    "uiFindings": [],
+    "steps": [
+      {
+        "number": 1,
+        "detail": "Visible source loaded at 390x844"
+      },
+      {
+        "number": 2,
+        "detail": "New Project via Project menu"
+      },
+      {
+        "number": 3,
+        "detail": "Imported four-second stereo 1 kHz source via file picker"
+      },
+      {
+        "number": 4,
+        "detail": "Both waveform handles, exact 0.25-3.75 s selection and zoom/fit"
+      },
+      {
+        "number": 5,
+        "detail": "Gain/EQ changed during active preview without restarting source; A/B"
+      },
+      {
+        "number": 6,
+        "detail": "Processed sample saved as new asset"
+      },
+      {
+        "number": 7,
+        "detail": "Created Rack from saved processed sample"
+      },
+      {
+        "number": 8,
+        "detail": "Assigned original and processed assets to different stable pads"
+      },
+      {
+        "number": 9,
+        "detail": "Four drum hits and pad preview through UI"
+      },
+      {
+        "number": 10,
+        "detail": "Created Sampler from same saved processed sample"
+      },
+      {
+        "number": 11,
+        "detail": "Touch-authored two-note melody and velocity editing"
+      },
+      {
+        "number": 12,
+        "detail": "Independent Rack and Sampler clips arranged at beat zero"
+      },
+      {
+        "number": 13,
+        "detail": "Selected beats 0-4 across both instrument tracks"
+      },
+      {
+        "number": 14,
+        "detail": "Duplicated two-track section to beats 4-8"
+      },
+      {
+        "number": 15,
+        "detail": "Recording track created, armed, one-bar count-in and backing selected"
+      },
+      {
+        "number": 16,
+        "detail": "Synthetic 523.25 Hz microphone captured over backing, live meter, Stop & Save"
+      },
+      {
+        "number": 17,
+        "detail": "Previewed, trimmed, faded, gained, moved and activated saved take; second count-in cancelled without losing take"
+      },
+      {
+        "number": 18,
+        "detail": "Take mixed through selected-track mobile Mixer and EQ device"
+      },
+      {
+        "number": 19,
+        "detail": "Mobile master modules, touch EQ, actual FFT 996.09375 Hz, live A/B and final analysis: -20.3 LUFS, -15.4 dBTP (4\u00d7 estimate)"
+      },
+      {
+        "number": 20,
+        "detail": "Downloaded and independently decoded mastered WAV/MP3; recorded-take contribution measured"
+      },
+      {
+        "number": 21,
+        "detail": "Downloaded same-project .EHS: 1846522 bytes"
+      },
+      {
+        "number": 22,
+        "detail": "Empty-origin assets, clip/pattern/take/effect/master settings, source PCM hashes and numerical render verified"
+      }
+    ],
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "tracks": 3,
+    "outputs": [
+      {
+        "format": "wav",
+        "name": "Untitled_Project_master.wav",
+        "bytes": 2196280,
+        "frames": 398401,
+        "sampleRate": 48000,
+        "channels": 2,
+        "rms": 0.04763679621223812,
+        "peak": 0.16906045377254486,
+        "recordedToneAmplitude": 0.027637603528324232
+      },
+      {
+        "format": "mp3",
+        "name": "Untitled_Project_master.mp3",
+        "bytes": 333396,
+        "frames": 399986,
+        "sampleRate": 48000,
+        "channels": 2,
+        "rms": 0.04754311877821482,
+        "peak": 0.16922345757484436,
+        "recordedToneAmplitude": 0.027483303448324028
+      }
+    ],
+    "recordingSignal": {
+      "differenceRms": 0.00800624838778523,
+      "recordings": 1
+    },
+    "archiveBytes": 1846522,
+    "originalPcm": {
+      "frames": 366031,
+      "sampleRate": 44100,
+      "channels": 2,
+      "rms": 0.04763717751263758,
+      "peak": 0.1690918505191803
+    },
+    "repeated": {
+      "frames": 366031,
+      "sampleRate": 44100,
+      "channels": 2,
+      "assets": 3,
+      "sourcePcmIdentical": true,
+      "maxError": 0,
+      "rmsError": 0,
+      "rms": 0.04763717751263758,
+      "peak": 0.1690918505191803,
+      "bitIdentical": true,
+      "maximumAllowedError": 0.0001,
+      "maximumAllowedRmsError": 1e-06
+    },
+    "restored": {
+      "frames": 366031,
+      "sampleRate": 44100,
+      "channels": 2,
+      "assets": 3,
+      "sourcePcmIdentical": true,
+      "maxError": 0,
+      "rmsError": 0,
+      "rms": 0.04763717751263758,
+      "peak": 0.1690918505191803,
+      "bitIdentical": true,
+      "maximumAllowedError": 0.0001,
+      "maximumAllowedRmsError": 1e-06
+    },
+    "initial": {
+      "autosave": null,
+      "assets": 0
+    },
+    "pageErrors": []
+  },
+  "continuedRestoredSongInteractionMatrix": {
+    "results": [
+      {
+        "width": 320,
+        "height": 740,
+        "navigation": true,
+        "clipMove": true,
+        "clipResize": true,
+        "timeRange": true,
+        "multiTrackDuplicate": true,
+        "loopPlayhead": true,
+        "mixer": true,
+        "devices": true,
+        "pianoNotes": true,
+        "pianoVelocity": true,
+        "drumSteps": true,
+        "sampleWaveform": true,
+        "recordingReview": true,
+        "masterEq": true,
+        "exportControls": true,
+        "projectMenu": true
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "navigation": true,
+        "clipMove": true,
+        "clipResize": true,
+        "timeRange": true,
+        "multiTrackDuplicate": true,
+        "loopPlayhead": true,
+        "mixer": true,
+        "devices": true,
+        "pianoNotes": true,
+        "pianoVelocity": true,
+        "drumSteps": true,
+        "sampleWaveform": true,
+        "recordingReview": true,
+        "masterEq": true,
+        "exportControls": true,
+        "projectMenu": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "navigation": true,
+        "clipMove": true,
+        "clipResize": true,
+        "timeRange": true,
+        "multiTrackDuplicate": true,
+        "loopPlayhead": true,
+        "mixer": true,
+        "devices": true,
+        "pianoNotes": true,
+        "pianoVelocity": true,
+        "drumSteps": true,
+        "sampleWaveform": true,
+        "recordingReview": true,
+        "masterEq": true,
+        "exportControls": true,
+        "projectMenu": true
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "navigation": true,
+        "clipMove": true,
+        "clipResize": true,
+        "timeRange": true,
+        "multiTrackDuplicate": true,
+        "loopPlayhead": true,
+        "mixer": true,
+        "devices": true,
+        "pianoNotes": true,
+        "pianoVelocity": true,
+        "drumSteps": true,
+        "sampleWaveform": true,
+        "recordingReview": true,
+        "masterEq": true,
+        "exportControls": true,
+        "projectMenu": true
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "navigation": true,
+        "clipMove": true,
+        "clipResize": true,
+        "timeRange": true,
+        "multiTrackDuplicate": true,
+        "loopPlayhead": true,
+        "mixer": true,
+        "devices": true,
+        "pianoNotes": true,
+        "pianoVelocity": true,
+        "drumSteps": true,
+        "sampleWaveform": true,
+        "recordingReview": true,
+        "masterEq": true,
+        "exportControls": true,
+        "projectMenu": true
+      },
+      {
+        "width": 1280,
+        "height": 900,
+        "navigation": true,
+        "clipMove": true,
+        "clipResize": true,
+        "timeRange": true,
+        "multiTrackDuplicate": true,
+        "loopPlayhead": true,
+        "mixer": true,
+        "devices": true,
+        "pianoNotes": true,
+        "pianoVelocity": true,
+        "drumSteps": true,
+        "sampleWaveform": true,
+        "recordingReview": true,
+        "masterEq": true,
+        "exportControls": true,
+        "projectMenu": true
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "navigation": true,
+        "clipMove": true,
+        "clipResize": true,
+        "timeRange": true,
+        "multiTrackDuplicate": true,
+        "loopPlayhead": true,
+        "mixer": true,
+        "devices": true,
+        "pianoNotes": true,
+        "pianoVelocity": true,
+        "drumSteps": true,
+        "sampleWaveform": true,
+        "recordingReview": true,
+        "masterEq": true,
+        "exportControls": true,
+        "projectMenu": true
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "navigation": true,
+        "clipMove": true,
+        "clipResize": true,
+        "timeRange": true,
+        "multiTrackDuplicate": true,
+        "loopPlayhead": true,
+        "mixer": true,
+        "devices": true,
+        "pianoNotes": true,
+        "pianoVelocity": true,
+        "drumSteps": true,
+        "sampleWaveform": true,
+        "recordingReview": true,
+        "masterEq": true,
+        "exportControls": true,
+        "projectMenu": true
+      }
+    ],
+    "pageErrors": []
+  },
+  "fourSourcePortablePcm": {
+    "frames": 807030,
+    "sampleRate": 44100,
+    "channels": 2,
+    "assets": 6,
+    "sourcePcmIdentical": true,
+    "maxError": 0,
+    "rmsError": 0,
+    "rms": 0.1178747133457401,
+    "peak": 0.6476793885231018,
+    "bitIdentical": true,
+    "maximumAllowedError": 0.0001,
+    "maximumAllowedRmsError": 1e-06
+  },
+  "offline": {
+    "serverStopped": true,
+    "factory": {
+      "frames": 31200,
+      "rms": 0.13599150569548088
+    },
+    "download": {
+      "name": "QA03_offline_mixed_production_master.wav",
+      "bytes": 4842274,
+      "duration": 18.3,
+      "sampleRate": 48000,
+      "channels": 2,
+      "rms": 0.08212273787408898,
+      "peak": 0.6422996520996094
+    }
+  }
+}

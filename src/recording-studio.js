@@ -1,3 +1,4 @@
+import {confirmAction} from './confirm-action.js';
 import {RecordingCapture,describeCaptureError} from './recording-capture.js';
 import {activateRecordingTake,calibrationKey,loopbackTestSignal,measureLoopbackLatency,normalizeCalibrationStore,recordingBackingProject,recordingCompensation,recordingTiming} from './recording-model.js';
 import {commitRecordedTake,quotaFailure} from './recording-session.js';
@@ -11,9 +12,13 @@ const CALIBRATION_STORE='ehs-recording-calibration',LAST_DEVICE='ehs-recording-l
 const loadCalibrations=()=>{try{return normalizeCalibrationStore(JSON.parse(localStorage.getItem(CALIBRATION_STORE)||'{}'))}catch{return{}}};
 export class RecordingStudio{
   constructor(options){
-    Object.assign(this,options);this.selection=new Map();this.state='idle';this.armed=false;this.trackId=null;this.clicks=[];this.monitoring=false;this.punch={enabled:false,inBeat:0,outBeat:4,preRollBars:1};
+    Object.assign(this,options);this.selection=options.selection||new Map();this.state='idle';this.armed=false;this.trackId=null;this.clicks=[];this.monitoring=false;this.punch={enabled:false,inBeat:0,outBeat:4,preRollBars:1};
   }
   get busy(){return this.state!=='idle'}
+  resetSession(){
+    if(this.busy)return false;
+    this.selection.clear();this.armed=false;this.monitoring=false;this.trackId=null;this.target=null;this.timing=null;this.compensationInfo=null;this.capture=null;this.punch={enabled:false,inBeat:0,outBeat:4,preRollBars:1};return true;
+  }
   playbackProject(){return recordingBackingProject(this.getProject(),this.selection)}
   settings(){return{countInBars:0,offsetMs:0,metronome:false,metronomeVolume:.15,...this.getProject().recordingSettings}}
   lookaheadSeconds(){const graph=this.engine.masteringGraph,context=this.engine.ctx;return graph&&context?(graph.latencyFrames||0)/context.sampleRate:0}
@@ -81,11 +86,17 @@ export class RecordingStudio{
       if(!Number.isFinite(value)||value<0||copy.end<=copy.start||copy.end>buffer.duration)throw new Error('Take boundaries must be within its source and end after start.');
       clip[key]=value;
     });
-    const buttons=(attribute,action)=>root.querySelectorAll(`[${attribute}]`).forEach(button=>button.onclick=()=>action(find(button.getAttribute(attribute))));
+    const buttons=(attribute,action)=>root.querySelectorAll(`[${attribute}]`).forEach(button=>button.onclick=async()=>{try{const clip=find(button.getAttribute(attribute));if(clip)await action(clip,button)}catch(error){this.notify(error.message)}});
     buttons('data-activate-take',clip=>{activateRecordingTake(target,clip.id);this.save();this.mount(root)});
     buttons('data-open-take',clip=>this.openArrangement(target.id,clip.id));
     buttons('data-edit-take',clip=>this.openSample(clip.asset));
-    buttons('data-delete-take',clip=>{if(!confirm('Delete this take clip? Its original sample remains in the shared library.'))return;target.clips=target.clips.filter(item=>item.id!==clip.id);this.save();this.mount(root)});
+    buttons('data-delete-take',async(clip,button)=>{
+      if(this.busy)return;
+      if(!await confirmAction({title:'Remove recording take?',message:`Remove ${clip.recording?.name||'this take'} from Arrangement? Its source sample stays in the library. Undo restores the take.`,acceptLabel:'Remove take',returnFocus:button}))return;
+      if(this.busy||this.getProject()!==project||!project.tracks.includes(target)||!target.clips.includes(clip))return this.notify('The take or project changed. Select the current take again.');
+      this.checkpoint?.();target.clips=target.clips.filter(item=>item!==clip);this.save();this.mount(root);
+      const heading=root.querySelector('.recording-review h3');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+    });
     buttons('data-preview-take',clip=>this.previewTake(target,clip).catch(error=>this.notify(error.message)));
     organizeRecordingStudio(root,{advancedOpen,takeEditOpen});this.drawTimeline();this.update();
   }
@@ -113,6 +124,7 @@ export class RecordingStudio{
       if(!(this.punch.inBeat>=0)||!(this.punch.outBeat>this.punch.inBeat))return this.notify('Punch out must be after punch in.');
       punch={inSeconds:this.punch.inBeat*beat,outSeconds:this.punch.outBeat*beat,preRollSeconds:this.punch.preRollBars*4*beat};
     }
+    const notification=this.root.querySelector('[data-recording-notification]');if(notification)notification.textContent='';
     this.state='requesting';this.update();
     try{
       const context=await this.engine.init();if(this.state!=='requesting')return;

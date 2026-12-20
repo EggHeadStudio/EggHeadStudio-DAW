@@ -1,0 +1,104 @@
+{
+  "identity": {
+    "buildId": "14c3dd76385006dffcfb",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "46353d688246c93b1361f487fd7e0dea9f569d63",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/14c3dd76385006dffcfb/src/",
+    "uiFixtureRevision": "3f8cf33e7c66cc7ce419bdbd839ced5e7cdcc33626e7c5b1d2ec76c2392d6589",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "states": [
+    {
+      "state": "idle",
+      "screenshots": [
+        "idle-1280.png",
+        "idle-390.png",
+        "idle-844.png"
+      ],
+      "axe": []
+    },
+    {
+      "state": "armed",
+      "screenshots": [
+        "armed-1280.png",
+        "armed-390.png",
+        "armed-844.png"
+      ],
+      "axe": []
+    },
+    {
+      "state": "permission-pending",
+      "screenshots": [
+        "permission-pending-1280.png",
+        "permission-pending-390.png",
+        "permission-pending-844.png"
+      ],
+      "axe": []
+    },
+    {
+      "state": "count-in",
+      "screenshots": [
+        "count-in-844.png"
+      ]
+    },
+    {
+      "state": "recording",
+      "screenshots": [
+        "recording-1280.png",
+        "recording-390.png",
+        "recording-844.png"
+      ],
+      "axe": []
+    },
+    {
+      "state": "finalizing",
+      "screenshots": [
+        "finalizing-1280.png",
+        "finalizing-390.png",
+        "finalizing-844.png"
+      ],
+      "axe": []
+    },
+    {
+      "state": "save-failure-recovery",
+      "screenshots": [
+        "save-failure-recovery-1280.png",
+        "save-failure-recovery-390.png",
+        "save-failure-recovery-844.png"
+      ],
+      "axe": []
+    },
+    {
+      "state": "completion",
+      "screenshots": [
+        "completion-1280.png",
+        "completion-390.png",
+        "completion-844.png"
+      ],
+      "axe": []
+    }
+  ],
+  "failures": [],
+  "recovery": {
+    "frames": 31136,
+    "sampleRate": 48000,
+    "rms": 0.12726567664573718,
+    "frequency": 522.6104830421377
+  },
+  "takeRemoval": {
+    "cancel": true,
+    "remove": true,
+    "undo": true
+  }
+}

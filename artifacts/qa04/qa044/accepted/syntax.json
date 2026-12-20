@@ -1,0 +1,204 @@
+{
+  "sourceRevision": "46353d688246c93b1361f487fd7e0dea9f569d63",
+  "files": [
+    {
+      "name": "scripts/run-ui-qa.mjs",
+      "sha256": "65e3ed7051d1c801eaa8306c5aac78c1d8a78f48727481db4c8e769e5065b051",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "src/app.js",
+      "sha256": "c547187b70e907adabb4fc55b1f951e2cb6ee9376a3660352c8c3a4393f66972",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "src/arrangement-workspace.js",
+      "sha256": "435d0aa12d0bf7fbe756df2998dc3977bd8dc90f133228653ea6735580e29f10",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "src/drum-rack-ui.js",
+      "sha256": "309ad9459ef0183d9aa0d348460da6542bfa8936e69579d4f7319d7357296be1",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "src/loop-layer-actions.js",
+      "sha256": "478b2ce1ade214e71acf0de691c6ea72c9134931314509a34b132d6264a23bed",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "src/loop-studio.js",
+      "sha256": "51c75b4526b939b12621cdd63605150333eb95fbe82ab588f8f5ccdaecbdfa86",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "src/mobile-focus.js",
+      "sha256": "96d997f077cd643f809919b5b81c3c62c8f05f3eb59c8194ee3d9030e9f59095",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "src/mobile-workspace.js",
+      "sha256": "51cd219a178f40cc1f718cac455275362ffdef99cbb3c2da875f260d3a86e612",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "src/recording-studio.js",
+      "sha256": "ae3a5043960a0d81301d358c73b12f1f152a84692dbcc67de3239f1f6381118b",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "src/sampler-ui.js",
+      "sha256": "21c5b1bce7eb4a64ae20777907aa3e4128cdbc84787cc65dca00330794c1bb01",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "src/studio-workflows.js",
+      "sha256": "9e55ddfdd83de85014ecaff1b496246011781662729add39288f82c7cf97fd01",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "src/workspace-ui.js",
+      "sha256": "157c3949356867a604f53ec7a02c83b55dde5967334714193b2094fe3b33ab61",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "tests/live-loop-continuity.test.js",
+      "sha256": "c316aade96990f03ba52296a24b2a840885f034db61bfbea634994163df6a2ed",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "tests/loop-layer-actions.test.js",
+      "sha256": "4aba4c2f446dd2c5c9e4cd0f45956864936e1a4d18b756ae3f181dc11433bf9e",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "tests/mobile-arrangement-browser.js",
+      "sha256": "843d3c8f9792a96c29f739927401d85e2a018bc294628ce3761d90a15683ff7d",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "tests/mobile-production-browser.js",
+      "sha256": "7454e2ed33b5783cc9c23e378a89154deea9461a76ca63b4234dbff0b7a37b4c",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "tests/mobile-production-matrix.js",
+      "sha256": "52a879e2101c7bc90fac32595b5ac02d2f4810bae7241b7e4ab5d948164db74f",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "tests/ui-completion-host.js",
+      "sha256": "75ed9feea3e1c426d71050ad6fa649422c374c06811490e0b3e4727fbeaca306",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "tests/ui-studio-transform-host.js",
+      "sha256": "3a8c672fe94cae4d1a23c2d88efe1a058b52f0495884fb849a973c34f26845cf",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "scripts/run-cross-engine-qa.mjs",
+      "sha256": "774384bce3f2db1a80edbb8253c1b4399a09f4e3d9b2d262e24ddb5aa47b437f",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "scripts/run-qa044-final.mjs",
+      "sha256": "2415aff83e5c90fe0f7d203a493591c1e67693ac1e81a7ecb59e40c75f7e6b51",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "scripts/run-source-qa.mjs",
+      "sha256": "9ba49b03965b470238b95056f5ea5e598263944a09c03345b7c753fd38d30fea",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "src/confirm-action.js",
+      "sha256": "2993324d2a9e73ccebc968ef274897671f4dfe9e194c8cb54db4513b4f6f5912",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "src/editor-session.js",
+      "sha256": "bc7241d02ea9005836e3d0221d1ebc47086de19fb5560d0f69263de685a5fda6",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "src/preset-library.js",
+      "sha256": "7e995f679c16f0834af527529463a658b0b331cf041f426c1fe0a093f0c36252",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "tests/arrangement-pinch-browser.js",
+      "sha256": "23f83c208683ea2e7292369685d9878b7cdba6f82ae07c68e7bc114b9b168d10",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "tests/device-parameter-browser.js",
+      "sha256": "f7276a273fd6fd1742b3f65cd564d22f8a6c8219d71207cd6bdcf1bf2387de7a",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "tests/editor-session.test.js",
+      "sha256": "7478f1b40334083534e6e69f690f5d1796e8b6ea06bffd94ac259c46e15b4928",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "tests/preset-library.test.js",
+      "sha256": "e905e8ae4bfebd6815b349d384ca01a6f982e72f35939d2e4d582b2aac4a6142",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "tests/ui-arrangement-gestures-host.js",
+      "sha256": "53e3b1dc9d04ac67266ebdf3f85bfb41dfaf929cfbee6af6d9678cd24d338e5f",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "tests/ui-engineering-host.js",
+      "sha256": "edcde29659a3189dd0073f7c381c1ff94eec45e21643461377835e3d42cc3176",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "tests/ui-journeys-host.js",
+      "sha256": "d78f136bbf991a79d102a9ecd338fbdf0f880576d88045b5f7f8a5309ace518f",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "tests/ui-recording-states-host.js",
+      "sha256": "0f88b0a8d0dbe8c99d738e47ce269e8a62226c3c2a5a0818a4e20259ca2bff87",
+      "exitCode": 0,
+      "error": ""
+    }
+  ],
+  "passed": true
+}

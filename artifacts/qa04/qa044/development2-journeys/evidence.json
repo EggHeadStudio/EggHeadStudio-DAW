@@ -1,0 +1,285 @@
+{
+  "identity": {
+    "buildId": "269587fa0f88e597b0fa",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "46353d688246c93b1361f487fd7e0dea9f569d63",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/269587fa0f88e597b0fa/src/",
+    "uiFixtureRevision": "ec41dd7673f071054023fd86fc52c92e2c53d074bd324912c4508ab84461430e",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "stages": [
+    {
+      "number": 1,
+      "detail": "Visible source loaded at 390x844"
+    },
+    {
+      "number": 2,
+      "detail": "New Project via Project menu"
+    },
+    {
+      "number": 3,
+      "detail": "Imported four-second stereo 1 kHz source via file picker"
+    },
+    {
+      "number": 4,
+      "detail": "Both waveform handles, exact 0.25-3.75 s selection and zoom/fit"
+    },
+    {
+      "number": 5,
+      "detail": "Gain/EQ changed during active preview without restarting source; A/B"
+    },
+    {
+      "number": 6,
+      "detail": "Processed sample saved as new asset"
+    },
+    {
+      "number": 7,
+      "detail": "Created Rack from saved processed sample"
+    },
+    {
+      "number": 8,
+      "detail": "Assigned original and processed assets to different stable pads"
+    },
+    {
+      "number": 9,
+      "detail": "Four drum hits and pad preview through UI"
+    },
+    {
+      "number": 10,
+      "detail": "Created Sampler from same saved processed sample"
+    },
+    {
+      "number": 11,
+      "detail": "Touch-authored two-note melody and velocity editing"
+    },
+    {
+      "number": 12,
+      "detail": "Independent Rack and Sampler clips arranged at beat zero"
+    },
+    {
+      "number": 13,
+      "detail": "Selected beats 0-4 across both instrument tracks"
+    },
+    {
+      "number": 14,
+      "detail": "Duplicated two-track section to beats 4-8"
+    },
+    {
+      "number": 15,
+      "detail": "Recording track created, armed, one-bar count-in and backing selected"
+    },
+    {
+      "number": 16,
+      "detail": "Synthetic 523.25 Hz microphone captured over backing, live meter, Stop & Save"
+    },
+    {
+      "number": 17,
+      "detail": "Previewed, trimmed, faded, gained, moved and activated saved take; second count-in cancelled without losing take"
+    },
+    {
+      "number": 18,
+      "detail": "Take mixed through selected-track mobile Mixer and EQ device"
+    },
+    {
+      "number": 19,
+      "detail": "Mobile master modules, touch EQ, actual FFT 996.09375 Hz, live A/B and final analysis: -19.7 LUFS, -14.9 dBTP (4× estimate)"
+    },
+    {
+      "number": 20,
+      "detail": "Downloaded and independently decoded mastered WAV/MP3; recorded-take contribution measured"
+    },
+    {
+      "number": 21,
+      "detail": "Downloaded same-project .EHS: 1851132 bytes"
+    },
+    {
+      "number": 22,
+      "detail": "Empty-origin assets, clip/pattern/take/effect/master settings, source PCM hashes and numerical render verified"
+    }
+  ],
+  "failures": [
+    {
+      "error": "locator.hover: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-clip=\"1dab65c8-9206-4962-84a2-735753477e2a\"]').locator('[data-resize=start]')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-resize=\"start\" aria-label=\"Trim clip start\" class=\"clip-handle clip-handle-start\"></button>\u001b[22m\n\u001b[2m  - attempting hover action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and stable\u001b[22m\n\u001b[2m      - element is visible and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div tabindex=\"0\" draggable=\"false\" data-track-index=\"0\" class=\"clip instrument-clip\" aria-label=\"Drum Rack 1 1, Drum Rack clip\" data-clip=\"1dab65c8-9206-4962-84a2-735753477e2a\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying hover action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible and stable\u001b[22m\n\u001b[2m    - element is visible and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div tabindex=\"0\" draggable=\"false\" data-track-index=\"0\" class=\"clip instrument-clip\" aria-label=\"Drum Rack 1 1, Drum Rack clip\" data-clip=\"1dab65c8-9206-4962-84a2-735753477e2a\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying hover action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible and stable\u001b[22m\n\u001b[2m      - element is visible and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button class=\"\" data-mute=\"0\" aria-pressed=\"false\" aria-label=\"Mute Drum Rack 1\" title=\"Mute Track — Silence this track\">M</button> from <div data-track=\"0\" class=\"track-label track-selected\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  9 × retrying hover action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible and stable\u001b[22m\n\u001b[2m      - element is visible and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div tabindex=\"0\" draggable=\"false\" data-track-index=\"0\" class=\"clip instrument-clip\" aria-label=\"Drum Rack 1 1, Drum Rack clip\" data-clip=\"1dab65c8-9206-4962-84a2-735753477e2a\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying hover action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible and stable\u001b[22m\n\u001b[2m      - element is visible and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div tabindex=\"0\" draggable=\"false\" data-track-index=\"0\" class=\"clip instrument-clip\" aria-label=\"Drum Rack 1 1, Drum Rack clip\" data-clip=\"1dab65c8-9206-4962-84a2-735753477e2a\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying hover action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible and stable\u001b[22m\n\u001b[2m      - element is visible and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button class=\"\" data-mute=\"0\" aria-pressed=\"false\" aria-label=\"Mute Drum Rack 1\" title=\"Mute Track — Silence this track\">M</button> from <div data-track=\"0\" class=\"track-label track-selected\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying hover action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible and stable\u001b[22m\n\u001b[2m      - element is visible and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button class=\"\" data-mute=\"0\" aria-pressed=\"false\" aria-label=\"Mute Drum Rack 1\" title=\"Mute Track — Silence this track\">M</button> from <div data-track=\"0\" class=\"track-label track-selected\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying hover action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible and stable\u001b[22m\n\u001b[2m    - element is visible and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div tabindex=\"0\" draggable=\"false\" data-track-index=\"0\" class=\"clip instrument-clip\" aria-label=\"Drum Rack 1 1, Drum Rack clip\" data-clip=\"1dab65c8-9206-4962-84a2-735753477e2a\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying hover action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\n    at touch (C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\tests\\mobile-production-matrix.js:32:19)\n    at async runMobileProductionMatrix (C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\tests\\mobile-production-matrix.js:51:59)\n    at async runUiAudit (C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\tests\\ui-journeys-host.js:10:21)\n    at async file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/scripts/run-ui-qa.mjs:46:374"
+    }
+  ],
+  "song": {
+    "passed": true,
+    "failures": [],
+    "uiFindings": [],
+    "steps": [
+      {
+        "number": 1,
+        "detail": "Visible source loaded at 390x844"
+      },
+      {
+        "number": 2,
+        "detail": "New Project via Project menu"
+      },
+      {
+        "number": 3,
+        "detail": "Imported four-second stereo 1 kHz source via file picker"
+      },
+      {
+        "number": 4,
+        "detail": "Both waveform handles, exact 0.25-3.75 s selection and zoom/fit"
+      },
+      {
+        "number": 5,
+        "detail": "Gain/EQ changed during active preview without restarting source; A/B"
+      },
+      {
+        "number": 6,
+        "detail": "Processed sample saved as new asset"
+      },
+      {
+        "number": 7,
+        "detail": "Created Rack from saved processed sample"
+      },
+      {
+        "number": 8,
+        "detail": "Assigned original and processed assets to different stable pads"
+      },
+      {
+        "number": 9,
+        "detail": "Four drum hits and pad preview through UI"
+      },
+      {
+        "number": 10,
+        "detail": "Created Sampler from same saved processed sample"
+      },
+      {
+        "number": 11,
+        "detail": "Touch-authored two-note melody and velocity editing"
+      },
+      {
+        "number": 12,
+        "detail": "Independent Rack and Sampler clips arranged at beat zero"
+      },
+      {
+        "number": 13,
+        "detail": "Selected beats 0-4 across both instrument tracks"
+      },
+      {
+        "number": 14,
+        "detail": "Duplicated two-track section to beats 4-8"
+      },
+      {
+        "number": 15,
+        "detail": "Recording track created, armed, one-bar count-in and backing selected"
+      },
+      {
+        "number": 16,
+        "detail": "Synthetic 523.25 Hz microphone captured over backing, live meter, Stop & Save"
+      },
+      {
+        "number": 17,
+        "detail": "Previewed, trimmed, faded, gained, moved and activated saved take; second count-in cancelled without losing take"
+      },
+      {
+        "number": 18,
+        "detail": "Take mixed through selected-track mobile Mixer and EQ device"
+      },
+      {
+        "number": 19,
+        "detail": "Mobile master modules, touch EQ, actual FFT 996.09375 Hz, live A/B and final analysis: -19.7 LUFS, -14.9 dBTP (4× estimate)"
+      },
+      {
+        "number": 20,
+        "detail": "Downloaded and independently decoded mastered WAV/MP3; recorded-take contribution measured"
+      },
+      {
+        "number": 21,
+        "detail": "Downloaded same-project .EHS: 1851132 bytes"
+      },
+      {
+        "number": 22,
+        "detail": "Empty-origin assets, clip/pattern/take/effect/master settings, source PCM hashes and numerical render verified"
+      }
+    ],
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "tracks": 3,
+    "outputs": [
+      {
+        "format": "wav",
+        "name": "Untitled_Project_master.wav",
+        "bytes": 2196280,
+        "frames": 398401,
+        "sampleRate": 48000,
+        "channels": 2,
+        "rms": 0.05132576571487296,
+        "peak": 0.1794741302728653,
+        "recordedToneAmplitude": 0.02720263253397235
+      },
+      {
+        "format": "mp3",
+        "name": "Untitled_Project_master.mp3",
+        "bytes": 333396,
+        "frames": 399986,
+        "sampleRate": 48000,
+        "channels": 2,
+        "rms": 0.051224491548067116,
+        "peak": 0.1796371191740036,
+        "recordedToneAmplitude": 0.027042201125095748
+      }
+    ],
+    "recordingSignal": {
+      "differenceRms": 0.007849610013271797,
+      "recordings": 1
+    },
+    "archiveBytes": 1851132,
+    "originalPcm": {
+      "frames": 366031,
+      "sampleRate": 44100,
+      "channels": 2,
+      "rms": 0.05132618108100556,
+      "peak": 0.17940519750118256
+    },
+    "repeated": {
+      "frames": 366031,
+      "sampleRate": 44100,
+      "channels": 2,
+      "assets": 3,
+      "sourcePcmIdentical": true,
+      "maxError": 0,
+      "rmsError": 0,
+      "rms": 0.05132618108100556,
+      "peak": 0.17940519750118256,
+      "bitIdentical": true,
+      "maximumAllowedError": 0.0001,
+      "maximumAllowedRmsError": 0.000001
+    },
+    "restored": {
+      "frames": 366031,
+      "sampleRate": 44100,
+      "channels": 2,
+      "assets": 3,
+      "sourcePcmIdentical": true,
+      "maxError": 0,
+      "rmsError": 0,
+      "rms": 0.05132618108100556,
+      "peak": 0.17940519750118256,
+      "bitIdentical": true,
+      "maximumAllowedError": 0.0001,
+      "maximumAllowedRmsError": 0.000001
+    },
+    "initial": {
+      "autosave": null,
+      "assets": 0
+    },
+    "pageErrors": []
+  }
+}

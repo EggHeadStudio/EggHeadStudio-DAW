@@ -1,0 +1,8 @@
+{
+  "status": "stopped cleanly by STOP_AFTER_CURRENT after recording-states passed; incomplete batch, not final acceptance",
+  "build": "612334ae119c37eb269f",
+  "cause": "Actual screenshot inspection exposed inherited desktop width/inner two-column layout in the mobile selected Mastering device. Product CSS corrected afterward; added seven-stage/six-viewport selected-device content-bounds regression. Pinch target fixture also strengthened to hit-test both contacts and use an actual empty Audio lane.",
+  "commands": "commands.json",
+  "replacementRun": "verified",
+  "cleanup": "Driver allowed current runner finally cleanup; no process-tree termination and no manual profile deletion."
+}

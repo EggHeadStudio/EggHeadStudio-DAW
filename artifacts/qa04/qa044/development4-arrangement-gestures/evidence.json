@@ -1,0 +1,259 @@
+{
+  "identity": {
+    "buildId": "8e4a49df1e8f2e01ba86",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "46353d688246c93b1361f487fd7e0dea9f569d63",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/8e4a49df1e8f2e01ba86/src/",
+    "uiFixtureRevision": "b99ed1e0afdc3204d8f0912365360bc87ad315290e0983a6d9e20c2fb417e987",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "result": {
+    "visibleBrowser": true,
+    "mixedTracks": 3,
+    "moves": [
+      {
+        "pixelsPerBeat": 31.19921875,
+        "startBeat": 0,
+        "endBeat": 1
+      },
+      {
+        "pixelsPerBeat": 39,
+        "startBeat": 1,
+        "endBeat": 2
+      },
+      {
+        "pixelsPerBeat": 48.75,
+        "startBeat": 2,
+        "endBeat": 3
+      }
+    ],
+    "trimStartEnd": true,
+    "moveCancel": true,
+    "rangeCancel": true,
+    "seekCancel": true,
+    "scrolledSeekBeat": 3,
+    "loopEdges": true,
+    "loopCancel": true,
+    "scrollNoEdit": true,
+    "sectionEntries": 3,
+    "sectionMetadata": true,
+    "sectionUndoRedo": true,
+    "pasteAtBeat": 24,
+    "mixerParameters": true,
+    "mixerRerender": true,
+    "actualMeter": true,
+    "devicesBypassReorderRemove": true,
+    "sizes": [
+      {
+        "width": 320,
+        "height": 740
+      },
+      {
+        "width": 360,
+        "height": 800
+      },
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 430,
+        "height": 932
+      },
+      {
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "width": 1280,
+        "height": 900
+      },
+      {
+        "width": 844,
+        "height": 390
+      }
+    ],
+    "pageErrors": []
+  },
+  "pinch": [
+    {
+      "surface": "ruler",
+      "cancel": false,
+      "firstHit": "<div class=\"ruler\" id=\"ruler\" style=\"width:3120px\" aria-label=\"Beat-time ruler\"><span class=\"bar-tick\" style=\"left: 0px;\">1</span><span class=\"beat-tick\" style=\"left: 48.75px;\">1.2</span><span class=\"",
+      "before": {
+        "width": 3120,
+        "left": 68,
+        "beat": 48.75,
+        "scrollLeft": 80,
+        "scrollTop": 0
+      },
+      "after": {
+        "width": 3900,
+        "left": 2,
+        "beat": 60.9375,
+        "scrollLeft": 146,
+        "scrollTop": 0
+      },
+      "midBeatBefore": 5.374358974358974,
+      "midBeatAfter": 5.3825641025641024
+    },
+    {
+      "surface": "ruler",
+      "cancel": true,
+      "firstHit": "<button data-loop-edge=\"end\" aria-label=\"Loop end\">]</button>",
+      "before": {
+        "width": 3900,
+        "left": 68,
+        "beat": 60.9375,
+        "scrollLeft": 80,
+        "scrollTop": 0
+      },
+      "after": {
+        "width": 3900,
+        "left": 68,
+        "beat": 60.9375,
+        "scrollLeft": 80,
+        "scrollTop": 0
+      },
+      "midBeatBefore": 4.29948717948718,
+      "midBeatAfter": 4.29948717948718
+    },
+    {
+      "surface": "clip",
+      "cancel": false,
+      "firstHit": "<div class=\"clip \" draggable=\"false\" data-clip=\"6e84331f-6e97-427a-bada-b8a7381470aa\" data-track-index=\"0\" style=\"left: 0px; width: 609.375px; background: rgb(136, 168, 219);\"><canvas class=\"clip-wave",
+      "before": {
+        "width": 3900,
+        "left": 68,
+        "beat": 60.9375,
+        "scrollLeft": 80,
+        "scrollTop": 0
+      },
+      "after": {
+        "width": 4875,
+        "left": 2,
+        "beat": 76.1719,
+        "scrollLeft": 146,
+        "scrollTop": 0
+      },
+      "midBeatBefore": 4.29948717948718,
+      "midBeatAfter": 4.306049868783633
+    },
+    {
+      "surface": "clip",
+      "cancel": true,
+      "firstHit": "<div class=\"clip\" draggable=\"false\" data-clip=\"6e84331f-6e97-427a-bada-b8a7381470aa\" data-track-index=\"0\" style=\"left: 0px; width: 761.719px; background: rgb(136, 168, 219);\"><canvas class=\"clip-wavef",
+      "before": {
+        "width": 4875,
+        "left": 68,
+        "beat": 76.1719,
+        "scrollLeft": 80,
+        "scrollTop": 0
+      },
+      "after": {
+        "width": 4875,
+        "left": 68,
+        "beat": 76.1719,
+        "scrollLeft": 80,
+        "scrollTop": 0
+      },
+      "midBeatBefore": 3.4395886146991215,
+      "midBeatAfter": 3.4395886146991215
+    },
+    {
+      "surface": "brace",
+      "cancel": false,
+      "firstHit": "<div class=\"arrangement-loop loop-enabled\" title=\"Loop 2 - 4 beats\" style=\"left: 152.344px; width: 152.344px;\"><button data-loop-edge=\"start\" aria-label=\"Loop start\">[</button><span>Loop</span><button",
+      "before": {
+        "width": 4875,
+        "left": 68,
+        "beat": 76.1719,
+        "scrollLeft": 80,
+        "scrollTop": 0
+      },
+      "after": {
+        "width": 6093.75,
+        "left": 2,
+        "beat": 95.2148,
+        "scrollLeft": 146,
+        "scrollTop": 0
+      },
+      "midBeatBefore": 3.4395886146991215,
+      "midBeatAfter": 3.44484260850204
+    },
+    {
+      "surface": "brace",
+      "cancel": true,
+      "firstHit": "<button data-loop-edge=\"start\" aria-label=\"Loop start\">[</button>",
+      "before": {
+        "width": 6093.75,
+        "left": 68,
+        "beat": 95.2148,
+        "scrollLeft": 80,
+        "scrollTop": 0
+      },
+      "after": {
+        "width": 6093.75,
+        "left": 68,
+        "beat": 95.2148,
+        "scrollLeft": 80,
+        "scrollTop": 0
+      },
+      "midBeatBefore": 2.751673059230288,
+      "midBeatAfter": 2.751673059230288
+    },
+    {
+      "surface": "blank lane",
+      "cancel": false,
+      "firstHit": "<button type=\"button\" class=\"master-range-body\" aria-label=\"Move export selection, beats 0.00 to 32.60\"></button>",
+      "before": {
+        "width": 6093.75,
+        "left": 68,
+        "beat": 95.2148,
+        "scrollLeft": 80,
+        "scrollTop": 0
+      },
+      "after": {
+        "width": 7617.19,
+        "left": 2,
+        "beat": 119.019,
+        "scrollLeft": 146,
+        "scrollTop": 0
+      },
+      "midBeatBefore": 2.751673059230288,
+      "midBeatAfter": 2.755862509347247
+    },
+    {
+      "surface": "blank lane",
+      "cancel": true,
+      "firstHit": "<button type=\"button\" class=\"master-range-body\" aria-label=\"Move export selection, beats 0.00 to 32.60\"></button>",
+      "before": {
+        "width": 7617.19,
+        "left": 68,
+        "beat": 119.019,
+        "scrollLeft": 80,
+        "scrollTop": 0
+      },
+      "after": {
+        "width": 7617.19,
+        "left": 68,
+        "beat": 119.019,
+        "scrollLeft": 80,
+        "scrollTop": 0
+      },
+      "midBeatBefore": 2.201329199539569,
+      "midBeatAfter": 2.201329199539569
+    }
+  ]
+}

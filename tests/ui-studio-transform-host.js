@@ -19,6 +19,30 @@ export async function runUiAudit(page,{phase,root,identity}){
   await page.evaluate(()=>import('/tests/functional-closure-browser.js').then(m=>m.createFourSourceClosure()));
   await page.locator('[data-view="loop"]').click();
   await page.locator('[data-loop-stop]').click();
+  // All four real source families remain on the production graph during membership edits.
+  const keepIds=(await read()).loopStudio.layers.map(layer=>layer.trackId);
+  await page.locator('[data-loop-play]').click();await page.waitForTimeout(100);
+  await page.evaluate(ids=>{
+   const engine=__studioEngine,register=engine.registerSource;globalThis.__allKeep={ids,stops:[],events:[],samples:[],taps:[]};
+   const watch=(source,id)=>{if(!ids.includes(id))return;const stop=source.stop.bind(source);source.stop=(...args)=>{__allKeep.stops.push({id,args,time:engine.ctx.currentTime});return stop(...args)};if(source.loopEventKey)__allKeep.events.push(source.loopEventKey)};
+   for(const source of engine.sources)watch(source,engine.sourceTrackIds.get(source));
+   engine.registerSource=function(source,nodes,id){watch(source,id);return register.call(this,source,nodes,id)};__allKeep.restore=()=>engine.registerSource=register;
+   for(const id of ids){const input=engine.trackNodes.get(id).input,tap=engine.ctx.createAnalyser();tap.fftSize=2048;input.connect(tap);__allKeep.taps.push({id,input,tap})}
+   __allKeep.timer=setInterval(()=>{for(const {id,tap}of __allKeep.taps){const data=new Float32Array(tap.fftSize);tap.getFloatTimeDomainData(data);__allKeep.samples.push({id,time:engine.ctx.currentTime,rms:Math.sqrt(data.reduce((s,v)=>s+v*v,0)/data.length)})}},20);
+  },keepIds);
+  await page.locator('.loop-add>summary').click();await page.locator('[data-loop-create="audio"]').click();
+  const extra=(await read()).loopStudio.layers.find(layer=>!keepIds.includes(layer.trackId)).trackId;
+  const extraRow=()=>page.locator(`[data-loop-track="${extra}"]`);
+  await extraRow().locator('[data-loop-inspect]').click();await extraRow().locator('[data-loop-inspector-close]').click();
+  await extraRow().locator('[data-loop-layer-menu]').click();await page.locator('[data-loop-layer-action="earlier"]').click();
+  await extraRow().locator('[data-loop-layer-menu]').click();await page.locator('[data-loop-layer-action="remove"]').click();await page.waitForTimeout(700);await page.locator('[data-loop-confirm-cancel]').click();await page.locator('.loop-layer-confirm').waitFor({state:'detached'});
+  await extraRow().locator('[data-loop-layer-menu]').click();await page.locator('[data-loop-layer-action="remove"]').click();await page.waitForTimeout(700);await page.locator('[data-loop-confirm-accept]').click();await page.locator('.loop-layer-confirm').waitFor({state:'detached'});
+  await page.locator('[data-loop-history-undo]').click();await page.locator('[data-loop-history-redo]').click();await page.waitForTimeout(2200);
+  evidence.allSourceMembership=await page.evaluate(()=>{const state=__allKeep;clearInterval(state.timer);state.restore();for(const {input,tap}of state.taps){input.disconnect(tap);tap.disconnect()}return{stops:state.stops,events:state.events,peaks:state.ids.map(id=>({id,maxWindowRms:Math.max(...state.samples.filter(s=>s.id===id).map(s=>s.rms))})),samples:state.samples.length}});
+  check(evidence.allSourceMembership.stops.length===0,'Membership edit stopped an unaffected source');
+  check(new Set(evidence.allSourceMembership.events).size===evidence.allSourceMembership.events.length,'Membership edit duplicated a scheduled event');
+  check(evidence.allSourceMembership.peaks.every(source=>source.maxWindowRms>.001),'A source family produced no actual PCM during membership edits');
+  await page.locator('[data-loop-stop]').click();
   const micId=(await read()).loopStudio.layers.find(layer=>layer.sourceType==='microphone').trackId;
   await page.locator(`[data-loop-track="${micId}"] [data-loop-layer-menu]`).click();await page.locator('[data-loop-layer-action="clear"]').click();await page.locator('[data-loop-confirm-accept]').click();await page.locator('.loop-layer-confirm').waitFor({state:'detached'});
   console.log(JSON.stringify({stage:'transform fixture prepared; free PCM cleared for finite common-cycle test'}));

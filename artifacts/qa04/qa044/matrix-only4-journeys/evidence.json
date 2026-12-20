@@ -1,0 +1,27 @@
+{
+  "identity": {
+    "buildId": "535618a863da203ae0b9",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "46353d688246c93b1361f487fd7e0dea9f569d63",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/535618a863da203ae0b9/src/",
+    "uiFixtureRevision": "07f439417160a0378a920f753bf26d9cb52de9e14a466d8561323bbc58970cde",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "stages": [],
+  "failures": [
+    {
+      "error": "Error: Matrix note time/pitch move failed.\n    at check (file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/tests/mobile-production-matrix.js:3:57)\n    at runMobileProductionMatrix (file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/tests/mobile-production-matrix.js:93:37)\n    at async runUiAudit (file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/tests/ui-journeys-host.js:11:21)\n    at async file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/scripts/run-ui-qa.mjs:46:447"
+    }
+  ]
+}

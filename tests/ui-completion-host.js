@@ -42,7 +42,7 @@ export async function runUiAudit(page,{phase,root,identity,axePath}){
   for(const [width,height]of [[320,740],[1280,900]]){
    await page.setViewportSize({width,height});await navigate('arrange');const click=width<=850?tap:locator=>locator.click();
    await click(page.locator(`[data-track-menu="${audio.id}"]`));await page.screenshot({path:join(directory,`delete-menu-${width}.png`)});
-   const confirmation=page.waitForEvent('dialog'),action=click(page.locator('.track-action-dialog').getByRole('button',{name:'Delete track…',exact:true}));await(await confirmation).accept();await action;
+   await click(page.locator('.track-action-dialog').getByRole('button',{name:'Delete track…',exact:true}));await click(page.locator('[data-action-accept]'));await page.locator('.action-confirm').waitFor({state:'detached'});
    check(!(await read()).tracks.some(track=>track.id===audio.id),'Deleted audio track still exists');await page.screenshot({path:join(directory,`deleted-${width}.png`)});
    await click(page.locator('#undoArrangement'));check((await read()).tracks.some(track=>track.id===audio.id),'Audio deletion Undo failed');evidence.visibleDeletion.push({width,deleted:true,undo:true});
   }
@@ -91,12 +91,11 @@ export async function runUiAudit(page,{phase,root,identity,axePath}){
     await click(trigger);
     check((await page.locator('.track-action-dialog h2').textContent())===track.name,'Wrong menu track');
     if(track.id===original.tracks[0].id)await page.screenshot({path:join(directory,`track-menu-${width}.png`)});
-    const dialogPromise=page.waitForEvent('dialog');
-    const cancelClick=click(page.locator('.track-action-dialog').getByRole('button',{name:'Delete track…',exact:true}));
-    const dialog=await dialogPromise;check(dialog.message().includes(track.name),'Confirmation has wrong identity');
-    await dialog.dismiss();await cancelClick;check(signature(await read())===beforeSignature,'Cancel changed project');
-    await click(trigger);const confirmation=page.waitForEvent('dialog');
-    const deleteClick=click(page.locator('.track-action-dialog').getByRole('button',{name:'Delete track…',exact:true}));await(await confirmation).accept();await deleteClick;
+    await click(page.locator('.track-action-dialog').getByRole('button',{name:'Delete track…',exact:true}));
+    check((await page.locator('.action-confirm').innerText()).includes(track.name),'Confirmation has wrong identity');
+    await click(page.locator('[data-action-cancel]'));await page.locator('.action-confirm').waitFor({state:'detached'});check(signature(await read())===beforeSignature,'Cancel changed project');
+    await click(trigger);await click(page.locator('.track-action-dialog').getByRole('button',{name:'Delete track…',exact:true}));
+    await click(page.locator('[data-action-accept]'));await page.locator('.action-confirm').waitFor({state:'detached'});
     const removed=await read();check(removed.tracks.length===original.tracks.length-1&&!removed.tracks.some(item=>item.id===track.id),'Delete removed wrong track');
     check(!removed.loopStudio.layers.some(layer=>layer.trackId===track.id)&&!removed.loopStudio.backing.trackIds.includes(track.id),'Stale Loop/backing references');
     for(const other of removed.tracks)check(!(other.fx?.effects||[]).some(effect=>effect.params?.sidechain?.sourceTrackId===track.id),'Stale sidechain source');
@@ -114,7 +113,7 @@ export async function runUiAudit(page,{phase,root,identity,axePath}){
   await page.setViewportSize({width:390,height:844});await navigate('arrange');
   await tap(page.locator('#addTrack'));await page.locator('#trackName').fill('Empty deletion QA');await page.locator('#trackType').selectOption('audio');await tap(page.locator('#trackSetup button[type=submit]'));
   const track=(await read()).tracks.at(-1);await tap(page.locator(`[data-track-menu="${track.id}"]`));
-  const confirmation=page.waitForEvent('dialog');const deleteClick=tap(page.locator('.track-action-dialog').getByRole('button',{name:'Delete track…',exact:true}));await(await confirmation).accept();await deleteClick;
+  await tap(page.locator('.track-action-dialog').getByRole('button',{name:'Delete track…',exact:true}));await tap(page.locator('[data-action-accept]'));await page.locator('.action-confirm').waitFor({state:'detached'});
   check(!(await read()).tracks.some(item=>item.id===track.id),'Empty track survived');await tap(page.locator('#undoArrangement'));check((await read()).tracks.at(-1).id===track.id,'Empty Undo failed');
   await tap(page.locator('#redoArrangement'));check(signature(await read())===beforeSignature,'Empty deletion changed existing tracks');
  });
@@ -129,7 +128,7 @@ export async function runUiAudit(page,{phase,root,identity,axePath}){
  await attempt('playback-delete',async()=>{
   await navigate('arrange');await page.locator('#play').click();await page.waitForTimeout(250);
   const track=original.tracks.find(track=>!track.sampler&&!track.drumRack);await page.locator(`[data-track-menu="${track.id}"]`).click();
-  const confirmation=page.waitForEvent('dialog');const deleteClick=page.locator('.track-action-dialog').getByRole('button',{name:'Delete track…',exact:true}).click();await(await confirmation).accept();await deleteClick;
+  await page.locator('.track-action-dialog').getByRole('button',{name:'Delete track…',exact:true}).click();await page.locator('[data-action-accept]').click();await page.locator('.action-confirm').waitFor({state:'detached'});
   check(await page.locator('#play').getAttribute('aria-label')==='Pause Arrangement','Deletion interrupted ordinary playback');
   await page.locator('#undoArrangement').click();await page.locator('#stop').click();check(signature(await read())===beforeSignature,'Playback deletion Undo lost state');
  });
@@ -155,11 +154,16 @@ export async function runUiAudit(page,{phase,root,identity,axePath}){
    const fold=card.locator('.device-fold');await fold.click();check(await card.locator('.device-body').isHidden(),`${type} fold failed`);await fold.click();
    const ranges=card.locator('[data-effect-param][type=range]');let scalar;
    if(type!=='eq'){
-    const range=ranges.first(),number=range.locator('..').locator('.parameter-number');
-    const min=await range.getAttribute('min'),max=await range.getAttribute('max');
-    await number.fill(min);await number.press('Tab');check(Number(await range.inputValue())===Number(min),`${type} minimum synchronization failed`);
-    await number.fill(max);await number.press('Tab');check(Number(await range.inputValue())===Number(max),`${type} maximum synchronization failed`);
-    await range.focus();await range.press('Home');await range.press('ArrowUp');scalar={min,max,keyboardValue:await range.inputValue(),parameter:await range.getAttribute('data-param')};
+    scalar=[];
+    for(let i=0;i<await ranges.count();i++){
+     const range=ranges.nth(i),number=range.locator('..').locator('.parameter-number');
+     const defaultValue=Number(await range.inputValue()),min=await range.getAttribute('min'),max=await range.getAttribute('max');
+     await number.fill(min);await number.press('Tab');check(Number(await range.inputValue())===Number(min),`${type} minimum synchronization failed`);
+     await number.fill(max);await number.press('Tab');check(Number(await range.inputValue())===Number(max),`${type} maximum synchronization failed`);
+     await range.focus();await range.press('Home');await range.press('ArrowUp');scalar.push({min,max,keyboardValue:await range.inputValue(),parameter:await range.getAttribute('data-param')});
+     await range.dblclick();check(Number(await range.inputValue())===defaultValue,`${type} reset failed`);
+     const stored=(await read()).tracks.flatMap(track=>track.fx?.effects||[]).find(effect=>effect.id===id),key=await range.getAttribute('data-param'),scale=Number(await range.getAttribute('data-scale')||1);check(Math.abs(Number(stored.params[key])*scale-defaultValue)<1e-8,`${type} reset did not reach project state`);
+    }
    }else check(await card.locator('.graphical-eq').count()===1,'EQ graph missing');
    await card.locator('[data-effect-up]').click();check(await page.locator(`[data-device-id="${id}"]`).count()===1,`${type} reorder lost identity`);
    evidence.effects.push({type,id,bypass:true,fold:true,reorder:true,scalar,controls:await ranges.count()});

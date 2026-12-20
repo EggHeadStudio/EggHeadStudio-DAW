@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-12-20T21:14:42.075150+00:00",
+  "head": "46353d688246c93b1361f487fd7e0dea9f569d63",
+  "build": "2e0f0f5d3c7308f2cf56",
+  "publicBuild": "ee086e4d05a4ffa0a60e",
+  "sourceUncommitted": true,
+  "officialAssetDiff": [],
+  "ownedQaProcesses": [],
+  "checks": [
+    {
+      "command": "node --check artifacts/qa04/qa044/check-gallery.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node artifacts/qa04/qa044/check-gallery.mjs",
+      "exitCode": 0,
+      "result": "gallery-check.json"
+    },
+    {
+      "command": "python artifacts/qa04/qa044/collect-evidence.py reviewed",
+      "exitCode": 0,
+      "result": "final-integrity.json"
+    },
+    {
+      "command": "git --no-pager diff --check",
+      "exitCode": 0
+    }
+  ],
+  "automaticActions": {
+    "commit": false,
+    "push": false,
+    "deploy": false,
+    "qa05Started": false
+  }
+}

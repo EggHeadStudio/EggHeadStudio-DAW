@@ -1,5 +1,13 @@
 # Loop Studio guide
 
+## QA-04.4 ownership follow-up
+
+Layer and take confirmations recheck the same project/track identity after
+approval. Old sample assignments and inspector handlers cannot act on a newly
+mounted editor. Input monitoring remains a session choice and returns to Off
+when opening/replacing a project. See QA-04_REPORT.md for current measured
+four-source continuity and mandatory remaining release gates.
+
 ## QA-04.3 performance tiles and continuous click
 
 The circle selects a layer and opens its contextual inspector. Done or Escape

@@ -1,0 +1,4 @@
+{"package":"QA-03 transport acceptance","origin":"http://127.0.0.1:56029","cleanOrigin":"http://127.0.0.1:56032","buildId":"8e4a49df1e8f2e01ba86","fixtureRevision":"f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17","sourceRevision":"46353d688246c93b1361f487fd7e0dea9f569d63","edgePath":"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"}
+Error: ENOENT: no such file or directory, mkdir 'C:\Users\mfi0alta\Desktop\SoftwareDevelopment\EggHeadStudio_DAW\C:\Users\mfi0alta\Desktop\SoftwareDevelopment\EggHeadStudio_DAW\artifacts\qa04\qa044\final'
+    at async mkdir (node:internal/fs/promises:1564:10)
+    at async file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/scripts/run-built-connected-qa.mjs:140:60

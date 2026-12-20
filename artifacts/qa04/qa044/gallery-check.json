@@ -1,0 +1,213 @@
+{
+  "file": "visual-review.html",
+  "checks": [
+    {
+      "workspace": "arrangement",
+      "viewport": "desktop"
+    },
+    {
+      "workspace": "arrangement",
+      "viewport": "mobile"
+    },
+    {
+      "workspace": "sample",
+      "viewport": "desktop"
+    },
+    {
+      "workspace": "sample",
+      "viewport": "mobile"
+    },
+    {
+      "workspace": "recording",
+      "viewport": "desktop"
+    },
+    {
+      "workspace": "recording",
+      "viewport": "mobile"
+    },
+    {
+      "workspace": "sampler-piano",
+      "viewport": "desktop"
+    },
+    {
+      "workspace": "sampler-piano",
+      "viewport": "mobile"
+    },
+    {
+      "workspace": "drum-sequencer",
+      "viewport": "desktop"
+    },
+    {
+      "workspace": "drum-sequencer",
+      "viewport": "mobile"
+    },
+    {
+      "workspace": "rack-inspector",
+      "viewport": "desktop"
+    },
+    {
+      "workspace": "rack-inspector",
+      "viewport": "mobile"
+    },
+    {
+      "workspace": "keys-performance",
+      "viewport": "desktop"
+    },
+    {
+      "workspace": "keys-performance",
+      "viewport": "mobile"
+    },
+    {
+      "workspace": "rack-performance",
+      "viewport": "desktop"
+    },
+    {
+      "workspace": "rack-performance",
+      "viewport": "mobile"
+    },
+    {
+      "workspace": "loop",
+      "viewport": "desktop"
+    },
+    {
+      "workspace": "loop",
+      "viewport": "mobile"
+    },
+    {
+      "workspace": "master",
+      "viewport": "desktop"
+    },
+    {
+      "workspace": "master",
+      "viewport": "mobile"
+    },
+    {
+      "workspace": "export",
+      "viewport": "desktop"
+    },
+    {
+      "workspace": "export",
+      "viewport": "mobile"
+    },
+    {
+      "workspace": "export-range",
+      "viewport": "desktop"
+    },
+    {
+      "workspace": "export-range",
+      "viewport": "mobile"
+    },
+    {
+      "workspace": "project",
+      "viewport": "desktop"
+    },
+    {
+      "workspace": "project",
+      "viewport": "mobile"
+    },
+    {
+      "state": "reviewed/engineering/mobile-master-eq-visible-320.png"
+    },
+    {
+      "state": "reviewed/engineering/mobile-master-eq-visible-360.png"
+    },
+    {
+      "state": "reviewed/engineering/mobile-master-eq-visible-390.png"
+    },
+    {
+      "state": "reviewed/engineering/mobile-master-eq-visible-430.png"
+    },
+    {
+      "state": "reviewed/engineering/mobile-master-eq-visible-768.png"
+    },
+    {
+      "state": "reviewed/engineering/mobile-master-eq-visible-844.png"
+    },
+    {
+      "state": "reviewed/engineering/clip-precision-1280.png"
+    },
+    {
+      "state": "reviewed/engineering/presets-1280.png"
+    },
+    {
+      "state": "reviewed/recording-states/idle-1280.png"
+    },
+    {
+      "state": "reviewed/recording-states/armed-1280.png"
+    },
+    {
+      "state": "reviewed/recording-states/permission-pending-1280.png"
+    },
+    {
+      "state": "reviewed/recording-states/recording-1280.png"
+    },
+    {
+      "state": "reviewed/recording-states/finalizing-1280.png"
+    },
+    {
+      "state": "reviewed/recording-states/save-failure-recovery-1280.png"
+    },
+    {
+      "state": "reviewed/recording-states/completion-1280.png"
+    },
+    {
+      "state": "reviewed/engineering/clip-precision-390.png"
+    },
+    {
+      "state": "reviewed/engineering/presets-390.png"
+    },
+    {
+      "state": "reviewed/recording-states/idle-390.png"
+    },
+    {
+      "state": "reviewed/recording-states/armed-390.png"
+    },
+    {
+      "state": "reviewed/recording-states/permission-pending-390.png"
+    },
+    {
+      "state": "reviewed/recording-states/recording-390.png"
+    },
+    {
+      "state": "reviewed/recording-states/finalizing-390.png"
+    },
+    {
+      "state": "reviewed/recording-states/save-failure-recovery-390.png"
+    },
+    {
+      "state": "reviewed/recording-states/completion-390.png"
+    },
+    {
+      "state": "reviewed/engineering/clip-precision-844.png"
+    },
+    {
+      "state": "reviewed/engineering/presets-844.png"
+    },
+    {
+      "state": "reviewed/recording-states/idle-844.png"
+    },
+    {
+      "state": "reviewed/recording-states/armed-844.png"
+    },
+    {
+      "state": "reviewed/recording-states/permission-pending-844.png"
+    },
+    {
+      "state": "reviewed/recording-states/recording-844.png"
+    },
+    {
+      "state": "reviewed/recording-states/finalizing-844.png"
+    },
+    {
+      "state": "reviewed/recording-states/save-failure-recovery-844.png"
+    },
+    {
+      "state": "reviewed/recording-states/completion-844.png"
+    },
+    {
+      "state": "reviewed/recording-states/count-in-844.png"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

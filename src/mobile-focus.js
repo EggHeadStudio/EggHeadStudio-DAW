@@ -141,7 +141,7 @@ export function openMobileFocus(target,{label='Workspace focus',workspace=null,r
  const pinnedControls=[];
  const persistentSelectors={
   sample:['.sample-playback'],
-  recording:['.recording-controls'],
+  recording:['.recording-safety-dock'],
   master:['.master-play-controls'],
   export:['.export-actions','.export-progress']
  }[workspace];

@@ -1,0 +1,18 @@
+{
+  "reviewed": "2026-12-20",
+  "scope": "Official workflow references only; existing shared EggHeadStudio design and official artwork preserved. No new layout copied.",
+  "sources": [
+    {
+      "url": "https://www.ableton.com/en/live-manual/12/arrangement-view/",
+      "application": "selection and explicit contextual editing in a musical timeline"
+    },
+    {
+      "url": "https://www.ableton.com/en/manual/working-with-instruments-and-effects/",
+      "application": "contextual device access and compact chains"
+    },
+    {
+      "url": "https://loopypro.com/manual/",
+      "application": "separate record/stop/clear actions and performance control ownership"
+    }
+  ]
+}

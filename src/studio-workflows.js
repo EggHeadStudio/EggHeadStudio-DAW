@@ -73,7 +73,9 @@ export function organizeRecordingStudio(root,{advancedOpen=false,takeEditOpen=ne
   const heading=document.createElement('h3');heading.textContent='Select backing, arm an Audio track, then Record';heading.className='workflow-instruction';backing.before(heading);
   const recovery=document.createElement('div');recovery.className='recording-recovery';recovery.setAttribute('aria-label','Unsaved take recovery');
   recovery.setAttribute('role','group');
-  recovery.append(root.querySelector('#retryRecordingSave'),root.querySelector('#downloadBufferedTake'));controls.after(recovery);
+  recovery.append(root.querySelector('#retryRecordingSave'),root.querySelector('#downloadBufferedTake'));
+  const safety=document.createElement('section');safety.className='recording-safety-dock';safety.setAttribute('aria-label','Recording and recovery controls');controls.before(safety);safety.append(controls,recovery);
+  const notification=document.createElement('p');notification.dataset.recordingNotification='';notification.className='recording-notification';notification.setAttribute('role','status');safety.append(notification);
   const instruction=document.createElement('p');instruction.className='hint';instruction.textContent='Review takes below, then use Open in Arrangement or Sample Studio to continue editing.';
   root.querySelector('.recording-takes').before(instruction);
   const takes=root.querySelector('.recording-takes'),review=document.createElement('aside');review.className='recording-review';review.setAttribute('aria-label','Take review');

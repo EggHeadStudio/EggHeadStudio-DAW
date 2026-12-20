@@ -1,0 +1,763 @@
+{
+  "phase": "qa044/before",
+  "identity": {
+    "buildId": "3769ea62ac890b5705ee",
+    "testFixtureRevision": "dfd44de097b128a61ba91efb25c69881dd7953e1eb4f9e36921548bf4b3a65cb",
+    "sourceRevision": "46353d688246c93b1361f487fd7e0dea9f569d63",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/3769ea62ac890b5705ee/src/",
+    "uiFixtureRevision": "5ecb09ae07a7512ac28bc46140c370da99cce19a723922ece07d2e2d5a910bce",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\firefox-1586\\firefox\\firefox.exe"
+      },
+      "webkit": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe"
+      }
+    }
+  },
+  "workspaces": [
+    {
+      "name": "loop",
+      "screenshots": [
+        "loop-desktop.png",
+        "loop-mobile.png"
+      ],
+      "accessibility": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 13
+          }
+        ],
+        "passes": 23
+      }
+    },
+    {
+      "name": "arrangement",
+      "screenshots": [
+        "arrangement-desktop.png",
+        "arrangement-mobile.png"
+      ],
+      "accessibility": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 7
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 15
+          }
+        ],
+        "passes": 26
+      }
+    },
+    {
+      "name": "sampler-piano",
+      "screenshots": [
+        "sampler-piano-desktop.png",
+        "sampler-piano-mobile.png"
+      ],
+      "accessibility": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 2
+          }
+        ],
+        "passes": 24
+      }
+    },
+    {
+      "name": "keys-performance",
+      "screenshots": [
+        "keys-performance-desktop.png",
+        "keys-performance-mobile.png"
+      ],
+      "accessibility": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 2
+          }
+        ],
+        "passes": 24
+      },
+      "performancePcmPeak": 0.07956760376691818
+    },
+    {
+      "name": "drum-sequencer",
+      "screenshots": [
+        "drum-sequencer-desktop.png",
+        "drum-sequencer-mobile.png"
+      ],
+      "accessibility": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ],
+        "passes": 24
+      }
+    },
+    {
+      "name": "rack-performance",
+      "screenshots": [
+        "rack-performance-desktop.png",
+        "rack-performance-mobile.png"
+      ],
+      "accessibility": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 2
+          }
+        ],
+        "passes": 24
+      },
+      "performancePcmPeak": 0.09951755404472351
+    },
+    {
+      "name": "rack-inspector",
+      "screenshots": [
+        "rack-inspector-desktop.png",
+        "rack-inspector-mobile.png"
+      ],
+      "accessibility": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ],
+        "passes": 24
+      }
+    },
+    {
+      "name": "recording",
+      "screenshots": [
+        "recording-desktop.png",
+        "recording-mobile.png"
+      ],
+      "accessibility": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ],
+        "passes": 22
+      }
+    },
+    {
+      "name": "master",
+      "screenshots": [
+        "master-desktop.png",
+        "master-mobile.png"
+      ],
+      "accessibility": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 21
+          }
+        ],
+        "passes": 25
+      }
+    },
+    {
+      "name": "export",
+      "screenshots": [
+        "export-desktop.png",
+        "export-mobile.png"
+      ],
+      "accessibility": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ],
+        "passes": 25
+      }
+    },
+    {
+      "name": "sample",
+      "screenshots": [
+        "sample-desktop.png",
+        "sample-mobile.png"
+      ],
+      "sampleGeometry": [
+        {
+          "viewport": 1280,
+          "viewportWidth": 768,
+          "zoom": 1,
+          "canvasWidth": 768,
+          "startFrame": 0,
+          "endFrame": 48000,
+          "frames": 48000,
+          "startPixel": 0,
+          "endPixel": 768
+        },
+        {
+          "viewport": 390,
+          "viewportWidth": 370,
+          "zoom": 1,
+          "canvasWidth": 370,
+          "startFrame": 0,
+          "endFrame": 48000,
+          "frames": 48000,
+          "startPixel": 0,
+          "endPixel": 370
+        }
+      ],
+      "accessibility": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 6
+          }
+        ],
+        "passes": 23
+      }
+    },
+    {
+      "name": "export-range",
+      "screenshots": [
+        "export-range-desktop.png",
+        "export-range-mobile.png"
+      ],
+      "accessibility": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 1
+          }
+        ],
+        "passes": 25
+      }
+    },
+    {
+      "name": "project",
+      "screenshots": [
+        "project-desktop.png",
+        "project-mobile.png"
+      ],
+      "accessibility": {
+        "version": "4.14.1",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 6
+          }
+        ],
+        "passes": 25
+      }
+    }
+  ],
+  "matrix": [
+    {
+      "width": 320,
+      "height": 740,
+      "view": "arrange",
+      "scrollWidth": 320,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "view": "loop",
+      "scrollWidth": 320,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "view": "sample",
+      "scrollWidth": 320,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "view": "recording",
+      "scrollWidth": 320,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "view": "master",
+      "scrollWidth": 320,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "view": "export",
+      "scrollWidth": 320,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "view": "arrange",
+      "scrollWidth": 360,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "view": "loop",
+      "scrollWidth": 360,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "view": "sample",
+      "scrollWidth": 360,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "view": "recording",
+      "scrollWidth": 360,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "view": "master",
+      "scrollWidth": 360,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "view": "export",
+      "scrollWidth": 360,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "arrange",
+      "scrollWidth": 390,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "loop",
+      "scrollWidth": 390,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "sample",
+      "scrollWidth": 390,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "recording",
+      "scrollWidth": 390,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "master",
+      "scrollWidth": 390,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "view": "export",
+      "scrollWidth": 390,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "view": "arrange",
+      "scrollWidth": 430,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "view": "loop",
+      "scrollWidth": 430,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "view": "sample",
+      "scrollWidth": 430,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "view": "recording",
+      "scrollWidth": 430,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "view": "master",
+      "scrollWidth": 430,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "view": "export",
+      "scrollWidth": 430,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "arrange",
+      "scrollWidth": 768,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "loop",
+      "scrollWidth": 768,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "sample",
+      "scrollWidth": 768,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "recording",
+      "scrollWidth": 768,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "master",
+      "scrollWidth": 768,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "view": "export",
+      "scrollWidth": 768,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "view": "arrange",
+      "scrollWidth": 844,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "view": "loop",
+      "scrollWidth": 844,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "view": "sample",
+      "scrollWidth": 844,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "view": "recording",
+      "scrollWidth": 844,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "view": "master",
+      "scrollWidth": 844,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "view": "export",
+      "scrollWidth": 844,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "view": "arrange",
+      "scrollWidth": 1280,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "view": "loop",
+      "scrollWidth": 1280,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "view": "sample",
+      "scrollWidth": 1280,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "view": "recording",
+      "scrollWidth": 1280,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "view": "master",
+      "scrollWidth": 1280,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "view": "export",
+      "scrollWidth": 1280,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "arrange",
+      "scrollWidth": 1920,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "loop",
+      "scrollWidth": 1920,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "sample",
+      "scrollWidth": 1920,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "recording",
+      "scrollWidth": 1920,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "master",
+      "scrollWidth": 1920,
+      "overflow": false,
+      "transportVisible": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "view": "export",
+      "scrollWidth": 1920,
+      "overflow": false,
+      "transportVisible": true
+    }
+  ],
+  "failures": [],
+  "composition": {
+    "freeDuration": 0.7093333333333334,
+    "autoSyncFrames": 96000,
+    "liveMix": {
+      "frequencies": [
+        110,
+        180,
+        660,
+        523.25
+      ],
+      "maximum": [
+        0.16678564575732277,
+        0.11334316946984314,
+        0.11512761160664822,
+        0.2215703757856809
+      ],
+      "solo": [
+        0.07968708938180008,
+        0.07968708938180008
+      ],
+      "quiet": [
+        0.028134500227693805,
+        0.028134500227693805
+      ],
+      "panLeft": [
+        0.11271701627323912,
+        0
+      ],
+      "panRight": [
+        5.084229945850415e-13,
+        0.11269761890744655
+      ],
+      "muted": [
+        1.8791069458114942e-23,
+        5.699772281905176e-12
+      ],
+      "allFourSourcesAudible": true,
+      "gainPanMuteSolo": true
+    },
+    "overdubPreserved": true,
+    "replaceUndo": true,
+    "sourceFrequencies": [
+      110,
+      180,
+      660,
+      523.25
+    ],
+    "projectId": "2c88fc8c-baf4-4619-ab8f-a21f488e52f0",
+    "tracks": 4,
+    "notes": [
+      {
+        "id": "851c2d0e-2fd7-43de-bf0c-1d3f5bf35e3d",
+        "notes": 6
+      },
+      {
+        "id": "2f4d60eb-bb11-4c8e-b711-8ba3d482c02d",
+        "notes": 2
+      },
+      {
+        "id": "114c4e53-de66-4d7d-a4c7-cd70fad15d4f",
+        "notes": 0
+      },
+      {
+        "id": "ed7ebecd-1feb-46b0-8d3c-aa858598b212",
+        "notes": 0
+      }
+    ],
+    "isolatedPeak": 0,
+    "transferredClips": 7,
+    "atomicUndoRedo": true,
+    "selectedTransfer": true,
+    "existingMaterialPreserved": true
+  },
+  "scopeReset": true,
+  "projectMenuEscape": true,
+  "gridLabel": true
+}

@@ -1,5 +1,14 @@
 # Loop Studio Foundation and Product Specification
 
+## QA-04.4 view and source ownership
+
+Loop mounts explicitly abort prior handlers on the surviving workspace root.
+Layer/take approval rechecks the same project and surviving track identity.
+Session editor/monitor choices are pruned on deletion and reset on project
+replacement. This changes neither the musical clock nor PCM/container formats.
+The current engineering/evidence authority is QA-04_REPORT.md; QA-03 sections
+below retain historical foundation context.
+
 ## QA-04.3 lifecycle, performance tiles and authoritative control states
 
 The permanent lifecycle and stateful-control requirements are specified in

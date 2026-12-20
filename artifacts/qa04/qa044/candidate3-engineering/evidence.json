@@ -1,0 +1,2987 @@
+{
+  "identity": {
+    "buildId": "1664d6712aeb7f70a605",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "46353d688246c93b1361f487fd7e0dea9f569d63",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/1664d6712aeb7f70a605/src/",
+    "uiFixtureRevision": "58020885b1c93ae536cc80d568c638d5aa348e06bc1897c0166eaa7d12087ee2",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "range-history-cancel"
+    },
+    {
+      "name": "short-clip-precision",
+      "result": [
+        {
+          "width": 320,
+          "height": 740,
+          "duration64": 0.0625,
+          "duration32": 0.125,
+          "minimumPresentationWidth": 3
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "duration64": 0.0625,
+          "duration32": 0.125,
+          "minimumPresentationWidth": 3
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "duration64": 0.0625,
+          "duration32": 0.125,
+          "minimumPresentationWidth": 3
+        },
+        {
+          "width": 430,
+          "height": 932,
+          "duration64": 0.0625,
+          "duration32": 0.125,
+          "minimumPresentationWidth": 3
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "duration64": 0.0625,
+          "duration32": 0.125,
+          "minimumPresentationWidth": 3
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "duration64": 0.0625,
+          "duration32": 0.125,
+          "minimumPresentationWidth": 3
+        },
+        {
+          "width": 1280,
+          "height": 900,
+          "duration64": 0.0625,
+          "duration32": 0.125,
+          "minimumPresentationWidth": 3
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "duration64": 0.0625,
+          "duration32": 0.125,
+          "minimumPresentationWidth": 3
+        }
+      ]
+    },
+    {
+      "name": "track-dialog-focus-and-continuity",
+      "result": {
+        "before": "1.1.1",
+        "after": "1.3.1"
+      }
+    },
+    {
+      "name": "all-eq-bands-and-types"
+    },
+    {
+      "name": "signal-dsp",
+      "result": {
+        "offline": {
+          "boostDb": 6.000004328540491,
+          "cutDb": -9.000000248839095,
+          "highpassDb": -39.97248697879583,
+          "lowpassDb": -42.69990363045649,
+          "responseDb": 5.999270439147949,
+          "fixtures": [
+            {
+              "kind": "impulse",
+              "tapError": 0,
+              "stereoError": 3.3391028231158123e-38
+            },
+            {
+              "kind": "sweep",
+              "tapError": 0,
+              "stereoError": 0
+            },
+            {
+              "kind": "noise",
+              "tapError": 0,
+              "stereoError": 0
+            }
+          ],
+          "masteringBoostDb": 6.000865827397739,
+          "masterBypassError": 0,
+          "masterFixtures": [
+            {
+              "kind": "impulse",
+              "tapError": 0,
+              "stereoError": 1.862645149230957e-9
+            },
+            {
+              "kind": "sweep",
+              "tapError": 0,
+              "stereoError": 7.450580596923828e-9
+            },
+            {
+              "kind": "noise",
+              "tapError": 0,
+              "stereoError": 3.725290298461914e-9
+            }
+          ],
+          "masterResponseDb": 6.000141620635986
+        },
+        "trackLive": {
+          "sampleRate": 48000,
+          "binHz": 1001.953125,
+          "preDb": -43.07120895385742,
+          "postDb": -37.071205139160156,
+          "difference": 6.000003814697266
+        },
+        "masterLive": {
+          "boostDb": 6.003536224365234,
+          "outputDb": -12.000001907348633,
+          "preHarmonicDb": -59.68608856201172,
+          "reorderedPreHarmonicDb": -182.0583953857422,
+          "bypassDifference": 0
+        }
+      }
+    },
+    {
+      "name": "user-preset-lifecycle",
+      "result": {
+        "rename": true,
+        "duplicate": true,
+        "cancel": true,
+        "remove": true,
+        "undo": true,
+        "redo": true,
+        "appliedSettingsPreserved": true
+      }
+    },
+    {
+      "name": "editor-remount-listeners",
+      "result": [
+        {
+          "cycle": 0,
+          "type": "sampler",
+          "keydown": 1
+        },
+        {
+          "cycle": 0,
+          "type": "drumRack",
+          "keydown": 1
+        },
+        {
+          "cycle": 1,
+          "type": "sampler",
+          "keydown": 1
+        },
+        {
+          "cycle": 1,
+          "type": "drumRack",
+          "keydown": 1
+        },
+        {
+          "cycle": 2,
+          "type": "sampler",
+          "keydown": 1
+        },
+        {
+          "cycle": 2,
+          "type": "drumRack",
+          "keydown": 1
+        },
+        {
+          "cycle": 3,
+          "type": "sampler",
+          "keydown": 1
+        },
+        {
+          "cycle": 3,
+          "type": "drumRack",
+          "keydown": 1
+        },
+        {
+          "cycle": 4,
+          "type": "sampler",
+          "keydown": 1
+        },
+        {
+          "cycle": 4,
+          "type": "drumRack",
+          "keydown": 1
+        },
+        {
+          "cycle": 5,
+          "type": "sampler",
+          "keydown": 1
+        },
+        {
+          "cycle": 5,
+          "type": "drumRack",
+          "keydown": 1
+        }
+      ]
+    },
+    {
+      "name": "device-parameter-boundaries",
+      "result": {
+        "method": "Actual sample effect renderer, deterministic two-frequency stereo amplitude step; endpoint stability and measured min/max signal difference; parameter-specific response curves are a separate acceptance class.",
+        "cases": [
+          {
+            "type": "compressor",
+            "key": "threshold",
+            "endpoint": -60,
+            "stored": -60,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.6754447221755981,
+            "rms": 0.05516114555731681
+          },
+          {
+            "type": "compressor",
+            "key": "threshold",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.45000359416007996,
+            "rms": 0.12139611303847944
+          },
+          {
+            "type": "compressor",
+            "key": "ratio",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.44891443848609924,
+            "rms": 0.12053829708871423
+          },
+          {
+            "type": "compressor",
+            "key": "ratio",
+            "endpoint": 20,
+            "stored": 20,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.515690803527832,
+            "rms": 0.15026637191977593
+          },
+          {
+            "type": "compressor",
+            "key": "attack",
+            "endpoint": 0.001,
+            "stored": 0.001,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.4597630500793457,
+            "rms": 0.12417114996993969
+          },
+          {
+            "type": "compressor",
+            "key": "attack",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 1.156477451324463,
+            "rms": 0.3110318738338141
+          },
+          {
+            "type": "compressor",
+            "key": "release",
+            "endpoint": 0.01,
+            "stored": 0.01,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.639253556728363,
+            "rms": 0.16322453317315316
+          },
+          {
+            "type": "compressor",
+            "key": "release",
+            "endpoint": 2,
+            "stored": 2,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.46250230073928833,
+            "rms": 0.14391393080038342
+          },
+          {
+            "type": "compressor",
+            "key": "knee",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.45461195707321167,
+            "rms": 0.1313279909392226
+          },
+          {
+            "type": "compressor",
+            "key": "knee",
+            "endpoint": 40,
+            "stored": 40,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.4693942666053772,
+            "rms": 0.12552206265491875
+          },
+          {
+            "type": "compressor",
+            "key": "makeup",
+            "endpoint": -24,
+            "stored": -24,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.030209742486476898,
+            "rms": 0.009482407328515184
+          },
+          {
+            "type": "compressor",
+            "key": "makeup",
+            "endpoint": 24,
+            "stored": 24,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 7.588344573974609,
+            "rms": 2.3818731166607203
+          },
+          {
+            "type": "delay",
+            "key": "time",
+            "endpoint": 10,
+            "stored": 0.01,
+            "frames": 24640,
+            "sampleRate": 48000,
+            "peak": 0.4437556564807892,
+            "rms": 0.13161670221005442
+          },
+          {
+            "type": "delay",
+            "key": "time",
+            "endpoint": 2000,
+            "stored": 2,
+            "frames": 152000,
+            "sampleRate": 48000,
+            "peak": 0.33750492334365845,
+            "rms": 0.04376708956844047
+          },
+          {
+            "type": "delay",
+            "key": "feedback",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 36000,
+            "sampleRate": 48000,
+            "peak": 0.33750492334365845,
+            "rms": 0.09217310776862728
+          },
+          {
+            "type": "delay",
+            "key": "feedback",
+            "endpoint": 0.85,
+            "stored": 0.85,
+            "frames": 104000,
+            "sampleRate": 48000,
+            "peak": 0.33750492334365845,
+            "rms": 0.05930547602847687
+          },
+          {
+            "type": "delay",
+            "key": "mix",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 40000,
+            "sampleRate": 48000,
+            "peak": 0.45000654458999634,
+            "rms": 0.10791938393315244
+          },
+          {
+            "type": "delay",
+            "key": "mix",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 40000,
+            "sampleRate": 48000,
+            "peak": 0.45000654458999634,
+            "rms": 0.11011675284538885
+          },
+          {
+            "type": "reverb",
+            "key": "decay",
+            "endpoint": 0.1,
+            "stored": 0.1,
+            "frames": 31200,
+            "sampleRate": 48000,
+            "peak": 0.36569398641586304,
+            "rms": 0.09775215299374307
+          },
+          {
+            "type": "reverb",
+            "key": "decay",
+            "endpoint": 5,
+            "stored": 5,
+            "frames": 384000,
+            "sampleRate": 48000,
+            "peak": 0.3659396767616272,
+            "rms": 0.027633417470849544
+          },
+          {
+            "type": "reverb",
+            "key": "predelay",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 132000,
+            "sampleRate": 48000,
+            "peak": 0.36593061685562134,
+            "rms": 0.047092625413579274
+          },
+          {
+            "type": "reverb",
+            "key": "predelay",
+            "endpoint": 250,
+            "stored": 0.25,
+            "frames": 132000,
+            "sampleRate": 48000,
+            "peak": 0.3600052297115326,
+            "rms": 0.047534274656421745
+          },
+          {
+            "type": "reverb",
+            "key": "mix",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 132000,
+            "sampleRate": 48000,
+            "peak": 0.45000654458999634,
+            "rms": 0.05940766563258039
+          },
+          {
+            "type": "reverb",
+            "key": "mix",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 132000,
+            "sampleRate": 48000,
+            "peak": 0.08558022975921631,
+            "rms": 0.00989485245874143
+          },
+          {
+            "type": "saturation",
+            "key": "drive",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.2925002872943878,
+            "rms": 0.08170408135881821
+          },
+          {
+            "type": "saturation",
+            "key": "drive",
+            "endpoint": 20,
+            "stored": 20,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.5608447790145874,
+            "rms": 0.21996355427968517
+          },
+          {
+            "type": "saturation",
+            "key": "mix",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.45000654458999634,
+            "rms": 0.13932332548635015
+          },
+          {
+            "type": "saturation",
+            "key": "mix",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.7430327534675598,
+            "rms": 0.2580061817975228
+          },
+          {
+            "type": "limiter",
+            "key": "threshold",
+            "endpoint": -12,
+            "stored": -12,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.253459632396698,
+            "rms": 0.12933438216754098
+          },
+          {
+            "type": "limiter",
+            "key": "threshold",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.44999960064888,
+            "rms": 0.13117163095018142
+          },
+          {
+            "type": "utility",
+            "key": "gain",
+            "endpoint": -60,
+            "stored": -60,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.00045000656973570585,
+            "rms": 0.00013932333205572673
+          },
+          {
+            "type": "utility",
+            "key": "gain",
+            "endpoint": 24,
+            "stored": 24,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 7.1321234703063965,
+            "rms": 2.2081259490665075
+          },
+          {
+            "type": "utility",
+            "key": "pan",
+            "endpoint": -1,
+            "stored": -1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.27000391483306885,
+            "rms": 0.0776150761583604
+          },
+          {
+            "type": "utility",
+            "key": "pan",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.27000391483306885,
+            "rms": 0.0776150761583604
+          },
+          {
+            "type": "utility",
+            "key": "width",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.13500195741653442,
+            "rms": 0.054882146673888126
+          },
+          {
+            "type": "utility",
+            "key": "width",
+            "endpoint": 2,
+            "stored": 2,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.7650111317634583,
+            "rms": 0.2619309183159498
+          }
+        ],
+        "responses": [
+          {
+            "type": "compressor",
+            "key": "threshold",
+            "differenceRms": 0.07761580641266234,
+            "maximum": 0.5321545600891113
+          },
+          {
+            "type": "compressor",
+            "key": "ratio",
+            "differenceRms": 0.048550305537810465,
+            "maximum": 0.3487324118614197
+          },
+          {
+            "type": "compressor",
+            "key": "attack",
+            "differenceRms": 0.20027715646161842,
+            "maximum": 1.0181574821472168
+          },
+          {
+            "type": "compressor",
+            "key": "release",
+            "differenceRms": 0.02271184553721263,
+            "maximum": 0.20007255673408508
+          },
+          {
+            "type": "compressor",
+            "key": "knee",
+            "differenceRms": 0.038633530734916405,
+            "maximum": 0.2744131088256836
+          },
+          {
+            "type": "compressor",
+            "key": "makeup",
+            "differenceRms": 2.3723907093321706,
+            "maximum": 7.5581348314881325
+          },
+          {
+            "type": "delay",
+            "key": "time",
+            "differenceRms": 0.01841774976694485,
+            "maximum": 0.11250163614749908
+          },
+          {
+            "type": "delay",
+            "key": "feedback",
+            "differenceRms": 0.024432239658056708,
+            "maximum": 0.09562639286741614
+          },
+          {
+            "type": "delay",
+            "key": "mix",
+            "differenceRms": 0.14769576212225785,
+            "maximum": 0.45000654458999634
+          },
+          {
+            "type": "reverb",
+            "key": "decay",
+            "differenceRms": 0.0020287260602241458,
+            "maximum": 0.02134072594344616
+          },
+          {
+            "type": "reverb",
+            "key": "predelay",
+            "differenceRms": 0.0024019708428229696,
+            "maximum": 0.0176793493446894
+          },
+          {
+            "type": "reverb",
+            "key": "mix",
+            "differenceRms": 0.0625141443757006,
+            "maximum": 0.5095738843083382
+          },
+          {
+            "type": "saturation",
+            "key": "drive",
+            "differenceRms": 0.1909023420251329,
+            "maximum": 0.29610687494277954
+          },
+          {
+            "type": "saturation",
+            "key": "mix",
+            "differenceRms": 0.3469273139231587,
+            "maximum": 1.0510129034519196
+          },
+          {
+            "type": "limiter",
+            "key": "threshold",
+            "differenceRms": 0.043680716917897495,
+            "maximum": 0.19876831769943237
+          },
+          {
+            "type": "utility",
+            "key": "gain",
+            "differenceRms": 2.2079866257344483,
+            "maximum": 7.131673463736661
+          },
+          {
+            "type": "utility",
+            "key": "pan",
+            "differenceRms": 0.10976429334777588,
+            "maximum": 0.27000391483306885
+          },
+          {
+            "type": "utility",
+            "key": "width",
+            "differenceRms": 0.2561166842808186,
+            "maximum": 0.6300091743469238
+          }
+        ],
+        "bypass": [
+          "compressor",
+          "delay",
+          "reverb",
+          "saturation",
+          "limiter",
+          "utility"
+        ]
+      }
+    },
+    {
+      "name": "all-eq-filter-signals",
+      "result": [
+        {
+          "context": "track-shared-sample",
+          "band": 0,
+          "type": "peaking",
+          "frequency": 120,
+          "gainDb": 6.000063544144631,
+          "expectedDb": 6,
+          "referenceDb": 0.000022097314545944103
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 0,
+          "type": "lowshelf",
+          "frequency": 120,
+          "gainDb": 2.9999907236065058,
+          "expectedDb": 3,
+          "referenceDb": 0.000022097314545944103
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 0,
+          "type": "highshelf",
+          "frequency": 120,
+          "gainDb": 2.999987146881203,
+          "expectedDb": 3,
+          "referenceDb": 0.000022097314545944103
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 1,
+          "type": "peaking",
+          "frequency": 500,
+          "gainDb": 6.000006600920589,
+          "expectedDb": 6,
+          "referenceDb": 0.0003839021441016092
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 1,
+          "type": "lowshelf",
+          "frequency": 500,
+          "gainDb": 2.9999958128890243,
+          "expectedDb": 3,
+          "referenceDb": 0.0003839021441016092
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 1,
+          "type": "highshelf",
+          "frequency": 500,
+          "gainDb": 2.9999955574102763,
+          "expectedDb": 3,
+          "referenceDb": 0.0003839021441016092
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 2,
+          "type": "peaking",
+          "frequency": 2500,
+          "gainDb": 6.0000002314830825,
+          "expectedDb": 6,
+          "referenceDb": 0.009758923530031742
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 2,
+          "type": "lowshelf",
+          "frequency": 2500,
+          "gainDb": 3.000000295050901,
+          "expectedDb": 3,
+          "referenceDb": 0.009758923530031742
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 2,
+          "type": "highshelf",
+          "frequency": 2500,
+          "gainDb": 2.999999709526511,
+          "expectedDb": 3,
+          "referenceDb": 0.009758923530031742
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 3,
+          "type": "peaking",
+          "frequency": 10000,
+          "gainDb": 6.000000354277213,
+          "expectedDb": 6,
+          "referenceDb": 0.20806452614860166
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 3,
+          "type": "lowshelf",
+          "frequency": 10000,
+          "gainDb": 3.000000184579986,
+          "expectedDb": 3,
+          "referenceDb": 0.20806452614860166
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 3,
+          "type": "highshelf",
+          "frequency": 10000,
+          "gainDb": 3.0000002331894526,
+          "expectedDb": 3,
+          "referenceDb": 0.20806452614860166
+        },
+        {
+          "context": "mastering",
+          "band": 0,
+          "type": "peaking",
+          "frequency": 120,
+          "gainDb": 6.00006780667735,
+          "expectedDb": 6,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 0,
+          "type": "lowshelf",
+          "frequency": 120,
+          "gainDb": 3.000006818771059,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 0,
+          "type": "highshelf",
+          "frequency": 120,
+          "gainDb": 3.000031401555658,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 1,
+          "type": "peaking",
+          "frequency": 500,
+          "gainDb": 5.999995528540496,
+          "expectedDb": 6,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 1,
+          "type": "lowshelf",
+          "frequency": 500,
+          "gainDb": 2.9999985012806003,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 1,
+          "type": "highshelf",
+          "frequency": 500,
+          "gainDb": 3.0000066614065206,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 2,
+          "type": "peaking",
+          "frequency": 2500,
+          "gainDb": 6.000000470590894,
+          "expectedDb": 6,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 2,
+          "type": "lowshelf",
+          "frequency": 2500,
+          "gainDb": 3.0000003368291535,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 2,
+          "type": "highshelf",
+          "frequency": 2500,
+          "gainDb": 3.000000101375851,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 3,
+          "type": "peaking",
+          "frequency": 10000,
+          "gainDb": 6.00000032866199,
+          "expectedDb": 6,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 3,
+          "type": "lowshelf",
+          "frequency": 10000,
+          "gainDb": 3.0000001422936795,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 3,
+          "type": "highshelf",
+          "frequency": 10000,
+          "gainDb": 3.000000137022443,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 4,
+          "type": "peaking",
+          "frequency": 3000,
+          "gainDb": 5.99999948106832,
+          "expectedDb": 6,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 4,
+          "type": "lowshelf",
+          "frequency": 3000,
+          "gainDb": 2.999999363938948,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 4,
+          "type": "highshelf",
+          "frequency": 3000,
+          "gainDb": 3.000000075479636,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 5,
+          "type": "peaking",
+          "frequency": 12000,
+          "gainDb": 6.00000004314655,
+          "expectedDb": 6,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 5,
+          "type": "lowshelf",
+          "frequency": 12000,
+          "gainDb": 2.99999989976318,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 5,
+          "type": "highshelf",
+          "frequency": 12000,
+          "gainDb": 2.99999989976318,
+          "expectedDb": 3,
+          "referenceDb": 0
+        }
+      ]
+    },
+    {
+      "name": "retained-resources",
+      "result": {
+        "times": [
+          {
+            "view": "loop",
+            "batch": 0,
+            "ms": 134.0216000000073
+          },
+          {
+            "view": "sample",
+            "batch": 0,
+            "ms": 82.24770000000717
+          },
+          {
+            "view": "recording",
+            "batch": 0,
+            "ms": 84.07779999999912
+          },
+          {
+            "view": "master",
+            "batch": 0,
+            "ms": 99.29800000000978
+          },
+          {
+            "view": "export",
+            "batch": 0,
+            "ms": 99.79989999999816
+          },
+          {
+            "view": "arrange",
+            "batch": 0,
+            "ms": 116.83190000000468
+          },
+          {
+            "view": "loop",
+            "batch": 0,
+            "ms": 83.67139999999199
+          },
+          {
+            "view": "sample",
+            "batch": 0,
+            "ms": 83.89310000000114
+          },
+          {
+            "view": "recording",
+            "batch": 0,
+            "ms": 82.7679000000062
+          },
+          {
+            "view": "master",
+            "batch": 0,
+            "ms": 200.6472000000067
+          },
+          {
+            "view": "export",
+            "batch": 0,
+            "ms": 118.10950000000594
+          },
+          {
+            "view": "arrange",
+            "batch": 0,
+            "ms": 194.8536000000022
+          },
+          {
+            "view": "loop",
+            "batch": 0,
+            "ms": 120.11209999999846
+          },
+          {
+            "view": "sample",
+            "batch": 0,
+            "ms": 82.45440000000235
+          },
+          {
+            "view": "recording",
+            "batch": 0,
+            "ms": 83.18580000000657
+          },
+          {
+            "view": "master",
+            "batch": 0,
+            "ms": 117.63249999999243
+          },
+          {
+            "view": "export",
+            "batch": 0,
+            "ms": 100.77760000000126
+          },
+          {
+            "view": "arrange",
+            "batch": 0,
+            "ms": 132.49920000000566
+          },
+          {
+            "view": "loop",
+            "batch": 0,
+            "ms": 99.56560000000172
+          },
+          {
+            "view": "sample",
+            "batch": 0,
+            "ms": 84.5393999999942
+          },
+          {
+            "view": "recording",
+            "batch": 0,
+            "ms": 98.81380000000354
+          },
+          {
+            "view": "master",
+            "batch": 0,
+            "ms": 118.02029999998922
+          },
+          {
+            "view": "export",
+            "batch": 0,
+            "ms": 81.60430000000633
+          },
+          {
+            "view": "arrange",
+            "batch": 0,
+            "ms": 118.09519999999611
+          },
+          {
+            "view": "loop",
+            "batch": 0,
+            "ms": 81.75750000000698
+          },
+          {
+            "view": "sample",
+            "batch": 0,
+            "ms": 83.93550000000687
+          },
+          {
+            "view": "recording",
+            "batch": 0,
+            "ms": 65.73649999999907
+          },
+          {
+            "view": "master",
+            "batch": 0,
+            "ms": 85.04789999999048
+          },
+          {
+            "view": "export",
+            "batch": 0,
+            "ms": 65.6030000000028
+          },
+          {
+            "view": "arrange",
+            "batch": 0,
+            "ms": 99.78100000000268
+          },
+          {
+            "view": "loop",
+            "batch": 1,
+            "ms": 59.71209999998973
+          },
+          {
+            "view": "sample",
+            "batch": 1,
+            "ms": 83.52210000000196
+          },
+          {
+            "view": "recording",
+            "batch": 1,
+            "ms": 66.34070000000065
+          },
+          {
+            "view": "master",
+            "batch": 1,
+            "ms": 100.23189999999886
+          },
+          {
+            "view": "export",
+            "batch": 1,
+            "ms": 66.56630000000587
+          },
+          {
+            "view": "arrange",
+            "batch": 1,
+            "ms": 100.66330000000016
+          },
+          {
+            "view": "loop",
+            "batch": 1,
+            "ms": 99.82420000000275
+          },
+          {
+            "view": "sample",
+            "batch": 1,
+            "ms": 83.39910000000964
+          },
+          {
+            "view": "recording",
+            "batch": 1,
+            "ms": 66.2051999999967
+          },
+          {
+            "view": "master",
+            "batch": 1,
+            "ms": 117.65030000000843
+          },
+          {
+            "view": "export",
+            "batch": 1,
+            "ms": 82.29210000000603
+          },
+          {
+            "view": "arrange",
+            "batch": 1,
+            "ms": 100.19400000000314
+          },
+          {
+            "view": "loop",
+            "batch": 1,
+            "ms": 83.22070000000531
+          },
+          {
+            "view": "sample",
+            "batch": 1,
+            "ms": 83.68480000000272
+          },
+          {
+            "view": "recording",
+            "batch": 1,
+            "ms": 83.23159999999916
+          },
+          {
+            "view": "master",
+            "batch": 1,
+            "ms": 83.59300000000803
+          },
+          {
+            "view": "export",
+            "batch": 1,
+            "ms": 82.79869999999937
+          },
+          {
+            "view": "arrange",
+            "batch": 1,
+            "ms": 100.25259999999253
+          },
+          {
+            "view": "loop",
+            "batch": 1,
+            "ms": 83.61129999998957
+          },
+          {
+            "view": "sample",
+            "batch": 1,
+            "ms": 83.02360000000044
+          },
+          {
+            "view": "recording",
+            "batch": 1,
+            "ms": 66.96659999999974
+          },
+          {
+            "view": "master",
+            "batch": 1,
+            "ms": 83.23440000000119
+          },
+          {
+            "view": "export",
+            "batch": 1,
+            "ms": 82.9097000000038
+          },
+          {
+            "view": "arrange",
+            "batch": 1,
+            "ms": 117.55340000000433
+          },
+          {
+            "view": "loop",
+            "batch": 1,
+            "ms": 82.8747000000003
+          },
+          {
+            "view": "sample",
+            "batch": 1,
+            "ms": 83.80509999999776
+          },
+          {
+            "view": "recording",
+            "batch": 1,
+            "ms": 66.14079999999376
+          },
+          {
+            "view": "master",
+            "batch": 1,
+            "ms": 100.67479999999341
+          },
+          {
+            "view": "export",
+            "batch": 1,
+            "ms": 116.06750000000466
+          },
+          {
+            "view": "arrange",
+            "batch": 1,
+            "ms": 170.52589999999327
+          },
+          {
+            "view": "loop",
+            "batch": 2,
+            "ms": 65.10700000000361
+          },
+          {
+            "view": "sample",
+            "batch": 2,
+            "ms": 84.00040000000445
+          },
+          {
+            "view": "recording",
+            "batch": 2,
+            "ms": 82.81029999999737
+          },
+          {
+            "view": "master",
+            "batch": 2,
+            "ms": 100.71730000000389
+          },
+          {
+            "view": "export",
+            "batch": 2,
+            "ms": 99.52219999999215
+          },
+          {
+            "view": "arrange",
+            "batch": 2,
+            "ms": 119.56700000001001
+          },
+          {
+            "view": "loop",
+            "batch": 2,
+            "ms": 115.10169999999925
+          },
+          {
+            "view": "sample",
+            "batch": 2,
+            "ms": 64.8917999999976
+          },
+          {
+            "view": "recording",
+            "batch": 2,
+            "ms": 83.64919999999984
+          },
+          {
+            "view": "master",
+            "batch": 2,
+            "ms": 100.05340000000433
+          },
+          {
+            "view": "export",
+            "batch": 2,
+            "ms": 83.09500000000116
+          },
+          {
+            "view": "arrange",
+            "batch": 2,
+            "ms": 119.51569999998901
+          },
+          {
+            "view": "loop",
+            "batch": 2,
+            "ms": 97.22510000001057
+          },
+          {
+            "view": "sample",
+            "batch": 2,
+            "ms": 66.39960000000428
+          },
+          {
+            "view": "recording",
+            "batch": 2,
+            "ms": 66.98030000001017
+          },
+          {
+            "view": "master",
+            "batch": 2,
+            "ms": 100.69540000001143
+          },
+          {
+            "view": "export",
+            "batch": 2,
+            "ms": 100.30149999998685
+          },
+          {
+            "view": "arrange",
+            "batch": 2,
+            "ms": 166.29929999999877
+          },
+          {
+            "view": "loop",
+            "batch": 2,
+            "ms": 99.99599999999919
+          },
+          {
+            "view": "sample",
+            "batch": 2,
+            "ms": 82.62849999999162
+          },
+          {
+            "view": "recording",
+            "batch": 2,
+            "ms": 83.88409999999567
+          },
+          {
+            "view": "master",
+            "batch": 2,
+            "ms": 99.74560000000929
+          },
+          {
+            "view": "export",
+            "batch": 2,
+            "ms": 100.42119999999704
+          },
+          {
+            "view": "arrange",
+            "batch": 2,
+            "ms": 139.62510000000475
+          },
+          {
+            "view": "loop",
+            "batch": 2,
+            "ms": 94.99830000000657
+          },
+          {
+            "view": "sample",
+            "batch": 2,
+            "ms": 81.98169999998936
+          },
+          {
+            "view": "recording",
+            "batch": 2,
+            "ms": 82.82669999999052
+          },
+          {
+            "view": "master",
+            "batch": 2,
+            "ms": 117.13980000000447
+          },
+          {
+            "view": "export",
+            "batch": 2,
+            "ms": 83.24629999999888
+          },
+          {
+            "view": "arrange",
+            "batch": 2,
+            "ms": 150.37780000000203
+          },
+          {
+            "view": "loop",
+            "batch": 3,
+            "ms": 107.9097000000038
+          },
+          {
+            "view": "sample",
+            "batch": 3,
+            "ms": 83.24120000000403
+          },
+          {
+            "view": "recording",
+            "batch": 3,
+            "ms": 100.12309999999707
+          },
+          {
+            "view": "master",
+            "batch": 3,
+            "ms": 167.55139999999665
+          },
+          {
+            "view": "export",
+            "batch": 3,
+            "ms": 116.02439999999478
+          },
+          {
+            "view": "arrange",
+            "batch": 3,
+            "ms": 201.22060000000056
+          },
+          {
+            "view": "loop",
+            "batch": 3,
+            "ms": 115.17429999999877
+          },
+          {
+            "view": "sample",
+            "batch": 3,
+            "ms": 100.04880000000412
+          },
+          {
+            "view": "recording",
+            "batch": 3,
+            "ms": 99.58800000000338
+          },
+          {
+            "view": "master",
+            "batch": 3,
+            "ms": 167.1137000000017
+          },
+          {
+            "view": "export",
+            "batch": 3,
+            "ms": 99.28140000000712
+          },
+          {
+            "view": "arrange",
+            "batch": 3,
+            "ms": 133.02330000000075
+          },
+          {
+            "view": "loop",
+            "batch": 3,
+            "ms": 83.51720000000205
+          },
+          {
+            "view": "sample",
+            "batch": 3,
+            "ms": 83.20709999999963
+          },
+          {
+            "view": "recording",
+            "batch": 3,
+            "ms": 66.68400000000838
+          },
+          {
+            "view": "master",
+            "batch": 3,
+            "ms": 84.17359999999462
+          },
+          {
+            "view": "export",
+            "batch": 3,
+            "ms": 100.06269999999495
+          },
+          {
+            "view": "arrange",
+            "batch": 3,
+            "ms": 150.915599999993
+          },
+          {
+            "view": "loop",
+            "batch": 3,
+            "ms": 81.04189999999653
+          },
+          {
+            "view": "sample",
+            "batch": 3,
+            "ms": 66.81990000000224
+          },
+          {
+            "view": "recording",
+            "batch": 3,
+            "ms": 66.77469999999448
+          },
+          {
+            "view": "master",
+            "batch": 3,
+            "ms": 100.09550000001036
+          },
+          {
+            "view": "export",
+            "batch": 3,
+            "ms": 83.83640000000014
+          },
+          {
+            "view": "arrange",
+            "batch": 3,
+            "ms": 151.06459999999788
+          },
+          {
+            "view": "loop",
+            "batch": 3,
+            "ms": 99.19199999999546
+          },
+          {
+            "view": "sample",
+            "batch": 3,
+            "ms": 82.59880000000703
+          },
+          {
+            "view": "recording",
+            "batch": 3,
+            "ms": 84.03870000000461
+          },
+          {
+            "view": "master",
+            "batch": 3,
+            "ms": 137.61620000000403
+          },
+          {
+            "view": "export",
+            "batch": 3,
+            "ms": 112.1313999999984
+          },
+          {
+            "view": "arrange",
+            "batch": 3,
+            "ms": 116.466499999995
+          },
+          {
+            "view": "loop",
+            "batch": 4,
+            "ms": 75.48850000000675
+          },
+          {
+            "view": "sample",
+            "batch": 4,
+            "ms": 83.00780000000668
+          },
+          {
+            "view": "recording",
+            "batch": 4,
+            "ms": 66.4375999999902
+          },
+          {
+            "view": "master",
+            "batch": 4,
+            "ms": 85.98460000001069
+          },
+          {
+            "view": "export",
+            "batch": 4,
+            "ms": 63.942699999999604
+          },
+          {
+            "view": "arrange",
+            "batch": 4,
+            "ms": 117.64299999999639
+          },
+          {
+            "view": "loop",
+            "batch": 4,
+            "ms": 99.79929999999877
+          },
+          {
+            "view": "sample",
+            "batch": 4,
+            "ms": 66.14619999998831
+          },
+          {
+            "view": "recording",
+            "batch": 4,
+            "ms": 83.72200000000885
+          },
+          {
+            "view": "master",
+            "batch": 4,
+            "ms": 100.60340000000724
+          },
+          {
+            "view": "export",
+            "batch": 4,
+            "ms": 65.71820000000298
+          },
+          {
+            "view": "arrange",
+            "batch": 4,
+            "ms": 134.39090000001306
+          },
+          {
+            "view": "loop",
+            "batch": 4,
+            "ms": 82.1070999999938
+          },
+          {
+            "view": "sample",
+            "batch": 4,
+            "ms": 83.61280000000261
+          },
+          {
+            "view": "recording",
+            "batch": 4,
+            "ms": 66.2618999999977
+          },
+          {
+            "view": "master",
+            "batch": 4,
+            "ms": 84.00699999999779
+          },
+          {
+            "view": "export",
+            "batch": 4,
+            "ms": 66.01309999999648
+          },
+          {
+            "view": "arrange",
+            "batch": 4,
+            "ms": 117.25290000000678
+          },
+          {
+            "view": "loop",
+            "batch": 4,
+            "ms": 83.12910000000556
+          },
+          {
+            "view": "sample",
+            "batch": 4,
+            "ms": 84.73889999999665
+          },
+          {
+            "view": "recording",
+            "batch": 4,
+            "ms": 65.12570000000414
+          },
+          {
+            "view": "master",
+            "batch": 4,
+            "ms": 86.30970000001253
+          },
+          {
+            "view": "export",
+            "batch": 4,
+            "ms": 63.47590000000491
+          },
+          {
+            "view": "arrange",
+            "batch": 4,
+            "ms": 101.62050000000454
+          },
+          {
+            "view": "loop",
+            "batch": 4,
+            "ms": 81.91000000000349
+          },
+          {
+            "view": "sample",
+            "batch": 4,
+            "ms": 83.33380000000761
+          },
+          {
+            "view": "recording",
+            "batch": 4,
+            "ms": 66.51260000000184
+          },
+          {
+            "view": "master",
+            "batch": 4,
+            "ms": 83.77700000000186
+          },
+          {
+            "view": "export",
+            "batch": 4,
+            "ms": 66.37930000000051
+          },
+          {
+            "view": "arrange",
+            "batch": 4,
+            "ms": 134.24939999998605
+          }
+        ],
+        "throttled": [
+          {
+            "view": "loop",
+            "ms": 456.0676999999996
+          },
+          {
+            "view": "sample",
+            "ms": 260.4953999999998
+          },
+          {
+            "view": "recording",
+            "ms": 148.54389999998966
+          },
+          {
+            "view": "master",
+            "ms": 733.0693000000028
+          },
+          {
+            "view": "export",
+            "ms": 150.83820000001288
+          },
+          {
+            "view": "arrange",
+            "ms": 433.22239999999874
+          }
+        ],
+        "method": "Isolated Edge; 150 actual workspace clicks, five forced-GC samples; host wall time includes automation. 4x CPU throttle is not mobile hardware."
+      }
+    },
+    {
+      "name": "object-create-remove-and-project-replacement",
+      "result": {
+        "counts": [
+          {
+            "cycle": 0,
+            "dom": {
+              "documents": 1,
+              "nodes": 10125,
+              "jsEventListeners": 1321
+            },
+            "heap": {
+              "usedSize": 9862516,
+              "totalSize": 11157504,
+              "embedderHeapUsedSize": 7277680,
+              "backingStorageSize": 4489687
+            }
+          },
+          {
+            "cycle": 1,
+            "dom": {
+              "documents": 1,
+              "nodes": 10125,
+              "jsEventListeners": 1321
+            },
+            "heap": {
+              "usedSize": 9926692,
+              "totalSize": 11681792,
+              "embedderHeapUsedSize": 7230008,
+              "backingStorageSize": 4489723
+            }
+          },
+          {
+            "cycle": 2,
+            "dom": {
+              "documents": 1,
+              "nodes": 10125,
+              "jsEventListeners": 1321
+            },
+            "heap": {
+              "usedSize": 9998008,
+              "totalSize": 11419648,
+              "embedderHeapUsedSize": 7254624,
+              "backingStorageSize": 4489759
+            }
+          },
+          {
+            "cycle": 3,
+            "dom": {
+              "documents": 1,
+              "nodes": 10125,
+              "jsEventListeners": 1321
+            },
+            "heap": {
+              "usedSize": 10048140,
+              "totalSize": 11681792,
+              "embedderHeapUsedSize": 7271536,
+              "backingStorageSize": 4489795
+            }
+          },
+          {
+            "cycle": 4,
+            "dom": {
+              "documents": 1,
+              "nodes": 10125,
+              "jsEventListeners": 1321
+            },
+            "heap": {
+              "usedSize": 10082588,
+              "totalSize": 11681792,
+              "embedderHeapUsedSize": 7214008,
+              "backingStorageSize": 4489831
+            }
+          },
+          {
+            "cycle": 5,
+            "dom": {
+              "documents": 1,
+              "nodes": 10125,
+              "jsEventListeners": 1321
+            },
+            "heap": {
+              "usedSize": 10134452,
+              "totalSize": 11681792,
+              "embedderHeapUsedSize": 7264288,
+              "backingStorageSize": 4489917
+            }
+          }
+        ],
+        "projectReplacements": 3,
+        "cachesCleared": true
+      }
+    }
+  ],
+  "failures": [],
+  "resources": [
+    {
+      "batch": 0,
+      "memory": {
+        "usedSize": 9496840,
+        "totalSize": 10633216,
+        "embedderHeapUsedSize": 7368104,
+        "backingStorageSize": 4524461
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 10216,
+        "jsEventListeners": 1331
+      },
+      "owned": {
+        "resize": {
+          "created": 189,
+          "observed": 11,
+          "disconnected": 186
+        },
+        "sessionMaps": [
+          1,
+          1,
+          0,
+          0,
+          3,
+          0
+        ]
+      },
+      "listeners": {
+        "document": [
+          {
+            "type": "keydown",
+            "line": 142,
+            "script": "5"
+          },
+          {
+            "type": "pointerdown",
+            "line": 140,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 180,
+            "script": "29"
+          },
+          {
+            "type": "pointercancel",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointercancel",
+            "line": 185,
+            "script": "29"
+          },
+          {
+            "type": "keyup",
+            "line": 143,
+            "script": "5"
+          },
+          {
+            "type": "click",
+            "line": 144,
+            "script": "5"
+          },
+          {
+            "type": "pointermove",
+            "line": 168,
+            "script": "29"
+          },
+          {
+            "type": "keydown",
+            "line": 8,
+            "script": "41"
+          },
+          {
+            "type": "keydown",
+            "line": 692,
+            "script": "5"
+          },
+          {
+            "type": "keydown",
+            "line": 65,
+            "script": "45"
+          },
+          {
+            "type": "pointerdown",
+            "line": 80,
+            "script": "45"
+          },
+          {
+            "type": "change",
+            "line": 353,
+            "script": "5"
+          },
+          {
+            "type": "visibilitychange",
+            "line": 221,
+            "script": "48"
+          }
+        ],
+        "window": [
+          {
+            "type": "mousemove",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerdown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchstart",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchend",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchcancel",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mousedown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mouseup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "click",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "auxclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "dblclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "contextmenu",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "resize",
+            "line": 1444,
+            "script": "5"
+          },
+          {
+            "type": "beforeunload",
+            "line": 139,
+            "script": "5"
+          },
+          {
+            "type": "__playwright_global_listeners_check__",
+            "line": 8318,
+            "script": "149"
+          },
+          {
+            "type": "message",
+            "line": 11,
+            "script": "241"
+          }
+        ]
+      },
+      "connectedNodes": 888
+    },
+    {
+      "batch": 1,
+      "memory": {
+        "usedSize": 9741724,
+        "totalSize": 10895360,
+        "embedderHeapUsedSize": 6997128,
+        "backingStorageSize": 4524461
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 10216,
+        "jsEventListeners": 1331
+      },
+      "owned": {
+        "resize": {
+          "created": 204,
+          "observed": 11,
+          "disconnected": 201
+        },
+        "sessionMaps": [
+          1,
+          1,
+          0,
+          0,
+          3,
+          0
+        ]
+      },
+      "listeners": {
+        "document": [
+          {
+            "type": "keydown",
+            "line": 142,
+            "script": "5"
+          },
+          {
+            "type": "pointerdown",
+            "line": 140,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 180,
+            "script": "29"
+          },
+          {
+            "type": "pointercancel",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointercancel",
+            "line": 185,
+            "script": "29"
+          },
+          {
+            "type": "keyup",
+            "line": 143,
+            "script": "5"
+          },
+          {
+            "type": "click",
+            "line": 144,
+            "script": "5"
+          },
+          {
+            "type": "pointermove",
+            "line": 168,
+            "script": "29"
+          },
+          {
+            "type": "keydown",
+            "line": 8,
+            "script": "41"
+          },
+          {
+            "type": "keydown",
+            "line": 692,
+            "script": "5"
+          },
+          {
+            "type": "keydown",
+            "line": 65,
+            "script": "45"
+          },
+          {
+            "type": "pointerdown",
+            "line": 80,
+            "script": "45"
+          },
+          {
+            "type": "change",
+            "line": 353,
+            "script": "5"
+          },
+          {
+            "type": "visibilitychange",
+            "line": 221,
+            "script": "48"
+          }
+        ],
+        "window": [
+          {
+            "type": "mousemove",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerdown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchstart",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchend",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchcancel",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mousedown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mouseup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "click",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "auxclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "dblclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "contextmenu",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "resize",
+            "line": 1444,
+            "script": "5"
+          },
+          {
+            "type": "beforeunload",
+            "line": 139,
+            "script": "5"
+          },
+          {
+            "type": "__playwright_global_listeners_check__",
+            "line": 8318,
+            "script": "149"
+          },
+          {
+            "type": "message",
+            "line": 11,
+            "script": "241"
+          }
+        ]
+      },
+      "connectedNodes": 888
+    },
+    {
+      "batch": 2,
+      "memory": {
+        "usedSize": 9793288,
+        "totalSize": 11157504,
+        "embedderHeapUsedSize": 7328528,
+        "backingStorageSize": 4524461
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 10216,
+        "jsEventListeners": 1331
+      },
+      "owned": {
+        "resize": {
+          "created": 219,
+          "observed": 11,
+          "disconnected": 216
+        },
+        "sessionMaps": [
+          1,
+          1,
+          0,
+          0,
+          3,
+          0
+        ]
+      },
+      "listeners": {
+        "document": [
+          {
+            "type": "keydown",
+            "line": 142,
+            "script": "5"
+          },
+          {
+            "type": "pointerdown",
+            "line": 140,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 180,
+            "script": "29"
+          },
+          {
+            "type": "pointercancel",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointercancel",
+            "line": 185,
+            "script": "29"
+          },
+          {
+            "type": "keyup",
+            "line": 143,
+            "script": "5"
+          },
+          {
+            "type": "click",
+            "line": 144,
+            "script": "5"
+          },
+          {
+            "type": "pointermove",
+            "line": 168,
+            "script": "29"
+          },
+          {
+            "type": "keydown",
+            "line": 8,
+            "script": "41"
+          },
+          {
+            "type": "keydown",
+            "line": 692,
+            "script": "5"
+          },
+          {
+            "type": "keydown",
+            "line": 65,
+            "script": "45"
+          },
+          {
+            "type": "pointerdown",
+            "line": 80,
+            "script": "45"
+          },
+          {
+            "type": "change",
+            "line": 353,
+            "script": "5"
+          },
+          {
+            "type": "visibilitychange",
+            "line": 221,
+            "script": "48"
+          }
+        ],
+        "window": [
+          {
+            "type": "mousemove",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerdown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchstart",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchend",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchcancel",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mousedown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mouseup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "click",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "auxclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "dblclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "contextmenu",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "resize",
+            "line": 1444,
+            "script": "5"
+          },
+          {
+            "type": "beforeunload",
+            "line": 139,
+            "script": "5"
+          },
+          {
+            "type": "__playwright_global_listeners_check__",
+            "line": 8318,
+            "script": "149"
+          },
+          {
+            "type": "message",
+            "line": 11,
+            "script": "241"
+          }
+        ]
+      },
+      "connectedNodes": 888
+    },
+    {
+      "batch": 3,
+      "memory": {
+        "usedSize": 9811248,
+        "totalSize": 11419648,
+        "embedderHeapUsedSize": 7245752,
+        "backingStorageSize": 4524461
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 10216,
+        "jsEventListeners": 1331
+      },
+      "owned": {
+        "resize": {
+          "created": 234,
+          "observed": 11,
+          "disconnected": 231
+        },
+        "sessionMaps": [
+          1,
+          1,
+          0,
+          0,
+          3,
+          0
+        ]
+      },
+      "listeners": {
+        "document": [
+          {
+            "type": "keydown",
+            "line": 142,
+            "script": "5"
+          },
+          {
+            "type": "pointerdown",
+            "line": 140,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 180,
+            "script": "29"
+          },
+          {
+            "type": "pointercancel",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointercancel",
+            "line": 185,
+            "script": "29"
+          },
+          {
+            "type": "keyup",
+            "line": 143,
+            "script": "5"
+          },
+          {
+            "type": "click",
+            "line": 144,
+            "script": "5"
+          },
+          {
+            "type": "pointermove",
+            "line": 168,
+            "script": "29"
+          },
+          {
+            "type": "keydown",
+            "line": 8,
+            "script": "41"
+          },
+          {
+            "type": "keydown",
+            "line": 692,
+            "script": "5"
+          },
+          {
+            "type": "keydown",
+            "line": 65,
+            "script": "45"
+          },
+          {
+            "type": "pointerdown",
+            "line": 80,
+            "script": "45"
+          },
+          {
+            "type": "change",
+            "line": 353,
+            "script": "5"
+          },
+          {
+            "type": "visibilitychange",
+            "line": 221,
+            "script": "48"
+          }
+        ],
+        "window": [
+          {
+            "type": "mousemove",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerdown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchstart",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchend",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchcancel",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mousedown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mouseup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "click",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "auxclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "dblclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "contextmenu",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "resize",
+            "line": 1444,
+            "script": "5"
+          },
+          {
+            "type": "beforeunload",
+            "line": 139,
+            "script": "5"
+          },
+          {
+            "type": "__playwright_global_listeners_check__",
+            "line": 8318,
+            "script": "149"
+          },
+          {
+            "type": "message",
+            "line": 11,
+            "script": "241"
+          }
+        ]
+      },
+      "connectedNodes": 888
+    },
+    {
+      "batch": 4,
+      "memory": {
+        "usedSize": 9823260,
+        "totalSize": 10895360,
+        "embedderHeapUsedSize": 7014304,
+        "backingStorageSize": 4524461
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 10216,
+        "jsEventListeners": 1331
+      },
+      "owned": {
+        "resize": {
+          "created": 249,
+          "observed": 11,
+          "disconnected": 246
+        },
+        "sessionMaps": [
+          1,
+          1,
+          0,
+          0,
+          3,
+          0
+        ]
+      },
+      "listeners": {
+        "document": [
+          {
+            "type": "keydown",
+            "line": 142,
+            "script": "5"
+          },
+          {
+            "type": "pointerdown",
+            "line": 140,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 180,
+            "script": "29"
+          },
+          {
+            "type": "pointercancel",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointercancel",
+            "line": 185,
+            "script": "29"
+          },
+          {
+            "type": "keyup",
+            "line": 143,
+            "script": "5"
+          },
+          {
+            "type": "click",
+            "line": 144,
+            "script": "5"
+          },
+          {
+            "type": "pointermove",
+            "line": 168,
+            "script": "29"
+          },
+          {
+            "type": "keydown",
+            "line": 8,
+            "script": "41"
+          },
+          {
+            "type": "keydown",
+            "line": 692,
+            "script": "5"
+          },
+          {
+            "type": "keydown",
+            "line": 65,
+            "script": "45"
+          },
+          {
+            "type": "pointerdown",
+            "line": 80,
+            "script": "45"
+          },
+          {
+            "type": "change",
+            "line": 353,
+            "script": "5"
+          },
+          {
+            "type": "visibilitychange",
+            "line": 221,
+            "script": "48"
+          }
+        ],
+        "window": [
+          {
+            "type": "mousemove",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerdown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchstart",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchend",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchcancel",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mousedown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mouseup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "click",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "auxclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "dblclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "contextmenu",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "resize",
+            "line": 1444,
+            "script": "5"
+          },
+          {
+            "type": "beforeunload",
+            "line": 139,
+            "script": "5"
+          },
+          {
+            "type": "__playwright_global_listeners_check__",
+            "line": 8318,
+            "script": "149"
+          },
+          {
+            "type": "message",
+            "line": 11,
+            "script": "241"
+          }
+        ]
+      },
+      "connectedNodes": 888
+    }
+  ],
+  "eq": [
+    {
+      "key": "lowCut",
+      "type": "highpass",
+      "frequency": "21"
+    },
+    {
+      "key": "band-0",
+      "type": "peaking",
+      "frequency": "21"
+    },
+    {
+      "key": "band-0",
+      "type": "lowshelf",
+      "frequency": "21"
+    },
+    {
+      "key": "band-0",
+      "type": "highshelf",
+      "frequency": "21"
+    },
+    {
+      "key": "band-1",
+      "type": "peaking",
+      "frequency": "21"
+    },
+    {
+      "key": "band-1",
+      "type": "lowshelf",
+      "frequency": "21"
+    },
+    {
+      "key": "band-1",
+      "type": "highshelf",
+      "frequency": "21"
+    },
+    {
+      "key": "band-2",
+      "type": "peaking",
+      "frequency": "21"
+    },
+    {
+      "key": "band-2",
+      "type": "lowshelf",
+      "frequency": "21"
+    },
+    {
+      "key": "band-2",
+      "type": "highshelf",
+      "frequency": "21"
+    },
+    {
+      "key": "band-3",
+      "type": "peaking",
+      "frequency": "21"
+    },
+    {
+      "key": "band-3",
+      "type": "lowshelf",
+      "frequency": "21"
+    },
+    {
+      "key": "band-3",
+      "type": "highshelf",
+      "frequency": "21"
+    },
+    {
+      "key": "highCut",
+      "type": "lowpass",
+      "frequency": "21"
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "geometry": {
+        "x": 216.38014953341326,
+        "y": 85,
+        "viewBox": "0 0 456 176"
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "geometry": {
+        "x": 216.38014953341326,
+        "y": 85,
+        "viewBox": "0 0 456 176"
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "geometry": {
+        "x": 222.67703358142592,
+        "y": 85,
+        "viewBox": "0 0 456 176"
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "geometry": {
+        "x": 222.67703358142592,
+        "y": 85,
+        "viewBox": "0 0 456 176"
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "geometry": {
+        "x": 228.89467839432183,
+        "y": 85,
+        "viewBox": "0 0 456 176"
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "geometry": {
+        "x": 228.89467839432183,
+        "y": 85,
+        "viewBox": "0 0 456 176"
+      }
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "geometry": {
+        "x": 235.20596169511418,
+        "y": 85,
+        "viewBox": "0 0 456 176"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "geometry": {
+        "x": 238.38174351431044,
+        "y": 85,
+        "viewBox": "0 0 456 176"
+      }
+    }
+  ],
+  "ranges": [
+    {
+      "keyboard": true,
+      "undo": true,
+      "redo": true,
+      "pointerCancel": true
+    }
+  ],
+  "finishedCaptureListeners": 0,
+  "dialogAxe": []
+}

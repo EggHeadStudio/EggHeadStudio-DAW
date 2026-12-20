@@ -1,5 +1,14 @@
 # Mobile Arrangement Gestures
 
+## QA-04.4 editing follow-up
+
+Master export-range keyboard and completed pointer edits now enter structural
+Undo/Redo. Pointer cancellation or lost capture restores the original range,
+including the absence of an explicit range. Track deletion uses a non-blocking
+Cancel/Delete dialog so waiting does not block audio scheduling. Header Mute/Solo
+remain accessible after closing the phone Mixer. See the current report for the
+executed eight-size precision/gesture matrix and its exact limits.
+
 ## QA-04.3 layout notes
 
 Desktop uses the shared workspace rail and wider track-name column. Existing

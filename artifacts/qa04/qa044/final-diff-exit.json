@@ -1,0 +1,4 @@
+{
+    "command":  "git --no-pager diff --check",
+    "exitCode":  0
+}

@@ -2,7 +2,26 @@
 
 Last status update: 2026-12-20
 
-## Current checkpoint
+## Current checkpoint - QA-04.4
+
+Candidate `2e0f0f5d3c7308f2cf56`; **B - QA-04 partial completion**. Ordinary
+engineering remains, including coherent parameter/take-edit history, track
+duplication and the full integration/production matrix. Read the report for the
+exact final regression, browser capability and physical/human release gates.
+
+Continuation starts from clean `46353d688246c93b1361f487fd7e0dea9f569d63`.
+The current work includes resource ownership and capture disposal, guarded async
+track/take removal, preset lifecycle, range precision/history/focus, phone Mixer
+and command-menu access, Recording safety/recovery presentation and expanded
+actual browser/audio/resource acceptance. Source changes remain uncommitted.
+
+The authoritative [QA-04 report](./QA-04_REPORT.md) gives the final candidate,
+command results, exact scope and acceptance decision. Evidence:
+`artifacts/qa04/qa044/`. Permanent UI rules: [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md).
+The [device checklist](./QA-05_DEVICE_ACCEPTANCE.md) prepares owner-led QA-05.
+QA-05, commit, push and deployment have not been initiated.
+
+## QA-04.3 checkpoint (historical)
 
 QA-04.3 starts from clean `295e2248e8c7a671bd352dee1df49ca02d754a4f`.
 Substantial structural changes span the shared shell, Arrangement, Sample,

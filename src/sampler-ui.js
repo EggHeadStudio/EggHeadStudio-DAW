@@ -1,3 +1,4 @@
+import {editorSession} from './editor-session.js';
 import {detectPitch,noteName,snapBeats} from './music.js';
 import {enhanceParameter} from './ui-controls.js';
 import {PianoNoteEditor} from './piano-model.js';
@@ -15,7 +16,14 @@ let topPitch = 76;
 let highlightedPitch = null;
 let velocityOpen = true;
 let touchMode='draw';
-const editors = new Map();
+const editors = editorSession.map();
+let cursorEngine,samplerListeners;
+export function disposeSamplerUI(){
+  samplerListeners?.abort();samplerListeners=null;
+  pianoFitObserver?.disconnect();pianoFitObserver=null;
+  if(cursorEngine?.onTick===cursorTick)cursorEngine.onTick=originalEngineTick;
+  cursorEngine=null;activePianoRoot=null;originalEngineTick=null;activePosition=seconds=>seconds;
+}
 let activePianoRoot = null;
 let activeSecondsPerBeat = .5;
 let originalEngineTick = null;
@@ -27,6 +35,7 @@ const cursorTick = seconds => {
   if(world&&cursor)cursor.style.left=`${KEY_WIDTH+activePosition(seconds)/activeSecondsPerBeat*parseFloat(world.style.getPropertyValue('--beat-width'))}px`;
 };
 function attachCursor(engine,root,secondsPerBeat,position){
+  cursorEngine=engine;
   activePianoRoot=root;
   activeSecondsPerBeat=secondsPerBeat;
   activePosition=position;
@@ -128,6 +137,7 @@ export function renderSamplerHTML(track, assets, buffers, grid) {
 }
 
 export function wireSamplerUI(root, {track, tracks, assets, buffers, engine, save, notify, preview,openSample,grid, setGrid, back, playhead=()=>0, secondsPerBeat=.5,position=seconds=>seconds}) {
+  disposeSamplerUI();samplerListeners=new AbortController();
   const patternBeats=track.pattern?.lengthBeats||64;
   const sampler = track.sampler;
   const notes = track.pattern?.notes || [];
@@ -152,7 +162,8 @@ export function wireSamplerUI(root, {track, tracks, assets, buffers, engine, sav
   root.querySelector('#quantizeNotes').onclick = () => {if(editor.quantize(grid,patternBeats)){track.pattern={notes};save();setGrid(grid)}};
   root.querySelector('#noteVelocity').oninput = event => {if(editor.setVelocity(+event.target.value)){track.pattern={notes};save()}};
   if(sampler){
-    const assign=async id=>{await assets.get(id)?.load?.();assignSamplerSource(sampler,id,buffers.get(id));if(assets.get(id)?.rootNote!==undefined)sampler.rootNote=assets.get(id).rootNote;save();setGrid(grid)};
+    const sourcePanel=root.querySelector('.sample-source');
+    const assign=async id=>{await assets.get(id)?.load?.();if(!sourcePanel.isConnected)return;assignSamplerSource(sampler,id,buffers.get(id));if(assets.get(id)?.rootNote!==undefined)sampler.rootNote=assets.get(id).rootNote;save();setGrid(grid)};
     root.querySelector('#samplerAsset').onchange=event=>assign(event.target.value).catch(error=>notify(error.message));
     root.querySelector('#chooseSamplerSample').onclick=()=>showSamplePicker({assets,buffers,preview,onSelect:assign,notify});
     root.querySelector('#clearSamplerSample').onclick=()=>assign(null).catch(error=>notify(error.message));
@@ -348,13 +359,13 @@ export function wireSamplerUI(root, {track, tracks, assets, buffers, engine, sav
     element.style.width=`${Math.max(8,note.durationBeats*worldBeatWidth)}px`;
   }
   root.addEventListener('keydown',event=>{
-    if(event.target.matches('input,select'))return;
+    if(event.target.matches('input,select,textarea,[contenteditable="true"]'))return;
     if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z'){event.preventDefault();if(event.shiftKey?editor.redo():editor.undo()){track.pattern={notes};save();setGrid(grid)}}
     else if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='c'){event.preventDefault();editor.copy()}
     else if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='v'){event.preventDefault();if(editor.paste(playhead()/secondsPerBeat,grid,patternBeats)){track.pattern={notes};save();setGrid(grid)}}
     else if(event.key==='Delete'||event.key==='Backspace'){if(editor.removeSelected()){track.pattern={notes};save();setGrid(grid)}}
     else if(event.key.toLowerCase()==='d'){if(editor.duplicate(grid,patternBeats)){track.pattern={notes};save();setGrid(grid)}}
-  });
+  },{signal:samplerListeners.signal});
   root.tabIndex=0;
   attachCursor(engine,root,secondsPerBeat,position);
   root.querySelector('#backArrange').onclick=()=>{if(activePianoRoot===root)activePianoRoot=null;back()};

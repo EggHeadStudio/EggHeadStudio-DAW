@@ -1,0 +1,788 @@
+{
+  "identity": {
+    "buildId": "8e4a49df1e8f2e01ba86",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "46353d688246c93b1361f487fd7e0dea9f569d63",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/8e4a49df1e8f2e01ba86/src/",
+    "uiFixtureRevision": "ae0edc8ca4430e417740adeee360bc52321ec16134f3b98927e3656cef64c915",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "device-parameter-boundaries",
+      "result": {
+        "method": "Actual sample effect renderer, deterministic two-frequency stereo amplitude step; endpoint stability and measured min/max signal difference; parameter-specific response curves are a separate acceptance class.",
+        "cases": [
+          {
+            "type": "compressor",
+            "key": "threshold",
+            "endpoint": -60,
+            "stored": -60,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.6754447221755981,
+            "rms": 0.05516114555731681
+          },
+          {
+            "type": "compressor",
+            "key": "threshold",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.45000359416007996,
+            "rms": 0.12139611303847944
+          },
+          {
+            "type": "compressor",
+            "key": "ratio",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.44891443848609924,
+            "rms": 0.12053829708871423
+          },
+          {
+            "type": "compressor",
+            "key": "ratio",
+            "endpoint": 20,
+            "stored": 20,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.515690803527832,
+            "rms": 0.15026637191977593
+          },
+          {
+            "type": "compressor",
+            "key": "attack",
+            "endpoint": 0.001,
+            "stored": 0.001,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.4597630500793457,
+            "rms": 0.12417114996993969
+          },
+          {
+            "type": "compressor",
+            "key": "attack",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 1.156477451324463,
+            "rms": 0.3110318738338141
+          },
+          {
+            "type": "compressor",
+            "key": "release",
+            "endpoint": 0.01,
+            "stored": 0.01,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.639253556728363,
+            "rms": 0.16322453317315316
+          },
+          {
+            "type": "compressor",
+            "key": "release",
+            "endpoint": 2,
+            "stored": 2,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.46250230073928833,
+            "rms": 0.14391393080038342
+          },
+          {
+            "type": "compressor",
+            "key": "knee",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.45461195707321167,
+            "rms": 0.1313279909392226
+          },
+          {
+            "type": "compressor",
+            "key": "knee",
+            "endpoint": 40,
+            "stored": 40,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.4693942666053772,
+            "rms": 0.12552206265491875
+          },
+          {
+            "type": "compressor",
+            "key": "makeup",
+            "endpoint": -24,
+            "stored": -24,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.030209742486476898,
+            "rms": 0.009482407328515184
+          },
+          {
+            "type": "compressor",
+            "key": "makeup",
+            "endpoint": 24,
+            "stored": 24,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 7.588344573974609,
+            "rms": 2.3818731166607203
+          },
+          {
+            "type": "delay",
+            "key": "time",
+            "endpoint": 10,
+            "stored": 0.01,
+            "frames": 24640,
+            "sampleRate": 48000,
+            "peak": 0.4437556564807892,
+            "rms": 0.13161670221005442
+          },
+          {
+            "type": "delay",
+            "key": "time",
+            "endpoint": 2000,
+            "stored": 2,
+            "frames": 152000,
+            "sampleRate": 48000,
+            "peak": 0.33750492334365845,
+            "rms": 0.04376708956844047
+          },
+          {
+            "type": "delay",
+            "key": "feedback",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 36000,
+            "sampleRate": 48000,
+            "peak": 0.33750492334365845,
+            "rms": 0.09217310776862728
+          },
+          {
+            "type": "delay",
+            "key": "feedback",
+            "endpoint": 0.85,
+            "stored": 0.85,
+            "frames": 104000,
+            "sampleRate": 48000,
+            "peak": 0.33750492334365845,
+            "rms": 0.05930547602847687
+          },
+          {
+            "type": "delay",
+            "key": "mix",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 40000,
+            "sampleRate": 48000,
+            "peak": 0.45000654458999634,
+            "rms": 0.10791938393315244
+          },
+          {
+            "type": "delay",
+            "key": "mix",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 40000,
+            "sampleRate": 48000,
+            "peak": 0.45000654458999634,
+            "rms": 0.11011675284538885
+          },
+          {
+            "type": "reverb",
+            "key": "decay",
+            "endpoint": 0.1,
+            "stored": 0.1,
+            "frames": 31200,
+            "sampleRate": 48000,
+            "peak": 0.36569398641586304,
+            "rms": 0.09775215299374307
+          },
+          {
+            "type": "reverb",
+            "key": "decay",
+            "endpoint": 5,
+            "stored": 5,
+            "frames": 384000,
+            "sampleRate": 48000,
+            "peak": 0.3659396767616272,
+            "rms": 0.027633417470849544
+          },
+          {
+            "type": "reverb",
+            "key": "predelay",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 132000,
+            "sampleRate": 48000,
+            "peak": 0.36593061685562134,
+            "rms": 0.047092625413579274
+          },
+          {
+            "type": "reverb",
+            "key": "predelay",
+            "endpoint": 250,
+            "stored": 0.25,
+            "frames": 132000,
+            "sampleRate": 48000,
+            "peak": 0.3600052297115326,
+            "rms": 0.047534274656421745
+          },
+          {
+            "type": "reverb",
+            "key": "mix",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 132000,
+            "sampleRate": 48000,
+            "peak": 0.45000654458999634,
+            "rms": 0.05940766563258039
+          },
+          {
+            "type": "reverb",
+            "key": "mix",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 132000,
+            "sampleRate": 48000,
+            "peak": 0.08558022975921631,
+            "rms": 0.00989485245874143
+          },
+          {
+            "type": "saturation",
+            "key": "drive",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.2925002872943878,
+            "rms": 0.08170408135881821
+          },
+          {
+            "type": "saturation",
+            "key": "drive",
+            "endpoint": 20,
+            "stored": 20,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.5608447790145874,
+            "rms": 0.21996355427968517
+          },
+          {
+            "type": "saturation",
+            "key": "mix",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.45000654458999634,
+            "rms": 0.13932332548635015
+          },
+          {
+            "type": "saturation",
+            "key": "mix",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.7430327534675598,
+            "rms": 0.2580061817975228
+          },
+          {
+            "type": "limiter",
+            "key": "threshold",
+            "endpoint": -12,
+            "stored": -12,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.253459632396698,
+            "rms": 0.12933438216754098
+          },
+          {
+            "type": "limiter",
+            "key": "threshold",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.44999960064888,
+            "rms": 0.13117163095018142
+          },
+          {
+            "type": "utility",
+            "key": "gain",
+            "endpoint": -60,
+            "stored": -60,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.00045000656973570585,
+            "rms": 0.00013932333205572673
+          },
+          {
+            "type": "utility",
+            "key": "gain",
+            "endpoint": 24,
+            "stored": 24,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 7.1321234703063965,
+            "rms": 2.2081259490665075
+          },
+          {
+            "type": "utility",
+            "key": "pan",
+            "endpoint": -1,
+            "stored": -1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.27000391483306885,
+            "rms": 0.0776150761583604
+          },
+          {
+            "type": "utility",
+            "key": "pan",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.27000391483306885,
+            "rms": 0.0776150761583604
+          },
+          {
+            "type": "utility",
+            "key": "width",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.13500195741653442,
+            "rms": 0.054882146673888126
+          },
+          {
+            "type": "utility",
+            "key": "width",
+            "endpoint": 2,
+            "stored": 2,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.7650111317634583,
+            "rms": 0.2619309183159498
+          }
+        ],
+        "responses": [
+          {
+            "type": "compressor",
+            "key": "threshold",
+            "differenceRms": 0.07761580641266234,
+            "maximum": 0.5321545600891113
+          },
+          {
+            "type": "compressor",
+            "key": "ratio",
+            "differenceRms": 0.048550305537810465,
+            "maximum": 0.3487324118614197
+          },
+          {
+            "type": "compressor",
+            "key": "attack",
+            "differenceRms": 0.20027715646161842,
+            "maximum": 1.0181574821472168
+          },
+          {
+            "type": "compressor",
+            "key": "release",
+            "differenceRms": 0.02271184553721263,
+            "maximum": 0.20007255673408508
+          },
+          {
+            "type": "compressor",
+            "key": "knee",
+            "differenceRms": 0.038633530734916405,
+            "maximum": 0.2744131088256836
+          },
+          {
+            "type": "compressor",
+            "key": "makeup",
+            "differenceRms": 2.3723907093321706,
+            "maximum": 7.5581348314881325
+          },
+          {
+            "type": "delay",
+            "key": "time",
+            "differenceRms": 0.01841774976694485,
+            "maximum": 0.11250163614749908
+          },
+          {
+            "type": "delay",
+            "key": "feedback",
+            "differenceRms": 0.024432239658056708,
+            "maximum": 0.09562639286741614
+          },
+          {
+            "type": "delay",
+            "key": "mix",
+            "differenceRms": 0.14769576212225785,
+            "maximum": 0.45000654458999634
+          },
+          {
+            "type": "reverb",
+            "key": "decay",
+            "differenceRms": 0.0020287260602241458,
+            "maximum": 0.02134072594344616
+          },
+          {
+            "type": "reverb",
+            "key": "predelay",
+            "differenceRms": 0.0024019708428229696,
+            "maximum": 0.0176793493446894
+          },
+          {
+            "type": "reverb",
+            "key": "mix",
+            "differenceRms": 0.0625141443757006,
+            "maximum": 0.5095738843083382
+          },
+          {
+            "type": "saturation",
+            "key": "drive",
+            "differenceRms": 0.1909023420251329,
+            "maximum": 0.29610687494277954
+          },
+          {
+            "type": "saturation",
+            "key": "mix",
+            "differenceRms": 0.3469273139231587,
+            "maximum": 1.0510129034519196
+          },
+          {
+            "type": "limiter",
+            "key": "threshold",
+            "differenceRms": 0.043680716917897495,
+            "maximum": 0.19876831769943237
+          },
+          {
+            "type": "utility",
+            "key": "gain",
+            "differenceRms": 2.2079866257344483,
+            "maximum": 7.131673463736661
+          },
+          {
+            "type": "utility",
+            "key": "pan",
+            "differenceRms": 0.10976429334777588,
+            "maximum": 0.27000391483306885
+          },
+          {
+            "type": "utility",
+            "key": "width",
+            "differenceRms": 0.2561166842808186,
+            "maximum": 0.6300091743469238
+          }
+        ],
+        "bypass": [
+          "compressor",
+          "delay",
+          "reverb",
+          "saturation",
+          "limiter",
+          "utility"
+        ]
+      }
+    },
+    {
+      "name": "all-eq-filter-signals",
+      "result": [
+        {
+          "context": "track-shared-sample",
+          "band": 0,
+          "type": "peaking",
+          "frequency": 120,
+          "gainDb": 6.000063544144631,
+          "expectedDb": 6,
+          "referenceDb": 0.000022097314545944103
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 0,
+          "type": "lowshelf",
+          "frequency": 120,
+          "gainDb": 2.9999907236065058,
+          "expectedDb": 3,
+          "referenceDb": 0.000022097314545944103
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 0,
+          "type": "highshelf",
+          "frequency": 120,
+          "gainDb": 2.999987146881203,
+          "expectedDb": 3,
+          "referenceDb": 0.000022097314545944103
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 1,
+          "type": "peaking",
+          "frequency": 500,
+          "gainDb": 6.000006600920589,
+          "expectedDb": 6,
+          "referenceDb": 0.0003839021441016092
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 1,
+          "type": "lowshelf",
+          "frequency": 500,
+          "gainDb": 2.9999958128890243,
+          "expectedDb": 3,
+          "referenceDb": 0.0003839021441016092
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 1,
+          "type": "highshelf",
+          "frequency": 500,
+          "gainDb": 2.9999955574102763,
+          "expectedDb": 3,
+          "referenceDb": 0.0003839021441016092
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 2,
+          "type": "peaking",
+          "frequency": 2500,
+          "gainDb": 6.0000002314830825,
+          "expectedDb": 6,
+          "referenceDb": 0.009758923530031742
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 2,
+          "type": "lowshelf",
+          "frequency": 2500,
+          "gainDb": 3.000000295050901,
+          "expectedDb": 3,
+          "referenceDb": 0.009758923530031742
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 2,
+          "type": "highshelf",
+          "frequency": 2500,
+          "gainDb": 2.999999709526511,
+          "expectedDb": 3,
+          "referenceDb": 0.009758923530031742
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 3,
+          "type": "peaking",
+          "frequency": 10000,
+          "gainDb": 6.000000354277213,
+          "expectedDb": 6,
+          "referenceDb": 0.20806452614860166
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 3,
+          "type": "lowshelf",
+          "frequency": 10000,
+          "gainDb": 3.000000184579986,
+          "expectedDb": 3,
+          "referenceDb": 0.20806452614860166
+        },
+        {
+          "context": "track-shared-sample",
+          "band": 3,
+          "type": "highshelf",
+          "frequency": 10000,
+          "gainDb": 3.0000002331894526,
+          "expectedDb": 3,
+          "referenceDb": 0.20806452614860166
+        },
+        {
+          "context": "mastering",
+          "band": 0,
+          "type": "peaking",
+          "frequency": 120,
+          "gainDb": 6.00006780667735,
+          "expectedDb": 6,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 0,
+          "type": "lowshelf",
+          "frequency": 120,
+          "gainDb": 3.000006818771059,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 0,
+          "type": "highshelf",
+          "frequency": 120,
+          "gainDb": 3.000031401555658,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 1,
+          "type": "peaking",
+          "frequency": 500,
+          "gainDb": 5.999995528540496,
+          "expectedDb": 6,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 1,
+          "type": "lowshelf",
+          "frequency": 500,
+          "gainDb": 2.9999985012806003,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 1,
+          "type": "highshelf",
+          "frequency": 500,
+          "gainDb": 3.0000066614065206,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 2,
+          "type": "peaking",
+          "frequency": 2500,
+          "gainDb": 6.000000470590894,
+          "expectedDb": 6,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 2,
+          "type": "lowshelf",
+          "frequency": 2500,
+          "gainDb": 3.0000003368291535,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 2,
+          "type": "highshelf",
+          "frequency": 2500,
+          "gainDb": 3.000000101375851,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 3,
+          "type": "peaking",
+          "frequency": 10000,
+          "gainDb": 6.00000032866199,
+          "expectedDb": 6,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 3,
+          "type": "lowshelf",
+          "frequency": 10000,
+          "gainDb": 3.0000001422936795,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 3,
+          "type": "highshelf",
+          "frequency": 10000,
+          "gainDb": 3.000000137022443,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 4,
+          "type": "peaking",
+          "frequency": 3000,
+          "gainDb": 5.99999948106832,
+          "expectedDb": 6,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 4,
+          "type": "lowshelf",
+          "frequency": 3000,
+          "gainDb": 2.999999363938948,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 4,
+          "type": "highshelf",
+          "frequency": 3000,
+          "gainDb": 3.000000075479636,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 5,
+          "type": "peaking",
+          "frequency": 12000,
+          "gainDb": 6.00000004314655,
+          "expectedDb": 6,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 5,
+          "type": "lowshelf",
+          "frequency": 12000,
+          "gainDb": 2.99999989976318,
+          "expectedDb": 3,
+          "referenceDb": 0
+        },
+        {
+          "context": "mastering",
+          "band": 5,
+          "type": "highshelf",
+          "frequency": 12000,
+          "gainDb": 2.99999989976318,
+          "expectedDb": 3,
+          "referenceDb": 0
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "resources": [],
+  "eq": [],
+  "ranges": []
+}

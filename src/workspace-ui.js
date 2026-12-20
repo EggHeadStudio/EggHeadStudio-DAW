@@ -7,6 +7,7 @@ export function createCommandDisclosure(label,className){
   const details=document.createElement('details');details.className=className;
   const summary=document.createElement('summary');summary.textContent=label;details.append(summary);
   details.addEventListener('keydown',event=>{if(event.key==='Escape'){details.open=false;summary.focus();event.stopPropagation()}});
+  details.addEventListener('toggle',()=>{if(details.open&&details.classList.contains('arrangement-view-menu'))details.style.setProperty('--command-menu-top',`${summary.getBoundingClientRect().bottom+4}px`)});
   return details;
 }
 
@@ -86,7 +87,7 @@ export function mountArrangementChrome({root,project,selectedTrack,selectedClip,
     button.className='track-select';button.textContent=title.textContent;button.style.color=title.style.color;
     button.setAttribute('aria-label',`Select ${project.tracks[index].name} track`);button.setAttribute('aria-pressed',String(selected));
     button.onclick=event=>{event.stopPropagation();label.click()};title.replaceWith(button);
-    for(const action of label.querySelectorAll('[data-mute],[data-solo],[data-fx],[data-track-settings]'))action.hidden=state.mixerOpen;
+    for(const action of label.querySelectorAll('[data-mute],[data-solo],[data-fx],[data-track-settings]'))action.hidden=state.mixerOpen&&!matchMedia('(max-width:850px)').matches;
   }
   for(const button of root.querySelectorAll('[data-mute],[data-solo]')){
     const index=Number(button.dataset.mute??button.dataset.solo),mute=button.hasAttribute('data-mute');

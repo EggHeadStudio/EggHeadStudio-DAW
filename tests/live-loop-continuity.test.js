@@ -51,3 +51,22 @@ for(const transition of ['tempo','seek'])test(`Loop ${transition} reset cancels 
  const next=project();if(transition==='tempo')next.bpm=100;
  engine.updatePlayback(next,new Map(),transition==='seek'?2:undefined);assert.equal(cancellations,1);
 });
+
+for(const family of ['audio','microphone','sampler','drumRack'])for(const action of ['add','clear-other','remove-other','reorder','cycle'])test(`${family} keeper survives ${action} without source release`,()=>{
+ const {engine,keep}=engineFixture(),before=project(),keeper=before.tracks[0];
+ if(family==='microphone')Object.assign(keeper.clips[0],{freeDurationSeconds:.7,freePhaseSeconds:.1,recording:{takeId:'mic'}});
+ if(family==='sampler'||family==='drumRack'){
+  keeper[family]=family==='sampler'?{asset:'tone',rootNote:60}:{pads:[{id:'pad',note:36,asset:'hit'}]};
+  keeper.patterns=[{id:'pattern',lengthBeats:12,notes:[{id:'note',beat:0,midi:60,durationBeats:1,velocity:.8}]}];
+  keeper.clips=[{id:'clip-keep',kind:'instrument',loopStudio:true,loopBars:3,patternId:'pattern',durationBeats:48}];
+ }
+ engine.updatePlayback(before,new Map());
+ const voice={stops:0,stop(){this.stops++},disconnect(){}};engine.registerSource(voice,[],'keep');
+ const after=structuredClone(before);
+ if(action==='add')after.tracks.push({id:'empty',clips:[]});
+ if(action==='clear-other')after.tracks[1].clips=[];
+ if(action==='remove-other')after.tracks.splice(1,1);
+ if(action==='reorder')after.tracks.reverse();
+ if(action==='cycle'){after.loopEnd=3;if(after.tracks[0].clips[0].kind==='instrument')after.tracks[0].clips[0].durationBeats=12}
+ engine.updatePlayback(after,new Map());assert.equal(voice.stops,0);
+});

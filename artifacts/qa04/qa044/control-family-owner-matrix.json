@@ -1,0 +1,238 @@
+{
+  "scope": "Source-traced authoritative owners. State mapping is not a claim that every transition passed. Final evidence is in reviewed/commands.json and each named runner.",
+  "families": [
+    {
+      "id": "A01",
+      "family": "Transport",
+      "owner": "AudioEngine.playing/offset; project.loop",
+      "implementation": "src/audio.js; src/app.js",
+      "default": "Stopped; project loop off",
+      "behavior": "Play/pause/Stop/second Stop/To Start",
+      "persistence": "Transport transient; loop project field",
+      "history": "Transport has no Undo; loop uses ArrangementHistory",
+      "sourceInspected": true
+    },
+    {
+      "id": "A02",
+      "family": "Tempo / snap / follow",
+      "owner": "project.bpm; snapGrid; arrangementWorkspaceState.follow",
+      "implementation": "src/app.js; src/arrangement-workspace.js",
+      "default": "120 BPM; 1/16 grid; Follow off",
+      "behavior": "BPM limits and busy guard; snap/Follow session state",
+      "persistence": "BPM project; grid/Follow session",
+      "history": "Project history and transient distinctions require final matrix review",
+      "sourceInspected": true
+    },
+    {
+      "id": "A03",
+      "family": "Track / mixer",
+      "owner": "project.tracks[].volume/pan/mute/solo; selectedTrack",
+      "implementation": "src/workspace-ui.js; src/app.js",
+      "default": "0.85 / 0 / false / false",
+      "behavior": "Engine track graph; project fields drive native states",
+      "persistence": "Project; selected editor session",
+      "history": "Structural track history; individual mixer parameter history incomplete",
+      "sourceInspected": true
+    },
+    {
+      "id": "A04",
+      "family": "Devices",
+      "owner": "track.fx.effects / project.masterFx.effects / SampleEditor.processing.effects",
+      "implementation": "src/device-ui.js; src/ui-controls.js; src/audio.js",
+      "default": "TRACK_EFFECT_DEFAULTS",
+      "behavior": "Shared scalar controls and DSP graph",
+      "persistence": "Project for track/master; unsaved SampleEditor for sample",
+      "history": "Complete parameter gesture/history combinations remain partial",
+      "sourceInspected": true
+    },
+    {
+      "id": "A05",
+      "family": "EQ",
+      "owner": "effect.params.bands/cuts; project.mastering.eq",
+      "implementation": "src/eq-workspace.js; src/eq-visualizer.js",
+      "default": "Canonical defaults in device matrix",
+      "behavior": "Graph/numeric/rotary share source parameters; FFT session",
+      "persistence": "Parameters project; analyzer selection/FFT session",
+      "history": "All-band/type UI and measured EQ signal suite; full transitions partial",
+      "sourceInspected": true
+    },
+    {
+      "id": "A06",
+      "family": "Sample editing",
+      "owner": "SampleEditor regions/selection/view/processing",
+      "implementation": "src/sample-editor.js",
+      "default": "No sample; processing defaults",
+      "behavior": "Frame geometry; preview source and SamplePreview",
+      "persistence": "Saved audio asset; unsaved edits session",
+      "history": "SampleEditor bounded snapshot history",
+      "sourceInspected": true
+    },
+    {
+      "id": "A07",
+      "family": "Sample browser",
+      "owner": "library tree metadata and IndexedDB assets",
+      "implementation": "src/sample-library.js; src/app.js",
+      "default": "Factory + browser-local User tree",
+      "behavior": "Library reference removal retains shared bytes",
+      "persistence": "Browser local library; project references portable",
+      "history": "Folder/sample management history not fully closed",
+      "sourceInspected": true
+    },
+    {
+      "id": "A08",
+      "family": "Piano notes",
+      "owner": "selectedPatternContext.pattern.notes; PianoNoteEditor",
+      "implementation": "src/pattern-editor.js; src/piano-model.js; src/sampler-ui.js",
+      "default": "Empty notes; 0.85 new-note velocity; Fit on",
+      "behavior": "Shared measured beat width for notes/velocity/pointers",
+      "persistence": "Pattern data project; selection/Fit/scroll session",
+      "history": "Bounded editor history; cache pruned/reset by owner",
+      "sourceInspected": true
+    },
+    {
+      "id": "A09",
+      "family": "Piano performance",
+      "owner": "PerformanceInputController active/pending/sustained",
+      "implementation": "src/mobile-performance.js",
+      "default": "One octave; Sustain off",
+      "behavior": "Actual preview voices; cancellation/releaseAll",
+      "persistence": "Session only",
+      "history": "N/A for live held voices; captured notes use normal history",
+      "sourceInspected": true
+    },
+    {
+      "id": "A10",
+      "family": "Drum / steps",
+      "owner": "drumRack pads and selected pattern notes",
+      "implementation": "src/drum-rack-ui.js; src/drum-pads.js",
+      "default": "Up to 32 pads; canonical stable pad IDs",
+      "behavior": "Step pressed state from actual notes; shared voice route",
+      "persistence": "Pad/note data project; editor selection/history session",
+      "history": "Pattern history bounded; full pad structural history partial",
+      "sourceInspected": true
+    },
+    {
+      "id": "A11",
+      "family": "Loop transport / click",
+      "owner": "AudioEngine; project.loopStudio.clickMode/clickVolume",
+      "implementation": "src/output-click.js; src/app.js",
+      "default": "Stopped; take / 0.15 legacy default",
+      "behavior": "Existing scheduler; click output excluded from recording/offline",
+      "persistence": "Click choices project; scheduled nodes transient",
+      "history": "Transport N/A; complete setting/history combinations partial",
+      "sourceInspected": true
+    },
+    {
+      "id": "A12",
+      "family": "Loop membership / takes",
+      "owner": "project.loopStudio.layers; ordinary Loop-owned clips/patterns",
+      "implementation": "src/loop-layer-actions.js; src/loop-studio.js",
+      "default": "No user layers in new project",
+      "behavior": "Async dialogs; same project/track guard; structural history",
+      "persistence": "Project/EHS; history session",
+      "history": "Shared ArrangementHistory plus bounded take history",
+      "sourceInspected": true
+    },
+    {
+      "id": "A13",
+      "family": "Loop capture / monitor",
+      "owner": "loopCaptures / loopMicSession; loopMonitorSettings",
+      "implementation": "src/app.js; src/recording-capture.js",
+      "default": "No capture; monitor off",
+      "behavior": "Waiting/recording/saving/pending recovery; safety guards",
+      "persistence": "Committed PCM/project; monitoring session",
+      "history": "Uncommitted capture N/A; take commits have history",
+      "sourceInspected": true
+    },
+    {
+      "id": "A14",
+      "family": "Loop editor selection / transfer",
+      "owner": "selectedTrack vs checkbox transfer selections",
+      "implementation": "src/loop-tiles.js; src/loop-studio-view.js",
+      "default": "First surviving layer / explicit transfer scope",
+      "behavior": "Inspector selection does not change transfer scope",
+      "persistence": "Selection session; transferred project content persists",
+      "history": "UI selection N/A; transfer structural Undo/Redo",
+      "sourceInspected": true
+    },
+    {
+      "id": "A15",
+      "family": "Recording",
+      "owner": "RecordingStudio.state/armed/monitoring/punch/selection/pending",
+      "implementation": "src/recording-studio.js",
+      "default": "idle, unarmed, unmonitored, punch off",
+      "behavior": "Actual dry AudioWorklet, count-in/backing, retained PCM recovery",
+      "persistence": "Recording settings/takes project; arm/monitor/punch session",
+      "history": "Take removal structural history; complete take edit history partial",
+      "sourceInspected": true
+    },
+    {
+      "id": "A16",
+      "family": "Mastering",
+      "owner": "project.mastering; AudioEngine.masteringSettings",
+      "implementation": "src/mastering.js; src/app.js",
+      "default": "DEFAULT_MASTERING_SETTINGS",
+      "behavior": "Actual render/FFT/A-B/shared required final limiter",
+      "persistence": "Parameters project; rendered A/B buffers session",
+      "history": "All module parameter/ordering/reset combinations partial",
+      "sourceInspected": true
+    },
+    {
+      "id": "A17",
+      "family": "Presets",
+      "owner": "Existing localStorage preset collections",
+      "implementation": "src/preset-library.js; src/app.js",
+      "default": "Factory protected; no new user preset",
+      "behavior": "Rename/duplicate/remove/cancel/stale revision guard",
+      "persistence": "Local presets; mastering presets retain existing EHS inclusion",
+      "history": "32 library edits; history session and conflict checked",
+      "sourceInspected": true
+    },
+    {
+      "id": "A18",
+      "family": "Export / release",
+      "owner": "project.exportSettings/releaseMetadata/releaseArtwork/masterRange",
+      "implementation": "src/app.js; src/export.js; src/release-metadata.js",
+      "default": "Normalized settings; full-song range",
+      "behavior": "Actual render/encode/download/retry/cancel",
+      "persistence": "Metadata/range project; active jobs/download URL session",
+      "history": "Master range editing/reset structural history; full metadata history partial",
+      "sourceInspected": true
+    },
+    {
+      "id": "A19",
+      "family": "Project / archives",
+      "owner": "project; IndexedDB; serialized autosave; import/export controllers",
+      "implementation": "src/project-state.js; src/portable-project.js; src/app.js",
+      "default": "New empty user project",
+      "behavior": "Validate/stage/commit; reset old editor owners; preserve library",
+      "persistence": "Autosave + compatible JSON/EHS",
+      "history": "Session history clears across replacement",
+      "sourceInspected": true
+    },
+    {
+      "id": "A20",
+      "family": "Dialogs / navigation",
+      "owner": "Native dialog open state; WorkspaceNavigation",
+      "implementation": "src/confirm-action.js; src/mobile-workspace.js; src/mobile-focus.js",
+      "default": "Closed; transient session view",
+      "behavior": "Cancel initial focus; Escape; recheck identity; abort root listeners",
+      "persistence": "Session only; preference fields retain documented local semantics",
+      "history": "N/A navigation/dialog visibility",
+      "sourceInspected": true
+    },
+    {
+      "id": "A21",
+      "family": "PWA",
+      "owner": "Waiting worker/version; all-client safety replies",
+      "implementation": "src/pwa-updates.js; scripts/service-worker-template.js",
+      "default": "No pending update",
+      "behavior": "Later/block/retry/approved matching activation; never clear storage",
+      "persistence": "Versioned shell cache; user storage separate",
+      "history": "N/A update operation; no forced reload",
+      "sourceInspected": true
+    }
+  ],
+  "build": "2e0f0f5d3c7308f2cf56",
+  "remainingReleaseGates": "remaining-release-gates.json"
+}

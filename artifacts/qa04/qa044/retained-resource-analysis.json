@@ -1,0 +1,181 @@
+{
+  "method": "Five samples after 30 navigation clicks per sample; forced GC. Before run overlapped a production runner; DOM/listener retained growth was traced through a heap retainer path. Corrected run was isolated.",
+  "beforeBuild": "92eb4ed9085675faf7a5",
+  "correctedBuild": "631042fbcf5e196af90c",
+  "before": [
+    {
+      "batch": 0,
+      "dom": {
+        "documents": 1,
+        "nodes": 56614,
+        "jsEventListeners": 4137
+      },
+      "heapBytes": 5759116,
+      "connectedNodes": 862
+    },
+    {
+      "batch": 1,
+      "dom": {
+        "documents": 1,
+        "nodes": 66349,
+        "jsEventListeners": 4712
+      },
+      "heapBytes": 6057240,
+      "connectedNodes": 862
+    },
+    {
+      "batch": 2,
+      "dom": {
+        "documents": 1,
+        "nodes": 76084,
+        "jsEventListeners": 5287
+      },
+      "heapBytes": 6117196,
+      "connectedNodes": 862
+    },
+    {
+      "batch": 3,
+      "dom": {
+        "documents": 1,
+        "nodes": 85819,
+        "jsEventListeners": 5862
+      },
+      "heapBytes": 6244996,
+      "connectedNodes": 862
+    },
+    {
+      "batch": 4,
+      "dom": {
+        "documents": 1,
+        "nodes": 95554,
+        "jsEventListeners": 6437
+      },
+      "heapBytes": 6303716,
+      "connectedNodes": 862
+    }
+  ],
+  "corrected": [
+    {
+      "batch": 0,
+      "dom": {
+        "documents": 1,
+        "nodes": 11838,
+        "jsEventListeners": 1438
+      },
+      "heapBytes": 5570712,
+      "connectedNodes": 862
+    },
+    {
+      "batch": 1,
+      "dom": {
+        "documents": 1,
+        "nodes": 11838,
+        "jsEventListeners": 1438
+      },
+      "heapBytes": 5878276,
+      "connectedNodes": 862
+    },
+    {
+      "batch": 2,
+      "dom": {
+        "documents": 1,
+        "nodes": 11838,
+        "jsEventListeners": 1438
+      },
+      "heapBytes": 5941928,
+      "connectedNodes": 862
+    },
+    {
+      "batch": 3,
+      "dom": {
+        "documents": 1,
+        "nodes": 11838,
+        "jsEventListeners": 1438
+      },
+      "heapBytes": 6036168,
+      "connectedNodes": 862
+    },
+    {
+      "batch": 4,
+      "dom": {
+        "documents": 1,
+        "nodes": 11838,
+        "jsEventListeners": 1438
+      },
+      "heapBytes": 6062116,
+      "connectedNodes": 862
+    }
+  ],
+  "retainerPath": [
+    "HTMLDocument",
+    "connected main#main",
+    "EventTargetData / RegisteredEventListener",
+    "performancefocusclose closure",
+    "mountLoopStudio context: choice select",
+    "detached Loop toolbar/grid/layers"
+  ],
+  "correction": [
+    "Abort prior Loop root listener on remount/navigation",
+    "Abort Piano/Drum root listeners",
+    "Dispose Arrangement/Master waveform ResizeObservers and Piano cursor/Fit hooks"
+  ],
+  "scope": "Stable DOM/listener counts in this run; complete resource/worker/buffer absence-of-leaks certification is not claimed.",
+  "snapshots": [
+    "development-profile-engineering/retained.heapsnapshot.gz",
+    "corrected-profile-engineering/retained.heapsnapshot.gz"
+  ],
+  "finalBuild": "2e0f0f5d3c7308f2cf56",
+  "finalEvidence": "reviewed/engineering/evidence.json",
+  "finalCounts": [
+    {
+      "batch": 0,
+      "dom": {
+        "documents": 1,
+        "nodes": 10216,
+        "jsEventListeners": 1331
+      },
+      "heapBytes": 9596616,
+      "observerTargets": 11
+    },
+    {
+      "batch": 1,
+      "dom": {
+        "documents": 1,
+        "nodes": 10216,
+        "jsEventListeners": 1331
+      },
+      "heapBytes": 9818180,
+      "observerTargets": 11
+    },
+    {
+      "batch": 2,
+      "dom": {
+        "documents": 1,
+        "nodes": 10216,
+        "jsEventListeners": 1331
+      },
+      "heapBytes": 9859608,
+      "observerTargets": 11
+    },
+    {
+      "batch": 3,
+      "dom": {
+        "documents": 1,
+        "nodes": 10216,
+        "jsEventListeners": 1331
+      },
+      "heapBytes": 9874148,
+      "observerTargets": 11
+    },
+    {
+      "batch": 4,
+      "dom": {
+        "documents": 1,
+        "nodes": 10216,
+        "jsEventListeners": 1331
+      },
+      "heapBytes": 9888560,
+      "observerTargets": 11
+    }
+  ]
+}

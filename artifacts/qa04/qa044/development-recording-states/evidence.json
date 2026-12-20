@@ -1,0 +1,44 @@
+{
+  "identity": {
+    "buildId": "bc8348bc999e49fd4700",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "46353d688246c93b1361f487fd7e0dea9f569d63",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/bc8348bc999e49fd4700/src/",
+    "uiFixtureRevision": "1111b073645aef823d478821e4e4cd9c2ee0bc5b69847bee67382615b8e026d6",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "states": [
+    {
+      "state": "idle",
+      "screenshots": [
+        "idle-1280.png",
+        "idle-390.png",
+        "idle-844.png"
+      ],
+      "axe": []
+    },
+    {
+      "state": "armed",
+      "screenshots": [
+        "armed-1280.png",
+        "armed-390.png",
+        "armed-844.png"
+      ],
+      "axe": []
+    }
+  ],
+  "failures": [
+    "page.waitForFunction: Timeout 20000ms exceeded.\n    at runUiAudit (C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\tests\\ui-recording-states-host.js:27:58)\n    at async file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/scripts/run-ui-qa.mjs:46:447"
+  ]
+}

@@ -1,4 +1,12 @@
 /** Loop membership owns Loop clips, never the project track or shared PCM assets. */
+export function disposeLoopCaptures(captures,trackId){
+ for(const id of trackId===undefined?[...captures.keys()]:[trackId]){
+  const capture=captures.get(id);if(!capture)continue;
+  captures.delete(id);clearTimeout(capture.finishTimer);
+  try{capture.metronomeStop?.()}finally{capture.dispose()}
+ }
+}
+
 export function editLoopLayer(project,trackId,action){
  const layers=project.loopStudio?.layers,index=layers?.findIndex(layer=>layer.trackId===trackId)??-1;
  const track=project.tracks.find(track=>track.id===trackId);

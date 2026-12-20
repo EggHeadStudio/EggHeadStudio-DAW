@@ -1,0 +1,100 @@
+{
+  "engines": [
+    {
+      "name": "firefox",
+      "available": true,
+      "version": "162.0",
+      "loadedBuild": "8e4a49df1e8f2e01ba86",
+      "capabilities": {
+        "audio": "function",
+        "offline": "function",
+        "webkitOffline": "undefined",
+        "worklet": "function"
+      },
+      "library": {
+        "imported": 3,
+        "duplicateCount": 1,
+        "userFolder": "Kit",
+        "zipFolder": "Kit/Starter",
+        "previewSources": 1,
+        "retainedProjectReference": true,
+        "retainedAudioBytes": 48044,
+        "workspaces": [
+          "arrange",
+          "sample",
+          "master",
+          "export",
+          "recording"
+        ]
+      },
+      "audio": {
+        "boostDb": 5.999999946697837,
+        "cutDb": -9.000000011840692,
+        "highpassDb": -39.972488813562784,
+        "lowpassDb": -42.699903578025705,
+        "responseDb": 5.999269962310791,
+        "fixtures": [
+          {
+            "kind": "impulse",
+            "tapError": 0,
+            "stereoError": 1.1627873763477901e-38
+          },
+          {
+            "kind": "sweep",
+            "tapError": 0,
+            "stereoError": 0
+          },
+          {
+            "kind": "noise",
+            "tapError": 0,
+            "stereoError": 0
+          }
+        ],
+        "masteringBoostDb": 6.0008699705920945,
+        "masterBypassError": 0,
+        "masterFixtures": [
+          {
+            "kind": "impulse",
+            "tapError": 0,
+            "stereoError": 1.862645149230957e-9
+          },
+          {
+            "kind": "sweep",
+            "tapError": 0,
+            "stereoError": 7.450580596923828e-9
+          },
+          {
+            "kind": "noise",
+            "tapError": 0,
+            "stereoError": 3.725290298461914e-9
+          }
+        ],
+        "masterResponseDb": 6.000141143798828
+      },
+      "pageErrors": [],
+      "passed": true
+    },
+    {
+      "name": "webkit",
+      "available": true,
+      "version": "27.2",
+      "loadedBuild": "8e4a49df1e8f2e01ba86",
+      "capabilities": {
+        "audio": "undefined",
+        "offline": "undefined",
+        "webkitOffline": "undefined",
+        "worklet": "undefined"
+      },
+      "limitation": "Installed Windows engine has no unprefixed OfflineAudioContext; audio acceptance remains open",
+      "passed": false,
+      "status": "capability-limited"
+    }
+  ],
+  "identity": {
+    "buildId": "8e4a49df1e8f2e01ba86",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "46353d688246c93b1361f487fd7e0dea9f569d63",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/8e4a49df1e8f2e01ba86/src/"
+  }
+}

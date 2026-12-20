@@ -1,0 +1,49 @@
+{
+  "identity": {
+    "buildId": "3a1313360f42324287e4",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "46353d688246c93b1361f487fd7e0dea9f569d63",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/3a1313360f42324287e4/src/",
+    "uiFixtureRevision": "37f1300591161d62974eb7ff9214bf3fa60b3135d56f2ebb83d148927f429427",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "range-history-cancel"
+    },
+    {
+      "name": "user-preset-lifecycle",
+      "result": {
+        "rename": true,
+        "duplicate": true,
+        "cancel": true,
+        "remove": true,
+        "undo": true,
+        "redo": true,
+        "appliedSettingsPreserved": true
+      }
+    }
+  ],
+  "failures": [],
+  "resources": [],
+  "eq": [],
+  "ranges": [
+    {
+      "keyboard": true,
+      "undo": true,
+      "redo": true,
+      "pointerCancel": true
+    }
+  ]
+}

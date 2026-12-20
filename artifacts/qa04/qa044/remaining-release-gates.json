@@ -1,0 +1,109 @@
+{
+  "decision": "B - QA-04 PARTIAL COMPLETION",
+  "candidate": "2e0f0f5d3c7308f2cf56",
+  "ordinaryEngineering": [
+    {
+      "id": "R01",
+      "packages": "A/B/E/F",
+      "classification": "ordinary executable QA-04 work",
+      "requirement": "Coherent shared history and complete object management",
+      "remaining": "Implement grouped track/master device parameter and chain transactions; Recording take trim/fade/gain/mute/activation history; track duplication. Extend stable-owner/stale-dialog protection across all meaningful operations without restoring concurrent captures from old whole-project snapshots.",
+      "reproductionOrExtensionCommand": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa044/next-completion",
+      "status": "open"
+    },
+    {
+      "id": "R02",
+      "packages": "A/B/D/G",
+      "classification": "ordinary executable QA-04 work",
+      "requirement": "Complete state, lifecycle and restore transitions",
+      "remaining": "The 21 owner families and 29 object operation rows are audited, not fully certified. Exercise preset/reload/EHS, held voices, permission/count-in/finalizing/recovery and project replacement for each distinct integration; finish missing operations marked partial. Independent Loop layer/take duplication is not closed; Arrangement transfer is a different operation. Distinguish take-level history from layer-level coverage and protected Master identity from editable bus controls.",
+      "reproductionOrExtensionCommand": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa044/next-lifecycle",
+      "status": "open"
+    },
+    {
+      "id": "R03",
+      "packages": "C/D",
+      "classification": "ordinary executable QA-04 work",
+      "requirement": "Remaining musical input combinations",
+      "remaining": "Extend long press, compatible/incompatible cross-track movement, lost capture, long patterns and all device-panel resize inputs across the relevant breakpoints. Current eight-size production matrix and eight pinch cases are scoped evidence.",
+      "reproductionOrExtensionCommand": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa044/next-arrangement-gestures",
+      "status": "open"
+    },
+    {
+      "id": "R04",
+      "packages": "E",
+      "classification": "ordinary executable QA-04 work",
+      "requirement": "Full parameter/context/mastering/sidechain acceptance",
+      "remaining": "Current 36 scalar endpoint renders, 18 response differences and 30 EQ signals do not cover every parameter input/fine/cancel/preset combination or every track/sample/master/mastering and sidechain integration.",
+      "reproductionOrExtensionCommand": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa044/next-engineering",
+      "status": "open"
+    },
+    {
+      "id": "R05",
+      "packages": "F",
+      "classification": "ordinary executable QA-04 work",
+      "requirement": "Full live continuity and recording isolation combinations",
+      "remaining": "Extend four-source keepers to Clear/Take Delete/Finish/Redo/common-cycle changes for every family; combine dry monitoring/backing with interruption, retry, take editing, EHS and export in the required distinct states.",
+      "reproductionOrExtensionCommand": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa044/next-transform",
+      "status": "open"
+    },
+    {
+      "id": "R06",
+      "packages": "H",
+      "classification": "ordinary executable QA-04 work",
+      "requirement": "Journey 5: one complete song through every studio",
+      "remaining": "Existing connected song and four-source Loop composition are separate. Author one same UI project through Sample, instruments, Loop, Recording, Arrangement, Mixer, Mastering and Export, then verify its restored PCM. Journey 1 sample organization is covered by a separate library fixture; connect organization into the same sample-to-instrument producer path rather than treating separate passing fixtures as one continuous journey.",
+      "reproductionOrExtensionCommand": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa044/next-journeys",
+      "status": "open"
+    },
+    {
+      "id": "R07",
+      "packages": "G/H",
+      "classification": "ordinary executable QA-04 work",
+      "requirement": "Journey 7: fresh recording after the actual host stops",
+      "remaining": "Current offline acceptance proves stored microphone PCM, factory playback, editing, portable save and WAV. It does not certify starting and saving a new recording after stopping the host. Supported Edge input is available; this is test work, not a capability excuse.",
+      "reproductionOrExtensionCommand": "$env:EHS_QA_ARTIFACT_DIR='artifacts/qa04/qa044/next-offline-01'; npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs offline",
+      "status": "open"
+    },
+    {
+      "id": "R08",
+      "packages": "H",
+      "classification": "ordinary executable QA-04 work",
+      "requirement": "All retained production resources",
+      "remaining": "Confirmed DOM/listener growth is corrected with repeated forced-GC evidence. Extend repeatable ownership counts/retainers to workers, streams, buffers, object URLs, timers and audio nodes across all sample assignments/project replacements/capture lifecycles. Complete distinct initial-render, pointer responsiveness, waveform/EQ redraw and long-task timing; navigation wall time and rAF frame intervals are scoped observations.",
+      "reproductionOrExtensionCommand": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa044/next-engineering",
+      "status": "open"
+    },
+    {
+      "id": "R09",
+      "packages": "G",
+      "classification": "ordinary executable QA-04 acceptance work",
+      "requirement": "Actual visible unresponsive-client PWA rejection and recovery",
+      "remaining": "The standalone runner verifies two responsive clients, failed installation/retry, Later, nine active-task blockers and safe approval. Unit coverage of missing client replies does not certify the actual visible unresponsive-client timeout/retry workflow; add that controlled browser case without weakening the all-client protocol.",
+      "reproductionOrExtensionCommand": "$env:EHS_QA_ARTIFACT_DIR='artifacts/qa04/qa044/next-pwa-01'; npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-pwa-update-qa.mjs",
+      "status": "open"
+    }
+  ],
+  "separateReleaseGates": [
+    {
+      "id": "E01",
+      "classification": "browser capability",
+      "requirement": "Windows Playwright WebKit audio acceptance",
+      "reason": "Installed WebKit 27.2 launches but AudioContext, OfflineAudioContext and AudioWorkletNode are unavailable; retain a supported WebKit/Safari audio run. Final engine artifact determines final observed capability."
+    },
+    {
+      "id": "P01",
+      "classification": "physical device and human acceptance",
+      "requirement": "iPhone, Android and Windows PWA with real input/headphones, route changes, offline/update safety and representative performance",
+      "instructions": "QA-05_DEVICE_ACCEPTANCE.md; preserve existing physical records."
+    },
+    {
+      "id": "P02",
+      "classification": "human accessibility",
+      "requirement": "Screen reader, practical keyboard/focus, hearing/visual usability and reduced-motion review on representative devices",
+      "reason": "Automated axe and bounded focus cases do not establish full human accessibility."
+    }
+  ],
+  "recommendedNextStep": "Continue QA-04 with R01: implement owner-scoped grouped history and track duplication; extend the completion/lifecycle fixture, then rerun the frozen batch with a fresh EHS_QA044_RUN label. QA-05 has not started.",
+  "commandScope": "Commands rerun current scoped cases. Extend the named missing cases first, rebuild, and use fresh phase names/artifact directories on every run; they do not by themselves close an unfinished requirement."
+}

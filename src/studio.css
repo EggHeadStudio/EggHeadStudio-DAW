@@ -175,6 +175,18 @@ button[aria-pressed]::before{display:none}
  .workflow-master-chain>.effect-device{display:none;width:100%;max-width:none;min-width:0}
  .workflow-master-chain>.effect-device.master-device-selected{display:flex}
  .workflow-master-chain .device-body{max-height:none}
+ /* The selected mobile device is a full editor, including desktop rack internals. */
+ .workflow-master-chain.device-chain-scroll{display:block;overflow:visible}
+ .workflow-master-chain.device-chain-scroll>.effect-device:not(.mobile-expanded-editor){height:auto;min-height:0;min-width:0;width:100%;max-width:100%;flex-basis:auto}
+ .workflow-master-chain.device-chain-scroll>.effect-device:not(.mobile-expanded-editor) .device-body{display:block}
+ .workflow-master-chain.device-chain-scroll>.effect-device:not(.mobile-expanded-editor) .graphical-eq{display:block}
+ .workflow-master-chain.device-chain-scroll>.effect-device:not(.mobile-expanded-editor) .eq-plot{height:clamp(170px,35dvh,260px)}
+ .workflow-master-chain.device-chain-scroll>.effect-device:not(.mobile-expanded-editor) .eq-selection{flex-wrap:wrap}
+ .workflow-master-chain.device-chain-scroll>.effect-device:not(.mobile-expanded-editor) .eq-selected-controls{display:flex}
+ .workflow-master-chain.device-chain-scroll>.effect-device:not(.mobile-expanded-editor) .eq-selected-controls>label:nth-child(-n+2){flex-direction:column;align-items:stretch}
+ .workflow-master-chain.device-chain-scroll>.effect-device:not(.mobile-expanded-editor) .eq-selected-controls [data-eq-type]{width:100%;flex:none;min-height:44px}
+ .workflow-master-chain.device-chain-scroll>.effect-device:not(.mobile-expanded-editor) .parameter-control>button{display:block}
+ .workflow-master-chain.device-chain-scroll>.effect-device:not(.mobile-expanded-editor) .multiband-band-grid{display:grid}
  .loop-studio-pro .loop-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
  .loop-studio-pro .loop-card-grid.has-inspector{padding-right:0;min-height:0}
  .loop-studio-pro .loop-card.loop-tile{padding:6px;gap:5px}
@@ -199,3 +211,30 @@ button[aria-pressed]::before{display:none}
 @media(max-width:360px){.global-header #elapsedTime{display:none}}
 @media(min-width:851px){.workspace .track-label{width:156px;min-width:156px}.workspace .track-title-line [data-new-pattern]{display:none}}
 @media(prefers-reduced-motion:reduce){.loop-ring-progress{transition:none}}
+
+/* Keep the original capture/recovery controls reachable through short viewports. */
+.recording-notification:empty{display:none}
+.recording-notification{font-size:12px;line-height:1.4;margin:6px 0 0;max-height:4.2em;overflow:auto;overflow-wrap:anywhere}
+/* A notice from the previous workspace must never cover capture safety controls. */
+body:has(.recording-studio) #toast{display:none}
+.recording-safety-dock .recording-recovery:has(button:not([hidden])){margin:4px 0 0}
+.mobile-focus-toolbar .recording-safety-dock{width:100%;position:static}
+@media(max-width:850px){
+ .recording-studio:not([data-recording-state=idle]) .recording-safety-dock:has(.recording-controls){position:fixed;left:8px;right:8px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:44;max-height:calc(100dvh - 138px);overflow:auto;padding:6px;background:var(--surface);border:1px solid var(--border)}
+ .recording-studio:not([data-recording-state=idle]) .recording-safety-dock .recording-controls{position:static;padding:6px;margin:0;gap:6px}
+ .recording-studio:not([data-recording-state=idle]) .recording-safety-dock :is(#studioRecord,#studioStop:disabled,#studioCancel:disabled){display:none}
+ .recording-safety-dock .recording-recovery button{min-height:44px}
+ .mobile-focus-toolbar .recording-safety-dock{max-height:45dvh;overflow:auto}
+}
+
+@media(max-width:850px){
+ .arrangement-view-menu[open]>.disclosure-body{position:fixed;left:8px;right:8px;width:auto;top:min(var(--command-menu-top,160px),calc(100dvh - 220px));max-height:calc(100dvh - min(var(--command-menu-top,160px),calc(100dvh - 220px)) - 76px);overflow:auto;z-index:40}
+}
+
+@media(min-width:851px){
+ .mobile-clip-toolbar:not([hidden]){display:flex;align-items:center;gap:8px;padding:3px 8px;background:var(--surface);border-bottom:1px solid var(--border-subtle)}
+ .mobile-clip-toolbar>:is(strong,button){display:none}
+ .mobile-clip-toolbar .clip-precise-boundaries{border:0;border-radius:0;padding:0;gap:12px}
+ .mobile-clip-toolbar .clip-precise-boundaries legend{float:left;margin-right:12px;line-height:30px;color:var(--text-secondary)}
+ .mobile-clip-toolbar .clip-precise-boundaries input{min-height:30px;width:100px}
+}

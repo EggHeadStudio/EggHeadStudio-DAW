@@ -1,0 +1,7 @@
+{
+  "build": "14c3dd76385006dffcfb",
+  "status": "Stopped cleanly by STOP_AFTER_CURRENT after engine gate; incomplete batch, not final acceptance.",
+  "cause": "Actual permission-pending/count-in screenshots showed an old previous-workspace global notice over the Recording dock. New Recording notices were inline, but inherited global notice persisted until its timer. CSS now hides the legacy toast throughout Recording; all eight states assert that presentation.",
+  "replacementRun": "reviewed",
+  "cleanup": "Executing runner finished normally and cleaned its own fresh context/profile; no manual profile deletion."
+}

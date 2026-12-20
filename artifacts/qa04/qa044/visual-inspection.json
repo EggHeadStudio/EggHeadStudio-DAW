@@ -1,0 +1,178 @@
+{
+  "build": "2e0f0f5d3c7308f2cf56",
+  "method": "Actual view_image inspection of the named production captures; image pixels were not edited.",
+  "status": "Named final captures opened and reviewed after corrections. Physical-device and full human accessibility acceptance remain mandatory.",
+  "opened": [
+    {
+      "path": "reviewed/ui/arrangement-desktop.png",
+      "sha256": "b6990b3f31b053af2c65f62a5ef118d4f8f99b70f011a1c792b91e9c038b8edd",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/arrangement-mobile.png",
+      "sha256": "4b5be6b05b0dce96a96f826257e0a1e28b65ada50e8b5228ccaab60bf4fd663f",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/master-desktop.png",
+      "sha256": "2c0fba84b3c1c4f41d800655f6be7c7a71d0277e2cdd1fb9e494c9d9494c08b1",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/master-mobile.png",
+      "sha256": "fdb888b2649914b904c4cd5e152dec7ee8415bf4ea4d2b1da74389e56c6f8efa",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/sample-desktop.png",
+      "sha256": "756e83a18e41d213fb1782a3f08a1d85b0adcc2471279a74e46da45ff05bfe46",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/sample-mobile.png",
+      "sha256": "f509767af116af25a8ea757a21103c36690845c2f2b87d7c7ef4ed7fcf04107f",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/recording-desktop.png",
+      "sha256": "967fee0bc2f3ee2c6becf8c12ec28ae07e84fee0cff0daf6dbd35b3070948baf",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/recording-mobile.png",
+      "sha256": "9518cab97591ec79e3900a2118106536562575f76a9bb6a1c02ba0db987327a2",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/sampler-piano-desktop.png",
+      "sha256": "379d23578e58614c75672c2bb278ffb96a55b8aca515f1028bb080d8173a6001",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/sampler-piano-mobile.png",
+      "sha256": "65ab21c1005bc6b11d5dc6fc7c6adf30661dfe49436531d5af8d3231dcde2b44",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/drum-sequencer-desktop.png",
+      "sha256": "c0c0f9e8d5adf7f0da45cf85742d666503f56ce6ad80ba937af77d0b27c36c84",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/drum-sequencer-mobile.png",
+      "sha256": "510f2429581d3b0f781087221bac6a82ffa1fb1f1d7355170306ab5ffe508763",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/loop-desktop.png",
+      "sha256": "00a6ba7d0112d96fe7109e24de5bdbaedab4ba1fe3613a0c4e5dcfb1241cb052",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/loop-mobile.png",
+      "sha256": "ebd1bedc838897d8467f73d4c55f466437c1e53ed4dab0fa8aca3ae8106dbe39",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/export-desktop.png",
+      "sha256": "67bafc75078b5b0e29249ca7313758e151358855276a76aa8efae8d558aa3d08",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/export-mobile.png",
+      "sha256": "f49fa054f103a4f426dfcff4cce66bfac80cd76377ff8fdd2d4cdfd81e7f86ba",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/project-desktop.png",
+      "sha256": "92f981a08870b85d717baf51c275d9c8bbca4d3d5862bff17ec3c154f4d3d6cc",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/project-mobile.png",
+      "sha256": "3688a03a1500b3b35ec5f6414729334e426d4a7401bdf4883b037a1f1ec67f74",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/keys-performance-landscape.png",
+      "sha256": "271a2cf77e435179c6a6a607bcc50a3b30a384b082195cceba157156159726b0",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/ui/rack-performance-landscape.png",
+      "sha256": "7a71a1855d119dbf86013a4a8ab84f19d67f6b3ce810f4e89d74c29f6c5f6b86",
+      "observed": "Shared design, musical surface and contextual controls reviewed; see visual findings."
+    },
+    {
+      "path": "reviewed/engineering/mobile-master-eq-visible-390.png",
+      "sha256": "b5377e52ee5fab2ef39eb89070fa9d7c27eee2d7b9129598c0f80053257ed3bc",
+      "observed": "Complete mobile EQ width and precise controls visible; vertical scrolling retained."
+    },
+    {
+      "path": "reviewed/engineering/mobile-master-eq-visible-844.png",
+      "sha256": "c60268bde174eba2dc6ccb1cb85c36a4e98c8f6eefd4462ab0af9d31b4b6e5e1",
+      "observed": "Complete mobile EQ width and precise controls visible; vertical scrolling retained."
+    },
+    {
+      "path": "reviewed/engineering/clip-precision-1280.png",
+      "sha256": "b80f9c9c1da771d9825376a7172cbd045ca109bafd2883542dcb43ec19bef162",
+      "observed": "Precise desktop beat boundaries visible."
+    },
+    {
+      "path": "reviewed/engineering/presets-390.png",
+      "sha256": "910a99bc44dfd0a8dafb571f600a4e4130c5f2c2b9d03c1d38b83c55929dfb00",
+      "observed": "Preset dialog actions and Done visible within phone width."
+    },
+    {
+      "path": "reviewed/recording-states/permission-pending-390.png",
+      "sha256": "3cf9334bb0d35c64e28402b5fb56920f6788d7caee06369673b2a554f4cd3f9b",
+      "observed": "Original safety controls/status and recovery actions visible; no inherited global toast."
+    },
+    {
+      "path": "reviewed/recording-states/count-in-844.png",
+      "sha256": "10bf8550a9cc575a1c033079c8359b2277e158a6c834092d6c5572a451ec8772",
+      "observed": "Original safety controls/status and recovery actions visible; no inherited global toast."
+    },
+    {
+      "path": "reviewed/recording-states/recording-390.png",
+      "sha256": "03966c1003190dcb71406466ee4279b23309f72559bb2faba6d86863f3736319",
+      "observed": "Original safety controls/status and recovery actions visible; no inherited global toast."
+    },
+    {
+      "path": "reviewed/recording-states/finalizing-844.png",
+      "sha256": "751b1f78b579ac540be6adbac066d1dc86688e83cb746ca51952c4de165b5a82",
+      "observed": "Original safety controls/status and recovery actions visible; no inherited global toast."
+    },
+    {
+      "path": "reviewed/recording-states/recording-1280.png",
+      "sha256": "310e6d2d1a311535b65f0980058fe33e61edc6a7d7100dbbfbb6ea4b86993eee",
+      "observed": "Original safety controls/status and recovery actions visible; no inherited global toast."
+    },
+    {
+      "path": "reviewed/recording-states/recording-844.png",
+      "sha256": "4d0d2cd075fc7c2a4655dd89ac2845da471d6ba4f5b4bc037b9f336683b89d3b",
+      "observed": "Original safety controls/status and recovery actions visible; no inherited global toast."
+    },
+    {
+      "path": "reviewed/recording-states/save-failure-recovery-390.png",
+      "sha256": "88a124366fb8a9c86fcb4ba94e28eb182b969b875855c9467d9192c58ff8451a",
+      "observed": "Original safety controls/status and recovery actions visible; no inherited global toast."
+    },
+    {
+      "path": "reviewed/recording-states/save-failure-recovery-844.png",
+      "sha256": "22967b8d19a09241ebaf4d1287e3bb6050a80d566139114b4bd38d110ac50863",
+      "observed": "Original safety controls/status and recovery actions visible; no inherited global toast."
+    }
+  ],
+  "beforeOpened": [
+    "before/arrangement-mobile.png",
+    "before/master-desktop.png",
+    "before/recording-mobile.png"
+  ],
+  "intermediateReview": "visual-inspection-intermediate14.json",
+  "notes": [
+    "Full-page screenshots include fixed navigation at the captured scroll position; visible-viewport state images are provided separately.",
+    "Brief non-intercepting action notices can appear in other workspaces; Recording uses its own inline live region and suppresses inherited global notices.",
+    "This is scoped visual review, not physical-device or complete human accessibility acceptance."
+  ]
+}

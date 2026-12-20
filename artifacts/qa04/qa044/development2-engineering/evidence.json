@@ -1,0 +1,1555 @@
+{
+  "identity": {
+    "buildId": "92eb4ed9085675faf7a5",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "46353d688246c93b1361f487fd7e0dea9f569d63",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/92eb4ed9085675faf7a5/src/",
+    "uiFixtureRevision": "bd416583715462dfb9762e28cb6ca1f41dc682620bb48d9c7269d5e889a7fac5",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "range-history-cancel"
+    },
+    {
+      "name": "track-dialog-focus-and-continuity",
+      "result": {
+        "before": "1.1.1",
+        "after": "1.2.1"
+      }
+    },
+    {
+      "name": "all-eq-bands-and-types"
+    },
+    {
+      "name": "signal-dsp",
+      "result": {
+        "offline": {
+          "boostDb": 6.000004328540491,
+          "cutDb": -9.000000248839095,
+          "highpassDb": -39.97248697879583,
+          "lowpassDb": -42.69990363045649,
+          "responseDb": 5.999270439147949,
+          "fixtures": [
+            {
+              "kind": "impulse",
+              "tapError": 0,
+              "stereoError": 3.3391028231158123e-38
+            },
+            {
+              "kind": "sweep",
+              "tapError": 0,
+              "stereoError": 0
+            },
+            {
+              "kind": "noise",
+              "tapError": 0,
+              "stereoError": 0
+            }
+          ],
+          "masteringBoostDb": 6.000865827397739,
+          "masterBypassError": 0,
+          "masterFixtures": [
+            {
+              "kind": "impulse",
+              "tapError": 0,
+              "stereoError": 1.862645149230957e-9
+            },
+            {
+              "kind": "sweep",
+              "tapError": 0,
+              "stereoError": 7.450580596923828e-9
+            },
+            {
+              "kind": "noise",
+              "tapError": 0,
+              "stereoError": 3.725290298461914e-9
+            }
+          ],
+          "masterResponseDb": 6.000141620635986
+        },
+        "trackLive": {
+          "sampleRate": 48000,
+          "binHz": 1001.953125,
+          "preDb": -43.07120895385742,
+          "postDb": -37.071205139160156,
+          "difference": 6.000003814697266
+        },
+        "masterLive": {
+          "boostDb": 6.003532409667969,
+          "outputDb": -12.000001907348633,
+          "preHarmonicDb": -59.68608856201172,
+          "reorderedPreHarmonicDb": -183.99583435058594,
+          "bypassDifference": 0
+        }
+      }
+    },
+    {
+      "name": "device-parameter-boundaries",
+      "result": {
+        "method": "Actual sample effect renderer, deterministic two-frequency stereo amplitude step; endpoint finite-signal stability, not proof of every parameter response.",
+        "cases": [
+          {
+            "type": "compressor",
+            "key": "threshold",
+            "endpoint": -60,
+            "stored": -60,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.6754447221755981,
+            "rms": 0.05516114555731681
+          },
+          {
+            "type": "compressor",
+            "key": "threshold",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.45000359416007996,
+            "rms": 0.12139611303847944
+          },
+          {
+            "type": "compressor",
+            "key": "ratio",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.44891443848609924,
+            "rms": 0.12053829708871423
+          },
+          {
+            "type": "compressor",
+            "key": "ratio",
+            "endpoint": 20,
+            "stored": 20,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.515690803527832,
+            "rms": 0.15026637191977593
+          },
+          {
+            "type": "compressor",
+            "key": "attack",
+            "endpoint": 0.001,
+            "stored": 0.001,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.4597630500793457,
+            "rms": 0.12417114996993969
+          },
+          {
+            "type": "compressor",
+            "key": "attack",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 1.156477451324463,
+            "rms": 0.3110318738338141
+          },
+          {
+            "type": "compressor",
+            "key": "release",
+            "endpoint": 0.01,
+            "stored": 0.01,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.639253556728363,
+            "rms": 0.16322453317315316
+          },
+          {
+            "type": "compressor",
+            "key": "release",
+            "endpoint": 2,
+            "stored": 2,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.46250230073928833,
+            "rms": 0.14391393080038342
+          },
+          {
+            "type": "compressor",
+            "key": "knee",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.45461195707321167,
+            "rms": 0.1313279909392226
+          },
+          {
+            "type": "compressor",
+            "key": "knee",
+            "endpoint": 40,
+            "stored": 40,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.4693942666053772,
+            "rms": 0.12552206265491875
+          },
+          {
+            "type": "compressor",
+            "key": "makeup",
+            "endpoint": -24,
+            "stored": -24,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.030209742486476898,
+            "rms": 0.009482407328515184
+          },
+          {
+            "type": "compressor",
+            "key": "makeup",
+            "endpoint": 24,
+            "stored": 24,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 7.588344573974609,
+            "rms": 2.3818731166607203
+          },
+          {
+            "type": "delay",
+            "key": "time",
+            "endpoint": 10,
+            "stored": 0.01,
+            "frames": 24640,
+            "sampleRate": 48000,
+            "peak": 0.4437556564807892,
+            "rms": 0.13161670221005442
+          },
+          {
+            "type": "delay",
+            "key": "time",
+            "endpoint": 2000,
+            "stored": 2,
+            "frames": 152000,
+            "sampleRate": 48000,
+            "peak": 0.33750492334365845,
+            "rms": 0.04376708956844047
+          },
+          {
+            "type": "delay",
+            "key": "feedback",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 36000,
+            "sampleRate": 48000,
+            "peak": 0.33750492334365845,
+            "rms": 0.09217310776862728
+          },
+          {
+            "type": "delay",
+            "key": "feedback",
+            "endpoint": 0.85,
+            "stored": 0.85,
+            "frames": 104000,
+            "sampleRate": 48000,
+            "peak": 0.33750492334365845,
+            "rms": 0.05930547602847687
+          },
+          {
+            "type": "delay",
+            "key": "mix",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 40000,
+            "sampleRate": 48000,
+            "peak": 0.45000654458999634,
+            "rms": 0.10791938393315244
+          },
+          {
+            "type": "delay",
+            "key": "mix",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 40000,
+            "sampleRate": 48000,
+            "peak": 0.45000654458999634,
+            "rms": 0.11011675284538885
+          },
+          {
+            "type": "reverb",
+            "key": "decay",
+            "endpoint": 0.1,
+            "stored": 0.1,
+            "frames": 31200,
+            "sampleRate": 48000,
+            "peak": 0.36569398641586304,
+            "rms": 0.09775215299374307
+          },
+          {
+            "type": "reverb",
+            "key": "decay",
+            "endpoint": 5,
+            "stored": 5,
+            "frames": 384000,
+            "sampleRate": 48000,
+            "peak": 0.3659396767616272,
+            "rms": 0.027633417470849544
+          },
+          {
+            "type": "reverb",
+            "key": "predelay",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 132000,
+            "sampleRate": 48000,
+            "peak": 0.36593061685562134,
+            "rms": 0.047092625413579274
+          },
+          {
+            "type": "reverb",
+            "key": "predelay",
+            "endpoint": 250,
+            "stored": 0.25,
+            "frames": 132000,
+            "sampleRate": 48000,
+            "peak": 0.3600052297115326,
+            "rms": 0.047534274656421745
+          },
+          {
+            "type": "reverb",
+            "key": "mix",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 132000,
+            "sampleRate": 48000,
+            "peak": 0.45000654458999634,
+            "rms": 0.05940766563258039
+          },
+          {
+            "type": "reverb",
+            "key": "mix",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 132000,
+            "sampleRate": 48000,
+            "peak": 0.08558022975921631,
+            "rms": 0.00989485245874143
+          },
+          {
+            "type": "saturation",
+            "key": "drive",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.2925002872943878,
+            "rms": 0.08170408135881821
+          },
+          {
+            "type": "saturation",
+            "key": "drive",
+            "endpoint": 20,
+            "stored": 20,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.5608447790145874,
+            "rms": 0.21996355427968517
+          },
+          {
+            "type": "saturation",
+            "key": "mix",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.45000654458999634,
+            "rms": 0.13932332548635015
+          },
+          {
+            "type": "saturation",
+            "key": "mix",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.7430327534675598,
+            "rms": 0.2580061817975228
+          },
+          {
+            "type": "limiter",
+            "key": "threshold",
+            "endpoint": -12,
+            "stored": -12,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.253459632396698,
+            "rms": 0.12933438216754098
+          },
+          {
+            "type": "limiter",
+            "key": "threshold",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.44999960064888,
+            "rms": 0.13117163095018142
+          },
+          {
+            "type": "utility",
+            "key": "gain",
+            "endpoint": -60,
+            "stored": -60,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.00045000656973570585,
+            "rms": 0.00013932333205572673
+          },
+          {
+            "type": "utility",
+            "key": "gain",
+            "endpoint": 24,
+            "stored": 24,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 7.1321234703063965,
+            "rms": 2.2081259490665075
+          },
+          {
+            "type": "utility",
+            "key": "pan",
+            "endpoint": -1,
+            "stored": -1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.27000391483306885,
+            "rms": 0.0776150761583604
+          },
+          {
+            "type": "utility",
+            "key": "pan",
+            "endpoint": 1,
+            "stored": 1,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.27000391483306885,
+            "rms": 0.0776150761583604
+          },
+          {
+            "type": "utility",
+            "key": "width",
+            "endpoint": 0,
+            "stored": 0,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.13500195741653442,
+            "rms": 0.054882146673888126
+          },
+          {
+            "type": "utility",
+            "key": "width",
+            "endpoint": 2,
+            "stored": 2,
+            "frames": 24000,
+            "sampleRate": 48000,
+            "peak": 0.7650111317634583,
+            "rms": 0.2619309183159498
+          }
+        ],
+        "bypass": [
+          "compressor",
+          "delay",
+          "reverb",
+          "saturation",
+          "limiter",
+          "utility"
+        ]
+      }
+    },
+    {
+      "name": "retained-resources",
+      "result": {
+        "times": [
+          {
+            "view": "loop",
+            "batch": 0,
+            "ms": 168.89549999999872
+          },
+          {
+            "view": "sample",
+            "batch": 0,
+            "ms": 115.07159999999567
+          },
+          {
+            "view": "recording",
+            "batch": 0,
+            "ms": 99.17749999999796
+          },
+          {
+            "view": "master",
+            "batch": 0,
+            "ms": 116.12930000000051
+          },
+          {
+            "view": "export",
+            "batch": 0,
+            "ms": 103.73410000000149
+          },
+          {
+            "view": "arrange",
+            "batch": 0,
+            "ms": 197.7001999999993
+          },
+          {
+            "view": "loop",
+            "batch": 0,
+            "ms": 100.9262000000017
+          },
+          {
+            "view": "sample",
+            "batch": 0,
+            "ms": 81.30400000000373
+          },
+          {
+            "view": "recording",
+            "batch": 0,
+            "ms": 83.37999999999738
+          },
+          {
+            "view": "master",
+            "batch": 0,
+            "ms": 116.53530000000319
+          },
+          {
+            "view": "export",
+            "batch": 0,
+            "ms": 83.03250000000116
+          },
+          {
+            "view": "arrange",
+            "batch": 0,
+            "ms": 134.0040999999983
+          },
+          {
+            "view": "loop",
+            "batch": 0,
+            "ms": 99.85050000000047
+          },
+          {
+            "view": "sample",
+            "batch": 0,
+            "ms": 82.9062000000049
+          },
+          {
+            "view": "recording",
+            "batch": 0,
+            "ms": 84.11009999999806
+          },
+          {
+            "view": "master",
+            "batch": 0,
+            "ms": 99.34159999999974
+          },
+          {
+            "view": "export",
+            "batch": 0,
+            "ms": 83.8130999999994
+          },
+          {
+            "view": "arrange",
+            "batch": 0,
+            "ms": 168.8530000000028
+          },
+          {
+            "view": "loop",
+            "batch": 0,
+            "ms": 113.86740000000282
+          },
+          {
+            "view": "sample",
+            "batch": 0,
+            "ms": 83.63039999999455
+          },
+          {
+            "view": "recording",
+            "batch": 0,
+            "ms": 65.943299999999
+          },
+          {
+            "view": "master",
+            "batch": 0,
+            "ms": 83.4800000000032
+          },
+          {
+            "view": "export",
+            "batch": 0,
+            "ms": 66.63769999999931
+          },
+          {
+            "view": "arrange",
+            "batch": 0,
+            "ms": 119.13790000000154
+          },
+          {
+            "view": "loop",
+            "batch": 0,
+            "ms": 147.58439999999973
+          },
+          {
+            "view": "sample",
+            "batch": 0,
+            "ms": 83.49210000000312
+          },
+          {
+            "view": "recording",
+            "batch": 0,
+            "ms": 83.45060000000376
+          },
+          {
+            "view": "master",
+            "batch": 0,
+            "ms": 116.77520000000368
+          },
+          {
+            "view": "export",
+            "batch": 0,
+            "ms": 66.13040000000183
+          },
+          {
+            "view": "arrange",
+            "batch": 0,
+            "ms": 134.74519999999757
+          },
+          {
+            "view": "loop",
+            "batch": 1,
+            "ms": 104.9030999999959
+          },
+          {
+            "view": "sample",
+            "batch": 1,
+            "ms": 83.38910000000033
+          },
+          {
+            "view": "recording",
+            "batch": 1,
+            "ms": 83.91000000000349
+          },
+          {
+            "view": "master",
+            "batch": 1,
+            "ms": 117.78540000000066
+          },
+          {
+            "view": "export",
+            "batch": 1,
+            "ms": 80.99570000000676
+          },
+          {
+            "view": "arrange",
+            "batch": 1,
+            "ms": 117.06610000000364
+          },
+          {
+            "view": "loop",
+            "batch": 1,
+            "ms": 83.13920000000508
+          },
+          {
+            "view": "sample",
+            "batch": 1,
+            "ms": 83.22909999999683
+          },
+          {
+            "view": "recording",
+            "batch": 1,
+            "ms": 66.99750000000495
+          },
+          {
+            "view": "master",
+            "batch": 1,
+            "ms": 100.21799999999348
+          },
+          {
+            "view": "export",
+            "batch": 1,
+            "ms": 87.02309999999852
+          },
+          {
+            "view": "arrange",
+            "batch": 1,
+            "ms": 181.79559999999765
+          },
+          {
+            "view": "loop",
+            "batch": 1,
+            "ms": 114.70190000000002
+          },
+          {
+            "view": "sample",
+            "batch": 1,
+            "ms": 65.97340000000258
+          },
+          {
+            "view": "recording",
+            "batch": 1,
+            "ms": 66.77449999999953
+          },
+          {
+            "view": "master",
+            "batch": 1,
+            "ms": 100.06930000000284
+          },
+          {
+            "view": "export",
+            "batch": 1,
+            "ms": 83.30219999999827
+          },
+          {
+            "view": "arrange",
+            "batch": 1,
+            "ms": 137.56330000000162
+          },
+          {
+            "view": "loop",
+            "batch": 1,
+            "ms": 113.01260000000184
+          },
+          {
+            "view": "sample",
+            "batch": 1,
+            "ms": 66.09539999999834
+          },
+          {
+            "view": "recording",
+            "batch": 1,
+            "ms": 83.47639999999956
+          },
+          {
+            "view": "master",
+            "batch": 1,
+            "ms": 82.76950000000215
+          },
+          {
+            "view": "export",
+            "batch": 1,
+            "ms": 66.70440000000235
+          },
+          {
+            "view": "arrange",
+            "batch": 1,
+            "ms": 118.53009999999631
+          },
+          {
+            "view": "loop",
+            "batch": 1,
+            "ms": 81.58679999999731
+          },
+          {
+            "view": "sample",
+            "batch": 1,
+            "ms": 83.44940000000497
+          },
+          {
+            "view": "recording",
+            "batch": 1,
+            "ms": 66.41330000000016
+          },
+          {
+            "view": "master",
+            "batch": 1,
+            "ms": 83.87290000000212
+          },
+          {
+            "view": "export",
+            "batch": 1,
+            "ms": 66.32110000000102
+          },
+          {
+            "view": "arrange",
+            "batch": 1,
+            "ms": 116.84670000000187
+          },
+          {
+            "view": "loop",
+            "batch": 2,
+            "ms": 73.20150000000285
+          },
+          {
+            "view": "sample",
+            "batch": 2,
+            "ms": 83.26369999999588
+          },
+          {
+            "view": "recording",
+            "batch": 2,
+            "ms": 84.28289999999834
+          },
+          {
+            "view": "master",
+            "batch": 2,
+            "ms": 133.24689999999828
+          },
+          {
+            "view": "export",
+            "batch": 2,
+            "ms": 99.05750000000262
+          },
+          {
+            "view": "arrange",
+            "batch": 2,
+            "ms": 168.30429999999615
+          },
+          {
+            "view": "loop",
+            "batch": 2,
+            "ms": 98.03250000000116
+          },
+          {
+            "view": "sample",
+            "batch": 2,
+            "ms": 84.20930000000226
+          },
+          {
+            "view": "recording",
+            "batch": 2,
+            "ms": 83.0257999999958
+          },
+          {
+            "view": "master",
+            "batch": 2,
+            "ms": 154.72819999999774
+          },
+          {
+            "view": "export",
+            "batch": 2,
+            "ms": 145.3978999999963
+          },
+          {
+            "view": "arrange",
+            "batch": 2,
+            "ms": 234.23569999999745
+          },
+          {
+            "view": "loop",
+            "batch": 2,
+            "ms": 98.34610000000248
+          },
+          {
+            "view": "sample",
+            "batch": 2,
+            "ms": 83.2068999999974
+          },
+          {
+            "view": "recording",
+            "batch": 2,
+            "ms": 83.75130000000354
+          },
+          {
+            "view": "master",
+            "batch": 2,
+            "ms": 116.52539999999863
+          },
+          {
+            "view": "export",
+            "batch": 2,
+            "ms": 83.6791000000012
+          },
+          {
+            "view": "arrange",
+            "batch": 2,
+            "ms": 134.39650000000256
+          },
+          {
+            "view": "loop",
+            "batch": 2,
+            "ms": 99.19249999999738
+          },
+          {
+            "view": "sample",
+            "batch": 2,
+            "ms": 83.79349999999977
+          },
+          {
+            "view": "recording",
+            "batch": 2,
+            "ms": 82.5653999999995
+          },
+          {
+            "view": "master",
+            "batch": 2,
+            "ms": 150.28729999999632
+          },
+          {
+            "view": "export",
+            "batch": 2,
+            "ms": 115.81790000000183
+          },
+          {
+            "view": "arrange",
+            "batch": 2,
+            "ms": 150.65630000000237
+          },
+          {
+            "view": "loop",
+            "batch": 2,
+            "ms": 99.92700000000332
+          },
+          {
+            "view": "sample",
+            "batch": 2,
+            "ms": 82.96639999999752
+          },
+          {
+            "view": "recording",
+            "batch": 2,
+            "ms": 66.19249999999738
+          },
+          {
+            "view": "master",
+            "batch": 2,
+            "ms": 100.41560000000027
+          },
+          {
+            "view": "export",
+            "batch": 2,
+            "ms": 66.73240000000078
+          },
+          {
+            "view": "arrange",
+            "batch": 2,
+            "ms": 117.59820000000036
+          },
+          {
+            "view": "loop",
+            "batch": 3,
+            "ms": 94.18379999999888
+          },
+          {
+            "view": "sample",
+            "batch": 3,
+            "ms": 83.71140000000014
+          },
+          {
+            "view": "recording",
+            "batch": 3,
+            "ms": 66.09350000000268
+          },
+          {
+            "view": "master",
+            "batch": 3,
+            "ms": 85.35610000000452
+          },
+          {
+            "view": "export",
+            "batch": 3,
+            "ms": 81.89259999999922
+          },
+          {
+            "view": "arrange",
+            "batch": 3,
+            "ms": 133.6689999999944
+          },
+          {
+            "view": "loop",
+            "batch": 3,
+            "ms": 82.34389999999985
+          },
+          {
+            "view": "sample",
+            "batch": 3,
+            "ms": 84.13550000000396
+          },
+          {
+            "view": "recording",
+            "batch": 3,
+            "ms": 83.21949999999924
+          },
+          {
+            "view": "master",
+            "batch": 3,
+            "ms": 132.87480000000505
+          },
+          {
+            "view": "export",
+            "batch": 3,
+            "ms": 116.56269999999495
+          },
+          {
+            "view": "arrange",
+            "batch": 3,
+            "ms": 120.85310000000027
+          },
+          {
+            "view": "loop",
+            "batch": 3,
+            "ms": 80.16309999999794
+          },
+          {
+            "view": "sample",
+            "batch": 3,
+            "ms": 82.68819999999687
+          },
+          {
+            "view": "recording",
+            "batch": 3,
+            "ms": 83.70149999999558
+          },
+          {
+            "view": "master",
+            "batch": 3,
+            "ms": 100.15120000000024
+          },
+          {
+            "view": "export",
+            "batch": 3,
+            "ms": 82.22050000000309
+          },
+          {
+            "view": "arrange",
+            "batch": 3,
+            "ms": 133.94800000000396
+          },
+          {
+            "view": "loop",
+            "batch": 3,
+            "ms": 83.05370000000403
+          },
+          {
+            "view": "sample",
+            "batch": 3,
+            "ms": 83.29660000000149
+          },
+          {
+            "view": "recording",
+            "batch": 3,
+            "ms": 66.89879999999539
+          },
+          {
+            "view": "master",
+            "batch": 3,
+            "ms": 83.0622000000003
+          },
+          {
+            "view": "export",
+            "batch": 3,
+            "ms": 66.08750000000146
+          },
+          {
+            "view": "arrange",
+            "batch": 3,
+            "ms": 117.0089999999982
+          },
+          {
+            "view": "loop",
+            "batch": 3,
+            "ms": 83.14839999999822
+          },
+          {
+            "view": "sample",
+            "batch": 3,
+            "ms": 84.86379999999917
+          },
+          {
+            "view": "recording",
+            "batch": 3,
+            "ms": 64.91079999999783
+          },
+          {
+            "view": "master",
+            "batch": 3,
+            "ms": 86.94079999999667
+          },
+          {
+            "view": "export",
+            "batch": 3,
+            "ms": 63.78929999999673
+          },
+          {
+            "view": "arrange",
+            "batch": 3,
+            "ms": 133.2899000000034
+          },
+          {
+            "view": "loop",
+            "batch": 4,
+            "ms": 111.18220000000292
+          },
+          {
+            "view": "sample",
+            "batch": 4,
+            "ms": 83.50210000000516
+          },
+          {
+            "view": "recording",
+            "batch": 4,
+            "ms": 82.69859999999608
+          },
+          {
+            "view": "master",
+            "batch": 4,
+            "ms": 100.18149999999878
+          },
+          {
+            "view": "export",
+            "batch": 4,
+            "ms": 66.47200000000157
+          },
+          {
+            "view": "arrange",
+            "batch": 4,
+            "ms": 117.19950000000244
+          },
+          {
+            "view": "loop",
+            "batch": 4,
+            "ms": 82.6507000000056
+          },
+          {
+            "view": "sample",
+            "batch": 4,
+            "ms": 66.60660000000644
+          },
+          {
+            "view": "recording",
+            "batch": 4,
+            "ms": 66.6938999999984
+          },
+          {
+            "view": "master",
+            "batch": 4,
+            "ms": 83.96120000000519
+          },
+          {
+            "view": "export",
+            "batch": 4,
+            "ms": 66.50880000000325
+          },
+          {
+            "view": "arrange",
+            "batch": 4,
+            "ms": 100.56579999999667
+          },
+          {
+            "view": "loop",
+            "batch": 4,
+            "ms": 82.36669999999867
+          },
+          {
+            "view": "sample",
+            "batch": 4,
+            "ms": 83.61379999999917
+          },
+          {
+            "view": "recording",
+            "batch": 4,
+            "ms": 66.35800000000017
+          },
+          {
+            "view": "master",
+            "batch": 4,
+            "ms": 85.78019999999378
+          },
+          {
+            "view": "export",
+            "batch": 4,
+            "ms": 81.1027999999933
+          },
+          {
+            "view": "arrange",
+            "batch": 4,
+            "ms": 118.23140000000421
+          },
+          {
+            "view": "loop",
+            "batch": 4,
+            "ms": 132.49409999999625
+          },
+          {
+            "view": "sample",
+            "batch": 4,
+            "ms": 65.79249999999593
+          },
+          {
+            "view": "recording",
+            "batch": 4,
+            "ms": 83.47499999999127
+          },
+          {
+            "view": "master",
+            "batch": 4,
+            "ms": 100.27170000001206
+          },
+          {
+            "view": "export",
+            "batch": 4,
+            "ms": 83.1302999999898
+          },
+          {
+            "view": "arrange",
+            "batch": 4,
+            "ms": 119.03019999999378
+          },
+          {
+            "view": "loop",
+            "batch": 4,
+            "ms": 97.70790000000852
+          },
+          {
+            "view": "sample",
+            "batch": 4,
+            "ms": 66.36479999999574
+          },
+          {
+            "view": "recording",
+            "batch": 4,
+            "ms": 66.85959999999614
+          },
+          {
+            "view": "master",
+            "batch": 4,
+            "ms": 83.63740000000689
+          },
+          {
+            "view": "export",
+            "batch": 4,
+            "ms": 83.33770000000368
+          },
+          {
+            "view": "arrange",
+            "batch": 4,
+            "ms": 135.27760000000126
+          }
+        ],
+        "throttled": [
+          {
+            "view": "loop",
+            "ms": 369.70100000000093
+          },
+          {
+            "view": "sample",
+            "ms": 118.69040000000678
+          },
+          {
+            "view": "recording",
+            "ms": 116.3246000000072
+          },
+          {
+            "view": "master",
+            "ms": 216.99820000000182
+          },
+          {
+            "view": "export",
+            "ms": 132.48610000000917
+          },
+          {
+            "view": "arrange",
+            "ms": 415.69749999999476
+          }
+        ],
+        "method": "Isolated Edge; 150 actual workspace clicks, five forced-GC samples; host wall time includes automation. 4x CPU throttle is not mobile hardware."
+      }
+    }
+  ],
+  "failures": [],
+  "resources": [
+    {
+      "batch": 0,
+      "memory": {
+        "usedSize": 9268960,
+        "totalSize": 10371072,
+        "embedderHeapUsedSize": 20500968,
+        "backingStorageSize": 4539342
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 57109,
+        "jsEventListeners": 4252
+      },
+      "owned": {
+        "resize": {
+          "created": 54,
+          "observed": 12,
+          "disconnected": 50
+        },
+        "sessionMaps": [
+          0,
+          0,
+          0,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "batch": 1,
+      "memory": {
+        "usedSize": 9605028,
+        "totalSize": 10895360,
+        "embedderHeapUsedSize": 23568096,
+        "backingStorageSize": 4539351
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 66844,
+        "jsEventListeners": 4827
+      },
+      "owned": {
+        "resize": {
+          "created": 74,
+          "observed": 12,
+          "disconnected": 70
+        },
+        "sessionMaps": [
+          0,
+          0,
+          0,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "batch": 2,
+      "memory": {
+        "usedSize": 9641180,
+        "totalSize": 10895360,
+        "embedderHeapUsedSize": 26512328,
+        "backingStorageSize": 4539342
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 76579,
+        "jsEventListeners": 5402
+      },
+      "owned": {
+        "resize": {
+          "created": 94,
+          "observed": 12,
+          "disconnected": 90
+        },
+        "sessionMaps": [
+          0,
+          0,
+          0,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "batch": 3,
+      "memory": {
+        "usedSize": 9789268,
+        "totalSize": 10895360,
+        "embedderHeapUsedSize": 29425624,
+        "backingStorageSize": 4539351
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 86314,
+        "jsEventListeners": 5977
+      },
+      "owned": {
+        "resize": {
+          "created": 114,
+          "observed": 12,
+          "disconnected": 110
+        },
+        "sessionMaps": [
+          0,
+          0,
+          0,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "batch": 4,
+      "memory": {
+        "usedSize": 9761088,
+        "totalSize": 11157504,
+        "embedderHeapUsedSize": 32277904,
+        "backingStorageSize": 4539342
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 96049,
+        "jsEventListeners": 6552
+      },
+      "owned": {
+        "resize": {
+          "created": 134,
+          "observed": 12,
+          "disconnected": 130
+        },
+        "sessionMaps": [
+          0,
+          0,
+          0,
+          3,
+          0
+        ]
+      }
+    }
+  ],
+  "eq": [
+    {
+      "key": "lowCut",
+      "type": "highpass",
+      "frequency": "21"
+    },
+    {
+      "key": "band-0",
+      "type": "peaking",
+      "frequency": "21"
+    },
+    {
+      "key": "band-0",
+      "type": "lowshelf",
+      "frequency": "21"
+    },
+    {
+      "key": "band-0",
+      "type": "highshelf",
+      "frequency": "21"
+    },
+    {
+      "key": "band-1",
+      "type": "peaking",
+      "frequency": "21"
+    },
+    {
+      "key": "band-1",
+      "type": "lowshelf",
+      "frequency": "21"
+    },
+    {
+      "key": "band-1",
+      "type": "highshelf",
+      "frequency": "21"
+    },
+    {
+      "key": "band-2",
+      "type": "peaking",
+      "frequency": "21"
+    },
+    {
+      "key": "band-2",
+      "type": "lowshelf",
+      "frequency": "21"
+    },
+    {
+      "key": "band-2",
+      "type": "highshelf",
+      "frequency": "21"
+    },
+    {
+      "key": "band-3",
+      "type": "peaking",
+      "frequency": "21"
+    },
+    {
+      "key": "band-3",
+      "type": "lowshelf",
+      "frequency": "21"
+    },
+    {
+      "key": "band-3",
+      "type": "highshelf",
+      "frequency": "21"
+    },
+    {
+      "key": "highCut",
+      "type": "lowpass",
+      "frequency": "21"
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "geometry": {
+        "x": 216.38014953341326,
+        "y": 85,
+        "viewBox": "0 0 456 176"
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "geometry": {
+        "x": 216.38014953341326,
+        "y": 85,
+        "viewBox": "0 0 456 176"
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "geometry": {
+        "x": 222.67703358142592,
+        "y": 85,
+        "viewBox": "0 0 456 176"
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "geometry": {
+        "x": 225.78825607496324,
+        "y": 85,
+        "viewBox": "0 0 456 176"
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "geometry": {
+        "x": 228.89467839432183,
+        "y": 85,
+        "viewBox": "0 0 456 176"
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "geometry": {
+        "x": 228.89467839432183,
+        "y": 85,
+        "viewBox": "0 0 456 176"
+      }
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "geometry": {
+        "x": 235.20596169511418,
+        "y": 85,
+        "viewBox": "0 0 456 176"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "geometry": {
+        "x": 235.20596169511418,
+        "y": 85,
+        "viewBox": "0 0 456 176"
+      }
+    }
+  ],
+  "ranges": [
+    {
+      "keyboard": true,
+      "undo": true,
+      "redo": true,
+      "pointerCancel": true
+    }
+  ],
+  "dialogAxe": []
+}

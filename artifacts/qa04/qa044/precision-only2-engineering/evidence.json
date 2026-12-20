@@ -1,0 +1,88 @@
+{
+  "identity": {
+    "buildId": "8e4a49df1e8f2e01ba86",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "46353d688246c93b1361f487fd7e0dea9f569d63",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/8e4a49df1e8f2e01ba86/src/",
+    "uiFixtureRevision": "d27d713b6b568aa7bce611cb3a148c8f39285732d86cf12f57228f3f1cc85cc2",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "short-clip-precision",
+      "result": [
+        {
+          "width": 320,
+          "height": 740,
+          "duration64": 0.0625,
+          "duration32": 0.125,
+          "minimumPresentationWidth": 3
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "duration64": 0.0625,
+          "duration32": 0.125,
+          "minimumPresentationWidth": 3
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "duration64": 0.0625,
+          "duration32": 0.125,
+          "minimumPresentationWidth": 3
+        },
+        {
+          "width": 430,
+          "height": 932,
+          "duration64": 0.0625,
+          "duration32": 0.125,
+          "minimumPresentationWidth": 3
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "duration64": 0.0625,
+          "duration32": 0.125,
+          "minimumPresentationWidth": 3
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "duration64": 0.0625,
+          "duration32": 0.125,
+          "minimumPresentationWidth": 3
+        },
+        {
+          "width": 1280,
+          "height": 900,
+          "duration64": 0.0625,
+          "duration32": 0.125,
+          "minimumPresentationWidth": 3
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "duration64": 0.0625,
+          "duration32": 0.125,
+          "minimumPresentationWidth": 3
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "resources": [],
+  "eq": [],
+  "ranges": []
+}

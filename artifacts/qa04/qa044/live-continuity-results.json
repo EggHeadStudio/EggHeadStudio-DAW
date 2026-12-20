@@ -1,0 +1,184 @@
+{
+  "build": "2e0f0f5d3c7308f2cf56",
+  "evidence": "reviewed/transform/evidence.json",
+  "membershipFamilies": [
+    "Sampler",
+    "Drum Rack",
+    "Audio Sample",
+    "Microphone"
+  ],
+  "fourSourceMembership": {
+    "stops": [],
+    "events": [
+      "e4ca4125-d023-4c93-bee4-48d92a7d8ae9:657f964a-6be4-4e92-a2f4-5e7602825eea:5f33bd29-3196-4dc8-b6a8-417dee4bb6d5:1116544",
+      "e4ca4125-d023-4c93-bee4-48d92a7d8ae9:657f964a-6be4-4e92-a2f4-5e7602825eea:271a9ac1-5203-47e1-bad9-565e313462b9:1116544",
+      "f4cf3216-8a62-4540-b75a-bca2f6a19c2a:197ca7e7-826c-4f7a-ad2b-40816d423f38:07710713-df30-45ec-817a-83559e065543:1116544",
+      "dacbf511-da3f-48a8-b1bf-28e74163cfeb:bd3f2a54-c7f0-428d-a7c6-83605bf9e6e0:1116544",
+      "f08f4b89-1164-4df8-9b0c-f66598202fb1:d1512b91-0dc4-42ee-8f0a-3091aab5eec3:1116544",
+      "f08f4b89-1164-4df8-9b0c-f66598202fb1:a60f4c9c-1fe6-4b13-9f08-a8e2a2347e54:1116544",
+      "f08f4b89-1164-4df8-9b0c-f66598202fb1:c78bc8e3-83cb-486a-aaeb-cdeace230b5e:1169824",
+      "f08f4b89-1164-4df8-9b0c-f66598202fb1:c78bc8e3-83cb-486a-aaeb-cdeace230b5e:1203872",
+      "e4ca4125-d023-4c93-bee4-48d92a7d8ae9:657f964a-6be4-4e92-a2f4-5e7602825eea:5f33bd29-3196-4dc8-b6a8-417dee4bb6d5:1212544",
+      "e4ca4125-d023-4c93-bee4-48d92a7d8ae9:657f964a-6be4-4e92-a2f4-5e7602825eea:271a9ac1-5203-47e1-bad9-565e313462b9:1212544",
+      "f4cf3216-8a62-4540-b75a-bca2f6a19c2a:197ca7e7-826c-4f7a-ad2b-40816d423f38:07710713-df30-45ec-817a-83559e065543:1212544",
+      "dacbf511-da3f-48a8-b1bf-28e74163cfeb:bd3f2a54-c7f0-428d-a7c6-83605bf9e6e0:1212544",
+      "f08f4b89-1164-4df8-9b0c-f66598202fb1:d1512b91-0dc4-42ee-8f0a-3091aab5eec3:1212544",
+      "f08f4b89-1164-4df8-9b0c-f66598202fb1:a60f4c9c-1fe6-4b13-9f08-a8e2a2347e54:1212544",
+      "f08f4b89-1164-4df8-9b0c-f66598202fb1:c78bc8e3-83cb-486a-aaeb-cdeace230b5e:1237920",
+      "f08f4b89-1164-4df8-9b0c-f66598202fb1:c78bc8e3-83cb-486a-aaeb-cdeace230b5e:1271968",
+      "f08f4b89-1164-4df8-9b0c-f66598202fb1:c78bc8e3-83cb-486a-aaeb-cdeace230b5e:1306016",
+      "e4ca4125-d023-4c93-bee4-48d92a7d8ae9:657f964a-6be4-4e92-a2f4-5e7602825eea:5f33bd29-3196-4dc8-b6a8-417dee4bb6d5:1308544",
+      "e4ca4125-d023-4c93-bee4-48d92a7d8ae9:657f964a-6be4-4e92-a2f4-5e7602825eea:271a9ac1-5203-47e1-bad9-565e313462b9:1308544",
+      "f4cf3216-8a62-4540-b75a-bca2f6a19c2a:197ca7e7-826c-4f7a-ad2b-40816d423f38:07710713-df30-45ec-817a-83559e065543:1308544",
+      "dacbf511-da3f-48a8-b1bf-28e74163cfeb:bd3f2a54-c7f0-428d-a7c6-83605bf9e6e0:1308544",
+      "f08f4b89-1164-4df8-9b0c-f66598202fb1:d1512b91-0dc4-42ee-8f0a-3091aab5eec3:1308544",
+      "f08f4b89-1164-4df8-9b0c-f66598202fb1:a60f4c9c-1fe6-4b13-9f08-a8e2a2347e54:1308544",
+      "f08f4b89-1164-4df8-9b0c-f66598202fb1:c78bc8e3-83cb-486a-aaeb-cdeace230b5e:1340064"
+    ],
+    "peaks": [
+      {
+        "id": "e4ca4125-d023-4c93-bee4-48d92a7d8ae9",
+        "maxWindowRms": 0.14319534580231225
+      },
+      {
+        "id": "f4cf3216-8a62-4540-b75a-bca2f6a19c2a",
+        "maxWindowRms": 0.09079922179932193
+      },
+      {
+        "id": "dacbf511-da3f-48a8-b1bf-28e74163cfeb",
+        "maxWindowRms": 0.12756847773630242
+      },
+      {
+        "id": "f08f4b89-1164-4df8-9b0c-f66598202fb1",
+        "maxWindowRms": 0.2766679990450831
+      }
+    ],
+    "samples": 884
+  },
+  "continuousPcm": {
+    "frames": 110784,
+    "sampleRate": 48000,
+    "minimum10msRms": 0.12648975295449175,
+    "maximum10msRms": 0.12816288967153067,
+    "stopCalls": 0,
+    "operations": [
+      "confirmation held 700 ms",
+      "remove 4-bar layer: common cycle 12 to 3 bars",
+      "Undo",
+      "reorder keeper"
+    ]
+  },
+  "click": {
+    "finishTime": 35.42133333333334,
+    "events": [
+      {
+        "frame": 1526592,
+        "time": 31.804,
+        "peak": 0.10652454197406769
+      },
+      {
+        "frame": 1550592,
+        "time": 32.304,
+        "peak": 0.1077868863940239
+      },
+      {
+        "frame": 1574592,
+        "time": 32.804,
+        "peak": 0.10652454197406769
+      },
+      {
+        "frame": 1598592,
+        "time": 33.304,
+        "peak": 0.14788906276226044
+      },
+      {
+        "frame": 1622592,
+        "time": 33.804,
+        "peak": 0.10652454197406769
+      },
+      {
+        "frame": 1646592,
+        "time": 34.304,
+        "peak": 0.1077868863940239
+      },
+      {
+        "frame": 1670592,
+        "time": 34.804,
+        "peak": 0.10652454197406769
+      },
+      {
+        "frame": 1694592,
+        "time": 35.304,
+        "peak": 0.14788906276226044
+      },
+      {
+        "frame": 1718592,
+        "time": 35.804,
+        "peak": 0.10652454197406769
+      },
+      {
+        "frame": 1742592,
+        "time": 36.304,
+        "peak": 0.1077868863940239
+      },
+      {
+        "frame": 1766592,
+        "time": 36.804,
+        "peak": 0.10652454197406769
+      }
+    ],
+    "playing": true,
+    "nodes": 0,
+    "intervals": [
+      0.5000000000000036,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "nodesAfterStop": 0,
+    "nodesAfterOff": 0,
+    "tempoChange": {
+      "oldNodesRetained": false,
+      "events": [
+        {
+          "frame": 1845664,
+          "time": 38.45133333333333,
+          "peak": 0.10251391679048538
+        },
+        {
+          "frame": 1857664,
+          "time": 38.70133333333333,
+          "peak": 0.1077868863940239
+        },
+        {
+          "frame": 1869664,
+          "time": 38.95133333333333,
+          "peak": 0.10251391679048538
+        },
+        {
+          "frame": 1881664,
+          "time": 39.20133333333333,
+          "peak": 0.14457978308200836
+        },
+        {
+          "frame": 1893664,
+          "time": 39.45133333333333,
+          "peak": 0.10251391679048538
+        }
+      ],
+      "intervals": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  },
+  "finishedCaptureSubscriptions": 0,
+  "scope": "Named four-source membership edits and one sustained-source PCM observation window; not every required family/operation/protected-state combination. See R05."
+}

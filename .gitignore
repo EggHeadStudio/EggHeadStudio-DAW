@@ -10,3 +10,5 @@ playwright-report/
 test-results/
 /artifacts/qa04/qa043/baseline-source/
 /artifacts/qa04/qa043/baseline-dist/
+
+/artifacts/qa04/qa044/**/*.heapsnapshot

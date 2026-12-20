@@ -127,6 +127,7 @@ export function mountExpandedEditors(root,{blocked,onBlocked,onChange=()=>{}}){
     else if(mixer){button.textContent='Selected track Mixer';button.dataset.trackMixerLaunch='';(root.querySelector('.arrangement-view-menu>.disclosure-body')||root.querySelector('.editor-tools')).append(button)}else element.before(button);
     button.onclick=()=>{
       if(blocked()){onBlocked();return}
+      if(mixer){const menu=button.closest('details');if(menu)menu.open=false}
       closeExpandedEditor({focus:false});
       const scroll=window.scrollY,hidden=element.hidden,exit=document.createElement('button');exit.type='button';exit.className='mobile-editor-exit';exit.textContent='Done - return to workspace';
       exit.onclick=()=>{button.setAttribute('aria-expanded','false');closeExpandedEditor();onChange()};

@@ -2,7 +2,7 @@
 
 ## Optional QA-04.2 Loop recording-click settings
 
-`project.loopStudio.clickMode`, when present, is `off`, `count-in` or `take`.
+`project.loopStudio.clickMode`, when present, is `off`, `count-in`, `take` or `continuous`.
 `project.loopStudio.clickVolume`, when present, is finite and between 0 and 0.5.
 Missing values retain the existing during-take click and 0.15 level. These are
 recording/output preferences, not new audio assets or processing baked into PCM.
@@ -193,3 +193,12 @@ Export cancellation stops the ZIP Worker (or checks between chunks in the no-Wor
 ## Batch 005A.7C runtime changes (no format change)
 
 Offline source windows, render progress/cancellation, processor disposal and deployment content versions add no project or archive field. Track effects and mastering settings retain their existing definitions; one continuous graph preserves their state across source-scheduling boundaries. Container v1, schema 1/2, embedded media, integrity/deduplication and archive limits are unchanged. The stereo-imager right-side polarity correction changes previously incorrect playback, not saved settings; older renderers can still produce their old duplicated-channel result from the same archive. The native interrupted-import test verifies rollback before asset-transaction commit, not atomicity across IndexedDB and localStorage or power-loss durability.
+
+## QA-04.4 local UI and preset management
+
+Editor selection/history, microphone monitoring and Recording arm/punch choices
+are session state. Project replacement clears their old owners; these do not add
+portable fields. User effect-chain presets retain their existing browser-local
+array store. User mastering presets retain their existing named object store and
+existing EHS inclusion. Library rename/duplicate/remove never modifies settings
+already applied to a track or master. No format version or PCM encoding changed.

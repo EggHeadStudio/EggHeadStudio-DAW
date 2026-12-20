@@ -1,6 +1,43 @@
 # EggHeadStudio DAW - QA-04 UI/UX Audit Backlog
 
-## QA-04.3 continuation
+## QA-04.4 continuation
+
+Current authority: QA-04_REPORT.md and artifacts/qa04/qa044/. The family/owner,
+object, device, gesture and execution matrices identify concrete source owners
+and acceptance scope. Preserve QA-04.3 and intermediate evidence below.
+
+Corrected: retained workspace-root handlers/observers/cursor hooks, finished Loop
+capture subscriptions and old project owners; stale sample assignment; async
+track/Recording-take removal and focus; preset management/factory-name protection;
+Master range history/repeated keyboard focus; phone header M/S and clamped menus;
+active Recording/finalization/recovery controls and notification placement.
+Actual screenshot review also found mobile Mastering devices inheriting desktop
+width and EQ columns. The selected device now flows within the viewport, with
+all seven stages checked at six mobile sizes and the complete graphical EQ kept.
+
+Ordinary engineering/acceptance still requires explicit closure of the complete
+per-family state/Undo/restore matrix, every meaningful object operation under
+all protected/error/stale states, every parameter's input/gesture/preset/context
+integration, remaining long-press/cross-track/lost-capture gesture combinations,
+full four-source continuity and dry-isolation recovery/export combinations, and
+retained worker/stream/buffer/URL profiling across every production lifecycle.
+The new equivalent-family checks close their named cases; the report records
+which broader requirements remain. These are not physical-hardware excuses.
+The visible unresponsive-client PWA timeout/retry workflow also remains R09;
+responsive-client/task-blocker acceptance and unit missing-reply checks are distinct.
+
+Concrete missing implementation includes track duplication and coherent grouped
+track/master device and Recording take-edit history. Journey 5 still needs one
+same UI-authored song through all studios including Loop; Journey 7 still needs
+a fresh recording after the actual host stops. Existing separate passing songs
+and stored-microphone offline playback do not close these requirements.
+
+Hardware release gates are separate: actual iPhone/Android/Windows PWA workflows,
+representative mobile performance, microphone/headphone/acoustic behavior and
+human keyboard/screen-reader usability. Read the new exact QA-05 checklist and
+current browser-engine capabilities rather than historical missing executables.
+
+## QA-04.3 continuation (historical)
 
 Permanent identity/tokens/components are specified in DESIGN_SYSTEM.md and IDEA.md.
 Implemented in this batch: structural desktop/phone shell, sample edit/save split,

@@ -235,3 +235,16 @@ PWA workflows, pointer cancellation, full multi-viewport interactions and
 physical-device input remain unverified. See the
 [5F.5 report](./BATCH_005B_5F_5_REPORT.md) and
 [physical-device checklist](./MOBILE_PHYSICAL_DEVICE_TEST_CHECKLIST.md).
+
+## QA-04.4 teardown
+
+Piano and Drum editor root keyboard/pad-selection listeners abort on remount and
+navigation. Piano detaches its cursor hook and Fit observer. Loop root performance
+close handlers abort before another mount. These fixes prevent detached editor
+retention and repeated actions after reopening. Per-project editor histories and
+pad selection are pruned on object deletion and cleared on project replacement.
+
+Recording Focus now pins the original complete capture/recovery safety region,
+including Retry Save/Download and inline status. On phones the same region stays
+above bottom navigation while recording/finalizing/recovery is active. No handler,
+PCM buffer or capture controller is duplicated to provide this dock.

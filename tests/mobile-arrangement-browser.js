@@ -2,6 +2,7 @@
 export async function runMobileArrangementAcceptance(page){
   const check=(condition,message)=>{if(!condition)throw new Error(message)},errors=[];
   const onError=error=>errors.push(error.message);page.on('pageerror',onError);
+  const click=async selector=>{const locator=page.locator(selector);for(const parent of await locator.locator('xpath=ancestor::details[not(@open)]').all())await parent.locator(':scope>summary').click();await locator.click()};
   const read=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('pulse-project')));
   const number=async(selector,value)=>{await page.locator(selector).fill(String(value));await page.locator(selector).press('Tab')};
   const navigate=async key=>{
@@ -19,7 +20,7 @@ export async function runMobileArrangementAcceptance(page){
     await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   };
   const add=async(type,name)=>{
-    await navigate('arrange');await page.locator('#addTrack').click();await page.locator('#trackType').selectOption(type);
+    await navigate('arrange');await click('#addTrack');await page.locator('#trackType').selectOption(type);
     await page.locator('#trackName').fill(name);await page.locator('#trackSetup button[type=submit]').click();
   };
   const prepareClip=async(id)=>{
@@ -32,37 +33,37 @@ export async function runMobileArrangementAcceptance(page){
     await page.setViewportSize({width:390,height:844});await page.reload();await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.startsWith('Ready.'));
     check(await page.evaluate(()=>document.visibilityState==='visible'),'The browser must actually be visible; do not override visibility.');
     check(await page.evaluate(()=>!localStorage.getItem('pulse-project')),'Use an empty origin.');
-    await page.locator('.project-menu>summary').click();page.once('dialog',dialog=>dialog.accept());await page.locator('#newProject').click();
+    await page.locator('.project-menu>summary').click();page.once('dialog',dialog=>dialog.accept());await click('#newProject');
     await add('audio','Touch Audio');
-    if(await page.locator('#addFiles').isHidden())await page.locator('#toggleBrowser').click();
+    if(await page.locator('#addFiles').isHidden())await click('#toggleBrowser');
     const bytes=await page.evaluate(async()=>{
       const {toWav}=await import(new URL('./audio.js',document.querySelector('script[type=module]').src)),context=new OfflineAudioContext(1,1,48000),buffer=context.createBuffer(1,240000,48000);
       for(let i=0;i<buffer.length;i++)buffer.getChannelData(0)[i]=.08*Math.sin(2*Math.PI*1000*i/48000);
       return [...new Uint8Array(await toWav(buffer).arrayBuffer())];
     });
-    const chooser=page.waitForEvent('filechooser');await page.locator('#addFiles').click();
+    const chooser=page.waitForEvent('filechooser');await click('#addFiles');
     await(await chooser).setFiles({name:'mobile5b-tone.wav',mimeType:'audio/wav',buffer:Buffer.from(bytes)});
     await page.waitForFunction(()=>document.querySelector('[data-add]'));
-    await page.locator('[data-add]').click();
-    if(await page.locator('#toggleBrowser').getAttribute('aria-expanded')==='true')await page.locator('#toggleBrowser').click();
-    await add('sampler','Touch Melody');await page.locator('#chooseSamplerSample').click();await page.locator('.sample-picker-list button').last().click();
-    await page.locator('#emptyPattern').click();await page.locator('.track-setup button[type=submit]').click();
+    await page.locator('.sample-item').filter({hasText:'mobile5b-tone.wav'}).locator('[data-add]').click();
+    if(await page.locator('#toggleBrowser').getAttribute('aria-expanded')==='true')await click('#toggleBrowser');
+    await add('sampler','Touch Melody');await click('#chooseSamplerSample');await page.locator('.sample-picker-list button').last().click();
+    await click('#emptyPattern');await page.locator('.track-setup button[type=submit]').click();
     await page.getByRole('button',{name:'Expand Piano Roll',exact:true}).click();
     cdp=await page.context().newCDPSession(page);await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
     await page.locator('#pianoTouchMode').selectOption('draw');const lane=page.locator('.piano-lane[data-midi="60"]');
     await page.locator('#pianoScroll').evaluate(e=>e.scrollLeft=0);await lane.hover({position:{x:43,y:11}});
-    let box=await lane.boundingBox();await touch(box.x+43,box.y+box.height/2);
+    const beatScale=await page.locator('#pianoWorld').evaluate(e=>parseFloat(e.style.getPropertyValue('--beat-width')));let box=await lane.boundingBox();await touch(box.x+beatScale+2,box.y+box.height/2);
     await page.waitForFunction(()=>document.querySelectorAll('.piano-note').length===1);
     await page.locator('.mobile-editor-exit').click();
     await add('drumRack','Touch Kit');await page.locator('[data-choose-pad="0"]').first().click();await page.locator('.sample-picker-list button').last().click();
-    await page.locator('#emptyPattern').click();await page.locator('.track-setup button[type=submit]').click();
+    await click('#emptyPattern');await page.locator('.track-setup button[type=submit]').click();
     await page.locator('[data-step-pad="0"][data-step="0"]').click();
     await navigate('arrange');
     let project=await read();const melody=project.tracks[1],id=melody.clips[0].id,audioId=project.tracks[0].clips[0].id;
-    await page.locator('#editClips').click();
+    await click('#editClips');
     const moves=[];
     for(const action of ['#zoomOut','#zoomIn','#zoomIn']){
-      await page.locator(action).click();
+      await click(action);
       project=await read();const before=project.tracks[1].clips.find(c=>c.id===id),start=before.bar*4;
       box=await prepareClip(id);const pixelsPerBeat=box.width/before.durationBeats;
       await touch(box.x+35,box.y+box.height/2,pixelsPerBeat,0);
@@ -81,9 +82,9 @@ export async function runMobileArrangementAcceptance(page){
     }
     const trimmed=(await read()).tracks[1].clips.find(c=>c.id===id);
     check(trimmed.offsetBeats===1&&trimmed.bar===1,'Left trim lost pattern phase or snap.');
-    await page.locator('#undoArrangement').click();await page.locator('#redoArrangement').click();
+    await click('#undoArrangement');await click('#redoArrangement');
     check(JSON.stringify((await read()).tracks[1].clips.find(c=>c.id===id))===JSON.stringify(trimmed),'Trim Undo/Redo changed clip data.');
-    await page.locator('#scrollArrangement').click();
+    await click('#scrollArrangement');
     const beforeScroll=JSON.stringify((await read()).tracks);box=await prepareClip(audioId);
     await touch(box.x+Math.min(60,box.width/2),box.y+box.height/2,-80,0);
     check(JSON.stringify((await read()).tracks)===beforeScroll,'Scroll mode edited a clip.');
@@ -93,9 +94,9 @@ export async function runMobileArrangementAcceptance(page){
     await touch(pointerX,box.y+55);
     check(Math.abs(Number(await page.locator('#playhead').getAttribute('aria-valuenow'))-expectedBeat*.5)<1e-8,'Scrolled ruler seek used the wrong timeline origin.');
     // Visible loop selection and numeric bounds avoid requiring a phone-wide drag.
-    await page.locator('.arrangement-edit-menu>summary').click();await page.locator('#selectLoopRange').click();
+    await page.locator('.arrangement-edit-menu>summary').click();await click('#selectLoopRange');
     await number('#rangeStart',1);await number('#rangeEnd',5);
-    await page.locator('.arrangement-edit-menu>summary').click();await page.locator('#setLoopRange').click();
+    await page.locator('.arrangement-edit-menu>summary').click();await click('#setLoopRange');
     await page.locator('.arrangement').evaluate(e=>{e.scrollLeft=0;e.scrollTop=0});
     for(const edge of ['start','end']){
       const handle=page.locator(`[data-loop-edge="${edge}"]`);await handle.hover();box=await handle.boundingBox();
@@ -106,11 +107,11 @@ export async function runMobileArrangementAcceptance(page){
     const loopBody=page.locator('.arrangement-loop');await loopBody.hover();box=await loopBody.boundingBox();
     await touch(box.x+box.width/2,box.y+box.height/2,pixelsPerBeat,0,true);
     loop=await read();check(loop.loopStart===loopBefore.start&&loop.loopEnd===loopBefore.end&&await page.locator('.arrangement-loop').getAttribute('style')===loopStyle,'Cancelled loop drag changed the loop.');
-    await page.locator('.arrangement-edit-menu>summary').click();await page.locator('#selectLoopRange').click();
+    await page.locator('.arrangement-edit-menu>summary').click();await click('#selectLoopRange');
     await number('#rangeStart',1);await number('#rangeEnd',9);await page.locator('#rangeFirstTrack').selectOption('0');await page.locator('#rangeLastTrack').selectOption('2');
     check((await page.locator('#rangeSummary').textContent()).includes('Tracks 1 - 3'),'Multi-track bounds were not applied.');
     const original=(await read()).tracks,clipboard=await page.evaluate(async()=>{const {copyTimeRange}=await import(new URL('./arrangement.js',document.querySelector('script[type=module]').src));const p=JSON.parse(localStorage.getItem('pulse-project'));return copyTimeRange(p.tracks,{startBeat:1,endBeat:9,firstTrack:0,lastTrack:2},p.bpm)});
-    await page.locator('#copySection').click();await page.locator('#duplicateSection').click();
+    await click('#copySection');await click('#duplicateSection');
     const duplicated=(await read()).tracks,added=[];
     for(let index=0;index<3;index++)for(const clip of duplicated[index].clips.filter(c=>!original[index].clips.some(old=>old.id===c.id)))added.push({track:index,clip});
     check(added.length===clipboard.entries.length,'Section duplication dropped intersections.');
@@ -120,12 +121,12 @@ export async function runMobileArrangementAcceptance(page){
       for(const key of ['asset','start','end','rate','gain','loopOffset','envelopeOffset','envelopeDuration','offsetBeats','durationBeats'])check(copy[key]===entry.clip[key],`Section copy changed ${key}.`);
       if(copy.kind==='instrument')check(copy.patternId!==entry.clip.patternId,'Duplicate unexpectedly shared the original pattern.');
     }
-    await page.locator('#undoArrangement').click();check(JSON.stringify((await read()).tracks)===JSON.stringify(original),'Undo did not restore the entire section.');
-    await page.locator('#redoArrangement').click();
-    await page.locator('#copySection').click();await number('#sectionPasteBeat',24);await page.locator('#pasteSection').click();
+    await click('#undoArrangement');check(JSON.stringify((await read()).tracks)===JSON.stringify(original),'Undo did not restore the entire section.');
+    await click('#redoArrangement');
+    await click('#copySection');await number('#sectionPasteBeat',24);await click('#pasteSection');
     check((await page.locator('#rangeSummary').textContent()).includes('24.000 - 32.000'),'Explicit section paste did not use the requested destination.');
     // Cancel a range gesture and a ruler seek; neither may replace prior state.
-    await page.locator('#selectRange').click();const summary=await page.locator('#rangeSummary').textContent();
+    await click('#selectRange');const summary=await page.locator('#rangeSummary').textContent();
     await page.locator('.arrangement').evaluate(e=>{e.scrollLeft=0;e.scrollTop=0});
     const firstLane=page.locator('.lane').first();await firstLane.hover({position:{x:50,y:35}});box=await firstLane.boundingBox();
     await touch(Math.max(130,box.x+50),box.y+35,50,0,true);
@@ -134,9 +135,9 @@ export async function runMobileArrangementAcceptance(page){
     const ruler=page.locator('#ruler');await ruler.hover({position:{x:50,y:55}});box=await ruler.boundingBox();
     await touch(Math.max(140,box.x+60),box.y+55,35,0,true);
     check(await page.locator('.insertion-marker').evaluate(e=>e.style.left)===insertion,'Cancelled seek moved the insertion marker.');
-    await page.locator('.arrangement-edit-menu>summary').click();await page.locator('#clearRange').click();
+    await page.locator('.arrangement-edit-menu>summary').click();await click('#clearRange');
     await page.getByRole('button',{name:'Select Touch Audio track',exact:true}).click();
-    await page.getByRole('button',{name:'Selected track Mixer',exact:true}).click();
+    await click('[data-track-mixer-launch]');
     check(await page.locator('.right-mixer.mobile-expanded-editor').count()===1,'Selected Mixer did not expand.');
     const numeric=async(selector,value)=>{const field=page.locator(selector).locator('..').locator('.parameter-number');await field.fill(String(value));await field.press('Tab')};
     await numeric('.mobile-expanded-editor [data-vol="0"]',.6);await numeric('.mobile-expanded-editor [data-pan="0"]',-.25);
@@ -150,9 +151,9 @@ export async function runMobileArrangementAcceptance(page){
     await page.locator('[data-effect-enabled="0"]').uncheck();await page.locator('[data-effect-down="0"]').click();
     check((await read()).tracks[0].fx.effects[1].type==='utility'&&!(await read()).tracks[0].fx.effects[1].enabled,'Device bypass/reorder did not persist.');
     await page.locator('[data-effect-remove="0"]').click();
-    await page.locator('#play').click();await page.getByRole('button',{name:'Selected track Mixer',exact:true}).click();
+    await click('#play');await click('[data-track-mixer-launch]');
     await page.waitForFunction(()=>{const e=document.querySelector('.mobile-expanded-editor [data-meter-left]');return e&&parseFloat(e.style.width)>0});
-    await page.locator('.mobile-editor-exit').click();await page.locator('#stop').click();
+    await page.locator('.mobile-editor-exit').click();await click('#stop');
     const sizes=[];
     for(const size of [{width:320,height:740},{width:360,height:800},{width:390,height:844},{width:430,height:932},{width:768,height:1024},{width:1280,height:900},{width:844,height:390}]){
       await page.setViewportSize(size);check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Overflow at ${size.width}`);

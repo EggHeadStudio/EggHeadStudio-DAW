@@ -1,5 +1,197 @@
 # QA-04 — Professional UI & UX Overhaul
 
+<!-- QA044_BEGIN -->
+## QA-04.4 - workflow, ownership and engineering continuation - 2026-12-20
+
+**B - QA-04 PARTIAL COMPLETION.** Ordinary executable engineering remains.
+The changes below are implemented; they do not close every mandatory control,
+object, input, protected-state and production-journey combination. QA-05 has not
+started. No commit, push or deployment has been performed. Older sections remain
+historical evidence.
+
+### Candidate identity
+
+- Starting clean HEAD: `46353d688246c93b1361f487fd7e0dea9f569d63`.
+- Original local distribution: `3769ea62ac890b5705ee`.
+- Independently fetched public build at the start and refreshed again at handoff:
+  `ee086e4d05a4ffa0a60e`. It remains different from the local candidate.
+- Current uncommitted candidate: **`2e0f0f5d3c7308f2cf56`**.
+- Two independent builds are byte-identical: 96 versioned assets, 106 generated
+  files; manifest SHA-256 `a0591c5af9582c36c7c0db86f54dc350b2d9f50fb3027a5703966e1074701cf5`.
+- Completed authoritative final run: `artifacts/qa04/qa044/reviewed/`. All 25
+  commands executed: 24 exited zero; the browser-engine command exited 1 for the
+  explicitly retained Windows WebKit audio capability gate. The driver therefore
+  also exits 1; this is not silently relabelled as a fully green release.
+- Earlier `final/`, `release/`, `accepted/` and `verified/` are interrupted, incomplete batches.
+  Their names do not establish acceptance. Read each `interrupted-batch.json`.
+- Windows / Node 24.20.0 / Edge 159.0.4402.72. Isolated disposable profiles/origins
+  and synthetic input; user projects and normal browser profiles are untouched.
+
+### Implemented corrections, source and regression
+
+| Package | Confirmed finding and implemented correction | Actual implementation / acceptance |
+| --- | --- | --- |
+| A | Old editor owners, root handlers and waveform observers survived remount. Explicit disposers, AbortControllers and project-scoped owner pruning now bound their lifetime. Native text editing is excluded from editor shortcuts. | `editor-session.js`, `sampler-ui.js`, `drum-rack-ui.js`, `arrangement-workspace.js`, `app.js`; unit owner tests and repeated populated remount/resource cases. |
+| B | Track/take confirmation blocked interaction; presets lacked ordinary management. Asynchronous guarded removal rechecks the same project/owner and busy state. Recording take removal has structural Undo. User preset rename/duplicate/remove/Cancel/Undo/Redo preserves applied DSP, checks stale library revisions and protects factory destinations. Legacy user/factory name collisions remain manageable. | `confirm-action.js`, `preset-library.js`, `recording-studio.js`, `app.js`; preset unit cases, completion, Recording-state and engineering browser fixtures. |
+| C | Repeated Master range arrows lost focus; pointer cancel/history and precise desktop clip fields were incomplete. Range edits now commit once, cancel restores the original including implicit range, and keyboard focus stays on its handle. Exact beat fields are available on desktop and phone. Phone M/S survives Mixer close; menus clamp to the viewport. | `app.js`, `workspace-ui.js`, `mobile-workspace.js`, `studio.css`; precise short clips, range history/cancel, actual mobile Mixer and gesture cases. |
+| D | Asynchronous sample assignment could complete into an obsolete source/pad. Assignment now checks the mounted source and stable pad identity after loading; old Piano/Drum root handlers and cursor hooks are disposed. | `sampler-ui.js`, `drum-rack-ui.js`; actual sample/instrument journeys and listener counts. Piano fixtures use the measured beat scale for notes and velocity. |
+| E | Actual screenshot inspection exposed inherited desktop width/two-column EQ internals in the selected mobile Mastering device. The complete device now flows vertically at mobile width, including EQ, analyzer, numeric/reset controls and Multiband. Existing graphical EQ/DSP remain intact. | `studio.css`; seven selected Mastering stages at six mobile sizes, inner-content/control bounds, real Reset filter action and inspected portrait/landscape images. Scalar endpoints and every shared/mastering EQ band/type also have measured signal acceptance. |
+| F | Completed Loop captures retained performance-input subscriptions and old project captures/timers. Capture disposal unsubscribes even after a stale callback error. Recording Stop/Cancel/Retry/Download could fall below short viewports or under notices; original controls/recovery now form one safety dock with inline notices. | `loop-layer-actions.js`, `loop-studio.js`, `app.js`, `studio-workflows.js`, `recording-studio.js`, `mobile-focus.js`, `studio.css`; disposal unit cases, live four-source/PCM continuity, dry capture and eight Recording states. |
+| G | Project replacement retained session choices and editor owners. Idle session reset/pruning clears them while preserving shared library assets; pending capture/recovery remains protected. Dialogs use Cancel/Escape/focus return; take deletion restores a surviving review focus target. | `editor-session.js`, `recording-studio.js`, `app.js`; replacement, dialogs, actual portable restore, offline production and standalone two-version/two-client PWA regression. Existing format and update protocol preserved. |
+| H | Repeatable Loop root listeners retained detached grids. Heap reverse references identified the root listener/closure path. Explicit teardown fixes that growth; five forced-GC samples, repeated create/remove/replacement, CPU throttle and bounded actual browser runners retain raw evidence. | `retained-resource-analysis.json`, `performance-resource-results.json`, `reviewed/engineering/evidence.json`; extended actual production, source/built and engine acceptance. |
+
+No new runtime dependency, backend, Session View or parallel audio engine is
+introduced. The existing AudioContext/AudioWorklet, deterministic scheduler,
+source-frame ownership, graphical EQ, live/offline processing, EHS compatibility,
+WAV/MP3 and safe PWA protocol remain the foundation. Official logo/icons are
+unchanged. Numerical acceptance limits have not been relaxed.
+
+Official workflow references were consulted for contextual Arrangement/device
+editing and explicit Loop actions; see the linked sources in
+[official-workflow-references.json](artifacts/qa04/qa044/official-workflow-references.json).
+Their workflow principles inform the existing original EggHeadStudio identity.
+
+### Final measured regression
+
+The exact commands, start/end timestamps, exit codes, build and raw logs are in
+`reviewed/commands.json`. Critical fixture revision:
+`f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17`.
+Extended UI fixture revision:
+`fef1a58594dc75519123d885c3634e54b0eaf1bacbc5b29a6428a500dd7178cc`.
+The 207 frozen app/runner/fixture files and all 106 distribution files match their
+recorded hashes after acceptance. Changed/new app, runner and test JavaScript:
+33 syntax checks passed. See `reviewed/syntax.json` for each exact check command.
+
+| Gate | Actual final result |
+| --- | --- |
+| Node / focused Loop | **447/447** and **25/25**, exit 0; the focused suite overlaps the main regression. |
+| Built browser audio | All **8** named methods passed, including capture, recovery, interruption and pause/resume. |
+| Project/transport/dry/backing/tempo/safety | All passed. Portable maximum/RMS PCM error **0/0**; unchanged limits **1e-4/1e-6**. Deterministic timing maximum **0 s**, limit **0.0001 s**. |
+| Digital dry input | **9** configurations, **48** leakage-bin measurements; worst **-133.351 dB**, unchanged limit **below -50 dB**. Synthetic input; no acoustic claim. |
+| Workspace / lifecycle | **13** populated workspace captures, **48** layout rows, **24** representative track-deletion cases, **32** Loop lifecycle cases. |
+| Extended engineering | **12** checks; **42** selected Mastering stage/mobile-size combinations; exact 1/64 and 1/32 clip durations **0.0625 / 0.125 beats** at eight sizes. |
+| Device signals | **36** scalar endpoint renders, **18** actual PCM response differences, **30** shared/mastering EQ band/type signals; existing live/offline EQ cases also passed. |
+| Production / gestures | **22** real UI stages, independently decoded WAV/MP3 and empty-origin EHS restore; then **16** interactions at each of **8** sizes on the restored song. **8** two-contact pinch commit/cancel sequences hit the actual ruler, clip, brace and empty lane. |
+| Recording states | **8** actual states; desktop/portrait/landscape except the finite count-in captured once in landscape. Actual quota error, decoded recovery WAV, exactly-once Retry, Cancel/remove/Undo and focus passed. Legacy global notice suppressed in every captured state. |
+| Live continuity | **110784** frames at **48 kHz**, minimum 10 ms RMS **0.126490**, **0** keeper stop calls during the named operation window. Four-source membership and real per-track signal were separately checked. Completed capture input subscriptions: **0**. |
+| Retained resources | **150** navigation clicks, **5** forced-GC samples: DOM **10216**, event listeners **1331**, observed ResizeObserver targets **11**, constant in all samples. Six track/device create/remove cycles and three project replacements clear editor caches. |
+| Source / other engines | Actual unbundled source: **3/3**. Firefox **162.0** library/EQ subset passed. Installed Windows WebKit **27.2** lacks AudioContext, OfflineAudioContext and AudioWorkletNode; audio acceptance remains open. |
+| Standalone PWA | Actual builds **2e0f0f5d3c7308f2cf56 / a0f414f2fe15b8925d62**, two responsive clients, nine task blockers, failed install/Retry, Later, safe activation, identical project/audio/takes and safe cache cleanup passed. Also passed an independent preflight. Visible unresponsive-client acceptance remains R09. |
+| Final checks | Syntax passed; `git --no-pager diff --check` exited 0 in the final batch. Final documentation check and gallery verification are recorded separately. |
+
+Navigation host wall time: median **83.285 ms**, p95 **116.875 ms**, worst
+**138.330 ms**, including Playwright actionability and two animation frames.
+A separate 4x CPU-throttled sample is retained. These are not physical mobile
+latency benchmarks. Forced-GC heap usage was **9596616 to 9888560 bytes**; the
+trend is retained, not labelled proof of absence of all leaks. Full initial-render,
+pointer/redraw, long-task and resource ownership acceptance remains R08.
+
+Actual final desktop/phone views and Recording permission/count-in/active/
+finalizing/recovery captures were opened and reviewed. The opened-image record
+names **32** final images, with hashes and observations. Full-page captures retain
+fixed navigation at the capture scroll position; visible-viewport captures show
+the corrected mobile EQ and safety controls. Physical and human acceptance remain
+separate mandatory release gates. The HTML gallery passed **60** actual browser
+selection/image-loading checks with zero page errors; see `gallery-check.json`.
+No owned QA browser/server/runner processes remained after the batch and gallery
+check (`processes-after-final.json`).
+
+### Evidence and exact scope
+
+- [Execution ledger](artifacts/qa04/qa044/execution-ledger.json).
+- [21 control families and authoritative owners](artifacts/qa04/qa044/control-family-owner-matrix.json).
+- [29 object operation rows](artifacts/qa04/qa044/object-lifecycle-matrix.json).
+- [Gesture matrix](artifacts/qa04/qa044/gesture-acceptance-matrix.json) and
+  [device/parameter matrix](artifacts/qa04/qa044/device-parameter-matrix.json).
+- [Production journeys](artifacts/qa04/qa044/production-journey-results.json),
+  [recording isolation](artifacts/qa04/qa044/recording-isolation-results.json),
+  [live continuity](artifacts/qa04/qa044/live-continuity-results.json) and
+  [performance/resources](artifacts/qa04/qa044/performance-resource-results.json).
+- [Actual before/after gallery](artifacts/qa04/qa044/visual-review.html),
+  [opened-image record](artifacts/qa04/qa044/visual-inspection.json) and
+  [visual findings/corrections](artifacts/qa04/qa044/visual-findings.json).
+- [Final commands](artifacts/qa04/qa044/reviewed/commands.json),
+  [regression summary](artifacts/qa04/qa044/final-regression-results.json),
+  [build manifest](artifacts/qa04/qa044/final-build-manifest.json),
+  [browser availability](artifacts/qa04/qa044/browser-availability.json) and
+  [remaining release gates](artifacts/qa04/qa044/remaining-release-gates.json).
+
+The shared scalar equivalence cases do not certify every workspace/input-method
+integration. Mapping an owner or finding an operation in source does not certify
+its full transition matrix. Automated axe is supplemented by actual focus,
+Escape, cancel, busy/recovery and reachable-control tests; it is not complete
+human accessibility acceptance. Desktop CPU throttling is not physical mobile
+hardware. Stable DOM/listener counts do not prove absence of all resource leaks.
+
+### Harness investigations and preserved interruptions
+
+Earlier failed evidence is retained. Repairs include relative Windows artifact
+paths, real disclosure opening, stable clip selection/scroll anchoring, measuring
+the Piano beat scale, and awaiting actual dialog close/focus return. The synthetic
+microphone permission gate uses the existing property descriptor correctly.
+EQ signal comparisons use the same neutral graph as reference so the existing
+legacy high-frequency prefilter is preserved; gain/error limits are unchanged.
+The pinch fixture now hit-tests both contacts and uses a newly UI-created empty
+Audio lane, avoiding the Master range body that an earlier labelled case hit.
+Rotation prompts are answered with the real Continue Editing button.
+
+`final/` was interrupted for the artifact-path harness defect, `release/` for the
+completed-capture subscription correction, and `accepted/` stopped cleanly after
+the current test for the screenshot-confirmed mobile Mastering correction.
+`verified/` stopped cleanly for an inherited prior-workspace toast that remained
+visible during Recording permission/count-in. Recording now suppresses that
+legacy global notice throughout the workspace; all state captures assert it.
+Owned process trees from the first two interrupted batches were stopped. Automatic
+approval review rejected deletion of temporary profile `ehs-qa03-connected-rptZXc`
+with **blocked by policy**; no retry/workaround was attempted. It remains, as do
+`ehs-qa03-connected-SKERFd` and the previously recorded retained Temp directories.
+Normal completed runners clean only their own fresh disposable profiles.
+
+### Remaining executable work and next step
+
+**R01:** Complete grouped, owner-scoped track/master device parameter/chain and
+Recording trim/fade/gain/mute/activation history; implement track duplication.
+Avoid undoing concurrent capture content through stale whole-project snapshots.
+
+**R02-R04:** Finish the exact family/object protected/error/preset/reload/EHS
+transitions, remaining long-press/cross-track/lost-capture/long-pattern and panel
+resize combinations, and complete parameter/context/mastering/sidechain acceptance.
+
+**R05:** Extend live keeper continuity to every required family/operation/state and
+combine dry backing/monitoring with interruption, retry, take edits, restore/export.
+Existing separate passing fixtures do not establish the whole integration matrix.
+
+**R06-R07:** Complete Journey 5 as one same UI-authored song through *all* studios
+including Loop, and certify a **new recording after the actual host stops** in
+Journey 7. Existing connected production and four-source Loop projects are separate;
+offline playback of stored microphone PCM is not fresh offline recording. Journey 1
+sample organization also needs linking into the same producer path; current library
+organization evidence is a separate fixture. Available
+Edge input means this remaining test work is not an environment limitation.
+
+**R08:** Extend retained worker/stream/buffer/URL/timer/audio-node profiling across
+all required assignments, replacements and capture lifecycles. Preserve the measured
+heap trend rather than extrapolating from stable node/listener counts.
+
+**R09:** Add the actual visible unresponsive-client PWA timeout/retry case. The
+standalone runner covers responsive clients and nine task blockers; unit missing-
+reply cases do not establish that visible workflow. The all-client safety protocol
+is preserved.
+
+Independent Loop layer/take duplication also lacks a closed workflow; transfer to
+Arrangement is a different operation. Protected Master identity does not make its
+editable bus controls non-applicable. These distinctions are explicit in the object
+matrix.
+
+Exact causes, extension commands and separate browser/hardware/human gates are in
+`remaining-release-gates.json`. Recommended next step: continue QA-04 with R01,
+extend completion/lifecycle assertions, then rerun the frozen batch with a fresh
+`EHS_QA044_RUN` label. **Do not begin QA-05 or deploy this as QA-04-complete.**
+[QA-05_DEVICE_ACCEPTANCE.md](QA-05_DEVICE_ACCEPTANCE.md) is preparation only;
+historical physical-device records are preserved.
+<!-- QA044_END -->
+
+
 ## QA-04.3 - structural studio redesign and engineering closure - 2026-12-20
 
 **B - QA-04 PARTIAL COMPLETION.** This batch makes substantial structural and
@@ -466,16 +658,16 @@ required audio/project regression was rerun; intermediate results remain intact.
 
 | Final check | Result / evidence |
 | --- | --- |
-| Node | 407/407, including five new lifecycle/ownership tests; verified/node.log |
+| Node | 407/407, including five new lifecycle/ownership tests; reviewed/node.log |
 | Loop Node | 25/25, including count-in-only/Off/cancellation assertions |
 | Changed JS syntax / diff whitespace | All checked files passed; diff exit 0 |
 | Two production builds | Same 363796a2a45f1466003d, 89 assets |
-| Independent deterministic outputs | 99 byte-identical files; verified/deterministic-build.json |
+| Independent deterministic outputs | 99 byte-identical files; reviewed/deterministic-build.json |
 | Populated UI | 13 workspace states, 48 size/layout cases, no recorded failures |
 | New layer lifecycle UI | 32/32 cases, 24 actual CDP touch + 8 mouse, exact cancel/remove/clear/Undo/Redo; lifecycle-accepted/evidence.json |
 | Accessibility automation | 0 axe violations in checked populated/mobile scope; no screen-reader claim |
-| Built production smoke/recovery | All five default methods passed; verified/built.log |
-| Additional interruption methods | All three passed; verified/interruptions.log |
+| Built production smoke/recovery | All five default methods passed; reviewed/built.log |
+| Additional interruption methods | All three passed; reviewed/interruptions.log |
 | Closure / transport / dry / backing / tempo / safety | All six exit 0 |
 | Connected production | 22/22 stages; actual WAV/MP3 decode and empty-origin EHS restore |
 | Restored rendered PCM | Max error 0, RMS error 0; original source hashes identical |
@@ -487,7 +679,7 @@ Content manifest SHA-256:
 Critical browser fixture revision:
 `5e9641e34a0405b66d7fc33fa6978c0e65d9f5df6d0430dea5cad7603b880a6e`.
 Machine-readable aggregation: `artifacts/qa04/workflow-final/summary.json`.
-Exit-code ledgers and raw logs are under `verified/`.
+Exit-code ledgers and raw logs are under `reviewed/`.
 
 Final dry saved-PCM measurements (all required leakage < -50 dB and frequency
 error within 8 Hz; no thresholds changed):
@@ -644,10 +836,10 @@ The populated deletion matrix passed on current candidate
 `15d61d1eded0d7b9074a`: **24/24 cases** (four tracks at six viewport sizes), plus
 empty-track deletion, all menu interactions, ordinary playback deletion, reload
 and actual EHS download/import. Current evidence:
-`artifacts/qa04/completion-verified/evidence.json`; compact combined ledger:
+`artifacts/qa04/completion-reviewed/evidence.json`; compact combined ledger:
 `artifacts/qa04/completion/final/ui-summary.json`. Restored source hashes and
 rendered PCM agree exactly, maximum/RMS error **0/0**. Final-candidate menu
-screenshots are `completion-verified/track-menu-{320,360,390,430,844,1280}.png`;
+screenshots are `completion-reviewed/track-menu-{320,360,390,430,844,1280}.png`;
 the corresponding `restored-*` images show the restored tracks.
 
 Source locations: `src/app.js` (`removeArrangementTrack`, history handlers),

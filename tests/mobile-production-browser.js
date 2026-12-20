@@ -114,7 +114,8 @@ export async function runMobileProductionAcceptance(page,{cleanOrigin,onStage=()
     await page.locator('#pianoTouchMode').selectOption('draw');
     for(const [midi,beat]of [[60,1],[64,2]]){
       const lane=page.locator(`.piano-lane[data-midi="${midi}"]`);await page.locator('#pianoScroll').evaluate(e=>e.scrollLeft=0);
-      await lane.hover({position:{x:beat*40+3,y:11}});const box=await lane.boundingBox(),x=box.x+beat*40+3,y=box.y+box.height/2;
+      const scale=await page.locator('#pianoWorld').evaluate(e=>parseFloat(e.style.getPropertyValue('--beat-width')));
+        await lane.hover({position:{x:beat*scale+Math.min(3,scale*.02),y:11}});const box=await lane.boundingBox(),x=box.x+beat*scale+Math.min(3,scale*.02),y=box.y+box.height/2;
       await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
       await page.waitForFunction(count=>document.querySelectorAll('.piano-note').length===count,beat);
     }

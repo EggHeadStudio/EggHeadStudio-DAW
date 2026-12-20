@@ -1,0 +1,23 @@
+{
+  "build": "8e4a49df1e8f2e01ba86",
+  "directory": "final",
+  "status": "stopped after harness artifact-path failure",
+  "cause": "Final driver supplied an absolute EHS_QA_ARTIFACT_DIR to a runner that uses join(root, directory) on Windows. The driver now supplies a relative path.",
+  "completedBeforeStop": {
+    "node": 443,
+    "loop": 25,
+    "deterministic": true,
+    "builtMethods": 8
+  },
+  "cleanup": {
+    "profile": "C:/Users/mfi0alta/AppData/Local/Temp/ehs-qa03-connected-rptZXc",
+    "action": "checked recursive removal of the newly owned interrupted-run profile",
+    "result": "Automatic approval review rejected the command: blocked by policy. No retry or workaround. Profile retained."
+  },
+  "nextCandidate": "3a1313360f42324287e4",
+  "additionalCorrections": [
+    "Master range end/start handle retains keyboard focus across repeated arrows",
+    "Master preset manager restores focus after its parent remount",
+    "Recording take removal returns focus to take-review heading"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "identity": {
+    "buildId": "8e4a49df1e8f2e01ba86",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "46353d688246c93b1361f487fd7e0dea9f569d63",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/8e4a49df1e8f2e01ba86/src/",
+    "uiFixtureRevision": "b179cb80fedd975de8dac1ef0747c7e752f8f9ab9e04eb7b32748204b3fcae26",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "result": {
+    "visibleBrowser": true,
+    "mixedTracks": 3,
+    "moves": [
+      {
+        "pixelsPerBeat": 31.19921875,
+        "startBeat": 0,
+        "endBeat": 1
+      },
+      {
+        "pixelsPerBeat": 39,
+        "startBeat": 1,
+        "endBeat": 2
+      },
+      {
+        "pixelsPerBeat": 48.75,
+        "startBeat": 2,
+        "endBeat": 3
+      }
+    ],
+    "trimStartEnd": true,
+    "moveCancel": true,
+    "rangeCancel": true,
+    "seekCancel": true,
+    "scrolledSeekBeat": 3,
+    "loopEdges": true,
+    "loopCancel": true,
+    "scrollNoEdit": true,
+    "sectionEntries": 3,
+    "sectionMetadata": true,
+    "sectionUndoRedo": true,
+    "pasteAtBeat": 24,
+    "mixerParameters": true,
+    "mixerRerender": true,
+    "actualMeter": true,
+    "devicesBypassReorderRemove": true,
+    "sizes": [
+      {
+        "width": 320,
+        "height": 740
+      },
+      {
+        "width": 360,
+        "height": 800
+      },
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 430,
+        "height": 932
+      },
+      {
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "width": 1280,
+        "height": 900
+      },
+      {
+        "width": 844,
+        "height": 390
+      }
+    ],
+    "pageErrors": []
+  }
+}

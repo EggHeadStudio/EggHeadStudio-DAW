@@ -84,7 +84,7 @@ export class LoopInstrumentCapture{
  }
  undo(){if(!this.take)return false;const {clipsBefore,patternId,before}=this.take;this.track.patterns=before;this.track.clips=clipsBefore||this.track.clips.filter(item=>item.patternId!==patternId);this.take=null;this.onChange('ready');return true}
  cancel(){this.active.clear();this.notes=[];this.startTime=null;this.onChange('ready')}
- dispose(){this.cancel();this.unsubscribe()}
+ dispose(){try{this.cancel()}finally{this.unsubscribe()}}
 }
 
 export function setLoopLayerLength(project,track,bars){

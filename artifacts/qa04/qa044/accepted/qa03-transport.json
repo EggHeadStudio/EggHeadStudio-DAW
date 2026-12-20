@@ -1,0 +1,67 @@
+{
+  "build": "612334ae119c37eb269f",
+  "fixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+  "result": {
+    "browserToleranceSeconds": 0.025,
+    "deterministicToleranceSeconds": 0.0001,
+    "twelveBarTiming": [
+      {
+        "period": 3,
+        "actual": [
+          0,
+          3,
+          6,
+          9.000000000000004
+        ],
+        "expected": [
+          0,
+          3,
+          6,
+          9
+        ],
+        "maximumError": 3.552713678800501e-15
+      },
+      {
+        "period": 3,
+        "actual": [
+          0,
+          3,
+          6,
+          9.000000000000004
+        ],
+        "expected": [
+          0,
+          3,
+          6,
+          9
+        ],
+        "maximumError": 3.552713678800501e-15
+      },
+      {
+        "period": 4,
+        "actual": [
+          0,
+          4,
+          8
+        ],
+        "expected": [
+          0,
+          4,
+          8
+        ],
+        "maximumError": 0
+      }
+    ],
+    "freePeriod": 0.7013333333333334,
+    "freePhaseLabel": "Free 0.70 s - 56%",
+    "freeEvents": 16,
+    "maximumFreeIntervalError": 4.440892098500626e-15,
+    "masterRmsPeak": 0.1682329830451361,
+    "pauseResume": true,
+    "bpmPreservedBeats": true,
+    "suspensionRecovery": true,
+    "stopRestart": true,
+    "toStart": true,
+    "voiceCleanup": true
+  }
+}

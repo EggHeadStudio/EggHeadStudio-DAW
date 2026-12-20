@@ -1,0 +1,1124 @@
+{
+  "build": "2e0f0f5d3c7308f2cf56",
+  "evidence": [
+    "reviewed/engineering/evidence.json",
+    "reviewed/completion/evidence.json"
+  ],
+  "method": "Isolated Edge; 150 actual workspace clicks, five forced-GC samples; host wall time includes automation. 4x CPU throttle is not mobile hardware.",
+  "navigationSummaryMs": {
+    "count": 150,
+    "median": 83.28469999999652,
+    "p95": 116.87510000000475,
+    "worst": 138.3295999999973
+  },
+  "timingScope": "Host click-to-two-rAF wall time includes automation; not input latency or a hardware benchmark. CPU throttle is not physical mobile hardware.",
+  "throttled": [
+    {
+      "view": "loop",
+      "ms": 221.95780000000377
+    },
+    {
+      "view": "sample",
+      "ms": 149.86500000000524
+    },
+    {
+      "view": "recording",
+      "ms": 116.41199999999662
+    },
+    {
+      "view": "master",
+      "ms": 271.9146999999939
+    },
+    {
+      "view": "export",
+      "ms": 146.63790000000154
+    },
+    {
+      "view": "arrange",
+      "ms": 326.3594999999914
+    }
+  ],
+  "samples": [
+    {
+      "batch": 0,
+      "memory": {
+        "usedSize": 9596616,
+        "totalSize": 10371072,
+        "embedderHeapUsedSize": 7775328,
+        "backingStorageSize": 4520858
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 10216,
+        "jsEventListeners": 1331
+      },
+      "owned": {
+        "resize": {
+          "created": 193,
+          "observed": 11,
+          "disconnected": 190
+        },
+        "sessionMaps": [
+          1,
+          1,
+          0,
+          0,
+          3,
+          0
+        ]
+      },
+      "listeners": {
+        "document": [
+          {
+            "type": "keydown",
+            "line": 142,
+            "script": "5"
+          },
+          {
+            "type": "pointerdown",
+            "line": 140,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 180,
+            "script": "29"
+          },
+          {
+            "type": "pointercancel",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointercancel",
+            "line": 185,
+            "script": "29"
+          },
+          {
+            "type": "keyup",
+            "line": 143,
+            "script": "5"
+          },
+          {
+            "type": "click",
+            "line": 144,
+            "script": "5"
+          },
+          {
+            "type": "pointermove",
+            "line": 168,
+            "script": "29"
+          },
+          {
+            "type": "keydown",
+            "line": 8,
+            "script": "41"
+          },
+          {
+            "type": "keydown",
+            "line": 692,
+            "script": "5"
+          },
+          {
+            "type": "keydown",
+            "line": 65,
+            "script": "45"
+          },
+          {
+            "type": "pointerdown",
+            "line": 80,
+            "script": "45"
+          },
+          {
+            "type": "change",
+            "line": 353,
+            "script": "5"
+          },
+          {
+            "type": "visibilitychange",
+            "line": 221,
+            "script": "48"
+          }
+        ],
+        "window": [
+          {
+            "type": "mousemove",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerdown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchstart",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchend",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchcancel",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mousedown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mouseup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "click",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "auxclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "dblclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "contextmenu",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "resize",
+            "line": 1444,
+            "script": "5"
+          },
+          {
+            "type": "beforeunload",
+            "line": 139,
+            "script": "5"
+          },
+          {
+            "type": "__playwright_global_listeners_check__",
+            "line": 8318,
+            "script": "149"
+          },
+          {
+            "type": "message",
+            "line": 11,
+            "script": "241"
+          }
+        ]
+      },
+      "connectedNodes": 888
+    },
+    {
+      "batch": 1,
+      "memory": {
+        "usedSize": 9818180,
+        "totalSize": 10895360,
+        "embedderHeapUsedSize": 7237048,
+        "backingStorageSize": 4520858
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 10216,
+        "jsEventListeners": 1331
+      },
+      "owned": {
+        "resize": {
+          "created": 208,
+          "observed": 11,
+          "disconnected": 205
+        },
+        "sessionMaps": [
+          1,
+          1,
+          0,
+          0,
+          3,
+          0
+        ]
+      },
+      "listeners": {
+        "document": [
+          {
+            "type": "keydown",
+            "line": 142,
+            "script": "5"
+          },
+          {
+            "type": "pointerdown",
+            "line": 140,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 180,
+            "script": "29"
+          },
+          {
+            "type": "pointercancel",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointercancel",
+            "line": 185,
+            "script": "29"
+          },
+          {
+            "type": "keyup",
+            "line": 143,
+            "script": "5"
+          },
+          {
+            "type": "click",
+            "line": 144,
+            "script": "5"
+          },
+          {
+            "type": "pointermove",
+            "line": 168,
+            "script": "29"
+          },
+          {
+            "type": "keydown",
+            "line": 8,
+            "script": "41"
+          },
+          {
+            "type": "keydown",
+            "line": 692,
+            "script": "5"
+          },
+          {
+            "type": "keydown",
+            "line": 65,
+            "script": "45"
+          },
+          {
+            "type": "pointerdown",
+            "line": 80,
+            "script": "45"
+          },
+          {
+            "type": "change",
+            "line": 353,
+            "script": "5"
+          },
+          {
+            "type": "visibilitychange",
+            "line": 221,
+            "script": "48"
+          }
+        ],
+        "window": [
+          {
+            "type": "mousemove",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerdown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchstart",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchend",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchcancel",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mousedown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mouseup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "click",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "auxclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "dblclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "contextmenu",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "resize",
+            "line": 1444,
+            "script": "5"
+          },
+          {
+            "type": "beforeunload",
+            "line": 139,
+            "script": "5"
+          },
+          {
+            "type": "__playwright_global_listeners_check__",
+            "line": 8318,
+            "script": "149"
+          },
+          {
+            "type": "message",
+            "line": 11,
+            "script": "241"
+          }
+        ]
+      },
+      "connectedNodes": 888
+    },
+    {
+      "batch": 2,
+      "memory": {
+        "usedSize": 9859608,
+        "totalSize": 11157504,
+        "embedderHeapUsedSize": 7383520,
+        "backingStorageSize": 4520858
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 10216,
+        "jsEventListeners": 1331
+      },
+      "owned": {
+        "resize": {
+          "created": 223,
+          "observed": 11,
+          "disconnected": 220
+        },
+        "sessionMaps": [
+          1,
+          1,
+          0,
+          0,
+          3,
+          0
+        ]
+      },
+      "listeners": {
+        "document": [
+          {
+            "type": "keydown",
+            "line": 142,
+            "script": "5"
+          },
+          {
+            "type": "pointerdown",
+            "line": 140,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 180,
+            "script": "29"
+          },
+          {
+            "type": "pointercancel",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointercancel",
+            "line": 185,
+            "script": "29"
+          },
+          {
+            "type": "keyup",
+            "line": 143,
+            "script": "5"
+          },
+          {
+            "type": "click",
+            "line": 144,
+            "script": "5"
+          },
+          {
+            "type": "pointermove",
+            "line": 168,
+            "script": "29"
+          },
+          {
+            "type": "keydown",
+            "line": 8,
+            "script": "41"
+          },
+          {
+            "type": "keydown",
+            "line": 692,
+            "script": "5"
+          },
+          {
+            "type": "keydown",
+            "line": 65,
+            "script": "45"
+          },
+          {
+            "type": "pointerdown",
+            "line": 80,
+            "script": "45"
+          },
+          {
+            "type": "change",
+            "line": 353,
+            "script": "5"
+          },
+          {
+            "type": "visibilitychange",
+            "line": 221,
+            "script": "48"
+          }
+        ],
+        "window": [
+          {
+            "type": "mousemove",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerdown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchstart",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchend",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchcancel",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mousedown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mouseup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "click",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "auxclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "dblclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "contextmenu",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "resize",
+            "line": 1444,
+            "script": "5"
+          },
+          {
+            "type": "beforeunload",
+            "line": 139,
+            "script": "5"
+          },
+          {
+            "type": "__playwright_global_listeners_check__",
+            "line": 8318,
+            "script": "149"
+          },
+          {
+            "type": "message",
+            "line": 11,
+            "script": "241"
+          }
+        ]
+      },
+      "connectedNodes": 888
+    },
+    {
+      "batch": 3,
+      "memory": {
+        "usedSize": 9874148,
+        "totalSize": 10633216,
+        "embedderHeapUsedSize": 7100240,
+        "backingStorageSize": 4520858
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 10216,
+        "jsEventListeners": 1331
+      },
+      "owned": {
+        "resize": {
+          "created": 238,
+          "observed": 11,
+          "disconnected": 235
+        },
+        "sessionMaps": [
+          1,
+          1,
+          0,
+          0,
+          3,
+          0
+        ]
+      },
+      "listeners": {
+        "document": [
+          {
+            "type": "keydown",
+            "line": 142,
+            "script": "5"
+          },
+          {
+            "type": "pointerdown",
+            "line": 140,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 180,
+            "script": "29"
+          },
+          {
+            "type": "pointercancel",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointercancel",
+            "line": 185,
+            "script": "29"
+          },
+          {
+            "type": "keyup",
+            "line": 143,
+            "script": "5"
+          },
+          {
+            "type": "click",
+            "line": 144,
+            "script": "5"
+          },
+          {
+            "type": "pointermove",
+            "line": 168,
+            "script": "29"
+          },
+          {
+            "type": "keydown",
+            "line": 8,
+            "script": "41"
+          },
+          {
+            "type": "keydown",
+            "line": 692,
+            "script": "5"
+          },
+          {
+            "type": "keydown",
+            "line": 65,
+            "script": "45"
+          },
+          {
+            "type": "pointerdown",
+            "line": 80,
+            "script": "45"
+          },
+          {
+            "type": "change",
+            "line": 353,
+            "script": "5"
+          },
+          {
+            "type": "visibilitychange",
+            "line": 221,
+            "script": "48"
+          }
+        ],
+        "window": [
+          {
+            "type": "mousemove",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerdown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchstart",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchend",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchcancel",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mousedown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mouseup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "click",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "auxclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "dblclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "contextmenu",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "resize",
+            "line": 1444,
+            "script": "5"
+          },
+          {
+            "type": "beforeunload",
+            "line": 139,
+            "script": "5"
+          },
+          {
+            "type": "__playwright_global_listeners_check__",
+            "line": 8318,
+            "script": "149"
+          },
+          {
+            "type": "message",
+            "line": 11,
+            "script": "241"
+          }
+        ]
+      },
+      "connectedNodes": 888
+    },
+    {
+      "batch": 4,
+      "memory": {
+        "usedSize": 9888560,
+        "totalSize": 10895360,
+        "embedderHeapUsedSize": 7211048,
+        "backingStorageSize": 4520858
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 10216,
+        "jsEventListeners": 1331
+      },
+      "owned": {
+        "resize": {
+          "created": 253,
+          "observed": 11,
+          "disconnected": 250
+        },
+        "sessionMaps": [
+          1,
+          1,
+          0,
+          0,
+          3,
+          0
+        ]
+      },
+      "listeners": {
+        "document": [
+          {
+            "type": "keydown",
+            "line": 142,
+            "script": "5"
+          },
+          {
+            "type": "pointerdown",
+            "line": 140,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointerup",
+            "line": 180,
+            "script": "29"
+          },
+          {
+            "type": "pointercancel",
+            "line": 141,
+            "script": "5"
+          },
+          {
+            "type": "pointercancel",
+            "line": 185,
+            "script": "29"
+          },
+          {
+            "type": "keyup",
+            "line": 143,
+            "script": "5"
+          },
+          {
+            "type": "click",
+            "line": 144,
+            "script": "5"
+          },
+          {
+            "type": "pointermove",
+            "line": 168,
+            "script": "29"
+          },
+          {
+            "type": "keydown",
+            "line": 8,
+            "script": "41"
+          },
+          {
+            "type": "keydown",
+            "line": 692,
+            "script": "5"
+          },
+          {
+            "type": "keydown",
+            "line": 65,
+            "script": "45"
+          },
+          {
+            "type": "pointerdown",
+            "line": 80,
+            "script": "45"
+          },
+          {
+            "type": "change",
+            "line": 353,
+            "script": "5"
+          },
+          {
+            "type": "visibilitychange",
+            "line": 221,
+            "script": "48"
+          }
+        ],
+        "window": [
+          {
+            "type": "mousemove",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerdown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "pointerup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchstart",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchend",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "touchcancel",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mousedown",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "mouseup",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "click",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "auxclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "dblclick",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "contextmenu",
+            "line": 8334,
+            "script": "149"
+          },
+          {
+            "type": "resize",
+            "line": 1444,
+            "script": "5"
+          },
+          {
+            "type": "beforeunload",
+            "line": 139,
+            "script": "5"
+          },
+          {
+            "type": "__playwright_global_listeners_check__",
+            "line": 8318,
+            "script": "149"
+          },
+          {
+            "type": "message",
+            "line": 11,
+            "script": "241"
+          }
+        ]
+      },
+      "connectedNodes": 888
+    }
+  ],
+  "objectCycles": {
+    "counts": [
+      {
+        "cycle": 0,
+        "dom": {
+          "documents": 1,
+          "nodes": 10125,
+          "jsEventListeners": 1321
+        },
+        "heap": {
+          "usedSize": 9918544,
+          "totalSize": 11157504,
+          "embedderHeapUsedSize": 7355280,
+          "backingStorageSize": 4486084
+        }
+      },
+      {
+        "cycle": 1,
+        "dom": {
+          "documents": 1,
+          "nodes": 10125,
+          "jsEventListeners": 1321
+        },
+        "heap": {
+          "usedSize": 9999156,
+          "totalSize": 11157504,
+          "embedderHeapUsedSize": 7232648,
+          "backingStorageSize": 4486120
+        }
+      },
+      {
+        "cycle": 2,
+        "dom": {
+          "documents": 1,
+          "nodes": 10125,
+          "jsEventListeners": 1321
+        },
+        "heap": {
+          "usedSize": 10089496,
+          "totalSize": 11419648,
+          "embedderHeapUsedSize": 7257840,
+          "backingStorageSize": 4486156
+        }
+      },
+      {
+        "cycle": 3,
+        "dom": {
+          "documents": 1,
+          "nodes": 10125,
+          "jsEventListeners": 1321
+        },
+        "heap": {
+          "usedSize": 10106328,
+          "totalSize": 11419648,
+          "embedderHeapUsedSize": 7335128,
+          "backingStorageSize": 4486192
+        }
+      },
+      {
+        "cycle": 4,
+        "dom": {
+          "documents": 1,
+          "nodes": 10125,
+          "jsEventListeners": 1321
+        },
+        "heap": {
+          "usedSize": 10148752,
+          "totalSize": 11419648,
+          "embedderHeapUsedSize": 7309584,
+          "backingStorageSize": 4486228
+        }
+      },
+      {
+        "cycle": 5,
+        "dom": {
+          "documents": 1,
+          "nodes": 10125,
+          "jsEventListeners": 1321
+        },
+        "heap": {
+          "usedSize": 10223768,
+          "totalSize": 11419648,
+          "embedderHeapUsedSize": 7283304,
+          "backingStorageSize": 4486314
+        }
+      }
+    ],
+    "projectReplacements": 3,
+    "cachesCleared": true
+  },
+  "finishedCaptureSubscriptions": 0,
+  "loopFramePacing": [
+    {
+      "layers": 4,
+      "intervalMs": {
+        "count": 119,
+        "median": 16.699999999999818,
+        "p95": 17.200000000000273,
+        "worst": 19.899999999999864
+      },
+      "rawFirstIntervalMs": 11.699999997019745
+    },
+    {
+      "layers": 8,
+      "intervalMs": {
+        "count": 119,
+        "median": 16.699999999999818,
+        "p95": 16.90000000000009,
+        "worst": 17
+      },
+      "rawFirstIntervalMs": 11.5
+    },
+    {
+      "layers": 16,
+      "intervalMs": {
+        "count": 119,
+        "median": 16.699999999999818,
+        "p95": 16.90000000000009,
+        "worst": 17.800000000000068
+      },
+      "rawFirstIntervalMs": -4.499999997019813
+    }
+  ],
+  "framePacingMethod": "Exactly the first rAF interval is excluded for every layer count because initialization compares performance.now with a pending rAF timestamp. All raw intervals, including first values, are retained. No audio threshold changed.",
+  "beforeAnalysis": "retained-resource-analysis.json",
+  "scope": "Stable named resource counts do not prove absence of all leaks. Heap trend is retained. Worker/stream/buffer/URL/timer/audio-node lifecycle and distinct pointer/redraw/initial-render timing remain R08."
+}

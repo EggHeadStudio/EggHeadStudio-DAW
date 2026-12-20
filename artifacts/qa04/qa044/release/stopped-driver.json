@@ -1,0 +1,4 @@
+﻿{
+    "ProcessId":  30144,
+    "CommandLine":  "\"C:\\Users\\mfi0alta\\AppData\\Local\\Microsoft\\WinGet\\Packages\\OpenJS.NodeJS.LTS_Microsoft.Winget.Source_8wekyb3d8bbwe\\node-v24.20.0-win-x64\\node.exe\" scripts/run-qa044-final.mjs"
+}

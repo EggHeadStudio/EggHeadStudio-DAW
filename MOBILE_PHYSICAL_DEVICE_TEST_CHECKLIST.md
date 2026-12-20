@@ -1,3 +1,13 @@
+# QA-04.4 device acceptance handoff
+
+The new practical owner checklist is [QA-05_DEVICE_ACCEPTANCE.md](./QA-05_DEVICE_ACCEPTANCE.md).
+It is preparation only; QA-05 has not started. Preserve all historical records
+below. Execute the current candidate separately on iPhone, Android and Windows
+PWA, including the Recording safety dock in landscape, recovery downloads,
+header Mute/Solo after Mixer close and user preset management. Engine availability
+has changed since QA-04.3: read the new browser-engine report, not old unavailable
+executable messages. Current automated results/build are in QA-04_REPORT.md.
+
 # Mobile Physical-Device Test Checklist
 
 ## QA-04.3 physical checks - pending

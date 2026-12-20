@@ -1,7 +1,10 @@
+import {editorSession} from './editor-session.js';
 const escapeHTML = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const keyMap = ['1','2','3','4','5','6','7','8','9','0','q','w','e','r','t','y'];
-const histories=new Map();
-const selectedPads=new Map();
+let drumListeners;
+export function disposeDrumRackUI(){drumListeners?.abort();drumListeners=null}
+const histories=editorSession.map();
+const selectedPads=editorSession.map();
 
 export function renderDrumRackHTML(track, assets) {
   const rack=track.drumRack,visible=visiblePads(track);
@@ -27,7 +30,8 @@ export function renderDrumRackHTML(track, assets) {
 }
 
 export function wireDrumRackUI(root,{track,assets,buffers,engine,tracks,save,notify,preview,back,refresh}) {
-  const rack=track.drumRack;
+  disposeDrumRackUI();drumListeners=new AbortController();
+  const rack=track.drumRack,surface=root.querySelector('.drum-rack-studio');
   const visible=visiblePads(track);
   const key=track.pattern.id||track.id;
   let history=histories.get(key);if(!history){history={undo:[],redo:[]};histories.set(key,history)}
@@ -41,7 +45,7 @@ export function wireDrumRackUI(root,{track,assets,buffers,engine,tracks,save,not
   root.querySelector('#removePad').onclick=async()=>{
     const pad=visible[selected];if(!pad)return;
     const references=padReferenceCount(track,pad);let notes;
-    if(references){notes=await askPadRemoval(pad.name,references);if(!notes)return}
+    if(references){notes=await askPadRemoval(pad.name,references);if(!notes||!surface.isConnected||!rack.pads.includes(pad))return}
     try{
       const result=removePad(track,pad.id,{notes});
       selectedPads.set(track.id,Math.max(0,selected-1));save();refresh();
@@ -62,9 +66,11 @@ export function wireDrumRackUI(root,{track,assets,buffers,engine,tracks,save,not
   };
   const selected=Math.min(selectedPads.get(track.id)||0,visible.length-1);
   const assign=async(index,id)=>{
+    const pad=rack.pads[index];
     await assets.get(id)?.load?.();
+    if(!surface.isConnected||!rack.pads.includes(pad))return;
     if(id&&(!assets.has(id)||!buffers.has(id)))throw new Error('Import and load that sample before assignment.');
-    assignPadSource(rack.pads[index],assets.get(id));selectedPads.set(track.id,index);save();refresh();
+    assignPadSource(pad,assets.get(id));selectedPads.set(track.id,rack.pads.indexOf(pad));save();refresh();
   };
   root.querySelectorAll('[data-choose-pad]').forEach(button=>button.onclick=()=>showSamplePicker({assets,buffers,preview,notify,onSelect:id=>assign(Number(button.dataset.choosePad),id)}));
   root.querySelectorAll('[data-pad]').forEach(element=>bindSampleDrop(element,id=>assign(Number(element.dataset.pad),id),notify));
@@ -87,7 +93,7 @@ export function wireDrumRackUI(root,{track,assets,buffers,engine,tracks,save,not
       const heading=root.querySelector('.selected-pad-editor h3');
       if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView({block:'center'})}
     });
-  });
+  },{signal:drumListeners.signal});
   function trigger(index) {
     const button=root.querySelector(`[data-trigger="${index}"]`);
     if(!button||!visible[index])return;
@@ -103,9 +109,9 @@ export function wireDrumRackUI(root,{track,assets,buffers,engine,tracks,save,not
     notes.sort((a,b)=>a.beat-b.beat);save();button.classList.toggle('step-active',found<0);button.setAttribute('aria-pressed',String(found<0));
   });
   root.addEventListener('keydown',event=>{
-    if(event.target.matches('input,select')||event.ctrlKey||event.metaKey||event.altKey)return;
+    if(event.target.matches('input,select,textarea,[contenteditable="true"]')||event.ctrlKey||event.metaKey||event.altKey)return;
     const index=keyMap.indexOf(event.key.toLowerCase());if(index>=0)trigger(index);
-  });
+  },{signal:drumListeners.signal});
   root.focus({preventScroll:true});
 }
 import {assignPadSource,bindSampleDrop,resetPad,showSamplePicker} from './instrument-source.js';

@@ -1,0 +1,50 @@
+ M .gitignore
+ M DESIGN_SYSTEM.md
+ M EHS_FORMAT_SPEC.md
+ M IDEA.md
+ M LOOP_STUDIO_GUIDE.md
+ M LOOP_STUDIO_SPEC.md
+ M MOBILE_ARRANGEMENT_GESTURES.md
+ M MOBILE_PERFORMANCE_MODES.md
+ M MOBILE_PHYSICAL_DEVICE_TEST_CHECKLIST.md
+ M PROJECT_STATUS.md
+ M PWA_ARCHITECTURE.md
+ M QA-04_REPORT.md
+ M README.md
+ M UI_UX_AUDIT_BACKLOG.md
+ M scripts/run-ui-qa.mjs
+ M src/app.js
+ M src/arrangement-workspace.js
+ M src/drum-rack-ui.js
+ M src/loop-layer-actions.js
+ M src/loop-studio.js
+ M src/mobile-focus.js
+ M src/mobile-workspace.js
+ M src/recording-studio.js
+ M src/sampler-ui.js
+ M src/studio-workflows.js
+ M src/studio.css
+ M src/workspace-ui.js
+ M tests/live-loop-continuity.test.js
+ M tests/loop-layer-actions.test.js
+ M tests/mobile-arrangement-browser.js
+ M tests/mobile-production-browser.js
+ M tests/mobile-production-matrix.js
+ M tests/ui-completion-host.js
+ M tests/ui-studio-transform-host.js
+?? QA-05_DEVICE_ACCEPTANCE.md
+?? artifacts/qa04/qa044/
+?? scripts/run-cross-engine-qa.mjs
+?? scripts/run-qa044-final.mjs
+?? scripts/run-source-qa.mjs
+?? src/confirm-action.js
+?? src/editor-session.js
+?? src/preset-library.js
+?? tests/arrangement-pinch-browser.js
+?? tests/device-parameter-browser.js
+?? tests/editor-session.test.js
+?? tests/preset-library.test.js
+?? tests/ui-arrangement-gestures-host.js
+?? tests/ui-engineering-host.js
+?? tests/ui-journeys-host.js
+?? tests/ui-recording-states-host.js

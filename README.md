@@ -1,6 +1,45 @@
 # EggHeadStudio DAW — Browser DAW (prototype v0.1)
 
-## Current QA-04.3 UI work
+## QA-04.4 engineering continuation
+
+The continuation corrects workspace listener/observer retention, stale editor
+ownership, repeated keyboard range editing, and mobile Mixer/menu access.
+Recording keeps its original capture/recovery controls reachable in short
+viewports. Tracks/takes use asynchronous guarded removal; user presets have
+rename, duplicate, remove and session Undo/Redo management. The shared design
+system and official artwork remain in place.
+
+Decision: **B - QA-04 partial completion**. Shared parameter/take-edit history,
+track duplication and the remaining state/integration/journey matrices still
+need executable closure. The selected mobile Mastering device now presents its
+complete EQ and module controls within the available width.
+
+[QA-04_REPORT.md](./QA-04_REPORT.md) is the authority for the exact current build,
+measured acceptance and remaining engineering gates. New evidence is under
+`artifacts/qa04/qa044/`; earlier run directories preserve intermediate failures.
+The [visual review](./artifacts/qa04/qa044/visual-review.html) uses real screenshots.
+[QA-05 device instructions](./QA-05_DEVICE_ACCEPTANCE.md) are prepared for owner
+review; QA-05 has not started. No commit, push or deployment is automatic.
+
+To rerun the serial regression gates, choose a fresh evidence label:
+
+```powershell
+$env:EHS_QA044_RUN='new-review-run'
+node scripts/run-qa044-final.mjs
+```
+
+The runner preserves an existing command ledger, uses relative Windows artifact
+paths and stops at a failed functional gate. `STOP_AFTER_CURRENT` in the run's
+evidence directory requests a clean stop after the executing gate. Its separate
+browser-engine result retains capability limitations as release gates.
+Changed JavaScript syntax checks and the source/fixture freeze manifest are
+separate preparation steps; this batch records them in `reviewed/syntax.json`
+and `reviewed/source-fixture-freeze.json` under the evidence root. The collector
+`artifacts/qa04/qa044/collect-evidence.py` derives the root summaries only after a
+complete run and verifies both the freeze and distribution hashes. It does not
+replace the source audit or implement the remaining gates.
+
+## QA-04.3 foundation (historical)
 
 A structural studio redesign now includes the compact desktop rail/transport,
 one-row phone header, waveform-plus-inspector Sample Studio, Recording capture

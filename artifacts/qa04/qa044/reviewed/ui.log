@@ -1,0 +1,14 @@
+{"package":"QA-04 workspace UI acceptance","phase":"qa044/reviewed/ui","origin":"http://127.0.0.1:62689","buildId":"2e0f0f5d3c7308f2cf56","fixtureRevision":"f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17","sourceRevision":"46353d688246c93b1361f487fd7e0dea9f569d63","edgePath":"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"}
+{"capture":"loop","phase":"qa044/reviewed/ui"}
+{"capture":"arrangement","phase":"qa044/reviewed/ui"}
+{"capture":"sampler-piano","phase":"qa044/reviewed/ui"}
+{"capture":"keys-performance","phase":"qa044/reviewed/ui"}
+{"capture":"drum-sequencer","phase":"qa044/reviewed/ui"}
+{"capture":"rack-performance","phase":"qa044/reviewed/ui"}
+{"capture":"rack-inspector","phase":"qa044/reviewed/ui"}
+{"capture":"recording","phase":"qa044/reviewed/ui"}
+{"capture":"master","phase":"qa044/reviewed/ui"}
+{"capture":"export","phase":"qa044/reviewed/ui"}
+{"capture":"sample","phase":"qa044/reviewed/ui"}
+{"capture":"export-range","phase":"qa044/reviewed/ui"}
+{"capture":"project","phase":"qa044/reviewed/ui"}

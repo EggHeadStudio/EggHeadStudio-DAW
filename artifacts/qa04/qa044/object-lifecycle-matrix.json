@@ -1,0 +1,1870 @@
+{
+  "scope": "Per-object operations audit. Scoped verification is separate from full mandatory protected/error/input-state closure; unfinished implementation is explicitly identified.",
+  "groupedAudit": [
+    {
+      "family": "Audio/Sampler/Drum tracks",
+      "entry": "Track menu",
+      "implementation": "src/track-actions.js; src/project-state.js",
+      "covered": "Create/name/color/reorder/delete/Cancel/Undo/Redo/reload/EHS; stopped and playback deletion",
+      "remaining": "All stale/held/recovery permutations remain partial"
+    },
+    {
+      "family": "Audio/instrument clips and patterns",
+      "entry": "Arrangement menus / pattern controls",
+      "implementation": "src/instrument-clips.js; src/arrangement.js",
+      "covered": "Create/select/trim/move/duplicate/remove/history/restore representative cases",
+      "remaining": "Complete pointer cancellation, lost capture and long-pattern combinations"
+    },
+    {
+      "family": "Piano notes",
+      "entry": "Piano Roll",
+      "implementation": "src/piano-model.js",
+      "covered": "Create/multi-select/move/resize/velocity/quantize/delete/history",
+      "remaining": "All input-method and viewport transitions"
+    },
+    {
+      "family": "Drum steps/pads",
+      "entry": "Step grid / selected pad",
+      "implementation": "src/drum-rack-ui.js; src/drum-pads.js",
+      "covered": "Step edit/history; stable pad IDs, source replacement, remove and bank performance",
+      "remaining": "Complete pad Undo and all held replacement permutations"
+    },
+    {
+      "family": "Sampler/pad sample assignments",
+      "entry": "Source picker / Clear Sample",
+      "implementation": "src/instrument-source.js; src/sampler-ui.js; src/drum-rack-ui.js",
+      "covered": "Assign/replace/clear; stale async owner guards; shared PCM retained",
+      "remaining": "Full fault/pointer/held-note matrix"
+    },
+    {
+      "family": "Loop layers/takes",
+      "entry": "Layer menu / inspector",
+      "implementation": "src/loop-layer-actions.js; src/loop-studio.js",
+      "covered": "32 lifecycle cases; four-source membership continuity; source/asset ownership",
+      "remaining": "All-family clear/take-delete/Redo PCM combinations"
+    },
+    {
+      "family": "Recording takes",
+      "entry": "Edit / remove take disclosure",
+      "implementation": "src/recording-studio.js",
+      "covered": "Review/edit/activation; async Cancel/remove/Undo; exactly-once recovery retry",
+      "remaining": "Complete edit/activation history and stale-dialog permutations"
+    },
+    {
+      "family": "User samples/folders",
+      "entry": "Sample Browser visible actions",
+      "implementation": "src/sample-library.js",
+      "covered": "Import/nested ZIP/dedup/tree/search/create/manage/remove/reference retention",
+      "remaining": "Full folder move/rename/conflict/error journeys at every breakpoint"
+    },
+    {
+      "family": "Track/sample/master effects",
+      "entry": "Device shell / Remove",
+      "implementation": "src/device-ui.js; src/audio.js",
+      "covered": "All seven effects; bypass/order/remove; shared scalar endpoints; real renderer",
+      "remaining": "All per-context parameter-specific signal/history/preset combinations"
+    },
+    {
+      "family": "Optional Mastering modules",
+      "entry": "Master module controls",
+      "implementation": "src/mastering.js",
+      "covered": "Selection, bypass, order, resets and measured EQ/limiter paths",
+      "remaining": "Every module/control lifecycle across all states"
+    },
+    {
+      "family": "User presets",
+      "entry": "Manage user presets",
+      "implementation": "src/preset-library.js",
+      "covered": "Rename/duplicate/remove/Cancel/Undo/Redo; stale revision detection; applied DSP retained",
+      "remaining": "Complete effect and master preset reload/portable/conflict UI combinations"
+    },
+    {
+      "family": "Sidechain assignments",
+      "entry": "Compressor routing disclosure",
+      "implementation": "src/sidechain-processor.js; src/app.js",
+      "covered": "Connect/disconnect; source deletion/structural Undo; existing live/offline tests",
+      "remaining": "Full integration signal and preset matrix"
+    },
+    {
+      "family": "Backing selections",
+      "entry": "Loop / Recording backing",
+      "implementation": "src/loop-backing.js; src/recording-model.js",
+      "covered": "Off/whole/range/repeat/level/selected tracks; project reset prunes sessions",
+      "remaining": "All capture/recovery/restore combinations"
+    },
+    {
+      "family": "Master range",
+      "entry": "Master lane / Export reset",
+      "implementation": "src/app.js; src/arrangement.js",
+      "covered": "Keyboard/pointer edits and reset, Undo/Redo; cancel/lost capture restore absence",
+      "remaining": "All pointer/touch/resize combinations"
+    },
+    {
+      "family": "Release metadata/artwork",
+      "entry": "Export Studio",
+      "implementation": "src/release-metadata.js; src/app.js",
+      "covered": "Existing metadata/image/ZIP validation and connected audio exports",
+      "remaining": "Full actual UI replacement/remove/cancel/history/error matrix"
+    },
+    {
+      "family": "Protected Master/factory assets",
+      "entry": "System-owned",
+      "implementation": "src/project-state.js; src/factory-library.js",
+      "covered": "Permanent bus and immutable factory/source ownership",
+      "remaining": "Create/rename/delete of protected objects is intentionally N/A"
+    }
+  ],
+  "objects": [
+    {
+      "id": "B01",
+      "object": "Audio track",
+      "implementation": "src/track-actions.js; src/project-state.js",
+      "entry": "Arrangement + Add Track / track menu",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "rename": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "duplicate": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "The current track menu has no complete independent track-duplicate workflow."
+        },
+        "moveReorder": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "clearReset": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Complete track clear/reset and associated history matrix remains open."
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "cancelRemoval": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "undo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "redo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        }
+      }
+    },
+    {
+      "id": "B02",
+      "object": "Sampler track",
+      "implementation": "src/track-actions.js; src/project-state.js",
+      "entry": "Arrangement + Add Track / track menu",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "rename": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "duplicate": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "The current track menu has no complete independent track-duplicate workflow."
+        },
+        "moveReorder": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "clearReset": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Complete track clear/reset and associated history matrix remains open."
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "cancelRemoval": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "undo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "redo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        }
+      }
+    },
+    {
+      "id": "B03",
+      "object": "Drum Rack track",
+      "implementation": "src/track-actions.js; src/project-state.js",
+      "entry": "Arrangement + Add Track / track menu",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "rename": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "duplicate": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "The current track menu has no complete independent track-duplicate workflow."
+        },
+        "moveReorder": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "clearReset": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Complete track clear/reset and associated history matrix remains open."
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "cancelRemoval": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "undo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "redo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json"
+        }
+      }
+    },
+    {
+      "id": "B04",
+      "object": "Audio clip",
+      "implementation": "src/arrangement.js; src/instrument-clips.js; src/pattern-editor.js",
+      "entry": "Arrangement clip/Edit menus and pattern controls",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "rename": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Pattern naming exists; distinct clip-instance naming and full rename acceptance are not closed."
+        },
+        "duplicate": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "moveReorder": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "clearReset": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "cancelRemoval": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "undo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "redo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        }
+      }
+    },
+    {
+      "id": "B05",
+      "object": "Instrument clip",
+      "implementation": "src/arrangement.js; src/instrument-clips.js; src/pattern-editor.js",
+      "entry": "Arrangement clip/Edit menus and pattern controls",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "rename": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Pattern naming exists; distinct clip-instance naming and full rename acceptance are not closed."
+        },
+        "duplicate": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "moveReorder": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "clearReset": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "cancelRemoval": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "undo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "redo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        }
+      }
+    },
+    {
+      "id": "B06",
+      "object": "Pattern",
+      "implementation": "src/arrangement.js; src/instrument-clips.js; src/pattern-editor.js",
+      "entry": "Arrangement clip/Edit menus and pattern controls",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "rename": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Pattern naming exists; distinct clip-instance naming and full rename acceptance are not closed."
+        },
+        "duplicate": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "moveReorder": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "clearReset": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "cancelRemoval": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "undo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "redo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/arrangement-gestures/evidence.json; reviewed/closure.log"
+        }
+      }
+    },
+    {
+      "id": "B07",
+      "object": "Piano note",
+      "implementation": "src/piano-model.js; src/sampler-ui.js",
+      "entry": "Piano Roll",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/piano-model.test.js"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/piano-model.test.js"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/piano-model.test.js"
+        },
+        "rename": {
+          "status": "not-applicable",
+          "reason": "Pitch/beat identify notes; there is no independent note name."
+        },
+        "duplicate": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/piano-model.test.js"
+        },
+        "moveReorder": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/piano-model.test.js"
+        },
+        "clearReset": {
+          "status": "not-applicable",
+          "reason": "Remove the event or edit its existing parameters."
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/piano-model.test.js"
+        },
+        "cancelRemoval": {
+          "status": "not-applicable",
+          "reason": "Immediate note deletion uses editor Undo."
+        },
+        "undo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/piano-model.test.js"
+        },
+        "redo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/piano-model.test.js"
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/piano-model.test.js"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/piano-model.test.js"
+        }
+      }
+    },
+    {
+      "id": "B08",
+      "object": "Drum step",
+      "implementation": "src/drum-rack-ui.js",
+      "entry": "Step grid",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/drum-pads.test.js"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/drum-pads.test.js"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/drum-pads.test.js"
+        },
+        "rename": {
+          "status": "not-applicable",
+          "reason": "A step is a fixed musical grid position."
+        },
+        "duplicate": {
+          "status": "not-applicable",
+          "reason": "Activate another position, or duplicate the owning pattern."
+        },
+        "moveReorder": {
+          "status": "not-applicable",
+          "reason": "Positions remain fixed; event/pattern editing owns musical timing."
+        },
+        "clearReset": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/drum-pads.test.js"
+        },
+        "cancelRemoval": {
+          "status": "not-applicable",
+          "reason": "Toggling uses immediate pattern Undo."
+        },
+        "undo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/drum-pads.test.js"
+        },
+        "redo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/drum-pads.test.js"
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/drum-pads.test.js"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/drum-pads.test.js"
+        }
+      }
+    },
+    {
+      "id": "B09",
+      "object": "Drum pad",
+      "implementation": "src/drum-pads.js; src/drum-rack-ui.js",
+      "entry": "Add Pad / selected-pad inspector",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json; tests/drum-pads.test.js"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json; tests/drum-pads.test.js"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json; tests/drum-pads.test.js"
+        },
+        "rename": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json; tests/drum-pads.test.js"
+        },
+        "duplicate": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Independent pad duplication and associated complete history are not closed."
+        },
+        "moveReorder": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "clearReset": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json; tests/drum-pads.test.js"
+        },
+        "cancelRemoval": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json; tests/drum-pads.test.js"
+        },
+        "undo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Pad structure/settings do not have a fully verified common history transaction."
+        },
+        "redo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Pad structure/settings history remains partial."
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json; tests/drum-pads.test.js"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/journeys/evidence.json; tests/drum-pads.test.js"
+        }
+      }
+    },
+    {
+      "id": "B10",
+      "object": "Sampler assignment",
+      "implementation": "src/instrument-source.js; src/sampler-ui.js; src/drum-rack-ui.js",
+      "entry": "Choose/replace/Clear Sample",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/source-acceptance.json; tests/mobile-performance-audio-routing.test.js"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/source-acceptance.json; tests/mobile-performance-audio-routing.test.js"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/source-acceptance.json; tests/mobile-performance-audio-routing.test.js"
+        },
+        "rename": {
+          "status": "not-applicable",
+          "reason": "The source asset has its own library identity."
+        },
+        "duplicate": {
+          "status": "not-applicable",
+          "reason": "Assign the same immutable sample to another instrument/pad."
+        },
+        "moveReorder": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "clearReset": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/source-acceptance.json; tests/mobile-performance-audio-routing.test.js"
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/source-acceptance.json; tests/mobile-performance-audio-routing.test.js"
+        },
+        "cancelRemoval": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "undo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Full source-assignment history and held-voice/recovery permutations are not closed."
+        },
+        "redo": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/source-acceptance.json; tests/mobile-performance-audio-routing.test.js"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/source-acceptance.json; tests/mobile-performance-audio-routing.test.js"
+        }
+      }
+    },
+    {
+      "id": "B11",
+      "object": "Pad sample assignment",
+      "implementation": "src/instrument-source.js; src/sampler-ui.js; src/drum-rack-ui.js",
+      "entry": "Choose/replace/Clear Sample",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/source-acceptance.json; tests/mobile-performance-audio-routing.test.js"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/source-acceptance.json; tests/mobile-performance-audio-routing.test.js"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/source-acceptance.json; tests/mobile-performance-audio-routing.test.js"
+        },
+        "rename": {
+          "status": "not-applicable",
+          "reason": "The source asset has its own library identity."
+        },
+        "duplicate": {
+          "status": "not-applicable",
+          "reason": "Assign the same immutable sample to another instrument/pad."
+        },
+        "moveReorder": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "clearReset": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/source-acceptance.json; tests/mobile-performance-audio-routing.test.js"
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/source-acceptance.json; tests/mobile-performance-audio-routing.test.js"
+        },
+        "cancelRemoval": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "undo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Full source-assignment history and held-voice/recovery permutations are not closed."
+        },
+        "redo": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/source-acceptance.json; tests/mobile-performance-audio-routing.test.js"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/source-acceptance.json; tests/mobile-performance-audio-routing.test.js"
+        }
+      }
+    },
+    {
+      "id": "B12",
+      "object": "Loop layer",
+      "implementation": "src/loop-layer-actions.js; src/loop-studio.js; src/app.js",
+      "entry": "Layer menu / circle inspector",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/lifecycle/evidence.json; reviewed/transform/evidence.json; reviewed/closure.log"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/lifecycle/evidence.json; reviewed/transform/evidence.json; reviewed/closure.log"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/lifecycle/evidence.json; reviewed/transform/evidence.json; reviewed/closure.log"
+        },
+        "rename": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "duplicate": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "An independent Loop layer/take duplicate workflow is not closed. Arrangement transfer is a different operation and does not make duplication non-applicable."
+        },
+        "moveReorder": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/lifecycle/evidence.json; reviewed/transform/evidence.json; reviewed/closure.log"
+        },
+        "clearReset": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/lifecycle/evidence.json; reviewed/transform/evidence.json; reviewed/closure.log"
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/lifecycle/evidence.json; reviewed/transform/evidence.json; reviewed/closure.log"
+        },
+        "cancelRemoval": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/lifecycle/evidence.json; reviewed/transform/evidence.json; reviewed/closure.log"
+        },
+        "undo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/lifecycle/evidence.json; reviewed/transform/evidence.json; reviewed/closure.log"
+        },
+        "redo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/lifecycle/evidence.json; reviewed/transform/evidence.json; reviewed/closure.log"
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/lifecycle/evidence.json; reviewed/transform/evidence.json; reviewed/closure.log"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/lifecycle/evidence.json; reviewed/transform/evidence.json; reviewed/closure.log"
+        }
+      }
+    },
+    {
+      "id": "B13",
+      "object": "Loop take",
+      "implementation": "src/loop-layer-actions.js; src/loop-studio.js; src/app.js",
+      "entry": "Layer menu / circle inspector",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/lifecycle/evidence.json; reviewed/transform/evidence.json; reviewed/closure.log"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/lifecycle/evidence.json; reviewed/transform/evidence.json; reviewed/closure.log"
+        },
+        "edit": {
+          "status": "partial",
+          "reason": "Layer-level lifecycle acceptance does not certify every individual take operation. Shared implementation/source evidence exists; individual take UI/history/protected-state combinations remain open R02/R05."
+        },
+        "rename": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "duplicate": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "An independent Loop layer/take duplicate workflow is not closed. Arrangement transfer is a different operation and does not make duplication non-applicable."
+        },
+        "moveReorder": {
+          "status": "partial",
+          "reason": "Layer-level lifecycle acceptance does not certify every individual take operation. Shared implementation/source evidence exists; individual take UI/history/protected-state combinations remain open R02/R05."
+        },
+        "clearReset": {
+          "status": "partial",
+          "reason": "Layer-level lifecycle acceptance does not certify every individual take operation. Shared implementation/source evidence exists; individual take UI/history/protected-state combinations remain open R02/R05."
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/lifecycle/evidence.json; reviewed/transform/evidence.json; reviewed/closure.log"
+        },
+        "cancelRemoval": {
+          "status": "partial",
+          "reason": "Layer-level lifecycle acceptance does not certify every individual take operation. Shared implementation/source evidence exists; individual take UI/history/protected-state combinations remain open R02/R05."
+        },
+        "undo": {
+          "status": "partial",
+          "reason": "Layer-level lifecycle acceptance does not certify every individual take operation. Shared implementation/source evidence exists; individual take UI/history/protected-state combinations remain open R02/R05."
+        },
+        "redo": {
+          "status": "partial",
+          "reason": "Layer-level lifecycle acceptance does not certify every individual take operation. Shared implementation/source evidence exists; individual take UI/history/protected-state combinations remain open R02/R05."
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/lifecycle/evidence.json; reviewed/transform/evidence.json; reviewed/closure.log"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/lifecycle/evidence.json; reviewed/transform/evidence.json; reviewed/closure.log"
+        }
+      }
+    },
+    {
+      "id": "B14",
+      "object": "Recording take",
+      "implementation": "src/recording-studio.js",
+      "entry": "Take review / Edit-remove take",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/recording-states/evidence.json"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/recording-states/evidence.json"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/recording-states/evidence.json"
+        },
+        "rename": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/recording-states/evidence.json"
+        },
+        "duplicate": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "moveReorder": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "clearReset": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/recording-states/evidence.json"
+        },
+        "cancelRemoval": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/recording-states/evidence.json"
+        },
+        "undo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Removal has structural Undo. Trim/fade/gain/mute/activation edits do not all create coherent shared history checkpoints."
+        },
+        "redo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Only the verified structural removal history is certified."
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/recording-states/evidence.json"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/recording-states/evidence.json"
+        }
+      }
+    },
+    {
+      "id": "B15",
+      "object": "User sample",
+      "implementation": "src/sample-library.js; src/app.js",
+      "entry": "Sample Browser tree / visible contextual actions",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/source-acceptance.json; tests/sample-library.test.js"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/source-acceptance.json; tests/sample-library.test.js"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/source-acceptance.json; tests/sample-library.test.js"
+        },
+        "rename": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/source-acceptance.json; tests/sample-library.test.js"
+        },
+        "duplicate": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Audio content deduplicates; full folder copy/duplicate acceptance is not closed."
+        },
+        "moveReorder": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/source-acceptance.json; tests/sample-library.test.js"
+        },
+        "clearReset": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/source-acceptance.json; tests/sample-library.test.js"
+        },
+        "cancelRemoval": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "undo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Complete browser-library mutation history is not closed."
+        },
+        "redo": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/source-acceptance.json; tests/sample-library.test.js"
+        },
+        "portableRestore": {
+          "status": "not-applicable",
+          "reason": "Library folder/selection metadata is browser-local. Referenced audio remains portable through EHS."
+        }
+      }
+    },
+    {
+      "id": "B16",
+      "object": "User folder",
+      "implementation": "src/sample-library.js; src/app.js",
+      "entry": "Sample Browser tree / visible contextual actions",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/source-acceptance.json; tests/sample-library.test.js"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/source-acceptance.json; tests/sample-library.test.js"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/source-acceptance.json; tests/sample-library.test.js"
+        },
+        "rename": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/source-acceptance.json; tests/sample-library.test.js"
+        },
+        "duplicate": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Audio content deduplicates; full folder copy/duplicate acceptance is not closed."
+        },
+        "moveReorder": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/source-acceptance.json; tests/sample-library.test.js"
+        },
+        "clearReset": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/source-acceptance.json; tests/sample-library.test.js"
+        },
+        "cancelRemoval": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "undo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Complete browser-library mutation history is not closed."
+        },
+        "redo": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/source-acceptance.json; tests/sample-library.test.js"
+        },
+        "portableRestore": {
+          "status": "not-applicable",
+          "reason": "Library folder/selection metadata is browser-local. Referenced audio remains portable through EHS."
+        }
+      }
+    },
+    {
+      "id": "B17",
+      "object": "Track effect",
+      "implementation": "src/device-ui.js; src/audio.js; src/sample-editor.js",
+      "entry": "Device shell / Remove",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "rename": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Effect labels derive from type; per-instance naming is not implemented."
+        },
+        "duplicate": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "moveReorder": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "clearReset": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "cancelRemoval": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "undo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Sample effects use SampleEditor history; track/master parameter/chain mutations do not all create coherent common history transactions."
+        },
+        "redo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "The complete context-specific history matrix remains open."
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        }
+      }
+    },
+    {
+      "id": "B18",
+      "object": "Sample effect",
+      "implementation": "src/device-ui.js; src/audio.js; src/sample-editor.js",
+      "entry": "Device shell / Remove",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "rename": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Effect labels derive from type; per-instance naming is not implemented."
+        },
+        "duplicate": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "moveReorder": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "clearReset": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "cancelRemoval": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "undo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Sample effects use SampleEditor history; track/master parameter/chain mutations do not all create coherent common history transactions."
+        },
+        "redo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "The complete context-specific history matrix remains open."
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        }
+      }
+    },
+    {
+      "id": "B19",
+      "object": "Master effect",
+      "implementation": "src/device-ui.js; src/audio.js; src/sample-editor.js",
+      "entry": "Device shell / Remove",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "rename": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Effect labels derive from type; per-instance naming is not implemented."
+        },
+        "duplicate": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "moveReorder": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "clearReset": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "cancelRemoval": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "undo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Sample effects use SampleEditor history; track/master parameter/chain mutations do not all create coherent common history transactions."
+        },
+        "redo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "The complete context-specific history matrix remains open."
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/engineering/evidence.json; tests/ordered-audio-bus.test.js"
+        }
+      }
+    },
+    {
+      "id": "B20",
+      "object": "Optional mastering module",
+      "implementation": "src/mastering.js; src/app.js",
+      "entry": "Master module controls",
+      "operations": {
+        "create": {
+          "status": "not-applicable",
+          "reason": "Implemented processing stages are predefined; enable/select operates the existing stage."
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/mastering-phase3.test.js"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/mastering-phase3.test.js"
+        },
+        "rename": {
+          "status": "not-applicable",
+          "reason": "Processing-stage identities are predefined."
+        },
+        "duplicate": {
+          "status": "not-applicable",
+          "reason": "The mastering chain contains one instance of each defined stage."
+        },
+        "moveReorder": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/mastering-phase3.test.js"
+        },
+        "clearReset": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/mastering-phase3.test.js"
+        },
+        "remove": {
+          "status": "not-applicable",
+          "reason": "Use bypass for optional stages; the required final limiter remains protected."
+        },
+        "cancelRemoval": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "undo": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "redo": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/mastering-phase3.test.js"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; tests/mastering-phase3.test.js"
+        }
+      }
+    },
+    {
+      "id": "B21",
+      "object": "User preset",
+      "implementation": "src/preset-library.js",
+      "entry": "Manage user presets",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; tests/preset-library.test.js"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; tests/preset-library.test.js"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; tests/preset-library.test.js"
+        },
+        "rename": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; tests/preset-library.test.js"
+        },
+        "duplicate": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; tests/preset-library.test.js"
+        },
+        "moveReorder": {
+          "status": "not-applicable",
+          "reason": "A named local library has no musical ordering operation."
+        },
+        "clearReset": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; tests/preset-library.test.js"
+        },
+        "cancelRemoval": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; tests/preset-library.test.js"
+        },
+        "undo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; tests/preset-library.test.js"
+        },
+        "redo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; tests/preset-library.test.js"
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; tests/preset-library.test.js"
+        },
+        "portableRestore": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Existing mastering-preset EHS inclusion is preserved; complete per-context preset restore/conflict UI acceptance remains open."
+        }
+      }
+    },
+    {
+      "id": "B22",
+      "object": "Sidechain assignment",
+      "implementation": "src/app.js; src/recording-model.js; src/loop-backing.js",
+      "entry": "Compressor routing / backing disclosure",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/backing.log; tests/sidechain.test.js"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/backing.log; tests/sidechain.test.js"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/backing.log; tests/sidechain.test.js"
+        },
+        "rename": {
+          "status": "not-applicable",
+          "reason": "This is a reference/selection of an existing named track."
+        },
+        "duplicate": {
+          "status": "not-applicable",
+          "reason": "Add the corresponding reference/selection on another device or workspace."
+        },
+        "moveReorder": {
+          "status": "not-applicable",
+          "reason": "Routing/selection is not a spatially ordered object."
+        },
+        "clearReset": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/backing.log; tests/sidechain.test.js"
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/backing.log; tests/sidechain.test.js"
+        },
+        "cancelRemoval": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "undo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Source-track deletion restores routing through structural history; direct routing/selection history is not fully closed."
+        },
+        "redo": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/backing.log; tests/sidechain.test.js"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/backing.log; tests/sidechain.test.js"
+        }
+      }
+    },
+    {
+      "id": "B23",
+      "object": "Backing selection",
+      "implementation": "src/app.js; src/recording-model.js; src/loop-backing.js",
+      "entry": "Compressor routing / backing disclosure",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/backing.log; tests/sidechain.test.js"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/backing.log; tests/sidechain.test.js"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/backing.log; tests/sidechain.test.js"
+        },
+        "rename": {
+          "status": "not-applicable",
+          "reason": "This is a reference/selection of an existing named track."
+        },
+        "duplicate": {
+          "status": "not-applicable",
+          "reason": "Add the corresponding reference/selection on another device or workspace."
+        },
+        "moveReorder": {
+          "status": "not-applicable",
+          "reason": "Routing/selection is not a spatially ordered object."
+        },
+        "clearReset": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/backing.log; tests/sidechain.test.js"
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/backing.log; tests/sidechain.test.js"
+        },
+        "cancelRemoval": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "undo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Source-track deletion restores routing through structural history; direct routing/selection history is not fully closed."
+        },
+        "redo": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/backing.log; tests/sidechain.test.js"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/completion/evidence.json; reviewed/backing.log; tests/sidechain.test.js"
+        }
+      }
+    },
+    {
+      "id": "B24",
+      "object": "Master range",
+      "implementation": "src/app.js; src/arrangement.js",
+      "entry": "Master lane / Export reset",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; reviewed/arrangement-gestures/evidence.json"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; reviewed/arrangement-gestures/evidence.json"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; reviewed/arrangement-gestures/evidence.json"
+        },
+        "rename": {
+          "status": "not-applicable",
+          "reason": "There is one named project export range."
+        },
+        "duplicate": {
+          "status": "not-applicable",
+          "reason": "Setting the single range replaces its bounds."
+        },
+        "moveReorder": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; reviewed/arrangement-gestures/evidence.json"
+        },
+        "clearReset": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; reviewed/arrangement-gestures/evidence.json"
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; reviewed/arrangement-gestures/evidence.json"
+        },
+        "cancelRemoval": {
+          "status": "not-applicable",
+          "reason": "Reset uses structural Undo; cancelled pointer edits restore original bounds."
+        },
+        "undo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; reviewed/arrangement-gestures/evidence.json"
+        },
+        "redo": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; reviewed/arrangement-gestures/evidence.json"
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; reviewed/arrangement-gestures/evidence.json"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/engineering/evidence.json; reviewed/arrangement-gestures/evidence.json"
+        }
+      }
+    },
+    {
+      "id": "B25",
+      "object": "Release artwork",
+      "implementation": "src/release-metadata.js; src/app.js",
+      "entry": "Export Studio release controls",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "tests/release-package.test.js; reviewed/connected.log"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "tests/release-package.test.js; reviewed/connected.log"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "tests/release-package.test.js; reviewed/connected.log"
+        },
+        "rename": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "duplicate": {
+          "status": "not-applicable",
+          "reason": "Each release has one metadata/cover set."
+        },
+        "moveReorder": {
+          "status": "not-applicable",
+          "reason": "Release fields and cover have no musical order."
+        },
+        "clearReset": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "tests/release-package.test.js; reviewed/connected.log"
+        },
+        "cancelRemoval": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "undo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Complete metadata/artwork replacement/removal/cancel/history browser acceptance is not closed."
+        },
+        "redo": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "tests/release-package.test.js; reviewed/connected.log"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "tests/release-package.test.js; reviewed/connected.log"
+        }
+      }
+    },
+    {
+      "id": "B26",
+      "object": "Release metadata",
+      "implementation": "src/release-metadata.js; src/app.js",
+      "entry": "Export Studio release controls",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "tests/release-package.test.js; reviewed/connected.log"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "tests/release-package.test.js; reviewed/connected.log"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "tests/release-package.test.js; reviewed/connected.log"
+        },
+        "rename": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "duplicate": {
+          "status": "not-applicable",
+          "reason": "Each release has one metadata/cover set."
+        },
+        "moveReorder": {
+          "status": "not-applicable",
+          "reason": "Release fields and cover have no musical order."
+        },
+        "clearReset": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "tests/release-package.test.js; reviewed/connected.log"
+        },
+        "cancelRemoval": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "undo": {
+          "status": "not-implemented-or-not-closed",
+          "reason": "Complete metadata/artwork replacement/removal/cancel/history browser acceptance is not closed."
+        },
+        "redo": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "tests/release-package.test.js; reviewed/connected.log"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "tests/release-package.test.js; reviewed/connected.log"
+        }
+      }
+    },
+    {
+      "id": "B27",
+      "object": "Project",
+      "implementation": "src/project-state.js; src/portable-project.js",
+      "entry": "Project menu",
+      "operations": {
+        "create": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/closure.log; reviewed/offline.log; reviewed/engineering/evidence.json"
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/closure.log; reviewed/offline.log; reviewed/engineering/evidence.json"
+        },
+        "edit": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/closure.log; reviewed/offline.log; reviewed/engineering/evidence.json"
+        },
+        "rename": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/closure.log; reviewed/offline.log; reviewed/engineering/evidence.json"
+        },
+        "duplicate": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "moveReorder": {
+          "status": "not-applicable",
+          "reason": "One active project is loaded at a time."
+        },
+        "clearReset": {
+          "status": "partial",
+          "reason": "Representative model/UI coverage; full protected/error/input-state permutations remain open."
+        },
+        "remove": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/closure.log; reviewed/offline.log; reviewed/engineering/evidence.json"
+        },
+        "cancelRemoval": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/closure.log; reviewed/offline.log; reviewed/engineering/evidence.json"
+        },
+        "undo": {
+          "status": "not-applicable",
+          "reason": "History is session-scoped and resets on replacement."
+        },
+        "redo": {
+          "status": "not-applicable",
+          "reason": "Project replacement is not a redo operation."
+        },
+        "saveReload": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/closure.log; reviewed/offline.log; reviewed/engineering/evidence.json"
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/journeys/evidence.json; reviewed/closure.log; reviewed/offline.log; reviewed/engineering/evidence.json"
+        }
+      }
+    },
+    {
+      "id": "B28",
+      "object": "Permanent Master bus",
+      "implementation": "src/project-state.js; src/factory-library.js",
+      "entry": "Protected system object",
+      "operations": {
+        "create": {
+          "status": "not-applicable",
+          "reason": "System-owned identity is protected; edits to processing or user-created references are covered by their own families."
+        },
+        "select": {
+          "status": "partial",
+          "reason": "The bus identity is protected, but its selection/gain/processing/persistence are applicable. Covered in scoped owner/device/portable cases; complete bus parameter/history transitions remain R01/R02/R04.",
+          "evidence": "control-family-owner-matrix.json A03/A04/A16; reviewed/qa03-four-source.json"
+        },
+        "edit": {
+          "status": "partial",
+          "reason": "The bus identity is protected, but its selection/gain/processing/persistence are applicable. Covered in scoped owner/device/portable cases; complete bus parameter/history transitions remain R01/R02/R04.",
+          "evidence": "control-family-owner-matrix.json A03/A04/A16; reviewed/qa03-four-source.json"
+        },
+        "rename": {
+          "status": "not-applicable",
+          "reason": "System-owned identity is protected; edits to processing or user-created references are covered by their own families."
+        },
+        "duplicate": {
+          "status": "not-applicable",
+          "reason": "System-owned identity is protected; edits to processing or user-created references are covered by their own families."
+        },
+        "moveReorder": {
+          "status": "not-applicable",
+          "reason": "System-owned identity is protected; edits to processing or user-created references are covered by their own families."
+        },
+        "clearReset": {
+          "status": "partial",
+          "reason": "The bus identity is protected, but its selection/gain/processing/persistence are applicable. Covered in scoped owner/device/portable cases; complete bus parameter/history transitions remain R01/R02/R04.",
+          "evidence": "control-family-owner-matrix.json A03/A04/A16; reviewed/qa03-four-source.json"
+        },
+        "remove": {
+          "status": "not-applicable",
+          "reason": "System-owned identity is protected; edits to processing or user-created references are covered by their own families."
+        },
+        "cancelRemoval": {
+          "status": "not-applicable",
+          "reason": "System-owned identity is protected; edits to processing or user-created references are covered by their own families."
+        },
+        "undo": {
+          "status": "partial",
+          "reason": "The bus identity is protected, but its selection/gain/processing/persistence are applicable. Covered in scoped owner/device/portable cases; complete bus parameter/history transitions remain R01/R02/R04.",
+          "evidence": "control-family-owner-matrix.json A03/A04/A16; reviewed/qa03-four-source.json"
+        },
+        "redo": {
+          "status": "partial",
+          "reason": "The bus identity is protected, but its selection/gain/processing/persistence are applicable. Covered in scoped owner/device/portable cases; complete bus parameter/history transitions remain R01/R02/R04.",
+          "evidence": "control-family-owner-matrix.json A03/A04/A16; reviewed/qa03-four-source.json"
+        },
+        "saveReload": {
+          "status": "partial",
+          "reason": "The bus identity is protected, but its selection/gain/processing/persistence are applicable. Covered in scoped owner/device/portable cases; complete bus parameter/history transitions remain R01/R02/R04.",
+          "evidence": "control-family-owner-matrix.json A03/A04/A16; reviewed/qa03-four-source.json"
+        },
+        "portableRestore": {
+          "status": "partial",
+          "reason": "The bus identity is protected, but its selection/gain/processing/persistence are applicable. Covered in scoped owner/device/portable cases; complete bus parameter/history transitions remain R01/R02/R04.",
+          "evidence": "control-family-owner-matrix.json A03/A04/A16; reviewed/qa03-four-source.json"
+        }
+      }
+    },
+    {
+      "id": "B29",
+      "object": "Factory assets / official artwork",
+      "implementation": "src/project-state.js; src/factory-library.js",
+      "entry": "Protected system object",
+      "operations": {
+        "create": {
+          "status": "not-applicable",
+          "reason": "System-owned identity is protected; edits to processing or user-created references are covered by their own families."
+        },
+        "select": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/qa03-offline.json; reviewed/source-acceptance.json",
+          "reason": "Factory sample selection/playback/assignment is functional; original bytes and official app artwork remain protected."
+        },
+        "edit": {
+          "status": "not-applicable",
+          "reason": "System-owned identity is protected; edits to processing or user-created references are covered by their own families."
+        },
+        "rename": {
+          "status": "not-applicable",
+          "reason": "System-owned identity is protected; edits to processing or user-created references are covered by their own families."
+        },
+        "duplicate": {
+          "status": "not-applicable",
+          "reason": "System-owned identity is protected; edits to processing or user-created references are covered by their own families."
+        },
+        "moveReorder": {
+          "status": "not-applicable",
+          "reason": "System-owned identity is protected; edits to processing or user-created references are covered by their own families."
+        },
+        "clearReset": {
+          "status": "not-applicable",
+          "reason": "System-owned identity is protected; edits to processing or user-created references are covered by their own families."
+        },
+        "remove": {
+          "status": "not-applicable",
+          "reason": "System-owned identity is protected; edits to processing or user-created references are covered by their own families."
+        },
+        "cancelRemoval": {
+          "status": "not-applicable",
+          "reason": "System-owned identity is protected; edits to processing or user-created references are covered by their own families."
+        },
+        "undo": {
+          "status": "not-applicable",
+          "reason": "System-owned identity is protected; edits to processing or user-created references are covered by their own families."
+        },
+        "redo": {
+          "status": "not-applicable",
+          "reason": "System-owned identity is protected; edits to processing or user-created references are covered by their own families."
+        },
+        "saveReload": {
+          "status": "not-applicable",
+          "reason": "System-owned identity is protected; edits to processing or user-created references are covered by their own families."
+        },
+        "portableRestore": {
+          "status": "scoped-verified",
+          "evidence": "reviewed/qa03-offline.json",
+          "reason": "Referenced factory audio is embedded/restored in EHS; this does not replace factory library metadata or official artwork."
+        }
+      }
+    }
+  ],
+  "build": "2e0f0f5d3c7308f2cf56",
+  "remainingReleaseGates": "remaining-release-gates.json"
+}

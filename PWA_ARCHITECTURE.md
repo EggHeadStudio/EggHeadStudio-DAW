@@ -1,13 +1,16 @@
 # PWA update and offline architecture
 
-## QA-04.3 presentation and acceptance
+Current QA-04.4 build, acceptance scope and release gates are recorded in
+QA-04_REPORT.md and artifacts/qa04/qa044/.
+
+## QA-04.3 presentation and acceptance (historical)
 
 Shared design tokens and studio layout styles are content-versioned shell assets.
 The existing update protocol, active-task blockers, output/capture graphs and
 browser-local data boundary remain in force. A visual redesign does not authorize
 an update reload during playback, recording, recovery, rendering or export.
 Run update acceptance alone after other owned QA browser contexts close. Exact
-current build/results are recorded in QA-04_REPORT.md and artifacts/qa04/qa043/;
+historical build/results are recorded in artifacts/qa04/qa043/;
 physical installed iOS/Android PWA acceptance remains a separate release check.
 
 
@@ -157,3 +160,10 @@ Complete them against an approved GitHub Pages deployment:
 | Firefox | Manifest/service-worker support and install affordance where available; offline production; update lifecycle and project/audio preservation | Not tested |
 
 No deployment, commit or push is implied by these local acceptance results.
+
+## QA-04.4 evidence location
+
+The continuation preserves the protocol above. Exact final-candidate execution
+belongs under artifacts/qa04/qa044/ and QA-04_REPORT.md. Source-tree changes do
+not identify the deployed version. Check deployed version.json independently.
+Standalone update acceptance runs after other owned QA browser contexts close.

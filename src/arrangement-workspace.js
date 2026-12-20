@@ -559,7 +559,7 @@ export function mountArrangementWorkspace(options){
     instrument.onclick=()=>{state.selectMode=false;options.openClip(selectedClip,selectedTrack)};$('.device-panel').prepend(instrument);
   }
   paintWaves();
-  return{ensureBeat,setZoom:layoutZoom,refreshWaveforms:queueWaves,handleKey(event){
+  return{dispose(){waveResize.disconnect();disposeInteractions();arrangement.removeEventListener('scroll',queueWaves);cancelAnimationFrame(waveFrame)},ensureBeat,setZoom:layoutZoom,refreshWaveforms:queueWaves,handleKey(event){
     const mod=event.ctrlKey||event.metaKey,key=event.key.toLowerCase();
     if(mod&&key==='l'){event.preventDefault();loopFromRange();return true}
     if(mod&&key==='x'){event.preventDefault();cut();return true}

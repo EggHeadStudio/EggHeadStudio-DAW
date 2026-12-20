@@ -1,0 +1,101 @@
+{
+  "identity": {
+    "buildId": "60e1c3a408ec5d2424ad",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "46353d688246c93b1361f487fd7e0dea9f569d63",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/60e1c3a408ec5d2424ad/src/",
+    "uiFixtureRevision": "a69e8e62f9d9062a19f42ea624e5a4f02be2795039b01913e71af2b4ca2447fd",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "states": [
+    {
+      "state": "idle",
+      "screenshots": [
+        "idle-1280.png",
+        "idle-390.png",
+        "idle-844.png"
+      ],
+      "axe": []
+    },
+    {
+      "state": "armed",
+      "screenshots": [
+        "armed-1280.png",
+        "armed-390.png",
+        "armed-844.png"
+      ],
+      "axe": []
+    },
+    {
+      "state": "permission-pending",
+      "screenshots": [
+        "permission-pending-1280.png",
+        "permission-pending-390.png",
+        "permission-pending-844.png"
+      ],
+      "axe": []
+    },
+    {
+      "state": "count-in",
+      "screenshots": [
+        "count-in-844.png"
+      ]
+    },
+    {
+      "state": "recording",
+      "screenshots": [
+        "recording-1280.png",
+        "recording-390.png",
+        "recording-844.png"
+      ],
+      "axe": []
+    },
+    {
+      "state": "finalizing",
+      "screenshots": [
+        "finalizing-1280.png",
+        "finalizing-390.png",
+        "finalizing-844.png"
+      ],
+      "axe": []
+    },
+    {
+      "state": "save-failure-recovery",
+      "screenshots": [
+        "save-failure-recovery-1280.png",
+        "save-failure-recovery-390.png",
+        "save-failure-recovery-844.png"
+      ],
+      "axe": []
+    },
+    {
+      "state": "completion",
+      "screenshots": [
+        "completion-1280.png",
+        "completion-390.png",
+        "completion-844.png"
+      ],
+      "axe": []
+    }
+  ],
+  "failures": [
+    "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-delete-take=\"bdcad0f6-b681-4443-a45b-5de6999e22e8\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button data-delete-take=\"bdcad0f6-b681-4443-a45b-5de6999e22e8\">Delete Take</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    38 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at runUiAudit (C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\tests\\ui-recording-states-host.js:40:16)\n    at async file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/scripts/run-ui-qa.mjs:46:447"
+  ],
+  "recovery": {
+    "frames": 26784,
+    "sampleRate": 48000,
+    "rms": 0.12727538582189735,
+    "frequency": 523.2974910394265
+  }
+}

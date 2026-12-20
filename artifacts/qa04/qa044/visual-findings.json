@@ -1,0 +1,43 @@
+{
+  "scope": "Actual images opened and reviewed; final candidate images must additionally appear in visual-inspection.json. Intermediate candidates are not relabelled as final.",
+  "findings": [
+    {
+      "id": "V01",
+      "defect": "Mobile selected Mastering device inherited a desktop minimum width and two-column EQ. Curve and right-hand controls extended outside the available width.",
+      "before": "accepted/ui/master-mobile.png",
+      "correction": "src/studio.css: selected mobile Mastering rack width, vertical device body/EQ controls, complete Multiband and resets. Desktop rack retained.",
+      "test": "tests/ui-engineering-host.js mobile-master-device-layout: 7 selected stages x 6 viewports, actual content/control bounds plus real Reset filter action.",
+      "developmentAfter": [
+        "master-layout-only2-engineering/mobile-master-eq-visible-390.png",
+        "master-layout-only2-engineering/mobile-master-eq-visible-844.png"
+      ],
+      "finalEvidence": "reviewed/engineering/evidence.json"
+    },
+    {
+      "id": "V02",
+      "defect": "Active Recording/Finalizing/Recovery controls could be below the phone viewport or overlapped by a global notice.",
+      "correction": "Original controls and recovery form one dock above phone navigation; inline notices. Legacy prior-workspace global toast is hidden throughout Recording, including permission/count-in; every captured state asserts that computed presentation.",
+      "test": "Actual permission, count-in, recording, stop gate, quota error, WAV download, exactly-once retry, take removal/history.",
+      "finalEvidence": "reviewed/recording-states/evidence.json",
+      "before": [
+        "verified/recording-states/permission-pending-390.png",
+        "verified/recording-states/count-in-844.png"
+      ]
+    },
+    {
+      "id": "V03",
+      "defect": "Desktop precise short-clip fields were hidden; repeated keyboard range edits lost handle focus.",
+      "correction": "Shared exact beat fields on desktop/phone; keep active range handle focus, commit/cancel structural history.",
+      "test": "1/64 and 1/32 musical boundaries in eight viewports, fixed opposite boundary, keyboard Undo/Redo and pointer cancel.",
+      "finalEvidence": "reviewed/engineering/evidence.json"
+    },
+    {
+      "id": "V04",
+      "defect": "Mobile command popup could extend beyond the left viewport; M/S could disappear after closing expanded Mixer.",
+      "correction": "Clamped popup and available mobile header controls; close the launcher disclosure.",
+      "test": "Eight-size actual production matrix, selected track Mixer and mobile M/S.",
+      "finalEvidence": "reviewed/journeys/evidence.json"
+    }
+  ],
+  "finalBuild": "2e0f0f5d3c7308f2cf56"
+}

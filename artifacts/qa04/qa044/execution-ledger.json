@@ -1,0 +1,88 @@
+{
+  "status": "B - QA-04 PARTIAL COMPLETION; all named final functional gates passed, full ordinary scope remains open.",
+  "packages": [
+    {
+      "id": "A",
+      "workspace": "All workspaces",
+      "implementation": "editor-session.js; sampler/drum/app root handlers",
+      "confirmedDefect": "Detached roots and old project editor owners retained",
+      "correction": "Explicit abort/dispose; owner pruning/project reset",
+      "automatedTest": "editor-session.test.js; ui-engineering-host.js",
+      "browserEvidence": "reviewed/engineering/evidence.json",
+      "finalAcceptance": "Named cases passed; complete required matrix remains partial. See remaining-release-gates.json."
+    },
+    {
+      "id": "B",
+      "workspace": "Tracks, takes, presets",
+      "implementation": "confirm-action.js; preset-library.js; recording-studio.js",
+      "confirmedDefect": "Blocking track/take confirms; unmanaged presets; stale owners",
+      "correction": "Async guarded removal; library management/history; take Undo",
+      "automatedTest": "preset-library.test.js; ui-completion-host.js",
+      "browserEvidence": "reviewed/completion/evidence.json; reviewed/recording-states/evidence.json",
+      "finalAcceptance": "Named cases passed; complete required matrix remains partial. See remaining-release-gates.json."
+    },
+    {
+      "id": "C",
+      "workspace": "Arrangement/Mixer",
+      "implementation": "app.js; workspace-ui.js; mobile-workspace.js",
+      "confirmedDefect": "Range edits lacked history; mobile header controls/menu could be unreachable",
+      "correction": "Range commit/cancel/history; mobile headers; clamped menu and disclosure close",
+      "automatedTest": "ui-engineering-host.js; mobile-production-matrix.js",
+      "browserEvidence": "reviewed/engineering/evidence.json; reviewed/journeys/evidence.json",
+      "finalAcceptance": "Named cases passed; complete required matrix remains partial. See remaining-release-gates.json."
+    },
+    {
+      "id": "D",
+      "workspace": "Sample/Piano/Drum",
+      "implementation": "sampler-ui.js; drum-rack-ui.js",
+      "confirmedDefect": "Old async assignment and root handlers could survive remount",
+      "correction": "Mounted source identity guard; abort/dispose; measured beat-scale fixture",
+      "automatedTest": "mobile-production-browser.js; ui-engineering-host.js",
+      "browserEvidence": "reviewed/journeys/evidence.json; reviewed/completion/evidence.json",
+      "finalAcceptance": "Named cases passed; complete required matrix remains partial. See remaining-release-gates.json."
+    },
+    {
+      "id": "E",
+      "workspace": "Devices/Mastering",
+      "implementation": "src/studio.css; src/studio-workflows.js; shared EQ/device/DSP implementation",
+      "confirmedDefect": "Selected mobile Mastering device inherited desktop minimum width and EQ columns.",
+      "correction": "Full-width flowing selected editor; all seven stages at six mobile sizes; complete EQ and Multiband controls retained.",
+      "automatedTest": "device-parameter-browser.js; eq-audio-acceptance.js",
+      "browserEvidence": "reviewed/engineering/evidence.json",
+      "finalAcceptance": "Named cases passed; complete required matrix remains partial. See remaining-release-gates.json."
+    },
+    {
+      "id": "F",
+      "workspace": "Loop/Recording",
+      "implementation": "app.js; recording-studio.js; studio-workflows.js; studio.css",
+      "confirmedDefect": "Recording controls below viewport in landscape; toast could overlap recovery",
+      "correction": "Original Recording controls/recovery dock and inline notices; hide prior-workspace toast through permission/count-in; finished Loop capture disposal and subscription cleanup; actual continuity and eight-state acceptance.",
+      "automatedTest": "live-loop-continuity.test.js; ui-recording-states-host.js; ui-studio-transform-host.js",
+      "browserEvidence": "reviewed/transform/evidence.json; reviewed/recording-states/evidence.json; reviewed/qa03-dry-capture.json",
+      "finalAcceptance": "Named cases passed; complete required matrix remains partial. See remaining-release-gates.json."
+    },
+    {
+      "id": "G",
+      "workspace": "Project/Export/PWA",
+      "implementation": "project-state.js; portable-project.js; PWA update protocol",
+      "confirmedDefect": "Project replacement retained session choices; finalizing/recovery visual scope absent",
+      "correction": "Explicit idle session reset; new state evidence; preserve existing safety protocol",
+      "automatedTest": "editor-session.test.js; connected/offline/PWA runners",
+      "browserEvidence": "reviewed/commands.json",
+      "finalAcceptance": "Named cases passed; complete required matrix remains partial. See remaining-release-gates.json."
+    },
+    {
+      "id": "H",
+      "workspace": "Performance/production",
+      "implementation": "workspace cleanup; QA host runners",
+      "confirmedDefect": "Repeatable detached Loop DOM/listener growth",
+      "correction": "Heap retainer analysis and root lifetime teardown; five-sample resource regression",
+      "automatedTest": "ui-engineering-host.js; ui-journeys-host.js",
+      "browserEvidence": "corrected-profile-engineering/evidence.json; reviewed/engineering/evidence.json",
+      "finalAcceptance": "Named cases passed; complete required matrix remains partial. See remaining-release-gates.json."
+    }
+  ],
+  "build": "2e0f0f5d3c7308f2cf56",
+  "remainingReleaseGates": "remaining-release-gates.json",
+  "commands": "reviewed/commands.json"
+}

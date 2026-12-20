@@ -13,6 +13,15 @@ Shared tokens and reusable components take precedence over contradictory local
 styling. Actual desktop/mobile screenshot inspection and interaction acceptance
 are required. The authoritative specification is [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md).
 
+## Permanent resource ownership requirement (QA-04.4)
+
+Workspace mounts must explicitly dispose listeners on surviving DOM roots,
+ResizeObservers, cursor callbacks and owned timers before remount/navigation.
+Session editor/history caches are bounded to surviving track/pattern owners and
+clear across project replacement, including imports that reuse IDs. Never clear
+user audio or browser storage to solve resource retention. Measure repeated
+forced-GC samples and actual retained DOM/listeners, not only heap size.
+
 ## Permanent workflow requirements (QA-04.2)
 
 **EVERY USER-CREATED OBJECT MUST HAVE A DISCOVERABLE LIFECYCLE.** Creating,

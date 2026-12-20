@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EggHeadStudio QA-04.4 visual review</title>
+<style>
+:root{color-scheme:dark;font:15px/1.5 system-ui;background:#131819;color:#e5efed}
+body{max-width:1500px;margin:auto;padding:20px}h1{font-size:24px}h2{font-size:19px}
+a{color:#9fe6d7}label{display:inline-flex;gap:8px;align-items:center;margin:0 12px 12px 0}
+select,input{font:inherit;padding:8px;background:#242d30;color:inherit;border:1px solid #6b8281}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure{margin:0;padding:10px;border:1px solid #435452;background:#1c2426;min-width:0}
+figcaption{margin-bottom:8px}img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;object-position:top;background:#0d1214}
+.natural img{max-height:none}.state{max-width:1100px;margin:auto}.note{color:#bbc9c6;font-size:13px}
+@media(max-width:700px){.pair{grid-template-columns:1fr}body{padding:10px}}
+</style>
+<h1>EggHeadStudio DAW - QA-04.4</h1>
+<p>Actual production screenshots. Before: <b>3769ea62ac890b5705ee</b>.
+Final candidate: <b>2e0f0f5d3c7308f2cf56</b>. <b>B - partial completion.</b></p>
+<p><a href="../../../QA-04_REPORT.md">Engineering report</a> ·
+<a href="visual-inspection.json">Images actually opened and reviewed</a> ·
+<a href="visual-findings.json">Findings and corrections</a> ·
+<a href="reviewed/commands.json">Exact regression commands</a> ·
+<a href="remaining-release-gates.json">Remaining gates</a></p>
+<p class="note">These are application captures, not mockups. Full-page captures include fixed navigation at
+the captured scroll position. State views labelled “visible” are viewport captures. No image content was edited.
+Screenshot existence is separate from visual inspection; consult the opened-image record.</p>
+<h2>Before / after workspace comparison</h2>
+<label>Workspace <select id="workspace"></select></label>
+<label>Viewport <select id="viewport"><option value="desktop">Desktop 1280 × 900</option><option value="mobile">Phone 390 × 844</option></select></label>
+<label><input id="natural" type="checkbox"> Show full image height</label>
+<div class="pair" id="comparison">
+<figure><figcaption>Before - <span id="beforeLabel"></span></figcaption><a id="beforeLink"><img id="before" alt="Before production workspace"></a></figure>
+<figure><figcaption>After - <span id="afterLabel"></span></figcaption><a id="afterLink"><img id="after" alt="Final production workspace"></a></figure>
+</div>
+<h2>Precision, device and Recording state evidence</h2>
+<label>Capture <select id="state"></select></label>
+<figure class="state"><figcaption id="stateLabel"></figcaption><a id="stateLink"><img id="stateImage" alt="Actual application state"></a></figure>
+<p class="note">The mobile Mastering correction restores the complete EQ/editor width and Multiband controls.
+Recording preserves its original controller and recovery ownership while making Stop, Cancel, Retry and Download
+reachable. Exact short-clip fields preserve musical duration independently of the visual minimum width.
+Unrelated workspace layouts retain the existing shared design system and official artwork.</p>
+<script>
+const workspaces=[['arrangement','Arrangement'],['sample','Sample Studio'],['recording','Recording Studio'],
+['sampler-piano','Sampler / Piano Roll'],['drum-sequencer','Drum steps'],['rack-inspector','Pad inspector'],
+['keys-performance','Piano performance'],['rack-performance','Drum performance'],['loop','Loop Studio'],
+['master','Mastering'],['export','Export Studio'],['export-range','Export range'],['project','Project']];
+const byId=id=>document.getElementById(id);
+for(const [value,label]of workspaces)byId('workspace').add(new Option(label,value));
+function showImage(id,path){byId(id).src=path;byId(id+'Link').href=path;byId(id+'Link').target='_blank';byId(id+'Link').rel='noopener'}
+function compare(){const file=`${byId('workspace').value}-${byId('viewport').value}.png`;
+showImage('before',`before/${file}`);showImage('after',`reviewed/ui/${file}`);
+byId('beforeLabel').textContent=file;byId('afterLabel').textContent=file}
+byId('workspace').onchange=compare;byId('viewport').onchange=compare;
+byId('natural').onchange=()=>document.body.classList.toggle('natural',byId('natural').checked);
+const states=[];
+for(const width of [320,360,390,430,768,844])states.push([`reviewed/engineering/mobile-master-eq-visible-${width}.png`,`Complete mobile Master EQ - ${width}px visible viewport`]);
+for(const width of [1280,390,844]){
+states.push([`reviewed/engineering/clip-precision-${width}.png`,`Exact 1/64 clip boundaries - ${width}px`]);
+states.push([`reviewed/engineering/presets-${width}.png`,`User preset management - ${width}px`]);
+for(const state of ['idle','armed','permission-pending','recording','finalizing','save-failure-recovery','completion'])
+states.push([`reviewed/recording-states/${state}-${width}.png`,`Recording ${state} - ${width}px`]);
+}
+states.push(['reviewed/recording-states/count-in-844.png','Recording count-in - 844px']);
+for(const [value,label]of states)byId('state').add(new Option(label,value));
+function showState(){showImage('stateImage',byId('state').value);byId('stateLabel').textContent=byId('state').selectedOptions[0].textContent}
+// Match the generic image helper's link naming for the state image.
+byId('stateLink').id='stateImageLink';byId('state').onchange=showState;
+byId('workspace').value='master';byId('viewport').value='mobile';
+byId('state').value='reviewed/engineering/mobile-master-eq-visible-390.png';compare();showState();
+</script>
+</html>

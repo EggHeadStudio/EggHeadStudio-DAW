@@ -1,0 +1,381 @@
+{
+  "decision": "B - QA-04 PARTIAL COMPLETION",
+  "build": "2e0f0f5d3c7308f2cf56",
+  "fixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+  "uiFixtureRevision": "fef1a58594dc75519123d885c3634e54b0eaf1bacbc5b29a6428a500dd7178cc",
+  "sourceRevision": "46353d688246c93b1361f487fd7e0dea9f569d63",
+  "sourceAndFixtureIntegrity": "final-integrity.json",
+  "syntaxEvidence": "reviewed/syntax.json",
+  "commands": [
+    {
+      "name": "node",
+      "command": "npm.cmd test",
+      "started": "2026-12-20T20:49:46.536Z",
+      "finished": "2026-12-20T20:50:04.023Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\node.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "loop",
+      "command": "node --test tests/loop-studio.test.js",
+      "started": "2026-12-20T20:50:04.031Z",
+      "finished": "2026-12-20T20:50:06.096Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\loop.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "build",
+      "command": "npm.cmd run build",
+      "started": "2026-12-20T20:50:06.102Z",
+      "finished": "2026-12-20T20:50:13.426Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\build.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "deterministic",
+      "command": "node scripts/verify-ui-build.mjs",
+      "started": "2026-12-20T20:50:13.433Z",
+      "finished": "2026-12-20T20:50:23.311Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\deterministic.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "built",
+      "command": "node scripts/run-built-qa.mjs runAudioSampleLoopAcceptance runLoopInstrumentCaptureSmoke runLoopDrumCaptureSmoke runLoopMicrophoneStorageRecoveryAcceptance runRecordingStudioFaultRecoveryAcceptance runLoopTransportPauseResumeAcceptance runLoopCaptureInterruptionAcceptance runRecordingStudioInterruptionAcceptance",
+      "started": "2026-12-20T20:50:23.317Z",
+      "finished": "2026-12-20T20:52:00.518Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\built.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "closure",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs closure",
+      "started": "2026-12-20T20:52:00.523Z",
+      "finished": "2026-12-20T20:53:09.816Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\closure.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "transport",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs transport",
+      "started": "2026-12-20T20:53:09.821Z",
+      "finished": "2026-12-20T20:54:03.576Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\transport.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "dry",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs dry",
+      "started": "2026-12-20T20:54:03.584Z",
+      "finished": "2026-12-20T20:54:55.426Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\dry.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "backing",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs backing",
+      "started": "2026-12-20T20:54:55.430Z",
+      "finished": "2026-12-20T20:55:41.262Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\backing.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "tempo",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs tempo",
+      "started": "2026-12-20T20:55:41.266Z",
+      "finished": "2026-12-20T20:56:07.990Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\tempo.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "safety",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs safety",
+      "started": "2026-12-20T20:56:07.995Z",
+      "finished": "2026-12-20T20:56:35.888Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\safety.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "connected",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs connected",
+      "started": "2026-12-20T20:56:35.893Z",
+      "finished": "2026-12-20T20:57:23.597Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\connected.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "offline",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs offline",
+      "started": "2026-12-20T20:57:23.601Z",
+      "finished": "2026-12-20T20:58:16.791Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\offline.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "ui",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa044/reviewed/ui",
+      "started": "2026-12-20T20:58:16.795Z",
+      "finished": "2026-12-20T20:59:21.644Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\ui.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "completion",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa044/reviewed/completion",
+      "started": "2026-12-20T20:59:21.651Z",
+      "finished": "2026-12-20T21:01:08.523Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\completion.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "lifecycle",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa044/reviewed/lifecycle",
+      "started": "2026-12-20T21:01:08.528Z",
+      "finished": "2026-12-20T21:02:42.702Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\lifecycle.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "transform",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa044/reviewed/transform",
+      "started": "2026-12-20T21:02:42.707Z",
+      "finished": "2026-12-20T21:03:46.391Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\transform.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "engineering",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa044/reviewed/engineering",
+      "started": "2026-12-20T21:03:46.395Z",
+      "finished": "2026-12-20T21:05:20.576Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\engineering.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "journeys",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa044/reviewed/journeys",
+      "started": "2026-12-20T21:05:20.581Z",
+      "finished": "2026-12-20T21:07:07.419Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\journeys.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "recording-states",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa044/reviewed/recording-states",
+      "started": "2026-12-20T21:07:07.423Z",
+      "finished": "2026-12-20T21:07:58.395Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\recording-states.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "arrangement-gestures",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa044/reviewed/arrangement-gestures",
+      "started": "2026-12-20T21:07:58.401Z",
+      "finished": "2026-12-20T21:08:35.460Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\arrangement-gestures.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "source",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-source-qa.mjs",
+      "started": "2026-12-20T21:08:35.466Z",
+      "finished": "2026-12-20T21:08:56.275Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\source.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "engines",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-cross-engine-qa.mjs",
+      "started": "2026-12-20T21:08:56.279Z",
+      "finished": "2026-12-20T21:09:22.201Z",
+      "exitCode": 1,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\engines.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "pwa",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-pwa-update-qa.mjs",
+      "started": "2026-12-20T21:09:22.206Z",
+      "finished": "2026-12-20T21:10:22.595Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\pwa.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    },
+    {
+      "name": "diff",
+      "command": "git --no-pager diff --check",
+      "started": "2026-12-20T21:10:22.603Z",
+      "finished": "2026-12-20T21:10:23.054Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa044\\reviewed\\diff.log",
+      "build": "2e0f0f5d3c7308f2cf56"
+    }
+  ],
+  "zeroExitCommands": 24,
+  "engineGate": "Installed Windows WebKit lacks Web Audio; engine command retains nonzero exit and mandatory release gate.",
+  "metrics": {
+    "nodeTests": 447,
+    "focusedLoopTests": 25,
+    "builtMethods": 8,
+    "layoutChecks": 48,
+    "loopLifecycleCases": 32,
+    "engineeringChecks": 12,
+    "masterMobileDeviceCases": 42,
+    "scalarEndpointRenders": 36,
+    "scalarResponseDifferences": 18,
+    "eqBandTypeSignals": 30,
+    "connectedStages": 22,
+    "productionViewports": 8,
+    "recordingStates": 8,
+    "pinchSequences": 8,
+    "dryWorstRelativeDb": -133.35104813572053,
+    "restoredPcm": {
+      "frames": 807030,
+      "sampleRate": 44100,
+      "channels": 2,
+      "assets": 6,
+      "sourcePcmIdentical": true,
+      "maxError": 0,
+      "rmsError": 0,
+      "rms": 0.1178747133457401,
+      "peak": 0.6476793885231018,
+      "bitIdentical": true,
+      "maximumAllowedError": 0.0001,
+      "maximumAllowedRmsError": 1e-06
+    },
+    "continuousPcm": {
+      "frames": 110784,
+      "sampleRate": 48000,
+      "minimum10msRms": 0.12648975295449175,
+      "maximum10msRms": 0.12816288967153067,
+      "stopCalls": 0,
+      "operations": [
+        "confirmation held 700 ms",
+        "remove 4-bar layer: common cycle 12 to 3 bars",
+        "Undo",
+        "reorder keeper"
+      ]
+    },
+    "deterministicTimingMaxSeconds": 0,
+    "syntaxFiles": 33
+  },
+  "pwa": {
+    "buildA": "2e0f0f5d3c7308f2cf56",
+    "buildB": "a0f414f2fe15b8925d62",
+    "fixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "twoClients": true,
+    "failedInstallationRetainedA": true,
+    "laterRetainedA": true,
+    "checks": [
+      {
+        "label": "unsaved project",
+        "message": "Update paused: Save or export the project before updating; there are unsaved changes."
+      },
+      {
+        "label": "active playback",
+        "message": "Update paused: Stop audio playback before updating."
+      },
+      {
+        "label": "Loop microphone capture",
+        "message": "Update paused: Finish or cancel the active Loop Studio take first. Stop audio playback before updating."
+      },
+      {
+        "label": "Loop count-in",
+        "message": "Update paused: Finish or cancel the active Loop Studio take first. Stop audio playback before updating."
+      },
+      {
+        "label": "Loop instrument capture",
+        "message": "Update paused: Finish or cancel the active Loop Studio take first. Stop audio playback before updating."
+      },
+      {
+        "label": "Recording Studio capture",
+        "message": "Update paused: Finish or cancel the active recording first. Save or export the project before updating; there are unsaved changes. Stop audio playback before updating."
+      },
+      {
+        "label": "recording finalization",
+        "message": "Update paused: Finish or cancel the active recording first. Save or export the project before updating; there are unsaved changes."
+      },
+      {
+        "label": "buffered recovery",
+        "message": "Update paused: Finish or cancel the active Loop Studio take first. Stop audio playback before updating."
+      },
+      {
+        "label": "active archive",
+        "message": "Update paused: Wait for the .EHS export to finish."
+      }
+    ],
+    "oldAssetsRetained": true,
+    "approvedActivation": true,
+    "identicalProjectAudioTakes": true,
+    "safeCacheCleanup": true,
+    "identity": {
+      "projectId": "7f207a5b-5bb2-4d68-be4b-0d0042ca1187",
+      "trackIds": [
+        "7bd76b27-f966-4a60-a532-c8be7671b5b7",
+        "c2ad847b-225a-485b-b5c5-bd4ef3f9a039",
+        "3080f1f4-5905-4089-9403-ba810068d54d",
+        "ec44403f-43df-46fe-bb67-0190f6cdba31"
+      ],
+      "loopStudio": {
+        "version": 1,
+        "layers": [
+          {
+            "trackId": "7bd76b27-f966-4a60-a532-c8be7671b5b7",
+            "bars": 1,
+            "phaseBars": 0,
+            "sourceType": "microphone"
+          },
+          {
+            "trackId": "c2ad847b-225a-485b-b5c5-bd4ef3f9a039",
+            "bars": 1,
+            "phaseBars": 0,
+            "sourceType": "audioSample"
+          }
+        ]
+      },
+      "takes": [
+        {
+          "id": "490fabc7-84c9-4dad-a010-78953a9d1383",
+          "asset": "7654c26d-ac26-4d52-95db-dce95b98eb15",
+          "frames": 12544,
+          "sha256": "dd1a7d81b98b2efac294f7449d62e2a8ebc85cb9c69a370c0d9813395dd46508"
+        },
+        {
+          "id": "fdd8f6e7-7d4c-4c48-8725-197ed549fa46",
+          "asset": "67dfe263-465b-4b33-8f93-a95f429c6bef",
+          "frames": 12928,
+          "sha256": "1cc611f99ffc1e07ebaa2113334b7df4786710793d7108e86428ecf82cf04fc2"
+        },
+        {
+          "id": "bdb4effe-8ff9-4f75-996a-213b2d717818",
+          "asset": "e980bb2b-07ab-4639-9488-d05f297fa530",
+          "frames": 14369,
+          "sha256": "c5b3cf537ae2659b2956ea49c3e994480256e2ad64b2ebeb574626e2ee5c6637"
+        }
+      ]
+    }
+  },
+  "remaining": "remaining-release-gates.json"
+}

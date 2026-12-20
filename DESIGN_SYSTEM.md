@@ -101,3 +101,43 @@ unavailable browser engines require separate truthful release evidence.
 
 The owner's Cubasis and Logic iPad references additionally inform mixer density
 and touch editing. These references do not prescribe EggHeadStudio artwork.
+
+## QA-04.4 ownership and lifecycle rules
+
+Shared workspace roots survive navigation. Every listener mounted on such a root
+must have explicit teardown (an AbortController is suitable). Dispose observers,
+cursor hooks and scheduled view callbacks before replacing their DOM. Session
+editor caches retain only current track/pattern IDs and clear on project replacement;
+removed objects must not retain old UI or notes. Do not clear the user's library.
+
+Track and Recording-take confirmations use the same asynchronous dialog grammar:
+Cancel initially focused, Escape cancels, focus returns to a surviving trigger,
+identity/protection rechecked on approval, original shared audio retained. A
+removed track focuses the next surviving track menu. Applied device settings
+remain independent of user preset library management. Factory names are protected.
+
+On phones, header Mute/Solo and the track menu remain available after closing an
+expanded Mixer, irrespective of the desktop Mixer's remembered visibility.
+
+Recording's original capture and recovery controls form one safety region. It is
+fixed above phone navigation while busy, and pinned as a unit in Focus Mode.
+Inline status/error notices must not cover Stop, Cancel, Retry or Download.
+Recording hides the legacy global toast throughout the workspace, including
+permission and count-in, so a preceding workspace's fading notice cannot cover
+its original controls. New Recording notices use its inline live region.
+Command popovers clamp to the mobile viewport and scroll internally on short
+screens; closing an expanded Mixer must also dismiss its launching disclosure.
+
+Selected clips expose the same exact beat boundary fields on desktop and phone.
+A minimum visual width never changes musical duration. Repeated keyboard edits
+retain the focused range handle; completed edits use structural history.
+Finished Loop capture subscriptions are disposed immediately, and old project
+captures/timers/idle input ownership are released during project replacement.
+User preset destinations cannot shadow factory names; legacy user-name collisions
+remain manageable through the separate user library.
+
+A selected mobile Mastering device uses the full available width with vertically
+flowing controls. Desktop rack minimum widths and two-column EQ internals must
+not leak into that editor. Check each selected module's content and control bounds,
+including Multiband, rather than only checking the page's overflow. Retain the
+complete graphical EQ, analyzer and precise controls.

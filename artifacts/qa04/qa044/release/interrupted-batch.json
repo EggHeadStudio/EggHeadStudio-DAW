@@ -1,0 +1,17 @@
+{
+  "status": "stopped for confirmed Loop capture ownership correction",
+  "candidate": "3a1313360f42324287e4",
+  "completedGates": [
+    "node",
+    "loop",
+    "build",
+    "deterministic",
+    "built",
+    "closure"
+  ],
+  "interruptedGate": "transport",
+  "retainedOwnedProfile": "C:/Users/mfi0alta/AppData/Local/Temp/ehs-qa03-connected-SKERFd",
+  "cleanup": "No deletion attempted; previous explicit Temp-profile deletion was rejected by automatic approval review. No workaround.",
+  "correction": "UI finish disposes/unsubscribes capture and drops its map entry; project reset releases captures/timers and idle microphone ownership; disposed callbacks always unsubscribe; idle Recording target/timing/capture reset.",
+  "nextBatch": "accepted"
+}

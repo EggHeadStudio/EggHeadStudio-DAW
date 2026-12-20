@@ -1,0 +1,136 @@
+{
+  "build": "14c3dd76385006dffcfb",
+  "status": "Intermediate candidate, stopped after screenshot inspection. Not final acceptance.",
+  "method": "Actual view_image inspection",
+  "opened": [
+    {
+      "path": "verified/ui/arrangement-desktop.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/arrangement-mobile.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/master-desktop.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/master-mobile.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/sample-desktop.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/sample-mobile.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/recording-desktop.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/recording-mobile.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/sampler-piano-desktop.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/sampler-piano-mobile.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/drum-sequencer-desktop.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/drum-sequencer-mobile.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/loop-desktop.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/loop-mobile.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/export-desktop.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/export-mobile.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/project-desktop.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/project-mobile.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/keys-performance-landscape.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/ui/rack-performance-landscape.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/engineering/mobile-master-eq-visible-390.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/engineering/mobile-master-eq-visible-844.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/engineering/clip-precision-1280.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/engineering/presets-390.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/recording-states/recording-390.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/recording-states/recording-844.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/recording-states/finalizing-844.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/recording-states/save-failure-recovery-390.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/recording-states/recording-1280.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/recording-states/save-failure-recovery-844.png",
+      "observed": "Reviewed layout and shared design. See verified/interrupted-batch.json."
+    },
+    {
+      "path": "verified/recording-states/permission-pending-390.png",
+      "observed": "Old prior-workspace notice obscures Recording controls; corrected in 2e0f0f5d3c7308f2cf56."
+    },
+    {
+      "path": "verified/recording-states/count-in-844.png",
+      "observed": "Old prior-workspace notice obscures Recording controls; corrected in 2e0f0f5d3c7308f2cf56."
+    }
+  ],
+  "replacement": "reviewed/"
+}
