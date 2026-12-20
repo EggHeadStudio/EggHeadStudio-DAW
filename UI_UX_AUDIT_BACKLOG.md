@@ -19,16 +19,38 @@ and recovery ARIA corrections. Existing audio/project architecture is retained.
 
 Continue the full interaction inventory below, especially B Arrangement gesture
 and folder matrices, all shared devices, D/E precision/multitouch/banks, and G
-release/error/PWA presentation states. H still needs the complete desktop matrix
-and measured representative performance. These remain within QA-04.
+release/error/PWA presentation states. H still needs the complete desktop matrix.
+Current measured performance results and limitations are in QA-04_REPORT.md.
+These remain within QA-04.
 
 Run `npm.cmd run qa:ui`; extend `tests/ui-audit-host.js` with those interactions.
-Use `$env:EHS_QA_ARTIFACT_DIR='artifacts/qa04/accepted'` for connected/PWA runners
+Use `$env:EHS_QA_ARTIFACT_DIR='artifacts/qa04/completion/final'` for connected/PWA runners
 to preserve committed QA-03 artifacts. The report lists exact affected regression
 commands. Never edit fixtures during an acceptance batch. Firefox and WebKit
 launch attempts found absent executables; physical devices were not tested.
 
-### Confirmed remaining presentation findings
+### Completion continuation implementation (2026-12-20)
+
+- Visible stable-ID track actions expose rename/color, selected Mixer, effects,
+  ordering, existing New pattern and confirmed deletion without the desktop Mixer.
+  Structural history restores full track state, Loop/backing and sidechains.
+- Arrangement tools are consolidated; the browser yields to the timeline and
+  Mute/Solo stay on compact track headers. Tempo no longer reopens over Undo.
+- Pattern context, Piano secondary edit/zoom and Step editing are compact
+  disclosures. Step Sequencer precedes the pad setup. Musical surfaces appear
+  substantially earlier in the phone viewport.
+- Loop cards consolidate idle phase/status/levels, hide disabled idle stopping
+  controls and the idle microphone waveform; active capture has a named fixed
+  safety dock reusing existing capture handlers.
+- Loaded Sample capture configuration is collapsible and repetitive per-stage
+  Expand buttons are removed; the coherent Focus editor remains.
+- Master input gain is the first compact device in the horizontal processing
+  chain. Master export range reset now participates in Undo/Redo.
+
+See the report for the exact executed interaction matrix; implementation alone
+does not close unexecuted requirements.
+
+### Historical first QA-04 presentation findings (superseded by changes above)
 
 - Phone Arrangement still spends several rows on editing/view commands; reduce
   that density and make sample browsing yield more space to the timeline.
@@ -43,7 +65,8 @@ launch attempts found absent executables; physical devices were not tested.
   still consume substantial phone height; evaluate progressive disclosure while
   keeping capture safety and frame endpoints immediately reachable.
 
-These are usability/presentation follow-ups, not established audio/data defects.
+These historical findings motivated the continuation changes above; remaining
+acceptance gaps are recorded in the current report, not inferred from this old list.
 Also retain the PWA safety-confirmation timeout seen during concurrent QA. The
 same final build passed the unchanged standalone two-client update rerun. Its
 cause is not isolated; exercise fail-closed notices/retry under contention without

@@ -167,8 +167,9 @@ export function mountPwaUpdates({getSafety,queryTimeoutMs=UPDATE_QUERY_TIMEOUT_M
       updateRequested = false;
       notice.dataset.updateState = 'failed';
       updateButton.disabled = false;
-      updateButton.textContent = 'Update now';
-      message.textContent = 'Could not confirm update safety. Your current version is still running.';
+      updateButton.textContent = 'Retry update';
+      laterButton.textContent = 'Dismiss';
+      message.textContent = 'Open tabs did not confirm update safety in time. Your current version is still running. You can retry when the tabs respond, or dismiss this notice.';
     }, UPDATE_QUERY_TIMEOUT_MS + 10000);
     channel.port1.onmessage = event => {
       clearTimeout(timeout);

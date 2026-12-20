@@ -15,9 +15,16 @@ The [UI/UX backlog](./UI_UX_AUDIT_BACKLOG.md) is actionable continuation within
 QA-04. QA-05 has not started. Physical-device, comprehensive cross-browser,
 accessibility and representative performance acceptance remain release gates.
 
-Start: clean HEAD f3c524cee59589b31f79389425bf28114ee6acbe. Accepted QA-03 baseline:
+Current continuation started clean at HEAD
+`27cbb01ec2d3b47e0d5ad2692917060e3ed74cde`, the committed first QA-04 changes.
+It corrects the owner-reported hidden mobile track deletion path, structural
+Undo/Redo, Tempo reopening over Undo, and phone editor density. The report is
+the authority for the latest candidate and current executed acceptance.
+
+Historical first QA-04 start: clean HEAD f3c524cee59589b31f79389425bf28114ee6acbe. Accepted QA-03 baseline:
 c6a58c625656da29f1b9, 86 assets, 398 Node tests. Independently fetched deployment:
-fe5d0123dd4d1024ba92. QA-04 changes are local and uncommitted; no push/deploy.
+fe5d0123dd4d1024ba92 at that execution; this continuation fetched
+`1209a5a235a4499eb31d`. Current continuation changes remain uncommitted; no push/deploy.
 See [QA-03](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md) for historical acceptance.
 
 ## Development

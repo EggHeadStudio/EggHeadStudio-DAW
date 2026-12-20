@@ -1,0 +1,4 @@
+connected exit=1
+offline exit=0
+connected-rerun exit=0
+pwa-update exit=0

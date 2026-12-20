@@ -42,6 +42,11 @@ export function organizeSampleStudio(root){
   // Keep the existing preview transport beside the waveform while editing.
   const preview=stages.get('preview');preview.classList.add('sample-preview-dock');
   edit.before(preview);
+  if(Number(root.querySelector('#sampleWave').dataset.length)>0&&root.querySelector('#finishRecord').disabled){
+    const capture=stages.get('capture'),disclosure=document.createElement('details');disclosure.className='sample-capture-options';
+    disclosure.innerHTML='<summary>Record / import another sample</summary>';capture.firstElementChild.remove();
+    disclosure.append(...capture.childNodes);capture.append(disclosure);
+  }
 }
 
 export function organizeRecordingStudio(root,{advancedOpen=false}={}){
@@ -78,6 +83,7 @@ export function organizeInstrumentStudio(root,{revealNotes=false}={}){
       const field=root.querySelector(`#${id}`);settings.lastChild.append(field.closest('label')||field);
     }
     context.append(settings);
+    const linkState=context.querySelector(':scope>span');if(linkState)settings.lastChild.prepend(linkState);
   }
   const toolbar=root.querySelector('.piano-toolbar');
   if(toolbar){
@@ -102,6 +108,12 @@ export function organizeInstrumentStudio(root,{revealNotes=false}={}){
       if(note)scroller.scrollLeft=Math.max(0,parseFloat(note.style.left)-50);
     };
     locate.onclick=focusNotes;toolbar.append(locate);
+    const editing=toolbar.querySelector('[aria-label="Note editing"]'),view=toolbar.querySelector('[aria-label="View"]');
+    const extra=document.createElement('details');extra.className='piano-secondary-tools';extra.innerHTML='<summary>Edit / zoom</summary><div></div>';
+    // History remains in the first toolbar row. The original controls retain all bindings.
+    toolbar.prepend(root.querySelector('#undoNotes'),root.querySelector('#redoNotes'));
+    extra.lastChild.append(editing,view);toolbar.append(extra);
+    for(const id of ['noteLength','noteVelocity']){const field=root.querySelector(`#${id}`);extra.lastChild.prepend(field.closest('label'))}
     if(revealNotes)requestAnimationFrame(()=>{if(root.querySelector('#showPatternNotes')===locate)focusNotes()});
     const source=root.querySelector('.sample-source'),fx=root.querySelector('.sampler-fx');
     if(source){
@@ -127,6 +139,10 @@ export function organizeInstrumentStudio(root,{revealNotes=false}={}){
     const steps=rack.querySelector('.step-scroll'),stepHeading=steps.previousElementSibling;
     const sequencer=document.createElement('section');sequencer.className='sequencer-workspace';sequencer.setAttribute('aria-label','Step Sequencer');
     inspector.before(sequencer);sequencer.append(stepHeading,tools,steps);
+    const patternContext=rack.querySelector('.pattern-controls');if(patternContext)patternContext.after(sequencer);
+    const more=document.createElement('details');more.className='drum-secondary-tools';more.innerHTML='<summary>Step editing</summary><div></div>';
+    for(const id of ['rackVelocity','rackApplyVelocity','rackDuplicate','rackClear']){const field=root.querySelector(`#${id}`);more.lastChild.append(field.closest('label')||field)}
+    tools.append(more);
     const disclosure=document.createElement('details');disclosure.className='pad-inspector-disclosure';
     const summary=document.createElement('summary');summary.textContent=inspector.querySelector('h3').textContent+' · settings';
     disclosure.append(summary);inspector.before(disclosure);disclosure.append(inspector);
@@ -147,7 +163,8 @@ export function organizeMasteringStudio(root,settings,focusKey){
   root.querySelector('.mastering-toolbar [data-master-param=outputGainDb]').closest('label').remove();
   output.querySelector('.hint').textContent='Output gain precedes the fixed final limiter. Audio format and release settings are in Export Studio.';
   const map=new Map([['eq','masterEqEnabled'],['saturation','masterSatEnabled'],['imager','masterImagerEnabled'],['multiband','masterMultibandEnabled'],['limiter','masterLimiterEnabled']].map(([key,id])=>[key,root.querySelector(`#${id}`).closest('.master-module')]));
-  const modules=document.createElement('div');modules.className='workflow-master-chain device-chain-scroll';chain.append(input,modules);
+  const modules=document.createElement('div');modules.className='workflow-master-chain device-chain-scroll';chain.append(modules);
+  input.classList.add('master-module','effect-device','master-input-device');input.dataset.masterStage='input';modules.append(input);
   for(const key of [...settings.chainOrder,'output','limiter']){
     const module=key==='output'?output:map.get(key);module.dataset.masterStage=key;modules.append(module);
     const header=module.querySelector('header');

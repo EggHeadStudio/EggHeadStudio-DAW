@@ -165,7 +165,8 @@ export async function runMobileProductionAcceptance(page,{cleanOrigin,onStage=()
     project=await read();const take=project.tracks[2].clips.find(clip=>clip.id===takeId);
     check(take.start===.1&&take.end===1.8&&take.bar===.5&&take.gain===.8&&!take.mute,'Take review edits did not persist.');
     check(await page.locator(`[data-clip="${takeId}"]`).count()===1,'Take missing in Arrangement.');stage(17,'Previewed, trimmed, faded, gained, moved and activated saved take; second count-in cancelled without losing take');
-    await page.getByRole('button',{name:'Selected track Mixer',exact:true}).click();
+    await page.locator(`[data-track-menu="${project.tracks[2].id}"]`).click();
+    await page.locator('.track-action-dialog').getByRole('button',{name:'Open Mixer',exact:true}).click();
     await numeric('.mobile-expanded-editor [data-vol="2"]',.7);await numeric('.mobile-expanded-editor [data-pan="2"]',-.15);
     await page.locator('.mobile-expanded-editor [data-fx="2"]').click();await page.locator('#addTrackEffect').selectOption('eq');
     stage(18,'Take mixed through selected-track mobile Mixer and EQ device');

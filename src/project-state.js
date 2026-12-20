@@ -126,7 +126,7 @@ export function deleteProjectTrack(project,index){
   if(!Number.isInteger(index)||index<0||index>=project.tracks.length)return false;
   const [removed]=project.tracks.splice(index,1);
   if(project.loopStudio){project.loopStudio.layers=project.loopStudio.layers.filter(layer=>layer.trackId!==removed.id);if(project.loopStudio.backing?.trackIds)project.loopStudio.backing.trackIds=project.loopStudio.backing.trackIds.filter(id=>id!==removed.id)}
-  for(const track of project.tracks)for(const effect of track.fx?.effects||[]){
+  for(const track of [...project.tracks,{fx:project.masterFx}])for(const effect of track.fx?.effects||[]){
     const sidechain=effect.params?.sidechain;
     if(sidechain?.sourceTrackId===removed.id)sidechain.sourceTrackId='';
   }

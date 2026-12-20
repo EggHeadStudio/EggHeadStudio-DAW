@@ -1,5 +1,21 @@
 # Mobile Arrangement Gestures
 
+## Track actions
+
+Use the visible **⋯** beside a track name for Rename / track color, Open Mixer,
+Track effects, ordering and Delete track. Instrument tracks also offer the
+existing New pattern action. Mute and Solo remain directly on the header.
+Desktop right click and Shift+F10 open the same track context.
+
+Deletion names the track and asks for confirmation. Cancel preserves it; Undo
+restores its clips, patterns, effects, mixer and Loop/backing references; Redo
+removes the same track. Source samples remain in the library. Active recording
+or buffered recovery blocks deletion. The fixed Master bus has no delete action.
+
+**View / tools** contains zoom, range/edit modes, Follow, Mixer and Devices.
+**Samples** toggles the browser without leaving the timeline. The browser and
+full Device Panel start collapsed on phones. **Edit** holds clip/range commands.
+
 ## Selecting and editing a clip
 
 1. Tap a clip to select it. Its action bar offers **Move**, **Trim**,

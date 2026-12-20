@@ -131,7 +131,8 @@ export function mountArrangementWorkspace(options){
     state.projectId=project.id;state.selection=null;state.clipboard=null;state.insertionBeat=0;
   }
   const mobile=matchMedia('(max-width:850px)').matches;
-  if(state.mobile===undefined){state.browserOpen=!mobile;state.mixerOpen=!mobile}
+  if(state.mobile===undefined){state.browserOpen=!mobile;state.mixerOpen=!mobile;state.devicesOpen=!mobile}
+  else if(state.mobile!==mobile&&mobile){state.browserOpen=false;state.devicesOpen=false}
   state.mobile=mobile;
   const trackGesture=(element,event,move,finish,cancel)=>{
     let cancelGesture;

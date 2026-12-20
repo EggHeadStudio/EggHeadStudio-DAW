@@ -229,7 +229,7 @@ export function mountMobileFocus(root,{workspace='workspace',onPerformance=null}
  const onOrientation=()=>{
   if(!surface.isConnected||!dialog.isConnected){cleanup();return}
   const next=landscapeMobile();
-  const busy=Boolean(root.querySelector('#finishRecord:not(:disabled),#studioStop:not(:disabled),[data-loop-capturing="true"]'));
+  const busy=Boolean(root.querySelector('#finishRecord:not(:disabled),#studioStop:not(:disabled),[data-capturing="true"]'));
   if(shouldSuggestOrientation({landscape:next,wasLandscape,focused:Boolean(activeFocus),busy,modal:Boolean(document.querySelector('dialog[open]'))})){
    const saved=preference();
    if(saved==='focus'){onPerformance?onPerformance.open():open();askedWorkspaces.add(workspace)}

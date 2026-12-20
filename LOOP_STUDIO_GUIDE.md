@@ -5,6 +5,13 @@ Current engineering results and release boundaries are in the
 
 ## Record and layer
 
+During an active capture, a named safety dock keeps the existing Finish,
+Emergency Stop, Cancel and available recovery actions accessible when scrolling
+away from the recording layer. These buttons delegate to the same capture
+handlers. Idle cards collapse disabled stopping controls and the idle microphone
+waveform; the source ring, actual playback phase, source settings and monitoring
+choice remain available. No recorded PCM is rewritten by this presentation.
+
 1. Open Loop Studio and add Microphone, Audio Sample, Sampler or Drum Rack.
    Existing tracks can also become layers. Choose/preview/assign Factory or user
    audio for sample instruments; Audio Sample exposes exact source-frame bounds.

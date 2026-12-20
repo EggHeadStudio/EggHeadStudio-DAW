@@ -1,0 +1,6 @@
+node exit=0
+loop-node exit=0
+deterministic exit=0
+build-a exit=0
+build-b exit=0
+syntax-and-diff exit=0

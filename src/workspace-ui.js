@@ -72,6 +72,12 @@ export function mountArrangementChrome({root,project,selectedTrack,selectedClip,
     }
   });
   tools.querySelectorAll('span').forEach(element=>{if(element.classList.contains('grow')||element.textContent.includes('Click timeline to seek'))element.remove()});
+  const viewMenu=createCommandDisclosure('View / tools','arrangement-view-menu'),viewBody=document.createElement('div');viewBody.className='disclosure-body';
+  for(const id of ['zoomOut','zoomIn','selectRange','editClips','followPlayhead','toggleMixer','toggleDevices','rangeToLoopStudio']){
+    const element=root.querySelector(`#${id}`);if(element)viewBody.append(element);
+  }
+  viewMenu.append(viewBody);tools.append(viewMenu);
+  const hint=[...tools.children].find(element=>element.tagName==='SPAN'&&element.textContent.includes('Tap to select'));hint?.remove();
   tools.setAttribute('aria-label','Arrangement editing');
   syncArrangementActions(root,track,clip,state.selection);
   for(const label of root.querySelectorAll('.track-label[data-track]')){

@@ -16,12 +16,15 @@ Historical batch reports, audits and design notes are indexed in the
 [documentation archive](./docs/archive/README.md). Current mobile milestone
 reports remain in the repository root.
 
-Latest local UI candidate: `7906bf0be867c99d09ec` (87 versioned assets).
+Latest local UI candidate: `15d61d1eded0d7b9074a` (88 versioned assets).
+Continuation evidence: [QA-04_REPORT.md](./QA-04_REPORT.md). The first QA-04 candidate was
+`7906bf0be867c99d09ec` (87 versioned assets).
 QA-04 is partially implemented; the current numerical results and exact remaining
 scope are in [QA-04_REPORT.md](./QA-04_REPORT.md). The accepted QA-03 baseline was
 `c6a58c625656da29f1b9`; its [ledger](./QA-03_CRITICAL_ACCEPTANCE_REPORT.md) remains
 historical evidence. The independently fetched deployed build is
-`fe5d0123dd4d1024ba92`. This local UI candidate has not been deployed.
+`1209a5a235a4499eb31d` (rechecked during the completion continuation).
+This local UI candidate has not been deployed by this execution.
 
 Historical previous continuation: [QA-02](./QA-02_REPORT.md). It verifies the real sample
 import/library and Sample Studio-to-instrument source-browser flows, adds a

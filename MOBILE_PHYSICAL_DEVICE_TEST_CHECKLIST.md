@@ -2,6 +2,28 @@
 
 ## QA-04 follow-up (not physically executed)
 
+### Track management continuation (2026-12-20; physical checks pending)
+
+- [ ] At 320/360/390/430 CSS px and landscape, find the visible **⋯** beside an
+  ordinary track name. Verify Mute/Solo and the timeline stay usable.
+- [ ] Open track actions by touch, long press, desktop right click and
+  Shift+F10. Scroll a track header without accidentally opening its menu.
+- [ ] Rename/color, move earlier/later, open selected-track Mixer and effects;
+  close with Cancel, Escape and backdrop; check focus and software keyboard.
+- [ ] Delete an empty and populated Audio, Sampler, Drum and Loop-linked track.
+  Check the named confirmation; Cancel changes nothing; Undo restores the whole
+  track and Redo deletes the same ID. The Master must have no delete action.
+- [ ] Check shared samples remain in the browser, other clips/layers continue,
+  sidechain/backing references are removed and restored by Undo, then reload
+  and restore a portable EHS. Check actual audio, including held voices.
+- [ ] Verify active capture, finalizing and buffered-recovery states cannot lose
+  data through track deletion or history navigation.
+- [ ] During Loop capture, scroll away from its layer. Use the fixed named
+  Finish/Emergency Stop/Cancel/Retry/Recovery controls in portrait and landscape.
+- [ ] Verify Tempo remains closed after ordinary edits and cannot cover Undo.
+
+The following existing records are retained; unchecked entries are not passes.
+
 Use the candidate identity in [QA-04_REPORT.md](./QA-04_REPORT.md). Disposable
 Edge viewport/axe/PCM evidence is not physical-device acceptance.
 

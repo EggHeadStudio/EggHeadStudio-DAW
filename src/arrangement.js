@@ -3,18 +3,27 @@ import {assertClipDestination,clonePattern,instrumentType,isInstrumentClip,makeP
 
 const copyClip=clip=>clip.recording?{...clip,recording:{...clip.recording}}:{...clip};
 const copyClips=tracks=>tracks.map(track=>({id:track.id,clips:(track.clips||[]).map(copyClip),...(track.patterns?{patterns:track.patterns.map(pattern=>clonePattern(pattern))}:{})}));
+const historySnapshot=(tracks,project,structural=false)=>{
+  const snapshot=copyClips(tracks);
+  if(project){snapshot.loop={loop:project.loop,loopStart:project.loopStart,loopEnd:project.loopEnd};snapshot.masterRange=structuredClone(project.masterRange??null)}
+  if(structural){snapshot.trackState=structuredClone(tracks);snapshot.loopStudio=structuredClone(project?.loopStudio??null);snapshot.masterFx=structuredClone(project?.masterFx??{effects:[]})}
+  return snapshot;
+};
 
 export class ArrangementHistory {
   constructor(limit=100){this.limit=limit;this.undoStack=[];this.redoStack=[]}
   clear(){this.undoStack=[];this.redoStack=[]}
-  checkpoint(tracks,project){
-    const snapshot=copyClips(tracks);
-    if(project)snapshot.loop={loop:project.loop,loopStart:project.loopStart,loopEnd:project.loopEnd};
+  checkpoint(tracks,project,structural=false){
+    const snapshot=historySnapshot(tracks,project,structural);
     this.undoStack.push(snapshot);
     if(this.undoStack.length>this.limit)this.undoStack.shift();
     this.redoStack=[];
   }
   restore(tracks,snapshot,project){
+    if(snapshot.trackState){
+      tracks.splice(0,tracks.length,...structuredClone(snapshot.trackState));
+      if(project){if(snapshot.loopStudio)project.loopStudio=structuredClone(snapshot.loopStudio);else delete project.loopStudio;project.masterFx=structuredClone(snapshot.masterFx)}
+    }
     const saved=new Map(snapshot.map(track=>[track.id,track]));
     for(const track of tracks)if(saved.has(track.id)){
       const state=saved.get(track.id);track.clips=state.clips.map(copyClip);
@@ -22,17 +31,18 @@ export class ArrangementHistory {
       else delete track.patterns;
     }
     if(project&&snapshot.loop)Object.assign(project,snapshot.loop);
+    if(project&&Object.hasOwn(snapshot,'masterRange')){if(snapshot.masterRange)project.masterRange=structuredClone(snapshot.masterRange);else delete project.masterRange}
   }
   undo(tracks,project){
     if(!this.undoStack.length)return false;
-    const current=copyClips(tracks);if(project)current.loop={loop:project.loop,loopStart:project.loopStart,loopEnd:project.loopEnd};
+    const current=historySnapshot(tracks,project,Boolean(this.undoStack.at(-1).trackState));
     this.redoStack.push(current);
     this.restore(tracks,this.undoStack.pop(),project);
     return true;
   }
   redo(tracks,project){
     if(!this.redoStack.length)return false;
-    const current=copyClips(tracks);if(project)current.loop={loop:project.loop,loopStart:project.loopStart,loopEnd:project.loopEnd};
+    const current=historySnapshot(tracks,project,Boolean(this.redoStack.at(-1).trackState));
     this.undoStack.push(current);
     this.restore(tracks,this.redoStack.pop(),project);
     return true;

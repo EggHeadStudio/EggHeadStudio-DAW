@@ -1,0 +1,156 @@
+{
+  "package": "E offline mixed-source shell/factory/user/microphone/Loop/Arrangement/project/archive/WAV",
+  "build": "15d61d1eded0d7b9074a",
+  "fixtureRevision": "ed089247ff61d5544c3fac15807e5a74336f8245d2160ce9288d2b89a95e0cb1",
+  "serviceWorkerVersion": "15d61d1eded0d7b9074a",
+  "offline": true,
+  "serverStopped": true,
+  "first": {
+    "projectId": "54c2e52a-9890-490a-8eae-e4f649157476",
+    "tracks": 4,
+    "assetIds": [
+      "35829282-3c85-4120-93cd-63ff9db54ad4",
+      "2762591d-0555-4097-ba11-9b1f1ff63d46",
+      "9327f4c5-9d73-42d8-a2ef-e3281c7c619b",
+      "4ad333eb-d60d-43a9-90ae-9d02bb2f7bed",
+      "50682b4f-5b6c-4b66-94f7-d741d1626772",
+      "1e21295b-879d-4337-af02-4b0b0160c6b0"
+    ],
+    "loopAcceptance": {
+      "freeDuration": 0.6986666666666667,
+      "autoSyncFrames": 96000,
+      "liveMix": {
+        "frequencies": [
+          110,
+          180,
+          660,
+          523.25
+        ],
+        "maximum": [
+          0.1320674346535188,
+          0.11547284516306687,
+          0.11258683928753432,
+          0.2169574405648689
+        ],
+        "solo": [
+          0.07951747066446016,
+          0.07951747066446016
+        ],
+        "quiet": [
+          0.028064719120036413,
+          0.028064719120036413
+        ],
+        "panLeft": [
+          0.11249421965502018,
+          0
+        ],
+        "panRight": [
+          0,
+          0.11251754071200729
+        ],
+        "muted": [
+          0,
+          1.9068674386336575e-11
+        ],
+        "allFourSourcesAudible": true,
+        "gainPanMuteSolo": true
+      },
+      "overdubPreserved": true,
+      "replaceUndo": true,
+      "sourceFrequencies": [
+        110,
+        180,
+        660,
+        523.25
+      ],
+      "projectId": "54c2e52a-9890-490a-8eae-e4f649157476",
+      "tracks": 4,
+      "notes": [
+        {
+          "id": "ec6229ae-8305-436b-a4c4-2c742bdb7d3a",
+          "notes": 6
+        },
+        {
+          "id": "68ccceb9-c1d5-4f8b-9dc3-37f0c8ea44e0",
+          "notes": 2
+        },
+        {
+          "id": "4790f844-1d8d-47cc-87c4-610c0abaeccb",
+          "notes": 0
+        },
+        {
+          "id": "7a6c5c9d-0484-4577-b758-39ed234a61cc",
+          "notes": 0
+        }
+      ],
+      "isolatedPeak": 0,
+      "transferredClips": 7,
+      "atomicUndoRedo": true,
+      "selectedTransfer": true,
+      "existingMaterialPreserved": true
+    }
+  },
+  "restored": {
+    "projectId": "54c2e52a-9890-490a-8eae-e4f649157476",
+    "trackIds": [
+      "ec6229ae-8305-436b-a4c4-2c742bdb7d3a",
+      "68ccceb9-c1d5-4f8b-9dc3-37f0c8ea44e0",
+      "4790f844-1d8d-47cc-87c4-610c0abaeccb",
+      "7a6c5c9d-0484-4577-b758-39ed234a61cc"
+    ],
+    "assetIds": [
+      "35829282-3c85-4120-93cd-63ff9db54ad4",
+      "2762591d-0555-4097-ba11-9b1f1ff63d46",
+      "9327f4c5-9d73-42d8-a2ef-e3281c7c619b",
+      "4ad333eb-d60d-43a9-90ae-9d02bb2f7bed",
+      "50682b4f-5b6c-4b66-94f7-d741d1626772",
+      "1e21295b-879d-4337-af02-4b0b0160c6b0"
+    ],
+    "render": {
+      "frames": 807030,
+      "channels": 2,
+      "sampleRate": 44100,
+      "rms": 0.1230587436314221
+    },
+    "build": "15d61d1eded0d7b9074a"
+  },
+  "factory": {
+    "frames": 31200,
+    "rms": 0.13599150569548088
+  },
+  "arrangementPcm": 0.1830200178447192,
+  "offlineArchive": {
+    "bytes": 1158400,
+    "assets": 6,
+    "factoryEmbedded": true,
+    "recordedPcmEmbedded": true
+  },
+  "liveMasterPcm": {
+    "rms": 0.11826785073390483,
+    "context": "running",
+    "seconds": 5.272,
+    "taps": [
+      {
+        "state": "running",
+        "time": 5.272
+      },
+      {
+        "state": "closed",
+        "time": 18.306031746031746
+      },
+      {
+        "state": "closed",
+        "time": 18.306031746031746
+      }
+    ]
+  },
+  "download": {
+    "name": "QA03_offline_mixed_production_master.wav",
+    "bytes": 4842274,
+    "duration": 18.3,
+    "sampleRate": 48000,
+    "channels": 2,
+    "rms": 0.12182645215751292,
+    "peak": 0.7468138337135315
+  }
+}

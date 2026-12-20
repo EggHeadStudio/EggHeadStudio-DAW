@@ -59,7 +59,7 @@ export function mountMobileShell(root,{navigate,back,blocked,onBlocked}){
   nav.querySelector('[data-mobile-back]').onclick=()=>{if(blocked()){onBlocked();return}if(!closeExpandedEditor())back()};
   const resize=()=>{
     for(const {element,marker}of homes)if(media.matches)options.append(element);else marker.after(element);
-    tempo.open=!media.matches||root.dataset.workspace==='arrange';
+    tempo.open=!media.matches;
     if(!media.matches){dialog.close();closeExpandedEditor({focus:false})}
   };
   resize();media.addEventListener('change',resize);
@@ -90,7 +90,7 @@ export function mountMobileShell(root,{navigate,back,blocked,onBlocked}){
 
 export function syncMobileShell(root,view,{canBack=false,busy=false}={}){
   root.dataset.workspace=view;
-  const tempo=root.querySelector('.mobile-tempo');if(tempo)tempo.open=view==='arrange'||!matchMedia('(max-width:850px)').matches;
+  const tempo=root.querySelector('.mobile-tempo');if(tempo&&tempo.dataset.workspace!==view){tempo.open=!matchMedia('(max-width:850px)').matches;tempo.dataset.workspace=view}
   const nav=root.querySelector('.mobile-navigation');if(!nav)return;
   nav.querySelector('[data-mobile-back]').disabled=busy||!canBack&&!expanded;
   nav.querySelector('[data-mobile-arrange]').disabled=busy||view==='arrange';
@@ -106,7 +106,7 @@ export function mountExpandedEditors(root,{blocked,onBlocked,onChange=()=>{}}){
   if(expanded&&!expanded.element.isConnected)closeExpandedEditor({focus:false});
   const entries=[
     ['.piano-editor','Piano Roll'],['.step-scroll','Step Sequencer'],
-    ['.selected-pad-editor','Pad inspector'],['.workflow-stage','Sample stage'],
+    ['.selected-pad-editor','Pad inspector'],
     ['.device-chain-scroll>.effect-device','Effect device'],
     ['.graphical-eq','EQ'],['.bottom-panel','Devices'],['.right-mixer.track-selected','Track Mixer']
   ];
@@ -124,7 +124,7 @@ export function mountExpandedEditors(root,{blocked,onBlocked,onChange=()=>{}}){
       const title=element.getAttribute('aria-label')?.replace(/ device$/,'')||name;
       button.textContent=`Expand ${title}`;button.setAttribute('aria-label',`Expand ${title} editor`);element.querySelector('header')?.append(button);
     }
-    else if(mixer){button.textContent='Selected track Mixer';root.querySelector('.editor-tools').append(button)}else element.before(button);
+    else if(mixer){button.textContent='Selected track Mixer';button.dataset.trackMixerLaunch='';(root.querySelector('.arrangement-view-menu>.disclosure-body')||root.querySelector('.editor-tools')).append(button)}else element.before(button);
     button.onclick=()=>{
       if(blocked()){onBlocked();return}
       closeExpandedEditor({focus:false});

@@ -3,6 +3,13 @@
 Version: 1.0 (2026-10-26)  
 Status: Product specification + staged roadmap; repository currently contains **prototype v0.1**, not a finished professional DAW.
 
+QA-04 continuation (2026-12-20): visible contextual track management and coherent
+structural history address the owner's mobile deletion problem. Phone timeline,
+Piano/Step, loaded Sample capture disclosure, Loop capture safety and Master
+input layout are refined within the existing design. Current evidence and exact
+remaining QA-04 scope live in QA-04_REPORT.md; QA-05 has not started. The roadmap
+and later MIDI, instruments, automation and optional plugin work below remain.
+
 **Historical document notice:** this product vision and its original agent plan
 predate the current implementation authority. Current architecture remains
 vanilla JavaScript/HTML/CSS, Web Audio API, AudioWorklet, static GitHub Pages,

@@ -1,0 +1,70 @@
+{
+  "build": "15d61d1eded0d7b9074a",
+  "fixtureRevision": "ed089247ff61d5544c3fac15807e5a74336f8245d2160ce9288d2b89a95e0cb1",
+  "uiFixtureRevision": "1b04e0530cb081e425f316b4d2cdaa501fcfaefd9a350914a519e43d9b0d01ac",
+  "deterministic": {
+    "assets": 88,
+    "files": 98,
+    "sha256": "160b8a9c9a0ba08c60096aa128eaefd6155142e53da7d723547e2be9d9a9591f"
+  },
+  "trackDeletion": {
+    "cases": 24,
+    "widths": [
+      320,
+      360,
+      390,
+      430,
+      844,
+      1280
+    ],
+    "failures": []
+  },
+  "pcm": {
+    "frames": 807030,
+    "sampleRate": 44100,
+    "channels": 2,
+    "assets": 6,
+    "sourcePcmIdentical": true,
+    "maxError": 0,
+    "rmsError": 0,
+    "rms": 0.13149143669605295,
+    "peak": 0.6063264012336731,
+    "bitIdentical": true,
+    "maximumAllowedError": 0.0001,
+    "maximumAllowedRmsError": 0.000001
+  },
+  "deviceTypes": [
+    "eq",
+    "compressor",
+    "delay",
+    "reverb",
+    "saturation",
+    "utility",
+    "limiter"
+  ],
+  "performanceInstruments": [
+    {
+      "view": "keys",
+      "multiPointer": true,
+      "cancel": true,
+      "peak": 0.12337637692689896,
+      "octaves": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "view": "rack",
+      "multiPointer": true,
+      "cancel": true,
+      "peak": 0.08121153712272644,
+      "banks": 2
+    }
+  ],
+  "workspaceStates": 13,
+  "viewportChecks": 48,
+  "workspaceFailures": [],
+  "axeViolations": []
+}

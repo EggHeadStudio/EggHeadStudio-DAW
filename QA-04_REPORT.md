@@ -1,5 +1,310 @@
 # QA-04 — Professional UI & UX Overhaul
 
+## Completion continuation — 2026-12-20
+
+**B — QA-04 PARTIAL COMPLETION.** The owner-reported mobile deletion defect is
+corrected with substantial additional implementation and browser acceptance.
+The exhaustive remaining gesture, all-workspace device/control and error-state
+matrices have not all been executed. QA-05 has not started. No commit, push or
+deployment was performed in this continuation.
+
+### Current identity and evidence
+
+- Start: clean `27cbb01ec2d3b47e0d5ad2692917060e3ed74cde`, the committed first
+  QA-04 implementation. Independently rebuilt initial candidate
+  `7906bf0be867c99d09ec` before changes.
+- Independently fetched deployment: `1209a5a235a4499eb31d`. This is not a claim
+  that any local candidate was deployed.
+- Current production source: `15d61d1eded0d7b9074a`, 88 versioned assets.
+- Current regression directory: `artifacts/qa04/completion/final/`.
+  `artifacts/qa04/accepted/` remains the historical first QA-04 acceptance.
+- Baseline reproduction: `artifacts/qa04/completion-before/`.
+  Workspace captures: `artifacts/qa04/workspaces-current/`.
+  Intermediate failures remain in `completion`, `completion-debug`,
+  `completion-fixed`, `completion-third`, `completion-final` and their logs.
+  Those names do not certify acceptance; always read the embedded build ID.
+- All owned QA processes and the two interrupted runs' headless Edge processes
+  are closed. Automatic approval review rejected temporary-directory cleanup
+  twice with **"blocked by policy"**, including the safer explicit-path attempt.
+  No further deletion workaround was attempted. Residue under
+  `C:\Users\mfi0alta\AppData\Local\Temp\`:
+  `ehs-qa04-baseline-a394a255-3c88-498c-822d-66ac0992ce62`,
+  `ehs-qa04-ui-1J99Nf`, `ehs-qa04-ui-N9hIqm`.
+  The former contains the clean archived baseline; the latter are disposable
+  test profiles, not the owner's normal browser profile. These are not repo
+  artifacts. The baseline-path pointer remains in the completion artifact folder.
+- Windows, Node 24.20.0, Edge 159.0.4402.55; disposable origins/profiles only.
+  Firefox/WebKit launch attempts and missing executable errors are recorded in
+  UI evidence. Physical devices and screen readers were not tested.
+
+### Owner-reported track deletion: reproduction and correction
+
+The actual populated 390px Arrangement showed no visible deletion entry or track
+menu. `workspace.css` hides `[data-remove]` on compact rows; other header actions
+could be hidden with Mixer state while the phone hides the full Mixer. Merely
+finding `deleteProjectTrack()` did not make deletion discoverable. The old app
+handler also omitted a history checkpoint. Existing Arrangement history only
+stored clips/patterns, so it could not recreate a removed track or undo ordering.
+
+`src/track-actions.js` supplies a visible **...** button on every ordinary track
+header. The named native modal exposes rename/color, selected-track Mixer,
+effects, earlier/later, existing instrument New pattern, expansion and Delete.
+Desktop right click and Shift+F10 use the same context. Touch long press cancels
+on movement; its release click is consumed so it cannot activate a newly opened
+menu action. Escape, Cancel and backdrop dismissal return focus. The permanent
+Master has no track deletion action. No duplicate-track placeholder was added.
+
+Both old removal buttons and the menu delegate to `removeArrangementTrack()`.
+It resolves a stable ID, guards active/pending captures and buffered recovery,
+names the track in confirmation, and takes one structural history checkpoint.
+The existing removal helper retains library assets, removes track Loop/backing
+references and clears sidechain source references, including the Master effect
+chain. The existing AudioEngine synchronizer releases only removed-track sources.
+Undo/Redo restores complete track state, order, patterns, effects, mixer,
+Loop/backing and routing references. Ordinary clip history still preserves later
+mixer edits. Master range reset now also has a restorable history snapshot.
+
+Actual touch tests use browser hit testing and CDP touch input. They delete each
+of four performed Audio/Sampler/Drum/microphone Loop-linked tracks with effects,
+shared assets, backing selection and an enabled sidechain reference. They Cancel,
+Delete, Undo, Redo and Undo again at 320/360/390/430px, 844x390 and desktop1280.
+The populated deletion matrix passed on current candidate
+`15d61d1eded0d7b9074a`: **24/24 cases** (four tracks at six viewport sizes), plus
+empty-track deletion, all menu interactions, ordinary playback deletion, reload
+and actual EHS download/import. Current evidence:
+`artifacts/qa04/completion-verified/evidence.json`; compact combined ledger:
+`artifacts/qa04/completion/final/ui-summary.json`. Restored source hashes and
+rendered PCM agree exactly, maximum/RMS error **0/0**. Final-candidate menu
+screenshots are `completion-verified/track-menu-{320,360,390,430,844,1280}.png`;
+the corresponding `restored-*` images show the restored tracks.
+
+Source locations: `src/app.js` (`removeArrangementTrack`, history handlers),
+`src/arrangement.js` (`historySnapshot`, structural restore),
+`src/project-state.js` (`deleteProjectTrack`), and `src/track-actions.js`.
+The physical-device checklist now contains the complete track management flow.
+
+### Workspace changes and discoverability
+
+| Workspace | Continuation changes / available actions |
+|---|---|
+| Arrangement | Visible track context; Mute/Solo retained; secondary zoom, range/edit modes, Follow, Mixer and Devices grouped in View / tools; Samples toggles the existing browser; phone browser/device panels initially collapse. Existing selected-clip Move/Trim/Duplicate/Delete and Edit range commands remain. |
+| Shell | Tempo no longer reopens on each render. A real 844px hit test found it covering Undo after deletion; corrected default/state synchronization. |
+| Piano/Sampler | One compact pattern context; metadata/link state inside Pattern settings; Undo/Redo, touch mode, Grid and Show notes retained; extra note defaults, edit commands and zoom in Edit / zoom. Source, region, envelope and filter disclosures remain. |
+| Drum/Step | Step Sequencer moved before pad setup; primary resolution and history retained; secondary velocity/duplicate/clear in Step editing; stable pad inspector and performance return remain. |
+| Loop | Circular real waveform/event rings retained. Idle phase/status consolidated, level percentage redundant display removed, idle disabled stopping controls and microphone waveform collapsed. Actual playing state updates from transport. A named fixed safety dock invokes the original Finish/Emergency/Cancel/Retry/Recovery handlers while the layer scrolls away. No new clock, observer or animation loop. |
+| Sample | Loaded-state Record/import disclosure; active capture remains expanded; repetitive per-stage Expand buttons removed in favor of coherent Focus editor. Existing resize observer and exact frame geometry retained. |
+| Recording | Existing progressive backing/advanced/recovery presentation retained; interruption, permission, quota and recovery regressions reused. No capture architecture change. |
+| Mastering | Input gain is the first compact element in the horizontal processing chain; all existing modules and graphical EQ remain. Live and cached-analysis labels retained. |
+| Export/project | Full-song range reset now undoes/redoes its exact range. Existing actual WAV/MP3/EHS paths retained. No new artwork/release export claims. |
+| PWA | Safety-confirmation timeout explicitly offers Retry update / Dismiss and explains that open tabs did not respond in time. Deadlines, all-client blockers and worker protocol unchanged. |
+
+Existing secondary actions remain in their selected-object/context surfaces:
+clip deletion in selected clip actions; patterns through clip/pattern context;
+sample/folder operations in the library context; effect remove/reorder in device
+headers; pad removal in the selected inspector; saved takes in layer settings;
+project replacement in Project; export cancellation beside progress; recovery
+beside capture; Done in expanded/performance editors. This inventory is not a
+claim that every listed error or gesture path has been re-executed.
+
+### Actual device/control inventory
+
+From current `EFFECT_CONTROLS`, track renderers and Sample effect picker:
+
+| Device | Available contexts and controls |
+|---|---|
+| Parametric EQ | Track/Master bus/Sample, plus six-band mastering EQ; real response/FFT, bands, cuts, type/frequency/gain/Q/enabled and bypass. |
+| Compressor | Track/Master bus/Sample; threshold, ratio, attack, release, knee, makeup. Track routing also provides the existing sidechain disclosure. |
+| Delay | Track/Master bus/Sample; time, feedback, wet; track tempo sync/division. |
+| Reverb | Track/Master bus/Sample; decay, pre-delay, wet. |
+| Saturation | Track/Master bus/Sample; drive and wet. Mastering has its existing harmonic module. |
+| Utility | Track/Master bus/Sample; gain, pan, stereo width. Mastering has stereo imaging. |
+| Limiter | Track/Master bus/Sample; ceiling. Mastering retains fixed final limiter with lookahead/release. |
+| Mastering additional | Input gain, multiband crossovers/compression, output gain, module order/presets/A-B/analysis. |
+
+The continuation's seven-track-device browser inventory passed add, bypass,
+fold/unfold, reorder by stable ID and remove. Six scalar devices also passed
+numeric minimum/maximum synchronization and keyboard adjustment. EQ graph
+presence was checked; this does not certify every band's mouse/touch interaction
+in every context. Existing connected regression supplies audible EQ/FFT evidence.
+
+### Current regression results and commands
+
+Current build `15d61d1eded0d7b9074a`:
+
+- Node **402/402**, focused Loop **25/25**, changed JavaScript syntax and
+  `git diff --check` pass. Three added history regressions cover structural
+  deletion/routing restoration, ordering versus ordinary clip history, and
+  exact Master range-reset Undo/Redo.
+- Two current production builds plus two temporary deterministic builds agree:
+  **88 assets / 98 files**; every-file manifest SHA-256
+  `160b8a9c9a0ba08c60096aa128eaefd6155142e53da7d723547e2be9d9a9591f`.
+- Closure, twelve-bar transport, dry capture, backing, first-Free tempo and
+  pending-Finish safety all pass. Six-mode exit ledger:
+  `completion/final/critical-execution.log`. Source/restored PCM maximum/RMS
+  **0/0**; unchanged limits **1e-4 / 1e-6**. Measured deterministic transport
+  error up to `3.56e-15` seconds, against unchanged `0.0001` seconds. Synthetic
+  microphone measured 523.25 Hz; backing/click leakage below -140 dB in that run,
+  against unchanged below -50 dB criterion. Physical audio was not tested.
+- Current workspace audit: **13 populated states**, 26 desktop/mobile captures,
+  two performance-landscape captures, **48 route/viewport layout checks**,
+  zero recorded operation failures/overflow and zero reported axe violations.
+  These 48 checks are layout checks, not 48 complete workflows. Sample waveform
+  endpoints remain frames 0..48000 with viewport/canvas/end-marker 884/884/884px
+  at desktop and 370/370/370px at phone width, zoom 1.
+- Current completion audit: 24 track-deletion cases plus empty-track, menu,
+  playback, reload/EHS, seven-device and performance tests; no failures.
+  Piano one through four octave key counts, one-octave two-pointer audio,
+  sustain/range-release/cancel, 32-pad bank mapping, two-pointer drum audio,
+  cancellation and landscape exit pass. Peaks were 0.1234 / 0.0812; these peaks
+  establish output, not independent certification of every pitch or velocity.
+- Axe 4.14.1 also reports zero violations in the open track-dialog state.
+  Automated results do not replace screen-reader or physical-device checks.
+- Additional visible workflow evidence passed at 320px and desktop1280:
+  `completion-capture-evidence/delete-menu-*` and `deleted-*` screenshots show
+  actual menu/deletion; Undo restores the track. Those screenshots and the two
+  `active-capture-scrolled-*` images were opened for visual inspection. At
+  320x740 and 844x390 the dock was named for the armed microphone layer,
+  Finish/Emergency/Cancel hit tests passed after scrolling away, and actual
+  Cancel preserved earlier takes. This supplements the active-recording and
+  Emergency Stop PCM regressions; it is not every recovery-state screenshot.
+- Current five-method built acceptance and three additional interruption/
+  synthetic-microphone methods pass (`built-execution.log`): permission denial,
+  pending permission cancellation, orientation, background/context interruptions,
+  quota/retry/recovery PCM, stream/handler cleanup and original-take preservation.
+- Connected **22/22 production stages** pass on rerun: actual touch editing,
+  recording/review, selected Mixer via the visible track menu, graphical EQ,
+  real FFT at 996.09375 Hz, Master A/B/analysis, independently decoded WAV/MP3,
+  and empty-origin EHS restore. Repeated/restored maximum/RMS PCM error **0/0**.
+  The first attempt stopped because the fixture still searched for the Mixer
+  launcher outside its new disclosure; it now opens the real track menu.
+  No audio assertion changed. Both attempt logs remain in the final directory.
+- Host-stopped offline shell, restored samples/project, Loop/Arrangement PCM,
+  portable archive and decoded WAV subset pass (`offline.log`).
+- Final PWA acceptance ran alone and **passed on its first current-candidate
+  attempt**: actual builds A `15d61d1eded0d7b9074a` and B
+  `1d3c4a027dbea7c85a1f`, two clients, failed installation retaining A, Later,
+  nine unsafe-state/all-client blockers, safe approved activation, unchanged
+  project/audio/take hashes, retained old assets and safe cache cleanup.
+  `pwa-update.log` and `qa03-pwa-update.json` retain the actual protocol results.
+  The historical concurrent timeout was not reproduced in this standalone run;
+  its cause is still not isolated. Retry/Dismiss text was clarified without
+  changing protocol or deadlines, but this pass does not certify every timeout
+  notice interaction under imposed resource contention.
+
+Critical/built/offline/current UI runs initially used fixture revision
+`ed089247ff61d5544c3fac15807e5a74336f8245d2160ce9288d2b89a95e0cb1`.
+The two-line connected navigation adaptation changes the critical fixture-list
+hash to `477d54cc32088d0a3911cf78fab204fcc560f2ff20c5c5a4b5428f68519c42c2`;
+connected rerun, additional visible capture evidence and final PWA use that hash.
+All these runs use the same production build `15d61d1eded0d7b9074a`.
+Extra screenshot fixture failures also exposed the composition helper's existing
+temporary `window.confirm` override. The screenshot host now restores the native
+confirmation before using it. The 24-case deletion acceptance already reloaded
+the page before testing real confirmation, so those results did not bypass it.
+
+The exact executed equivalents of `qa:ui` use distinct phase names to preserve
+historical screenshots. Use disposable profiles as provided by these runners:
+
+```powershell
+$env:EHS_QA_ARTIFACT_DIR='artifacts/qa04/completion/final'
+npm.cmd test
+node --test tests/loop-studio.test.js
+git --no-pager diff --check
+npm.cmd run build
+npm.cmd run build
+node scripts/verify-ui-build.mjs
+npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs workspaces-current
+npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs completion-verified
+npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs completion-benchmark-current
+npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs completion-capture-evidence
+npm.cmd run qa:built
+node scripts/run-built-qa.mjs runLoopCaptureInterruptionAcceptance runRecordingStudioInterruptionAcceptance runSyntheticMicrophoneLoopAcceptance
+npm.cmd run qa:closure
+npm.cmd run qa:transport
+npm.cmd run qa:dry-capture
+npm.cmd run qa:loop-backing
+npm.cmd run qa:loop-tempo
+npm.cmd run qa:loop-safety
+npm.cmd run qa:connected
+npm.cmd run qa:pwa-offline
+npm.cmd run qa:pwa-update
+```
+
+Run the PWA update acceptance independently. Never modify fixtures while a batch
+is executing, weaken numerical bounds, clear owner storage, or overwrite the
+historical QA-03/first QA-04 evidence.
+
+### Measured UI performance
+
+Raw data and method: `completion/final/performance-comparison.json`, plus
+`completion-benchmark-{baseline,current}/evidence.json`. Separate desktop Edge
+159 runs at **390x844**, no CPU throttling: three passes through six populated
+workspaces, time from the actual workspace handler to two animation-frame
+boundaries; 120 RAF intervals during real Loop playback at each layer count.
+Long tasks use PerformanceObserver. Memory is usedJSHeapSize without forced GC.
+
+The before build is a clean `git archive` of `27cbb01`, built in a verified
+temporary directory: `a2ee5275b7796a8c8609`. Git-archive LF bytes produce a
+different identity from the initial Windows working-tree `7906...`; it is the
+same before-source revision, not a deployment claim. `EHS_UI_QA_DIST` selects
+this isolated distribution; the existing QA server verifies its build identity.
+Current timing build is `15d61d1eded0d7b9074a`.
+
+| Measurement | Before | Current |
+|---|---:|---:|
+| 18 workspace switches, mean | 53.0 ms | 31.5 ms |
+| Workspace switch p95 / max | 113.3 / 113.3 ms | 55.6 / 55.6 ms |
+| Observed long tasks during switches | 2 (54, 59 ms) | 0 |
+| 4-layer RAF mean / p95 | 16.62 / 16.90 ms | 16.58 / 16.90 ms |
+| 8-layer RAF mean / p95 | 16.40 / 17.00 ms | 16.62 / 16.90 ms |
+| 16-layer RAF mean / p95 / max | 16.47 / 16.90 / 17.20 ms | 16.51 / 16.90 / 33.40 ms |
+| Heap samples after 4/8/16 layers | 25.2 / 14.9 / 19.2 MB | 70.7 / 86.8 / 28.8 MB |
+
+These single-run observations are descriptive. Higher current heap samples
+remain a profiling follow-up; uncontrolled GC and raw heap readings cannot
+establish a leak or comparable retained memory. They are not hidden by reporting
+only frame cadence. No physical-phone performance, audio-dropout certification,
+controlled heap-retention, detailed waveform redraw/parameter latency, or complete
+observer/listener inventory is claimed. No audio quality or numerical threshold
+was reduced for these measurements.
+
+Earlier intermediate performance failures were fixture defects: a synthetic
+backing object omitted schema-required fields and was correctly rejected by
+project recovery; the corrected setup omits that optional backing object.
+Performance-note startup also required waiting for the actual running tap and
+settled geometry. Failed logs remain available. No production recovery checks,
+tap thresholds or update safety deadlines were weakened.
+
+### Remaining mandatory QA-04 work
+
+- Complete every Arrangement gesture on populated, nonzero-scroll phone and
+  desktop timelines: especially all pinch origins/cancel, cross-track acceptance
+  and rejection, tiny 1/32 and 1/64 trim boundaries and device-panel resizing.
+- Complete Piano editing gestures/precision/multi-selection and performance
+  source replacement/removal while held; all 32-pad bank/removal states.
+- Exercise deletion guards with a stale/open track context during each pending
+  capture/recovery state; navigation/capture guards are tested separately.
+- Extend seven-device checks to every parameter, EQ band/filter, touch/fine
+  adjustment/reset/cancel/preset and all Sample/Master contexts; module presets
+  and order plus actual DSP differences throughout.
+- Complete Sample zoom/scrub/focus/rotation and every processing error state;
+  Recording permission/busy/error UI at every requested viewport.
+- Complete artwork/metadata/quality/release ZIP, export cancellation/failure/retry
+  and project replacement/missing-asset/error matrix. Do not equate WAV/MP3/EHS
+  success with this full release matrix.
+- Extend the passed scrolled/armed safety-dock hit tests to every finalizing and
+  buffered-recovery state; continue keyboard/focus/reduced-motion/empty/busy/error
+  accessibility. Complete browser UI acceptance of Master range-reset Undo/Redo.
+- Keep PWA concurrent-timeout root cause open unless isolated by measurement.
+  A safe standalone pass does not prove why the historical timeout occurred.
+- Physical iOS/Android, installed PWA, screen readers, complete cross-engine and
+  representative phone performance remain release gates. QA-05 requires review.
+
+### Historical first QA-04 execution below
+
+The following sections retain the previous candidate's evidence and decisions.
+Their "final" paths/IDs refer to that earlier execution, not this continuation.
+
 ## Decision
 
 **B — QA-04 PARTIAL COMPLETION.** Substantive changes span packages A–G, with

@@ -1,0 +1,100 @@
+{
+  "identity": {
+    "buildId": "7906bf0be867c99d09ec",
+    "testFixtureRevision": "ed089247ff61d5544c3fac15807e5a74336f8245d2160ce9288d2b89a95e0cb1",
+    "sourceRevision": "27cbb01ec2d3b47e0d5ad2692917060e3ed74cde",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/7906bf0be867c99d09ec/src/",
+    "uiFixtureRevision": "0f5815eaf6f17739522c22acbcb7dc13426ee59de830a894e8bc61d78f822cf8",
+    "engines": {
+      "edge": "159.0.4402.55",
+      "firefox": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\firefox-1586\\firefox\\firefox.exe"
+      },
+      "webkit": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe"
+      }
+    }
+  },
+  "phase": "completion-before",
+  "project": {
+    "freeDuration": 0.712,
+    "autoSyncFrames": 96000,
+    "liveMix": {
+      "frequencies": [
+        110,
+        180,
+        660,
+        523.25
+      ],
+      "maximum": [
+        0.16503450651054705,
+        0.1134543608222963,
+        0.11421968981752666,
+        0.22492401492032202
+      ],
+      "solo": [
+        0.07956954861915964,
+        0.07956954861915964
+      ],
+      "quiet": [
+        0.02810870484530676,
+        0.02810870484530676
+      ],
+      "panLeft": [
+        0.11269143286728231,
+        0
+      ],
+      "panRight": [
+        0,
+        0.11247207763832427
+      ],
+      "muted": [
+        0,
+        1.7411566537435846e-11
+      ],
+      "allFourSourcesAudible": true,
+      "gainPanMuteSolo": true
+    },
+    "overdubPreserved": true,
+    "replaceUndo": true,
+    "sourceFrequencies": [
+      110,
+      180,
+      660,
+      523.25
+    ],
+    "projectId": "937fc4c0-d2ff-48e3-83a8-cd7924114ed0",
+    "tracks": 4,
+    "notes": [
+      {
+        "id": "d6d2948a-0d9c-4b57-96a0-90faebc3fe40",
+        "notes": 6
+      },
+      {
+        "id": "c7558394-1008-492f-9f4f-70012adf087c",
+        "notes": 2
+      },
+      {
+        "id": "7a0d8cac-e1b9-42e6-b71d-d6d2cd2b0aaf",
+        "notes": 0
+      },
+      {
+        "id": "9d72801e-2ea2-4ee4-ad86-6b663e5f120b",
+        "notes": 0
+      }
+    ],
+    "isolatedPeak": 0,
+    "transferredClips": 7,
+    "atomicUndoRedo": true,
+    "selectedTransfer": true,
+    "existingMaterialPreserved": true
+  },
+  "deletion": {
+    "text": "▾\nSampler 1\n+\nSampler\nExpand",
+    "deleteVisible": false,
+    "menuVisible": false
+  }
+}

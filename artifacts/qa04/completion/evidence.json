@@ -1,0 +1,282 @@
+{
+  "identity": {
+    "buildId": "079b9d8683349cd224e9",
+    "testFixtureRevision": "ed089247ff61d5544c3fac15807e5a74336f8245d2160ce9288d2b89a95e0cb1",
+    "sourceRevision": "27cbb01ec2d3b47e0d5ad2692917060e3ed74cde",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/079b9d8683349cd224e9/src/",
+    "uiFixtureRevision": "34623330325fa9b7e9b6e25ae03578d52bc1d09c77d869bed009fee8ad646b84",
+    "engines": {
+      "edge": "159.0.4402.55",
+      "firefox": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\firefox-1586\\firefox\\firefox.exe"
+      },
+      "webkit": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe"
+      }
+    }
+  },
+  "phase": "completion",
+  "deletions": [
+    {
+      "width": 320,
+      "height": 740,
+      "name": "Sampler 1",
+      "cancel": true,
+      "delete": true,
+      "undo": true,
+      "redo": true,
+      "restored": true
+    }
+  ],
+  "failures": [
+    {
+      "name": "deletion-320",
+      "error": "Second Undo lost data"
+    },
+    {
+      "name": "deletion-360",
+      "error": "Cancel changed project"
+    },
+    {
+      "name": "deletion-390",
+      "error": "Cancel changed project"
+    },
+    {
+      "name": "deletion-430",
+      "error": "Cancel changed project"
+    },
+    {
+      "name": "deletion-844",
+      "error": "Cancel changed project"
+    },
+    {
+      "name": "deletion-1280",
+      "error": "Cancel changed project"
+    },
+    {
+      "name": "empty-track",
+      "error": "Empty deletion changed existing tracks"
+    },
+    {
+      "name": "menu-interactions",
+      "error": "Long press menu missing"
+    },
+    {
+      "name": "playback-delete",
+      "error": "Deletion interrupted ordinary playback"
+    },
+    {
+      "name": "reload-ehs",
+      "error": "Reload changed restored track state"
+    }
+  ],
+  "performance": [
+    {
+      "view": "arrange",
+      "cycle": null,
+      "milliseconds": 18.100000023841858,
+      "heap": 26405658
+    },
+    {
+      "view": "loop",
+      "cycle": null,
+      "milliseconds": 87.60000002384186,
+      "heap": 28081022
+    },
+    {
+      "view": "sample",
+      "cycle": null,
+      "milliseconds": 41.69999998807907,
+      "heap": 28159847
+    },
+    {
+      "view": "recording",
+      "cycle": null,
+      "milliseconds": 152.5,
+      "heap": 9189591
+    },
+    {
+      "view": "master",
+      "cycle": null,
+      "milliseconds": 109.10000002384186,
+      "heap": 9786953
+    },
+    {
+      "view": "export",
+      "cycle": null,
+      "milliseconds": 34.5,
+      "heap": 9786953
+    },
+    {
+      "view": "arrange",
+      "cycle": null,
+      "milliseconds": 75.90000003576279,
+      "heap": 10164456
+    },
+    {
+      "view": "loop",
+      "cycle": null,
+      "milliseconds": 46.19999998807907,
+      "heap": 13902756
+    },
+    {
+      "view": "sample",
+      "cycle": null,
+      "milliseconds": 22.600000023841858,
+      "heap": 13902756
+    },
+    {
+      "view": "recording",
+      "cycle": null,
+      "milliseconds": 28.799999952316284,
+      "heap": 14018702
+    },
+    {
+      "view": "master",
+      "cycle": null,
+      "milliseconds": 39.69999998807907,
+      "heap": 14018702
+    },
+    {
+      "view": "export",
+      "cycle": null,
+      "milliseconds": 19.69999998807907,
+      "heap": 14432486
+    },
+    {
+      "view": "arrange",
+      "cycle": null,
+      "milliseconds": 43.80000001192093,
+      "heap": 14432486
+    },
+    {
+      "view": "loop",
+      "cycle": null,
+      "milliseconds": 29.5,
+      "heap": 14997157
+    },
+    {
+      "view": "sample",
+      "cycle": null,
+      "milliseconds": 28,
+      "heap": 14997157
+    },
+    {
+      "view": "recording",
+      "cycle": null,
+      "milliseconds": 29.69999998807907,
+      "heap": 15093729
+    },
+    {
+      "view": "master",
+      "cycle": null,
+      "milliseconds": 28.299999952316284,
+      "heap": 15093729
+    },
+    {
+      "view": "export",
+      "cycle": null,
+      "milliseconds": 28.80000001192093,
+      "heap": 15430129
+    }
+  ],
+  "project": {
+    "freeDuration": 0.712,
+    "autoSyncFrames": 96000,
+    "liveMix": {
+      "frequencies": [
+        110,
+        180,
+        660,
+        523.25
+      ],
+      "maximum": [
+        0.16804562877757817,
+        0.11341217352941153,
+        0.1144987007989899,
+        0.22497136634001447
+      ],
+      "solo": [
+        0.07971129387386719,
+        0.07971129387386719
+      ],
+      "quiet": [
+        0.02811860688498804,
+        0.02811860688498804
+      ],
+      "panLeft": [
+        0.11266942375074858,
+        2.2737367544323206e-13
+      ],
+      "panRight": [
+        1.0231815394945443e-12,
+        0.11263733833523654
+      ],
+      "muted": [
+        1.3260714000625523e-23,
+        1.093666398868267e-11
+      ],
+      "allFourSourcesAudible": true,
+      "gainPanMuteSolo": true
+    },
+    "overdubPreserved": true,
+    "replaceUndo": true,
+    "sourceFrequencies": [
+      110,
+      180,
+      660,
+      523.25
+    ],
+    "projectId": "4f021e1f-7a32-4e56-bfa7-83de2f043c4f",
+    "tracks": 4,
+    "notes": [
+      {
+        "id": "900f6f74-5c9c-4899-9be6-0f22af9d145f",
+        "notes": 6
+      },
+      {
+        "id": "f454f81b-b555-4b98-9687-e9d1101d7404",
+        "notes": 2
+      },
+      {
+        "id": "1a518ab3-5977-45de-b66a-9ea5d76fbfb6",
+        "notes": 0
+      },
+      {
+        "id": "8d74d2e4-69bb-4dd0-96e7-f2ec52fc5112",
+        "notes": 0
+      }
+    ],
+    "isolatedPeak": 0,
+    "transferredClips": 7,
+    "atomicUndoRedo": true,
+    "selectedTransfer": true,
+    "existingMaterialPreserved": true
+  },
+  "deletion": {
+    "text": "▾\nSampler 1\n⋯\nM\nS\nFX\nEdit",
+    "deleteVisible": false,
+    "menuVisible": true
+  },
+  "longTasks": [
+    {
+      "start": 978.6999999880791,
+      "duration": 59
+    },
+    {
+      "start": 1317,
+      "duration": 60
+    },
+    {
+      "start": 1434.300000011921,
+      "duration": 63
+    }
+  ],
+  "menuAccessibility": {
+    "version": "4.14.1",
+    "violations": []
+  }
+}

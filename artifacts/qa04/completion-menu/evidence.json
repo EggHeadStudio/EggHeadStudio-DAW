@@ -1,0 +1,124 @@
+{
+  "identity": {
+    "buildId": "15d61d1eded0d7b9074a",
+    "testFixtureRevision": "ed089247ff61d5544c3fac15807e5a74336f8245d2160ce9288d2b89a95e0cb1",
+    "sourceRevision": "27cbb01ec2d3b47e0d5ad2692917060e3ed74cde",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/15d61d1eded0d7b9074a/src/",
+    "uiFixtureRevision": "3c67b4e7b3fba28f504a5576d05339d4337e6c5b89af91c1a831fd3cb0eebb7a",
+    "engines": {
+      "edge": "159.0.4402.55",
+      "firefox": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\firefox-1586\\firefox\\firefox.exe"
+      },
+      "webkit": {
+        "available": false,
+        "error": "browserType.launch: Executable doesn't exist at C:\\Users\\mfi0alta\\AppData\\Local\\ms-playwright\\webkit-2405\\Playwright.exe"
+      }
+    }
+  },
+  "phase": "completion-menu",
+  "deletions": [],
+  "failures": [],
+  "performance": [],
+  "gestureTrace": [
+    {
+      "name": "pointerdown",
+      "target": "track-select",
+      "time": 2752.7999999523163,
+      "pointerType": "touch"
+    },
+    {
+      "name": "pointerup",
+      "target": "track-select",
+      "time": 3425.7999999523163,
+      "pointerType": "touch"
+    },
+    {
+      "name": "lostpointercapture",
+      "target": "track-select",
+      "time": 3426,
+      "pointerType": "touch"
+    },
+    {
+      "name": "pointerleave",
+      "target": "track-select",
+      "time": 3426.099999964237,
+      "pointerType": "touch"
+    },
+    {
+      "name": "pointerleave",
+      "target": "track-title-line",
+      "time": 3426.099999964237,
+      "pointerType": "touch"
+    },
+    {
+      "name": "pointerleave",
+      "target": "track-label track-selected",
+      "time": 3426.099999964237,
+      "pointerType": "touch"
+    },
+    {
+      "name": "pointerleave",
+      "target": "track-row",
+      "time": 3426.199999988079,
+      "pointerType": "touch"
+    },
+    {
+      "name": "pointerleave",
+      "target": "arrangement",
+      "time": 3426.199999988079,
+      "pointerType": "touch"
+    },
+    {
+      "name": "pointerleave",
+      "target": "editor",
+      "time": 3426.199999988079,
+      "pointerType": "touch"
+    },
+    {
+      "name": "pointerleave",
+      "target": "workspace",
+      "time": 3426.2999999523163,
+      "pointerType": "touch"
+    },
+    {
+      "name": "pointerleave",
+      "target": "",
+      "time": 3426.2999999523163,
+      "pointerType": "touch"
+    },
+    {
+      "name": "pointerleave",
+      "target": "",
+      "time": 3426.2999999523163,
+      "pointerType": "touch"
+    },
+    {
+      "name": "pointerleave",
+      "target": "",
+      "time": 3426.2999999523163,
+      "pointerType": "touch"
+    },
+    {
+      "name": "pointerleave",
+      "target": "",
+      "time": 3426.399999976158,
+      "pointerType": "touch"
+    },
+    {
+      "name": "pointerleave",
+      "time": 3426.399999976158,
+      "pointerType": "touch"
+    },
+    {
+      "name": "click",
+      "target": "",
+      "time": 3440.5,
+      "pointerType": "touch"
+    }
+  ],
+  "longPressOpen": 1,
+  "finalProject": null
+}
