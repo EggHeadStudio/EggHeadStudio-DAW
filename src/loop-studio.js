@@ -3,7 +3,7 @@ import {createInstrumentClip,instrumentType,isInstrumentClip,makePatternIndepend
 import {renderProfessionalLoopStudio} from './loop-studio-view.js';
 import {attachLoopBacking} from './loop-backing.js';
 
-export const LOOP_LENGTHS=Object.freeze([1,2,3,4,8,16]);
+export const LOOP_LENGTHS=Object.freeze([1,2,3,4,6,8,12,16]);
 const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 export function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
 export function commonLoopBars(lengths,{maximum=64}={}){
@@ -15,7 +15,7 @@ export function commonLoopBars(lengths,{maximum=64}={}){
 export function quantizeBeat(beat,grid=0.25){if(!Number.isFinite(beat)||beat<0||!Number.isFinite(grid)||grid<=0)throw new RangeError('Beat and quantization grid must be positive.');return Math.round(beat/grid)*grid}
 export function beatAtAudioTime(audioTime,startTime,bpm){if(![audioTime,startTime,bpm].every(Number.isFinite)||bpm<=0)throw new RangeError('Invalid audio clock mapping.');return Math.max(0,(audioTime-startTime)*bpm/60)}
 export function loopLayerPhase(positionSeconds,bpm,bars,phaseBars=0){
- if(!Number.isFinite(positionSeconds)||positionSeconds<0||!Number.isFinite(bpm)||bpm<40||bpm>240||!LOOP_LENGTHS.includes(bars)||!Number.isFinite(phaseBars)||phaseBars<0||phaseBars>=bars)throw new RangeError('Invalid shared-clock loop phase.');
+ if(!Number.isFinite(positionSeconds)||positionSeconds<0||!Number.isFinite(bpm)||bpm<40||bpm>240||!Number.isInteger(bars)||bars<1||bars>16||!Number.isFinite(phaseBars)||phaseBars<0||phaseBars>=bars)throw new RangeError('Invalid shared-clock loop phase.');
  const phaseBarsAtTime=(positionSeconds*bpm/240+phaseBars)%bars,barIndex=Math.floor(phaseBarsAtTime);
  return{barIndex,progress:phaseBarsAtTime-barIndex,phaseBars:phaseBarsAtTime};
 }

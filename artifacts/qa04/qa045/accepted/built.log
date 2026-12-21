@@ -1,0 +1,44 @@
+{"acceptanceServer":"http://127.0.0.1:51013","buildId":"a82c7aa6551a2d788c0b","testFixtureRevision":"f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17","sourceRevision":"85ddd28e6d4e66fe5897dd5a3bd5060df6f5793d","edgePath":"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"}
+{"audioSampleLayer":true,"exactSourceFrames":[1200,36000],"assetReferenceShared":true,"loopBars":3,"liveContextState":"running","liveContextClockDelta":0.248,"liveTrackPeak":0.15025010704994202,"liveMasterPeak":0.15927651524543762,"liveMasterAnalyserRms":0.11114971307281542,"liveScheduledLoopSources":1,"liveToast":"Loop playback resumed · 3 bar musical reference cycle.","loopRmsFirst":0.1106404724446222,"loopRmsAfterOneThreeBarCycle":0.11064046808784167,"arrangementLeakRms":0,"transferRms":0.11064046808784167,"allLayerTransferRms":0.0783177124966028,"allLayerTransferOneUndoRedo":true,"portableAssetCount":1,"errors":[]}
+{"directSamplerLayer":true,"sampleImportedAndAssigned":true,"editablePatternNotes":1,"liveAudioClock":"running","liveAudioClockTime":6.050666666666666,"liveLoopTrackPeak":0.11465359479188919,"liveLoopMasterPeak":0.13647040724754333,"liveScheduledBufferSources":2,"liveMasterOutputRms":0.08241638837391553,"offlineRenderedLoopRms":0.0013107077054853196,"arrangementLeakRms":0,"loopIsolation":true,"arrangementTransferRms":0.0015229240322115374,"arrangementTransferBar":2,"offlineSignalMeasured":true,"automaticTakeCommit":true,"errors":[]}
+{"directDrumRackLayer":true,"padSampleAssigned":true,"padPerformanceMasterPcm":{"rms":0.03402209496806171,"expectedFrequencyHz":180,"measuredPeakHz":178.7109375,"peakDb":-85.23731231689453},"padHitRecorded":true,"stableTakeId":true,"individualTakeRemovalAfterPersistence":true,"liveDrumRackMasterPcm":{"rms":0.050088989500818144,"expectedFrequencyHz":180,"measuredPeakHz":178.7109375,"peakDb":-72.48982238769531},"renderedPadRms":0.10811757407988205,"offlineSignalMeasured":true,"errors":[]}
+{"indexedDbQuotaFailure":true,"previousTakesUnchanged":true,"recoveryWav":true,"recoveryPcm":{"frames":18816,"rms":0.12728076071991626,"frequencyHz":441.3265306122449},"retryCommittedExactlyOnce":true,"stableTakeId":true,"individualMicTakeRemoval":true,"syntheticInputReleased":true,"physicalMicrophoneNotTested":true,"errors":[]}
+{"delayedPermissionCancellation":true,"latePermissionStreamReleased":true,"latePermissionCreatedNoTake":true,"quotaFailureBufferedFrames":16801,"recoveryPcm":{"frames":16801,"rms":0.14140319700044202,"frequencyHz":522.8260222605797},"recoveryDownload":true,"retryCommittedExactlyOnce":true,"syntheticInputReleased":true,"physicalMicrophoneNotTested":true,"errors":[]}
+{"seed":{"liveMasterRms":0.11011326597655169,"arrangementLeakRms":0},"clock":{"beforePause":0.13,"paused":0.138,"resumed":0.317},"pauseHeldPosition":true,"resumeAdvancedFromPausedPosition":true}
+{"workspace":"Loop Studio","permissionDenial":true,"orientationDidNotInterrupt":true,"navigationBlockedDuringCapture":true,"emergencyStopSavedPcm":true,"unexpectedTrackEndRecovered":true,"hiddenDocumentFinalized":true,"audioContextSuspensionFinalized":true,"uniqueTakeIds":true,"streamTracksReleased":true,"physicalMicrophoneNotTested":true,"measurements":[{"frames":16897,"rms":0.12723754703039278,"frequencyHz":440.314848789726},{"frames":10624,"rms":0.12727100048863657,"frequencyHz":438.2530120481928},{"frames":13312,"rms":0.12726542944852118,"frequencyHz":443.50961538461536},{"frames":8192,"rms":0.12729277548111972,"frequencyHz":439.453125}],"errors":[]}
+Browser check failed at about:blank: Error: A Recording Studio AudioWorklet port handler remained attached after capture cleanup.
+    at Module.runRecordingStudioInterruptionAcceptance (http://127.0.0.1:51013/tests/loop-studio-browser.js?qa=f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17-5429884a-92ec-493c-a199-50eec1e00245:312:259)
+file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/tests/run-browser-check.mjs:19
+const evaluate=async(expression,awaitPromise=false)=>{const response=await send('Runtime.evaluate',{expression,awaitPromise,returnByValue:true,userGesture:true},awaitPromise?305000:10000);if(response.exceptionDetails)throw new Error(response.exceptionDetails.exception?.description||JSON.stringify(response.exceptionDetails));return response.result.value};
+                                                                                                                                                                                                                               ^
+
+Error: Error: A Recording Studio AudioWorklet port handler remained attached after capture cleanup.
+    at Module.runRecordingStudioInterruptionAcceptance (http://127.0.0.1:51013/tests/loop-studio-browser.js?qa=f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17-5429884a-92ec-493c-a199-50eec1e00245:312:259)
+    at evaluate (file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/tests/run-browser-check.mjs:19:224)
+    at async file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/tests/run-browser-check.mjs:50:164
+
+Node.js v24.20.0
+file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/scripts/run-built-qa.mjs:43
+ child.once('error',error=>finish(error));child.once('exit',(code,signal)=>code===0?finish(null,{code,signal,output}):finish(new Error(`Command exited ${code??signal}: ${command} ${args.join(' ')}\n${output}`)));
+                                                                                                                             ^
+
+Error: Command exited 1: C:\Users\mfi0alta\AppData\Local\Microsoft\WinGet\Packages\OpenJS.NodeJS.LTS_Microsoft.Winget.Source_8wekyb3d8bbwe\node-v24.20.0-win-x64\node.exe tests/run-browser-check.mjs 54906 http://127.0.0.1:51013 ./tests/loop-studio-browser.js?qa=f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17-5429884a-92ec-493c-a199-50eec1e00245 runRecordingStudioInterruptionAcceptance
+Browser check failed at about:blank: Error: A Recording Studio AudioWorklet port handler remained attached after capture cleanup.
+    at Module.runRecordingStudioInterruptionAcceptance (http://127.0.0.1:51013/tests/loop-studio-browser.js?qa=f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17-5429884a-92ec-493c-a199-50eec1e00245:312:259)
+file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/tests/run-browser-check.mjs:19
+const evaluate=async(expression,awaitPromise=false)=>{const response=await send('Runtime.evaluate',{expression,awaitPromise,returnByValue:true,userGesture:true},awaitPromise?305000:10000);if(response.exceptionDetails)throw new Error(response.exceptionDetails.exception?.description||JSON.stringify(response.exceptionDetails));return response.result.value};
+                                                                                                                                                                                                                               ^
+
+Error: Error: A Recording Studio AudioWorklet port handler remained attached after capture cleanup.
+    at Module.runRecordingStudioInterruptionAcceptance (http://127.0.0.1:51013/tests/loop-studio-browser.js?qa=f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17-5429884a-92ec-493c-a199-50eec1e00245:312:259)
+    at evaluate (file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/tests/run-browser-check.mjs:19:224)
+    at async file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/tests/run-browser-check.mjs:50:164
+
+Node.js v24.20.0
+
+    at ChildProcess.<anonymous> (file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/scripts/run-built-qa.mjs:43:126)
+    at ChildProcess.wrapper (node:events:639:12)
+    at ChildProcess.emit (node:events:514:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:295:12)
+
+Node.js v24.20.0

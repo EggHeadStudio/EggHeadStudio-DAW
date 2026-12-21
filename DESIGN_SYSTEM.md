@@ -141,3 +141,21 @@ flowing controls. Desktop rack minimum widths and two-column EQ internals must
 not leak into that editor. Check each selected module's content and control bounds,
 including Multiband, rather than only checking the page's overflow. Retain the
 complete graphical EQ, analyzer and precise controls.
+
+## QA-04.5 shared interaction rules
+
+Shared parameter history resolves the authoritative owner behind range, numeric,
+reset and EQ controls. A completed drag is one session transaction; cancellation
+restores that owner's fields. Never restore unrelated captured clips from a mixer
+edit. Structural history and field transactions share the existing history order.
+Microphone profile disclosures share one model across studios. Actual capability
+is separate from a requested profile. Smart capture, boundary sync and experimental
+timing analysis have distinct labels; an analysis action is not a Sync toggle.
+Retained Master peaks are dimmed and explicitly marked Updating. New-project
+views must never display previous-project waveform peaks. Official artwork stays
+unchanged. See docs/MASTER_WAVEFORM.md and docs/RECORDING_PROFILES.md.
+
+EQ cancellation restores values while preserving effect/parameter/band identities
+held by live editors. Direct EQ keyboard callbacks commit on key release; wheel
+bursts group with a bounded 180 ms completion timer, disposed with their owner.
+Recording and Mastering expose the same session Undo/Redo in their own workspace.

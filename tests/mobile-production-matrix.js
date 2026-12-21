@@ -36,7 +36,12 @@ export async function runMobileProductionMatrix(page,{onStage=()=>{}}={}){
   try{
     await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
     for(const size of [{width:320,height:740},{width:360,height:800},{width:390,height:844},{width:430,height:932},{width:768,height:1024},{width:1280,height:900},{width:844,height:390},{width:1920,height:1080}]){
-      await page.setViewportSize(size);const result={...size};
+      await page.setViewportSize(size);
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      const orientation=page.locator('.mobile-orientation-prompt[open]');
+      const answeredOrientation=await orientation.count()>0;
+      if(answeredOrientation)await orientation.getByRole('button',{name:'Continue Editing',exact:true}).click();
+      const result={...size,answeredOrientation};
       const record=(key)=>{result[key]=true;onStage({...size,interaction:key})};
       await navigate('arrange');record('navigation');
       let project=await read();const rack=project.tracks.find(track=>track.drumRack),clip=rack.clips[0],index=project.tracks.indexOf(rack);

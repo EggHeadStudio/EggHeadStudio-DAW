@@ -1,0 +1,79 @@
+[
+  {
+    "file": "final-resume/recording-states/recording-390.png",
+    "sha256": "3353a181c4489d7fb86e5f7237a5d8c13ae76b09f55859eb450a336f45cd096e",
+    "opened": true,
+    "method": "Codex view_image",
+    "observation": "Active capture: Stop & Save and Cancel visible above phone navigation; genuine signal/meter."
+  },
+  {
+    "file": "final-resume/recording-states/recording-844.png",
+    "sha256": "8fa86007b309955674867691c64195010c8a490a53099a02d7a50dde703d04d3",
+    "opened": true,
+    "method": "Codex view_image",
+    "observation": "Short landscape: safety actions reachable; navigation blocked during capture."
+  },
+  {
+    "file": "final-resume/recording-states/finalizing-390.png",
+    "sha256": "c11221af0bd0d68035c17f0b1851637186b756cb85916f33b6a9e67997b5b8a7",
+    "opened": true,
+    "method": "Codex view_image",
+    "observation": "Saving state, history disabled; meter and state distinct from active recording."
+  },
+  {
+    "file": "final-resume/recording-states/save-failure-recovery-390.png",
+    "sha256": "f27efc5bc1daac8e06bb0a6f2ddaba50d65ab4272ad44b0cf09ad7106043ef89",
+    "opened": true,
+    "method": "Codex view_image",
+    "observation": "Buffered recovery: Retry and Download WAV reachable on phone; original buffered capture retained."
+  },
+  {
+    "file": "final-resume/recording-states/save-failure-recovery-1280.png",
+    "sha256": "ee699f07a4b17435092d47aefd8f6ebfe0999cb7c1a67b422e2d7029014b990c",
+    "opened": true,
+    "method": "Codex view_image",
+    "observation": "Desktop recovery: error, retry/download and signal retained coherently."
+  },
+  {
+    "file": "final/intelligence/smart-inspector-390.png",
+    "sha256": "1f8aeff7b5cd5c312a569b7da0ba4a38a5bdaa0df282fc893dffdcf0094929d7",
+    "opened": true,
+    "method": "Codex view_image",
+    "observation": "Smart layer inspector on phone, original retained, shared microphone profile and layer controls."
+  },
+  {
+    "file": "../qa044/reviewed/ui/recording-mobile.png",
+    "sha256": "9518cab97591ec79e3900a2118106536562575f76a9bb6a1c02ba0db987327a2",
+    "opened": true,
+    "method": "Codex view_image",
+    "observation": "Baseline Recording phone: comparison confirms new shared history/profile controls fit original design."
+  },
+  {
+    "file": "../qa044/reviewed/ui/master-mobile.png",
+    "sha256": "fdb888b2649914b904c4cd5e152dec7ee8415bf4ea4d2b1da74389e56c6f8efa",
+    "opened": true,
+    "method": "Codex view_image",
+    "observation": "Baseline Mastering phone: EQ hierarchy remains consistent after shared history controls."
+  },
+  {
+    "file": "final-pwa/pwa-unresponsive-timeout.png",
+    "sha256": "70c2d2ebdce670d6e666e6851c1ae4160131f7978e031c6f45880ce4f83f0922",
+    "opened": true,
+    "method": "Codex view_image",
+    "observation": "Actual JS-paused client timeout: old build remains running, Retry update and Later visible, no forced reload."
+  },
+  {
+    "file": "master-ready-desktop.png",
+    "sha256": "da1f6db212bc5ed99f0980e38bb15462035ddb052d77d213aa50af0b1e52150b",
+    "opened": true,
+    "method": "Codex view_image",
+    "observation": "Real stereo Master peaks visibly rendered; track-isolated waveform finishing in background. Same four-track archive fixture at 240 BPM."
+  },
+  {
+    "file": "master-ready-mobile.png",
+    "sha256": "d55bc92e54601b89d2aa198d3d58f8276f800579ba81e12b2197cb9433a4e0b6",
+    "opened": true,
+    "method": "Codex view_image",
+    "observation": "Real final stereo Master waveform visible and aligned, 9.3 s at 240 BPM; horizontal timeline scrolling is intentional."
+  }
+]

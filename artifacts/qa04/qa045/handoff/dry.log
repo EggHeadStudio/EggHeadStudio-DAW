@@ -1,0 +1,6 @@
+{"package":"QA-03 dry acceptance","origin":"http://127.0.0.1:62187","cleanOrigin":"http://127.0.0.1:62190","buildId":"6830c97b46b0eed74675","fixtureRevision":"c53d0469726877e3ff3986dca1a37428dfe12093026186795c2263abc518e889","sourceRevision":"85ddd28e6d4e66fe5897dd5a3bd5060df6f5793d","edgePath":"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"}
+{"failureScreenshot":"C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\handoff\\qa03-dry-failure.png","mobileDialogOpenTrace":[]}
+page.evaluate: TypeError: Cannot read properties of null (reading 'getTracks')
+    at Module.runDryCaptureClosure (http://127.0.0.1:62187/tests/functional-closure-browser.js:152:23)
+    at async <anonymous>:388:23
+    at C:\Users\mfi0alta\Desktop\SoftwareDevelopment\EggHeadStudio_DAW\scripts\run-built-connected-qa.mjs:111:27

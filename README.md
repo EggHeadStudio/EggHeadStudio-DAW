@@ -1,5 +1,25 @@
 # EggHeadStudio DAW — Browser DAW (prototype v0.1)
 
+## Current development checkpoint — QA-04.5
+
+**B — QA-04 SUBSTANTIAL PARTIAL COMPLETION**, local build
+`6830c97b46b0eed74675`. Audio scheduler continuity, shared editing history,
+Duplicate track, Master waveform invalidation and microphone Smart Loop are
+implemented. Smart Loop keeps the original and a separate trimmed/silence-padded
+asset. Timing analysis and browser Speaker processing are experimental;
+production time warp, Smart instruments and application gain/normalization
+remain open.
+
+[Current report](./docs/QA045_REPORT.md) —
+[Visual review](./artifacts/qa04/qa045/visual-review.html) —
+[Remaining gates](./artifacts/qa04/qa045/remaining-release-gates.json) —
+[Local verification and Git commands](./docs/QA045_LOCAL_REVIEW.md)
+
+482 Node tests, 25 focused Loop tests and eight built acceptance methods passed;
+full-package acceptance and physical/human release acceptance remain separate.
+QA-05, commit, push and deployment have not started. Earlier checkpoint sections
+below are historical and do not supersede the current report.
+
 ## QA-04.4 engineering continuation
 
 The continuation corrects workspace listener/observer retention, stale editor

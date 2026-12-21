@@ -1,0 +1,151 @@
+{"package":"QA-04 workspace UI acceptance","phase":"qa045/final-continuation/journeys","origin":"http://127.0.0.1:64408","buildId":"6830c97b46b0eed74675","fixtureRevision":"0e6c9b976ec186038c55dc2e309b7b127018c2e13c46445d0371ef3db48c1c34","sourceRevision":"85ddd28e6d4e66fe5897dd5a3bd5060df6f5793d","edgePath":"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"}
+{"number":1,"detail":"Visible source loaded at 390x844"}
+{"number":2,"detail":"New Project via Project menu"}
+{"number":3,"detail":"Imported four-second stereo 1 kHz source via file picker"}
+{"number":4,"detail":"Both waveform handles, exact 0.25-3.75 s selection and zoom/fit"}
+{"number":5,"detail":"Gain/EQ changed during active preview without restarting source; A/B"}
+{"number":6,"detail":"Processed sample saved as new asset"}
+{"number":7,"detail":"Created Rack from saved processed sample"}
+{"number":8,"detail":"Assigned original and processed assets to different stable pads"}
+{"number":9,"detail":"Four drum hits and pad preview through UI"}
+{"number":10,"detail":"Created Sampler from same saved processed sample"}
+{"number":11,"detail":"Touch-authored two-note melody and velocity editing"}
+{"number":12,"detail":"Independent Rack and Sampler clips arranged at beat zero"}
+{"number":13,"detail":"Selected beats 0-4 across both instrument tracks"}
+{"number":14,"detail":"Duplicated two-track section to beats 4-8"}
+{"number":15,"detail":"Recording track created, armed, one-bar count-in and backing selected"}
+{"number":16,"detail":"Synthetic 523.25 Hz microphone captured over backing, live meter, Stop & Save"}
+{"number":17,"detail":"Previewed, trimmed, faded, gained, moved and activated saved take; second count-in cancelled without losing take"}
+{"number":18,"detail":"Take mixed through selected-track mobile Mixer and EQ device"}
+{"number":19,"detail":"Mobile master modules, touch EQ, actual FFT 996.09375 Hz, live A/B and final analysis: -20.3 LUFS, -15.4 dBTP (4× estimate)"}
+{"number":20,"detail":"Downloaded and independently decoded mastered WAV/MP3; recorded-take contribution measured"}
+{"number":21,"detail":"Downloaded same-project .EHS: 1846522 bytes"}
+{"number":22,"detail":"Empty-origin assets, clip/pattern/take/effect/master settings, source PCM hashes and numerical render verified"}
+{"width":320,"height":740,"interaction":"navigation"}
+{"width":320,"height":740,"interaction":"clipMove"}
+{"width":320,"height":740,"interaction":"clipResize"}
+{"width":320,"height":740,"interaction":"timeRange"}
+{"width":320,"height":740,"interaction":"multiTrackDuplicate"}
+{"width":320,"height":740,"interaction":"loopPlayhead"}
+{"width":320,"height":740,"interaction":"mixer"}
+{"width":320,"height":740,"interaction":"devices"}
+{"width":320,"height":740,"interaction":"pianoNotes"}
+{"width":320,"height":740,"interaction":"pianoVelocity"}
+{"width":320,"height":740,"interaction":"drumSteps"}
+{"width":320,"height":740,"interaction":"sampleWaveform"}
+{"width":320,"height":740,"interaction":"recordingReview"}
+{"width":320,"height":740,"interaction":"masterEq"}
+{"width":320,"height":740,"interaction":"exportControls"}
+{"width":320,"height":740,"interaction":"projectMenu"}
+{"width":360,"height":800,"interaction":"navigation"}
+{"width":360,"height":800,"interaction":"clipMove"}
+{"width":360,"height":800,"interaction":"clipResize"}
+{"width":360,"height":800,"interaction":"timeRange"}
+{"width":360,"height":800,"interaction":"multiTrackDuplicate"}
+{"width":360,"height":800,"interaction":"loopPlayhead"}
+{"width":360,"height":800,"interaction":"mixer"}
+{"width":360,"height":800,"interaction":"devices"}
+{"width":360,"height":800,"interaction":"pianoNotes"}
+{"width":360,"height":800,"interaction":"pianoVelocity"}
+{"width":360,"height":800,"interaction":"drumSteps"}
+{"width":360,"height":800,"interaction":"sampleWaveform"}
+{"width":360,"height":800,"interaction":"recordingReview"}
+{"width":360,"height":800,"interaction":"masterEq"}
+{"width":360,"height":800,"interaction":"exportControls"}
+{"width":360,"height":800,"interaction":"projectMenu"}
+{"width":390,"height":844,"interaction":"navigation"}
+{"width":390,"height":844,"interaction":"clipMove"}
+{"width":390,"height":844,"interaction":"clipResize"}
+{"width":390,"height":844,"interaction":"timeRange"}
+{"width":390,"height":844,"interaction":"multiTrackDuplicate"}
+{"width":390,"height":844,"interaction":"loopPlayhead"}
+{"width":390,"height":844,"interaction":"mixer"}
+{"width":390,"height":844,"interaction":"devices"}
+{"width":390,"height":844,"interaction":"pianoNotes"}
+{"width":390,"height":844,"interaction":"pianoVelocity"}
+{"width":390,"height":844,"interaction":"drumSteps"}
+{"width":390,"height":844,"interaction":"sampleWaveform"}
+{"width":390,"height":844,"interaction":"recordingReview"}
+{"width":390,"height":844,"interaction":"masterEq"}
+{"width":390,"height":844,"interaction":"exportControls"}
+{"width":390,"height":844,"interaction":"projectMenu"}
+{"width":430,"height":932,"interaction":"navigation"}
+{"width":430,"height":932,"interaction":"clipMove"}
+{"width":430,"height":932,"interaction":"clipResize"}
+{"width":430,"height":932,"interaction":"timeRange"}
+{"width":430,"height":932,"interaction":"multiTrackDuplicate"}
+{"width":430,"height":932,"interaction":"loopPlayhead"}
+{"width":430,"height":932,"interaction":"mixer"}
+{"width":430,"height":932,"interaction":"devices"}
+{"width":430,"height":932,"interaction":"pianoNotes"}
+{"width":430,"height":932,"interaction":"pianoVelocity"}
+{"width":430,"height":932,"interaction":"drumSteps"}
+{"width":430,"height":932,"interaction":"sampleWaveform"}
+{"width":430,"height":932,"interaction":"recordingReview"}
+{"width":430,"height":932,"interaction":"masterEq"}
+{"width":430,"height":932,"interaction":"exportControls"}
+{"width":430,"height":932,"interaction":"projectMenu"}
+{"width":768,"height":1024,"interaction":"navigation"}
+{"width":768,"height":1024,"interaction":"clipMove"}
+{"width":768,"height":1024,"interaction":"clipResize"}
+{"width":768,"height":1024,"interaction":"timeRange"}
+{"width":768,"height":1024,"interaction":"multiTrackDuplicate"}
+{"width":768,"height":1024,"interaction":"loopPlayhead"}
+{"width":768,"height":1024,"interaction":"mixer"}
+{"width":768,"height":1024,"interaction":"devices"}
+{"width":768,"height":1024,"interaction":"pianoNotes"}
+{"width":768,"height":1024,"interaction":"pianoVelocity"}
+{"width":768,"height":1024,"interaction":"drumSteps"}
+{"width":768,"height":1024,"interaction":"sampleWaveform"}
+{"width":768,"height":1024,"interaction":"recordingReview"}
+{"width":768,"height":1024,"interaction":"masterEq"}
+{"width":768,"height":1024,"interaction":"exportControls"}
+{"width":768,"height":1024,"interaction":"projectMenu"}
+{"width":1280,"height":900,"interaction":"navigation"}
+{"width":1280,"height":900,"interaction":"clipMove"}
+{"width":1280,"height":900,"interaction":"clipResize"}
+{"width":1280,"height":900,"interaction":"timeRange"}
+{"width":1280,"height":900,"interaction":"multiTrackDuplicate"}
+{"width":1280,"height":900,"interaction":"loopPlayhead"}
+{"width":1280,"height":900,"interaction":"mixer"}
+{"width":1280,"height":900,"interaction":"devices"}
+{"width":1280,"height":900,"interaction":"pianoNotes"}
+{"width":1280,"height":900,"interaction":"pianoVelocity"}
+{"width":1280,"height":900,"interaction":"drumSteps"}
+{"width":1280,"height":900,"interaction":"sampleWaveform"}
+{"width":1280,"height":900,"interaction":"recordingReview"}
+{"width":1280,"height":900,"interaction":"masterEq"}
+{"width":1280,"height":900,"interaction":"exportControls"}
+{"width":1280,"height":900,"interaction":"projectMenu"}
+{"failureScreenshot":"C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-continuation\\journeys\\runner-failure.png","mobileDialogOpenTrace":[]}
+locator.click: Timeout 20000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-mobile-switch]')[22m
+[2m    - locator resolved to <button type="button" data-mobile-switch="" aria-haspopup="dialog">Export Studio</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <dialog open="" class="mobile-orientation-prompt">…</dialog> from <main id="main" tabindex="0">…</main> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <dialog open="" class="mobile-orientation-prompt">…</dialog> from <main id="main" tabindex="0">…</main> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    38 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <dialog open="" class="mobile-orientation-prompt">…</dialog> from <main id="main" tabindex="0">…</main> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at navigate (C:\Users\mfi0alta\Desktop\SoftwareDevelopment\EggHeadStudio_DAW\tests\mobile-production-matrix.js:11:50)
+    at async runMobileProductionMatrix (C:\Users\mfi0alta\Desktop\SoftwareDevelopment\EggHeadStudio_DAW\tests\mobile-production-matrix.js:41:7)
+    at async runUiAudit (C:\Users\mfi0alta\Desktop\SoftwareDevelopment\EggHeadStudio_DAW\tests\ui-journeys-host.js:11:21)
+    at async file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/scripts/run-ui-qa.mjs:46:647

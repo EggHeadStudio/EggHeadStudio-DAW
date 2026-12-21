@@ -1,0 +1,31 @@
+{
+  "identity": {
+    "buildId": "3c92603becc8626c4367",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "85ddd28e6d4e66fe5897dd5a3bd5060df6f5793d",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/3c92603becc8626c4367/src/",
+    "uiFixtureRevision": "57320cc88f2e112834d72d20eea39c6604ce7c7ce0ed4434f506179c4d8bcc4a",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "checks": [],
+  "errors": [
+    "Cannot read properties of undefined (reading 'length')"
+  ],
+  "waveform": {
+    "status": "Rendering final output…",
+    "width": 924,
+    "height": 83,
+    "nonzero": 69756
+  }
+}

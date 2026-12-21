@@ -1,0 +1,201 @@
+{
+  "identity": {
+    "buildId": "3644c6956d4ed7e3d365",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "85ddd28e6d4e66fe5897dd5a3bd5060df6f5793d",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/3644c6956d4ed7e3d365/src/",
+    "uiFixtureRevision": "8616da9a8ad3d08b77bb8e4fe001be4454a62271b46ec5336c758d56f442e465",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "mixer keyboard history and independent track duplicate Undo/Redo",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "waveform": {
+    "status": "Final output · 18.3 s",
+    "width": 924,
+    "height": 83,
+    "nonzero": 57212
+  },
+  "historyHome": 0,
+  "historyUndo1": 0,
+  "historyUndo2": 0.85,
+  "waveformDuringPlayback": {
+    "stale": "true",
+    "width": 924,
+    "status": "Updating after playback / recording..."
+  },
+  "smart": [
+    {
+      "requestedBars": 1.13,
+      "bars": 1,
+      "processing": {
+        "version": 1,
+        "kind": "smart-loop",
+        "originalAssetId": "0ba87be4-b0d0-41f5-a565-6e8967fd8270",
+        "processedAssetId": "c24fdc04-e95e-4901-ae30-42aea20685e9",
+        "bars": 1,
+        "actualBars": 1.1706666666666667,
+        "targetFrames": 48000,
+        "trimFrames": 8192,
+        "padFrames": 0,
+        "family": "binary",
+        "policy": "trim-or-silence-pad",
+        "fadeMs": 5
+      }
+    },
+    {
+      "requestedBars": 2.08,
+      "bars": 2,
+      "processing": {
+        "version": 1,
+        "kind": "smart-loop",
+        "originalAssetId": "511a540f-b774-4bdc-adc6-7c0ce9492274",
+        "processedAssetId": "e5ae6f4c-8ba1-41f8-beb4-480ee02768ef",
+        "bars": 2,
+        "actualBars": 2.1413333333333333,
+        "targetFrames": 96000,
+        "trimFrames": 6784,
+        "padFrames": 0,
+        "family": "binary",
+        "policy": "trim-or-silence-pad",
+        "fadeMs": 5
+      }
+    },
+    {
+      "requestedBars": 3.15,
+      "bars": 4,
+      "processing": {
+        "version": 1,
+        "kind": "smart-loop",
+        "originalAssetId": "88f33504-938d-42cb-a683-3e3941fb0aa9",
+        "processedAssetId": "6d96cfbc-a262-4a39-b1e1-f197c80405f3",
+        "bars": 4,
+        "actualBars": 3.2,
+        "targetFrames": 192000,
+        "trimFrames": 0,
+        "padFrames": 38400,
+        "family": "binary",
+        "policy": "trim-or-silence-pad",
+        "fadeMs": 5
+      }
+    },
+    {
+      "requestedBars": 1.04,
+      "bars": 1,
+      "processing": {
+        "version": 1,
+        "kind": "smart-loop",
+        "originalAssetId": "56faf073-5c57-4178-ada2-59aedd059c4b",
+        "processedAssetId": "479f64fa-44d7-43c6-8ef5-87c19c81bdaf",
+        "bars": 1,
+        "actualBars": 1.0800000000000003,
+        "targetFrames": 48000,
+        "trimFrames": 3840,
+        "padFrames": 0,
+        "family": "binary",
+        "policy": "trim-or-silence-pad",
+        "fadeMs": 5
+      }
+    }
+  ],
+  "waveformPcm": [
+    {
+      "maximumError": 0,
+      "frames": 807030,
+      "sampleRate": 44100,
+      "bins": 2196
+    }
+  ],
+  "portable": {
+    "bytes": 4197044,
+    "assets": [
+      {
+        "id": "1bf48f70-e565-45d6-b850-f2d2f5342588",
+        "sha256": "074f614b9294dd49c024034bf0f55ccb3ec7a910c3cb77b8dcab05e341a26757",
+        "bytes": 96044
+      },
+      {
+        "id": "4453b0e3-efcf-4524-a0dd-f54e25e20134",
+        "sha256": "d212f16ab9f6569f30e7bc0ab364486b030e9155dc9d094840ec30a1d11ebee6",
+        "bytes": 96044
+      },
+      {
+        "id": "60462ada-7727-4d25-9279-cb0b26ab0d78",
+        "sha256": "bdf72d2e198643b7e7cc3019e0eeba70fe010fc828464403783ac142720afc85",
+        "bytes": 96044
+      },
+      {
+        "id": "fd7bf725-2201-4f94-95a7-97cd8dc7b813",
+        "sha256": "290679120cc1aa9770d009700c46b7fa1b9c21cce09403ae7e44c1cdf5aefbf0",
+        "bytes": 384044
+      },
+      {
+        "id": "acfb0461-7410-4e18-b25a-754d993327ec",
+        "sha256": "b4d28530cad1e5760a15ec4b4072a2d44087f1bed58fe332209905d02b7f04a6",
+        "bytes": 136236
+      },
+      {
+        "id": "eee9fd69-18f5-4b4c-adb2-9286479e33a6",
+        "sha256": "f2d3d3683ff7487c64f7733814b2fd2e371d4016e155ae9098b05808a694a8b1",
+        "bytes": 384044
+      },
+      {
+        "id": "c24fdc04-e95e-4901-ae30-42aea20685e9",
+        "sha256": "865b36d3f7a4adad1828a2e806a3b527d72ed68fb4b7908ff6cf36022bca51e3",
+        "bytes": 192044
+      },
+      {
+        "id": "0ba87be4-b0d0-41f5-a565-6e8967fd8270",
+        "sha256": "9d2d6fc36fe27ef9560fddc901bf0983043b8888e59d88e8d8d22414550c242a",
+        "bytes": 224812
+      },
+      {
+        "id": "e5ae6f4c-8ba1-41f8-beb4-480ee02768ef",
+        "sha256": "4fc7223711735b53ef6200b93879c1c53c69976b8ade13cfeb77707781fb62b0",
+        "bytes": 384044
+      },
+      {
+        "id": "511a540f-b774-4bdc-adc6-7c0ce9492274",
+        "sha256": "da53a44f9ce1d22c7a0443f616a6eaeb0eb2beb2045681e60100412c953483f1",
+        "bytes": 411180
+      },
+      {
+        "id": "6d96cfbc-a262-4a39-b1e1-f197c80405f3",
+        "sha256": "e83c61ab19bd23ce7d16ec0621757610060d5cf104d7473e7374cc6a86ae443f",
+        "bytes": 768044
+      },
+      {
+        "id": "88f33504-938d-42cb-a683-3e3941fb0aa9",
+        "sha256": "a2b59bb21103b68393da90700e935e27b0cf3e944de7f8a3264ac27675903c19",
+        "bytes": 614444
+      },
+      {
+        "id": "479f64fa-44d7-43c6-8ef5-87c19c81bdaf",
+        "sha256": "69b58e7ac441da7c8993b9281222ef51b253ad9f943c238e7c3d56279d92caad",
+        "bytes": 192044
+      },
+      {
+        "id": "56faf073-5c57-4178-ada2-59aedd059c4b",
+        "sha256": "f61767157a5ae7dfed5b5967057138a1b261f2dcf320878253a0d558d683fe12",
+        "bytes": 207404
+      }
+    ],
+    "cleanOrigin": true,
+    "allOriginalDerivedHashesIdentical": true
+  }
+}

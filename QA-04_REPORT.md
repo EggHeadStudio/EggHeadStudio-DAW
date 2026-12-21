@@ -1,5 +1,32 @@
 # QA-04 — Professional UI & UX Overhaul
 
+## Current acceptance — QA-04.5 — 2026-12-21
+
+**B — QA-04 SUBSTANTIAL PARTIAL COMPLETION.** Current local runtime:
+`6830c97b46b0eed74675` (starting build `2e0f0f5d3c7308f2cf56`).
+
+[Detailed QA-04.5 delivery and numerical results](./docs/QA045_REPORT.md) is the
+current report. It covers packages A–J, confirmed causes, implemented/experimental
+features, exact unfinished work, test limitations and owner-testing guidance.
+[Evidence and command ledger](./artifacts/qa04/qa045/final-command-ledger.json),
+[remaining gates](./artifacts/qa04/qa045/remaining-release-gates.json),
+[actual visual review](./artifacts/qa04/qa045/visual-review.html), and
+[local/Git commands](./docs/QA045_LOCAL_REVIEW.md) accompany it.
+
+Implemented: starvation source continuity, owner-scoped edit history and track
+duplication, retained real Master waveform with revision guards, shared requested/
+actual recording profiles, microphone Smart Loop with original/derived assets,
+and experimental local timing analysis. Production warp, Smart instruments,
+application input gain/normalization and local reference AEC remain unfinished.
+All complete A–J packages remain partial against their full acceptance scope.
+
+QA-05 has not started. No commit, push or deployment was performed. Use copies
+and portable backups for controlled owner testing. The sections below are
+historical QA-04.4 and earlier evidence; their candidate/current labels apply
+only to those historical checkpoints.
+
+---
+
 <!-- QA044_BEGIN -->
 ## QA-04.4 - workflow, ownership and engineering continuation - 2026-12-20
 

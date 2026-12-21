@@ -1,0 +1,202 @@
+{
+  "created": "2026-12-20T22:59:42.922599+00:00",
+  "commands": [
+    {
+      "command": "node --check artifacts/qa04/qa045/inspect-final-browser.mjs",
+      "file": "artifacts/qa04/qa045/inspect-final-browser.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check scripts/run-built-connected-qa.mjs",
+      "file": "scripts/run-built-connected-qa.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check scripts/run-pwa-update-qa.mjs",
+      "file": "scripts/run-pwa-update-qa.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check scripts/run-qa045-final.mjs",
+      "file": "scripts/run-qa045-final.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check scripts/run-ui-qa.mjs",
+      "file": "scripts/run-ui-qa.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/app.js",
+      "file": "src/app.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/arrangement.js",
+      "file": "src/arrangement.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/audio-timing-analysis.js",
+      "file": "src/audio-timing-analysis.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/audio-timing-job.js",
+      "file": "src/audio-timing-job.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/audio-timing-worker.js",
+      "file": "src/audio-timing-worker.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/audio.js",
+      "file": "src/audio.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/edit-transaction.js",
+      "file": "src/edit-transaction.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/instrument-playback.js",
+      "file": "src/instrument-playback.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/loop-studio-view.js",
+      "file": "src/loop-studio-view.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/loop-studio.js",
+      "file": "src/loop-studio.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/portable-project.js",
+      "file": "src/portable-project.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/project-state.js",
+      "file": "src/project-state.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/pwa-updates.js",
+      "file": "src/pwa-updates.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/recording-capture.js",
+      "file": "src/recording-capture.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/recording-input.js",
+      "file": "src/recording-input.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/recording-studio.js",
+      "file": "src/recording-studio.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/smart-loop.js",
+      "file": "src/smart-loop.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/track-actions.js",
+      "file": "src/track-actions.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check src/track-duplicate.js",
+      "file": "src/track-duplicate.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check tests/functional-closure-browser.js",
+      "file": "tests/functional-closure-browser.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check tests/live-transport.test.js",
+      "file": "tests/live-transport.test.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check tests/loop-studio-browser.js",
+      "file": "tests/loop-studio-browser.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check tests/mobile-production-matrix.js",
+      "file": "tests/mobile-production-matrix.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check tests/qa045.test.js",
+      "file": "tests/qa045.test.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check tests/recording-levels.test.js",
+      "file": "tests/recording-levels.test.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check tests/ui-engineering-host.js",
+      "file": "tests/ui-engineering-host.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check tests/ui-qa045-host.js",
+      "file": "tests/ui-qa045-host.js",
+      "exitCode": 0,
+      "output": ""
+    }
+  ],
+  "diff": {
+    "command": "git --no-pager diff --check",
+    "exitCode": 0,
+    "output": ""
+  }
+}

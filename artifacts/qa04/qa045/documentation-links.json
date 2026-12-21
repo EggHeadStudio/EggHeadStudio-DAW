@@ -1,0 +1,85 @@
+{
+  "checked": "2026-12-20T23:00:24.166884+00:00",
+  "links": [
+    {
+      "source": "docs/QA045_REPORT.md",
+      "target": "../artifacts/qa04/qa045/",
+      "exists": true
+    },
+    {
+      "source": "docs/QA045_REPORT.md",
+      "target": "../artifacts/qa04/qa045/final-command-ledger.json",
+      "exists": true
+    },
+    {
+      "source": "docs/QA045_REPORT.md",
+      "target": "../artifacts/qa04/qa045/package-results.json",
+      "exists": true
+    },
+    {
+      "source": "docs/QA045_REPORT.md",
+      "target": "../artifacts/qa04/qa045/remaining-release-gates.json",
+      "exists": true
+    },
+    {
+      "source": "docs/QA045_REPORT.md",
+      "target": "../artifacts/qa04/qa045/final-integrity.json",
+      "exists": true
+    },
+    {
+      "source": "docs/QA045_REPORT.md",
+      "target": "../artifacts/qa04/qa045/final-regression-results.json",
+      "exists": true
+    },
+    {
+      "source": "docs/QA045_REPORT.md",
+      "target": "../artifacts/qa04/qa045/final/intelligence/smart-production.ehs",
+      "exists": true
+    },
+    {
+      "source": "docs/QA045_REPORT.md",
+      "target": "../artifacts/qa04/qa045/visual-review.html",
+      "exists": true
+    },
+    {
+      "source": "docs/QA045_REPORT.md",
+      "target": "../artifacts/qa04/qa045/visual-inspection.json",
+      "exists": true
+    },
+    {
+      "source": "docs/QA045_REPORT.md",
+      "target": "./QA045_LOCAL_REVIEW.md",
+      "exists": true
+    },
+    {
+      "source": "docs/QA045_REPORT.md",
+      "target": "./AUDIO_TIMING.md",
+      "exists": true
+    },
+    {
+      "source": "docs/QA045_REPORT.md",
+      "target": "./MASTER_WAVEFORM.md",
+      "exists": true
+    },
+    {
+      "source": "docs/QA045_REPORT.md",
+      "target": "./RECORDING_PROFILES.md",
+      "exists": true
+    },
+    {
+      "source": "docs/QA045_REPORT.md",
+      "target": "./SMART_LOOP.md",
+      "exists": true
+    },
+    {
+      "source": "docs/QA045_REPORT.md",
+      "target": "./INTELLIGENT_AUDIO_SYNC.md",
+      "exists": true
+    },
+    {
+      "source": "docs/QA045_REPORT.md",
+      "target": "./ACOUSTIC_ECHO_CANCELLATION.md",
+      "exists": true
+    }
+  ]
+}

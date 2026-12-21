@@ -238,3 +238,5 @@ body:has(.recording-studio) #toast{display:none}
  .mobile-clip-toolbar .clip-precise-boundaries legend{float:left;margin-right:12px;line-height:30px;color:var(--text-secondary)}
  .mobile-clip-toolbar .clip-precise-boundaries input{min-height:30px;width:100px}
 }
+
+.shared-edit-history{display:flex;gap:4px;flex-wrap:wrap;align-items:center}

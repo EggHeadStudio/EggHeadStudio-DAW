@@ -74,3 +74,13 @@ MOBILE_PHYSICAL_DEVICE_TEST_CHECKLIST.md.
 
 Kaikki poikkeamat kirjataan toistettavina vaiheina. Hyväksytty automatisoitu ajo
 ei yksin merkitse tämän laitetarkistuslistan läpäisyä.
+
+## QA-04.5: lisattavat laitekokeet (ei viela suoritettu)
+
+Tarkista mikrofonin Studio / Raw-, Smart- ja kokeellinen Speaker-profiili.
+Kirjaa pyydetyt ja todelliset AEC/NS/AGC-asetukset erikseen. Vertaa kuulokkeita
+kaiutintallennukseen. Kokeile Smart Loopin 1/2/4/1 tahdin ketjua: Finish, rajaus/
+hiljaisuus, alkuperaisen esikuuntelu, Undo ja EHS. Kuuntele katkot sekausten ja
+nakymaanvaihtojen aikana. Analysoi rytmi -toiminto ei viela korjaa rytmia.
+Tarkista Master-aaltomuodon paivitystila soiton aikana ja paivitys Stopin jalkeen.
+QA-05:tta ei aloiteta taman tarkistuslistan kirjoittamisella.

@@ -138,7 +138,7 @@ async function zipFiles(files,{signal,onProgress}={}){
 function referencedAssetIds(project){
  const ids=new Set();
  for(const track of project.tracks||[]){
-  for(const clip of track.clips||[])if(clip.asset)ids.add(String(clip.asset));
+  for(const clip of track.clips||[]){if(clip.asset)ids.add(String(clip.asset));for(const id of [clip.audioProcessing?.originalAssetId,clip.audioProcessing?.processedAssetId])if(id)ids.add(String(id))}
   if(track.sampler?.asset)ids.add(String(track.sampler.asset));
   for(const pad of track.drumRack?.pads||[])if(pad.asset)ids.add(String(pad.asset));
  }

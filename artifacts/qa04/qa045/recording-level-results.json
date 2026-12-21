@@ -1,0 +1,96 @@
+{
+  "source": "final/node.log",
+  "cases": [
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 80,
+      "amplitude": 0.005,
+      "inputRms": 0.003535533913888791,
+      "savedRms": 0.003535533913888791,
+      "gainDb": 0,
+      "maximumError": 0
+    },
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 80,
+      "amplitude": 0.18,
+      "inputRms": 0.12727922034580563,
+      "savedRms": 0.12727922034580563,
+      "gainDb": 0,
+      "maximumError": 0
+    },
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 80,
+      "amplitude": 0.98,
+      "inputRms": 0.6929646462147172,
+      "savedRms": 0.6929646462147172,
+      "gainDb": 0,
+      "maximumError": 0
+    },
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 440,
+      "amplitude": 0.005,
+      "inputRms": 0.003535533911128618,
+      "savedRms": 0.003535533911128618,
+      "gainDb": 0,
+      "maximumError": 0
+    },
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 440,
+      "amplitude": 0.18,
+      "inputRms": 0.12727922043097953,
+      "savedRms": 0.12727922043097953,
+      "gainDb": 0,
+      "maximumError": 0
+    },
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 440,
+      "amplitude": 0.98,
+      "inputRms": 0.6929646457687804,
+      "savedRms": 0.6929646457687804,
+      "gainDb": 0,
+      "maximumError": 0
+    },
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 8000,
+      "amplitude": 0.005,
+      "inputRms": 0.0035355339185196817,
+      "savedRms": 0.0035355339185196817,
+      "gainDb": 0,
+      "maximumError": 0
+    },
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 8000,
+      "amplitude": 0.18,
+      "inputRms": 0.12727922562914304,
+      "savedRms": 0.12727922562914304,
+      "gainDb": 0,
+      "maximumError": 0
+    },
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 8000,
+      "amplitude": 0.98,
+      "inputRms": 0.69296462825848,
+      "savedRms": 0.69296462825848,
+      "gainDb": 0,
+      "maximumError": 0
+    }
+  ],
+  "scope": "Production processor executed in Node VM and float WAV encoder. Actual available Float32 PCM reference; physical microphone cause unknown.",
+  "browserDry": "final/qa03-dry-capture.json",
+  "freshOffline": {
+    "id": "9b7ea633-911b-4672-bb06-5d9cb99accd4",
+    "asset": "424a9a60-baa2-455e-8a4a-e33600b7befe",
+    "frames": 43168,
+    "sampleRate": 48000,
+    "rms": 0.12727996959377996,
+    "frequency": 523.7212750185323
+  }
+}

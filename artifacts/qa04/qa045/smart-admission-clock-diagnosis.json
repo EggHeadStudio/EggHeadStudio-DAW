@@ -1,0 +1,10 @@
+{
+  "case": "AudioContext currentTime advances one render quantum between engine.position() and Smart admission deadline reads",
+  "sampleRate": 48000,
+  "quantum": 128,
+  "correctJoinFrame": 564000,
+  "oldDeadlineFrame": 564128,
+  "oldGateWouldSkipCorrectBoundary": true,
+  "additionalDelayFrames": 128,
+  "fix": "Use one captured clock value for position and deadline, compare admission in sample frames."
+}

@@ -1,3 +1,5 @@
+import {recordingInputMarkup,mountRecordingInputControls,updateRecordingInputControls} from './recording-input.js';
+import {beginEditTransaction} from './edit-transaction.js';
 import {confirmAction} from './confirm-action.js';
 import {RecordingCapture,describeCaptureError} from './recording-capture.js';
 import {activateRecordingTake,calibrationKey,loopbackTestSignal,measureLoopbackLatency,normalizeCalibrationStore,recordingBackingProject,recordingCompensation,recordingTiming} from './recording-model.js';
@@ -50,6 +52,8 @@ export class RecordingStudio{
       <h3>Recording Timeline</h3><div class="recording-timeline" id="recordingTimeline"></div><h3>Takes</h3><p class="hint">Activate mutes alternate takes in the same start-position group without deleting PCM. Preview uses the recorded track's effects. Advanced moves, trim, fades and mixing are available in Arrangement.</p>
       <div class="recording-takes">${takes.map(clip=>`<article data-take="${esc(clip.id)}"><label>Take name <input data-take-name="${esc(clip.id)}" maxlength="120" value="${esc(clip.recording.name)}"></label><span>${clip.mute?'Muted / alternate':'Active'} · ${formatTransportTime(clip.bar*240/project.bpm)} · ${((clip.end-clip.start)/(clip.rate||1)).toFixed(3)} s</span><button data-activate-take="${esc(clip.id)}">Activate</button><button data-preview-take="${esc(clip.id)}">Preview</button><button data-open-take="${esc(clip.id)}">Open in Arrangement</button><button data-edit-take="${esc(clip.id)}">Open in Sample Studio</button>
       ${[['bar','Position (bars)',0],['start','Trim start (s)',0],['end','Trim end (s)',.001],['fadeIn','Fade in (s)',0],['fadeOut','Fade out (s)',0],['gain','Gain',0]].map(([key,title,min])=>`<label>${title}<input data-take-value="${esc(clip.id)}" data-key="${key}" type="number" min="${min}" step=".01" value="${clip[key]??0}"></label>`).join('')}<label>Mute <input data-mute-take="${esc(clip.id)}" type="checkbox" ${clip.mute?'checked':''}></label><button data-delete-take="${esc(clip.id)}">Delete Take</button></article>`).join('')||'<p>No recorded takes on this track yet.</p>'}</div><button id="retryRecordingSave" hidden>Retry Saving Buffered Take</button><button id="downloadBufferedTake" hidden>Download Buffered WAV</button></section>`;
+    const history=document.createElement('div');history.className='shared-edit-history';history.dataset.sharedEditHistory='';history.innerHTML='<button type="button" id="undoProjectEdit">Undo edit</button><button type="button" id="redoProjectEdit">Redo edit</button>';root.querySelector('.section-title').append(history);history.querySelector('#undoProjectEdit').onclick=()=>this.onUndo?.();history.querySelector('#redoProjectEdit').onclick=()=>this.onRedo?.();
+    root.querySelector('.recording-options').insertAdjacentHTML('afterend',recordingInputMarkup());mountRecordingInputControls(root);
     const $=selector=>root.querySelector(selector);
     $('#studioRecord').onclick=()=>this.start();$('#studioStop').onclick=()=>this.finish();$('#studioCancel').onclick=()=>this.cancel();
     $('#retryRecordingSave').onclick=()=>this.finish();
@@ -78,7 +82,9 @@ export class RecordingStudio{
       if(this.engine.playing){const playback=this.playbackProject();this.engine.syncTracks(playback.tracks,project.bpm,playback.masterFx)}
     });
     const find=id=>target.clips.find(clip=>clip.id===id);
-    const bind=(attribute,action)=>root.querySelectorAll(`[${attribute}]`).forEach(input=>input.onchange=()=>{try{action(input,find(input.getAttribute(attribute)));this.save();this.mount(root)}catch(error){this.notify(error.message)}});
+    const takeTransaction=(clip,group=false)=>{const ids=group?target.clips.filter(item=>item.recording?.groupId===clip.recording?.groupId).map(item=>item.id):[clip.id],keys=['bar','start','end','fadeIn','fadeOut','gain','mute','recording'];
+      return beginEditTransaction({valid:()=>this.getProject()===project&&Boolean(project.tracks.find(track=>track.id===target.id))&&ids.every(id=>project.tracks.find(track=>track.id===target.id).clips.some(item=>item.id===id)),read:()=>ids.map(id=>({id,values:Object.fromEntries(keys.map(key=>[key,structuredClone(project.tracks.find(track=>track.id===target.id).clips.find(clip=>clip.id===id)[key])]))})),write:rows=>{for(const row of rows){const clip=project.tracks.find(track=>track.id===target.id).clips.find(clip=>clip.id===row.id);for(const key of keys){if(row.values[key]===undefined)delete clip[key];else clip[key]=structuredClone(row.values[key])}}}});};
+    const bind=(attribute,action)=>root.querySelectorAll(`[${attribute}]`).forEach(input=>input.onchange=()=>{let transaction;try{if(this.busy||this.getProject()!==project||!project.tracks.includes(target))return;const clip=find(input.getAttribute(attribute));if(!clip)return;transaction=takeTransaction(clip);action(input,clip);if(this.history)transaction.commit(this.history);this.save();this.mount(root)}catch(error){transaction?.cancel();this.notify(error.message)}});
     bind('data-take-name',(input,clip)=>{if(!input.value.trim())throw new Error('Take name cannot be empty.');clip.recording.name=input.value.trim()});
     bind('data-mute-take',(input,clip)=>clip.mute=input.checked);
     bind('data-take-value',(input,clip)=>{
@@ -87,7 +93,7 @@ export class RecordingStudio{
       clip[key]=value;
     });
     const buttons=(attribute,action)=>root.querySelectorAll(`[${attribute}]`).forEach(button=>button.onclick=async()=>{try{const clip=find(button.getAttribute(attribute));if(clip)await action(clip,button)}catch(error){this.notify(error.message)}});
-    buttons('data-activate-take',clip=>{activateRecordingTake(target,clip.id);this.save();this.mount(root)});
+    buttons('data-activate-take',clip=>{if(this.busy||this.getProject()!==project)return;const transaction=takeTransaction(clip,true);activateRecordingTake(target,clip.id);if(this.history)transaction.commit(this.history);this.save();this.mount(root)});
     buttons('data-open-take',clip=>this.openArrangement(target.id,clip.id));
     buttons('data-edit-take',clip=>this.openSample(clip.asset));
     buttons('data-delete-take',async(clip,button)=>{
@@ -109,6 +115,8 @@ export class RecordingStudio{
     $('#studioCancel').disabled=!active||this.state==='saving';$('#retryRecordingSave').hidden=this.state!=='unsaved';
     $('#downloadBufferedTake').hidden=this.state!=='unsaved'||!this.pending?.wavBytes;
     for(const input of this.root.querySelectorAll('.recording-options input,.recording-options select,#newRecordingTrack,.recording-takes button,.recording-takes input'))input.disabled=active;
+    $('#undoProjectEdit').disabled=active||!this.history?.undoStack.length;$('#redoProjectEdit').disabled=active||!this.history?.redoStack.length;
+    updateRecordingInputControls(this.root,{busy:active});
     $('#recordingMonitor').disabled=false;
     $('#monitorStatus').textContent=this.monitoring?'Monitoring ON — delayed microphone feedback':'Monitoring OFF';
     this.onBusy?.(active);

@@ -1,0 +1,35 @@
+{
+  "identity": {
+    "buildId": "d808c086ba01989c400a",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "85ddd28e6d4e66fe5897dd5a3bd5060df6f5793d",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/d808c086ba01989c400a/src/",
+    "uiFixtureRevision": "0bd034c8391a9f3360a0418d3d35e809c23053c0de11509879ab6b7c20fa54e1",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "checks": [],
+  "errors": [
+    "TypeError: Cannot read properties of undefined (reading 'length')\n    at HTMLDocument.eval (eval at evaluate (:377:30), <anonymous>:5:294)\n    at http://127.0.0.1:58679/assets/d808c086ba01989c400a/src/app.js:279:32"
+  ],
+  "waveform": {
+    "status": "Rendering final output…",
+    "width": 924,
+    "height": 83,
+    "nonzero": 71776
+  },
+  "historyHome": 0,
+  "historyUndo1": 0,
+  "historyUndo2": 0.85,
+  "failure": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Duplicate track', exact: true })\u001b[22m\n\n    at runUiAudit (C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\tests\\ui-qa045-host.js:32:133)\n    at async file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/scripts/run-ui-qa.mjs:46:647"
+}

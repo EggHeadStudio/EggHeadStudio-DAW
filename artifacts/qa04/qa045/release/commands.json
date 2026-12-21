@@ -1,0 +1,47 @@
+[
+  {
+    "name": "node",
+    "command": "npm.cmd test",
+    "started": "2026-12-20T22:11:39.244Z",
+    "finished": "2026-12-20T22:11:56.689Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\release\\node.log",
+    "build": "4e74050558c1837f1dfb"
+  },
+  {
+    "name": "loop",
+    "command": "node --test tests/loop-studio.test.js",
+    "started": "2026-12-20T22:11:56.696Z",
+    "finished": "2026-12-20T22:11:58.722Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\release\\loop.log",
+    "build": "4e74050558c1837f1dfb"
+  },
+  {
+    "name": "build",
+    "command": "npm.cmd run build",
+    "started": "2026-12-20T22:11:58.731Z",
+    "finished": "2026-12-20T22:12:06.405Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\release\\build.log",
+    "build": "4e74050558c1837f1dfb"
+  },
+  {
+    "name": "deterministic",
+    "command": "node scripts/verify-ui-build.mjs",
+    "started": "2026-12-20T22:12:06.411Z",
+    "finished": "2026-12-20T22:12:15.873Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\release\\deterministic.log",
+    "build": "4e74050558c1837f1dfb"
+  },
+  {
+    "name": "built",
+    "command": "node scripts/run-built-qa.mjs runAudioSampleLoopAcceptance runLoopInstrumentCaptureSmoke runLoopDrumCaptureSmoke runLoopMicrophoneStorageRecoveryAcceptance runRecordingStudioFaultRecoveryAcceptance runLoopTransportPauseResumeAcceptance runLoopCaptureInterruptionAcceptance runRecordingStudioInterruptionAcceptance",
+    "started": "2026-12-20T22:12:15.878Z",
+    "finished": "2026-12-20T22:13:58.171Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\release\\built.log",
+    "build": "4e74050558c1837f1dfb"
+  }
+]

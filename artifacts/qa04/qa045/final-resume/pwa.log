@@ -1,0 +1,12 @@
+{"stage":"identity","buildA":"6830c97b46b0eed74675","buildB":"87b010e48fa976b1e7d1","fixtureRevision":"0e6c9b976ec186038c55dc2e309b7b127018c2e13c46445d0371ef3db48c1c34","sourceRevision":"85ddd28e6d4e66fe5897dd5a3bd5060df6f5793d"}
+{"stage":"unsaved project","result":"blocked"}
+{"stage":"active playback","result":"blocked"}
+{"stage":"Loop microphone capture","result":"blocked"}
+{"stage":"Loop count-in","result":"blocked"}
+{"stage":"Loop instrument capture","result":"blocked"}
+{"stage":"Recording Studio capture","result":"blocked"}
+{"stage":"recording finalization","result":"blocked"}
+{"stage":"buffered recovery","result":"blocked"}
+{"stage":"active archive","result":"blocked"}
+page.waitForFunction: Timeout 25000ms exceeded.
+    at C:\Users\mfi0alta\Desktop\SoftwareDevelopment\EggHeadStudio_DAW\scripts\run-pwa-update-qa.mjs:87:15

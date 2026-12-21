@@ -1,0 +1,19 @@
+{
+  "source": "final/intelligence/evidence.json",
+  "starvation": {
+    "frames": 43200,
+    "sampleRate": 48000,
+    "minimum10msRms": 0.12642074057413355,
+    "maximum10msRms": 0.12813633719288547,
+    "immediateStops": 0,
+    "diagnostics": {
+      "windows": 958,
+      "starvations": 1,
+      "maxLatenessSeconds": 0.22066666666666634
+    },
+    "blockedMainThreadMs": 350
+  },
+  "scope": "Actual keeper-track input PCM before FX. Not final-Master event-onset jitter or physical latency.",
+  "simulationAndBrowserTransport": "final/qa03-transport.json",
+  "remaining": "Full actual onset/miss/duplicate/jitter/drift instrumentation across every workspace and 4/8/16 mixed workloads; shared device/output-route latency invalidation."
+}

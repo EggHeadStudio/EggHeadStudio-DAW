@@ -1,3 +1,5 @@
+const observedCaptureResources=new WeakMap();
+const observeCapture=capture=>observedCaptureResources.set(capture,{stream:capture.stream,node:capture.node});
 const $=selector=>document.querySelector(selector);
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const project=()=>JSON.parse(localStorage.getItem('pulse-project'));
@@ -118,7 +120,7 @@ export async function runDryCaptureClosure(){
  const metronome=startMetronomePcmObservation();
  const {RecordingCapture}=await moduleOf('recording-capture.js'),{RecordingStudio}=await moduleOf('recording-studio.js');
  let capture,studio;const begin=RecordingCapture.prototype.begin,mount=RecordingStudio.prototype.mount;
- RecordingCapture.prototype.begin=function(...args){capture=this;return begin.apply(this,args)};
+ RecordingCapture.prototype.begin=function(...args){capture=this;observeCapture(this);return begin.apply(this,args)};
  RecordingStudio.prototype.mount=function(...args){studio=this;return mount.apply(this,args)};
  await import('/tests/live-looping-browser.js').then(module=>module.createLoopStudioBeforeAuditProject({frequency:660}));
  const mic=project().loopStudio.layers.find(layer=>layer.sourceType==='microphone'),row=()=>rowFor(mic.trackId),savedTakes=()=>project().tracks.find(track=>track.id===mic.trackId).clips.filter(clip=>clip.loopStudio&&clip.recording);
@@ -149,7 +151,7 @@ export async function runDryCaptureClosure(){
  check(!$('#recordingMonitor').checked,'Recording Studio monitoring defaults on');capture=null;$('#studioRecord').click();await wait(()=>studio?.state==='recording'&&capture?.frames>8192,'Studio dry input');
  const studioMonitor=await monitoring($('#recordingMonitor'));await sleep(700);$('#studioStop').click();await wait(()=>studio.state==='idle','Studio dry saved');
  const take=project().tracks.find(track=>track.id===studio.trackId).clips.find(clip=>clip.recording),recordingStudio=dryPcmMetrics(await decoded(take));
- check(capture.stream.getTracks().every(track=>track.readyState==='ended'),'Dry input stream leaked');
+ check(capture.stream===null&&capture.node===null&&observedCaptureResources.get(capture).stream.getTracks().every(track=>track.readyState==='ended'),'Dry input stream leaked');
  const isolationMatrix=[];
  $('[data-view="loop"]').click();set('[data-loop-bpm]','240');
  const configurations=[
@@ -180,7 +182,7 @@ export async function runDryCaptureClosure(){
   if(configuration.mode==='user'){await sleep(1100);row().querySelector('[data-loop-mic-finish]').click()}
   await wait(()=>!row().querySelector('[data-loop-mic-record]').disabled&&savedTakes().at(-1)?.id!==previous,`Isolation ${configuration.name} saved`);
   isolationMatrix.push({...configuration,...dryPcmMetrics(await decoded(savedTakes().at(-1)))});
-  check(capture.stream.getTracks().every(track=>track.readyState==='ended'),'Isolation stream leaked');
+  check(capture.stream===null&&capture.node===null&&observedCaptureResources.get(capture).stream.getTracks().every(track=>track.readyState==='ended'),'Isolation stream leaked');
  }
  $('[data-loop-stop]').click();
  const metronomePcm=metronome.stop();for(const workspace of ['loop','recording'])for(const hz of [880,1320])check(metronomePcm[workspace][hz].db> -55,`No audible ${workspace} metronome PCM at ${hz} Hz`);
@@ -298,7 +300,7 @@ export async function runFirstFreeLoopTempoAcceptance(){
 
 export async function runPendingLoopFinishSafety(){
  const {RecordingCapture}=await moduleOf('recording-capture.js'),begin=RecordingCapture.prototype.begin,captures=[];let capture;
- RecordingCapture.prototype.begin=function(...args){capture=this;captures.push(this);return begin.apply(this,args)};
+ RecordingCapture.prototype.begin=function(...args){capture=this;observeCapture(this);captures.push(this);return begin.apply(this,args)};
  try{
   await import('/tests/live-looping-browser.js').then(module=>module.createLoopStudioBeforeAuditProject());
   const layer=project().loopStudio.layers.find(layer=>layer.sourceType==='microphone'),row=()=>rowFor(layer.trackId),takes=()=>project().tracks.find(track=>track.id===layer.trackId).clips.filter(clip=>clip.recording&&clip.loopStudio),original=structuredClone(takes()[0]);
@@ -307,7 +309,7 @@ export async function runPendingLoopFinishSafety(){
   await start();const clockAtEmergency=capture.context.currentTime;row().querySelector('[data-loop-mic-stop]').click();await wait(()=>takes().length===2,'emergency shortened Finish');const emergency=takes().at(-1);
   check(emergency.recording.frames<emergency.recording.sampleRate*.75,'Emergency Stop waited for the pending bar boundary');check(JSON.stringify(takes()[0])===JSON.stringify(original),'Emergency Stop changed the saved prior take');
   const ids=takes().map(clip=>clip.id);await start();row().querySelector('[data-loop-mic-cancel]').click();await sleep(250);check(JSON.stringify(takes().map(clip=>clip.id))===JSON.stringify(ids),'Cancel during pending Finish committed an orphan take');check(!row().querySelector('[data-loop-mic-record]').disabled&&!row().querySelector('[data-loop-state]').textContent.includes('Recovery'),'Cancel left a stuck/recovery state');
-  check(captures.every(capture=>capture.stream.getTracks().every(track=>track.readyState==='ended')&&capture.node.port.onmessage===null&&capture.onStopContextState==null),'Pending Finish leaked input resources');$('[data-loop-stop]').click();
+  check(captures.every(capture=>capture.stream===null&&capture.node===null&&observedCaptureResources.get(capture).stream.getTracks().every(track=>track.readyState==='ended')&&observedCaptureResources.get(capture).node.port.onmessage===null&&capture.onStopContextState==null),'Pending Finish leaked input resources');$('[data-loop-stop]').click();
   return{emergencyFrames:emergency.recording.frames,sampleRate:emergency.recording.sampleRate,emergencyCaptureSeconds:emergency.recording.frames/emergency.recording.sampleRate,clockAtEmergency,pendingFinishShortened:true,cancelPendingPreservedTakes:true,committedTakes:ids.length,priorTakeUnchanged:true,streamsAndHandlersReleased:true};
  }finally{RecordingCapture.prototype.begin=begin}
 }

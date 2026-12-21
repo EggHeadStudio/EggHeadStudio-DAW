@@ -1,3 +1,8 @@
+import {analyzeTimingInWorker,timingAnalysisJobs} from './audio-timing-job.js';
+import {acquireRecordingInput,recordingInputMarkup,mountRecordingInputControls} from './recording-input.js';
+import {inferSmartLoop,prepareSmartLoop,smartLoopAdmissionFrame} from './smart-loop.js';
+import {duplicateProjectTrack} from './track-duplicate.js';
+import {bindEditTransactions,restoreEditValue} from './edit-transaction.js';
 import {managePresetLibrary} from './preset-library.js';
 import {confirmAction} from './confirm-action.js';
 import {editorSession} from './editor-session.js';
@@ -92,9 +97,10 @@ let recoverySnapshot=null;
 let renderedWorkspace=null,transportPending=false;
 let masterWavePeaks=null,masterWaveSignature='',masterWaveTimer=0,masterWaveController=null,masterWaveGeneration=0,masterWaveDrawFrame=0,masterWaveBufferId=0,trackWavePeaks=new Map(),trackWaveFailures=new Set();
 const masterWaveBufferIds=new WeakMap();
+let masterWaveRequestedKey='',masterWaveOwner=null;
 const portableBufferDigests=new WeakMap();
 const dbp=new Promise((resolve,reject)=>{const r=indexedDB.open('pulse-studio-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('assets');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
-const recordingStudio=new RecordingStudio({checkpoint:()=>arrangementHistory.checkpoint(project.tracks,project,true),selection:editorSession.map(),engine,getProject:()=>project,assets,buffers,save,notify,
+const recordingStudio=new RecordingStudio({onUndo:undoArrangement,onRedo:redoArrangement,history:arrangementHistory,checkpoint:()=>arrangementHistory.checkpoint(project.tracks,project,true),selection:editorSession.map(),engine,getProject:()=>project,assets,buffers,save,notify,
  storeAsset:async(id,file,buffer)=>{await dbSet(id,file);buffers.set(id,buffer);assets.set(id,{id,name:file.name,path:file.name,size:file.size,duration:buffer.duration});registerLibraryAsset(sampleLibrary,id,{folder:''});persistSampleLibrary()},
  createTrack:()=>{const track=createProjectTrack({name:`Recording ${project.tracks.length+1}`,color:'#db8a70'},uid());project.tracks.push(track);save();return track},
  openSample:openInstrumentSample,
@@ -144,7 +150,7 @@ document.addEventListener('keydown',event=>{if(event.key!=='Tab'&&event.target?.
 document.addEventListener('keyup',()=>{keyboardGesturePending=false},{capture:true});
 document.addEventListener('click',event=>{if(event.target?.closest?.('#finishRecord')&&recorder?.state==='recording')sampleCaptureFinalizing=true},{capture:true});
 function pwaUpdateBlockers(){
- const blockers=[];
+ const blockers=[];if(timingAnalysisJobs.size)blockers.push('Finish or cancel timing analysis before updating.');
  if(recordingStudio.busy||sampleCapturePending||sampleCaptureFinalizing||recorder?.state==='recording')blockers.push('Finish or cancel the active recording first.');
  if(loopCaptureActive())blockers.push('Finish or cancel the active Loop Studio take first.');
  if(sampleEditor&&!savedSampleId)blockers.push('Save or discard the current unsaved sample edits first.');
@@ -189,7 +195,7 @@ function masterWaveformStateKey(){
   if(!masterWaveBufferIds.has(buffer))masterWaveBufferIds.set(buffer,++masterWaveBufferId);
   return[id,masterWaveBufferIds.get(buffer)];
  });
- return JSON.stringify({bpm:project.bpm,loop:project.loop,loopStart:project.loopStart,loopEnd:project.loopEnd,tracks:project.tracks,masterFx:project.masterFx,masterSettings:engine.masterSettings,mastering:engine.masteringSettings,sources});
+ return JSON.stringify({bpm:project.bpm,tracks:project.tracks.map(track=>({...track,clips:track.clips.filter(clip=>!clip.loopStudio)})),masterFx:project.masterFx,masterSettings:engine.masterSettings,mastering:engine.masteringSettings,sources});
 }
 function effectiveMasterRange(){
  const duration=masterWavePeaks?.duration||estimateProjectRender(project,buffers).durationSeconds;
@@ -208,6 +214,7 @@ function paintMasterExportRange(){
 function drawMasterOutputWaveform(){
  const canvas=$('#masterOutputWaveform'),lane=$('.master-track-lane'),arrangement=$('.arrangement'),ruler=$('#ruler');
  if(!canvas||!lane||!arrangement||!ruler)return;
+ canvas.dataset.stale=String(masterWaveSignature!==masterWaveRequestedKey);
  paintMasterExportRange();
  if(!masterWavePeaks){canvas.width=0;canvas.height=0;return}
  const dpr=Math.min(devicePixelRatio||1,2),origin=timelineContentOrigin(ruler,arrangement),left=Math.max(0,arrangement.scrollLeft-origin),width=Math.max(1,Math.min(arrangement.clientWidth,lane.scrollWidth-left)),height=Math.max(1,lane.clientHeight);
@@ -239,18 +246,24 @@ function queueMasterWaveformDraw(){
 function pauseMasterWaveformRender(){
  if(!masterWaveTimer&&!masterWaveController)return;
  cancelMasterWaveformRender();
- const status=$('#masterWaveformStatus');if(status)status.textContent='Waveform update after playback';
+ const status=$('#masterWaveformStatus');if(status)status.textContent=masterWaveSignature===masterWaveformStateKey()?`Final output \u00b7 ${masterWavePeaks?.duration.toFixed(1)} s`:'Updating after playback / recording...';
 }
 function cancelMasterWaveformRender(){
  if(masterWaveTimer){clearTimeout(masterWaveTimer);masterWaveTimer=0}
  if(masterWaveController){masterWaveController.abort();masterWaveController=null}
  masterWaveGeneration++;
 }
+function masterWaveStatus(){return{set textContent(value){const node=$('#masterWaveformStatus');if(node)node.textContent=value},set title(value){const node=$('#masterWaveformStatus');if(node)node.title=value}}}
 function requestMasterWaveformRender(){
  if(view!=='arrange')return;
- clearTimeout(masterWaveTimer);masterWaveController?.abort();masterWaveController=null;const generation=++masterWaveGeneration,status=$('#masterWaveformStatus');
- if(masterWavePeaks&&masterWaveformStateKey()!==masterWaveSignature){masterWavePeaks=null;trackWaveFailures.clear();queueMasterWaveformDraw()}
- if(status){status.textContent=engine.playing?'Waiting for playback to stop…':'Updating final output…';status.title='Rendered from the complete arrangement and its active track and master processing.'}
+ const key=masterWaveformStateKey(),status=masterWaveStatus();
+ if(masterWaveOwner!==project){cancelMasterWaveformRender();masterWaveOwner=project;masterWavePeaks=null;masterWaveSignature='';trackWavePeaks.clear();trackWaveFailures.clear();}
+ if(key===masterWaveRequestedKey&&(masterWaveTimer||masterWaveController))return;
+ if(key===masterWaveSignature&&masterWavePeaks&&project.tracks.filter(track=>instrumentType(track)==='audio'&&track.clips.some(clip=>clip.asset)).every(track=>trackWavePeaks.has(track.id))){if(status)status.textContent=`Final output \u00b7 ${masterWavePeaks.duration.toFixed(1)} s`;queueMasterWaveformDraw();return}
+ cancelMasterWaveformRender();masterWaveRequestedKey=key;const generation=masterWaveGeneration;
+ const deferred=engine.playing||recordingStudio.busy||loopCaptureActive()||sampleCapturePending||sampleCaptureFinalizing;
+ if(status){status.textContent=deferred?'Updating after playback / recording...':'Updating final output...';status.title='Complete rendered stereo output. The previous render stays visible while updating.'}
+ queueMasterWaveformDraw();if(deferred)return;
  masterWaveTimer=setTimeout(async()=>{
   masterWaveTimer=0;if(generation!==masterWaveGeneration||view!=='arrange'||engine.playing)return;
   const key=masterWaveformStateKey();
@@ -264,6 +277,7 @@ function requestMasterWaveformRender(){
    if(controller.signal.aborted||generation!==masterWaveGeneration||view!=='arrange')return;
    if(key!==masterWaveformStateKey()){requestMasterWaveformRender();return}
    masterWavePeaks=createMasterWaveformPeaks(rendered);masterWaveSignature=key;
+   $('#masterOutputWaveform')?.dispatchEvent(new CustomEvent('ehs-master-waveform-ready',{bubbles:true,detail:{revision:key,peaks:masterWavePeaks}}));
    if(status)status.textContent=`Final output · ${masterWavePeaks.duration.toFixed(1)} s`;
    queueMasterWaveformDraw();
    for(const track of targets){
@@ -287,7 +301,7 @@ function requestMasterWaveformRender(){
    if(status){status.textContent='Output waveform unavailable';status.title=`Could not render the final output waveform: ${error.message}`}
    console.error('Could not render the final output waveform.',error);
   }finally{if(masterWaveController===controller)masterWaveController=null}
- },engine.playing?250:500);
+ },500);
 }
 let disposeMasterWaveformView=()=>{};
 function mountMasterOutputWaveform(){
@@ -438,7 +452,7 @@ async function importPortableProject(file){
     if(!buffer||start<0||end>buffer.duration+1/buffer.sampleRate||start>=end)throw new Error(`Sampler track "${track.name||track.id}" has an invalid sample range.`);
    }
   }
-  const restored=normalizeProjectData({...archive.project,tracks:archive.project.tracks.map(track=>({...track,clips:(track.clips||[]).map(clip=>({...clip,...(clip.asset?{asset:idRemap.get(String(clip.asset))||clip.asset}:{})})),sampler:track.sampler?{...track.sampler,asset:track.sampler.asset?idRemap.get(String(track.sampler.asset))||track.sampler.asset:track.sampler.asset}:track.sampler,drumRack:track.drumRack?{...track.drumRack,pads:(track.drumRack.pads||[]).map(pad=>({...pad,asset:pad.asset?idRemap.get(String(pad.asset))||pad.asset:pad.asset}))}:track.drumRack}))});
+  const restored=normalizeProjectData({...archive.project,tracks:archive.project.tracks.map(track=>({...track,clips:(track.clips||[]).map(clip=>({...clip,...(clip.asset?{asset:idRemap.get(String(clip.asset))||clip.asset}:{}),...(clip.audioProcessing?{audioProcessing:{...clip.audioProcessing,originalAssetId:idRemap.get(clip.audioProcessing.originalAssetId)||clip.audioProcessing.originalAssetId,processedAssetId:idRemap.get(clip.audioProcessing.processedAssetId)||clip.audioProcessing.processedAssetId}}:{})})),sampler:track.sampler?{...track.sampler,asset:track.sampler.asset?idRemap.get(String(track.sampler.asset))||track.sampler.asset:track.sampler.asset}:track.sampler,drumRack:track.drumRack?{...track.drumRack,pads:(track.drumRack.pads||[]).map(pad=>({...pad,asset:pad.asset?idRemap.get(String(pad.asset))||pad.asset:pad.asset}))}:track.drumRack}))});
   restored.id ||= uid();restored.releaseMetadata=normalizeReleaseMetadata(restored.releaseMetadata,restored);
   const artKeys={current:`${restored.id}:artwork`,source:`${restored.id}:artwork-source`};
   if(archive.artworkFile)restored.releaseArtwork={...(restored.releaseArtwork||{}),key:artKeys.current,sourceKey:artKeys.source};
@@ -601,7 +615,7 @@ async function importFiles(files,{progressLabel='sample files'}={}){
 async function restoreAssets(){
  const db=await dbp;
  const keys=await new Promise((resolve,reject)=>{const request=db.transaction('assets').objectStore('assets').getAllKeys();request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});
- const referenced=new Set(project.tracks.flatMap(track=>[...track.clips.map(clip=>clip.asset),track.sampler?.asset,...(track.drumRack?.pads||[]).map(pad=>pad.asset)].filter(Boolean)));
+ const referenced=getProjectAssetIds(project);
  const ids=new Set([...keys,...referenced]);
  for(const id of ids){
   if(buffers.has(id))continue;
@@ -792,6 +806,7 @@ function mountMobileEditors(){
  workspaceNavigation.sync(view);
  mountExpandedEditors($('#main'),{blocked:navigationBlocked,onBlocked:navigationWarning,onChange:()=>syncMobileShell(app,view,{canBack:workspaceNavigation.history.length>0,busy:navigationBlocked()})});
  const root=$('#main'),track=project.tracks[selectedTrack];
+ if(view==='master'&&!root.querySelector('[data-shared-edit-history]')){const history=document.createElement('div');history.dataset.sharedEditHistory='';history.className='shared-edit-history';history.innerHTML='<button type="button" id="undoProjectEdit">Undo edit</button><button type="button" id="redoProjectEdit">Redo edit</button>';root.querySelector('.section-title')?.append(history);history.querySelector('#undoProjectEdit').onclick=undoArrangement;history.querySelector('#redoProjectEdit').onclick=redoArrangement;refreshSharedHistory()}
  const performanceButton=root.querySelector('.performance-mode-launch');
  mountMobileFocus(root,{workspace:view,onPerformance:performanceButton?{
   label:view==='keys'?'Open Piano Performance Mode':'Open Drum Pad Performance Mode',
@@ -841,7 +856,28 @@ function renderSamplerBlocks(){
   }
  });
 }
+function resolveSharedEdit(target){
+ if(!target.closest)return null;
+ const ownerProject=project,validProject=()=>project===ownerProject;
+ const input=target.closest('.parameter-control')?.querySelector('input[type="range"]')||target;
+ const field=(key,read,write,valid=validProject)=>({key,read,write,valid});
+ if(target.closest('.effect-chain')){
+  if(arrangementWorkspaceState.masterSelected)return field('master-effects',()=>ownerProject.masterFx,value=>ownerProject.masterFx=restoreEditValue(ownerProject.masterFx,value));
+  const id=project.tracks[selectedTrack]?.id,get=()=>ownerProject.tracks.find(track=>track.id===id);
+  if(!id)return null;
+  return field(`fx-${id}`,()=>get().fx,value=>get().fx=restoreEditValue(get().fx,value),()=>validProject()&&Boolean(get()));
+ }
+ if(target.closest('.mastering-studio')&&target.closest('.master-module,.mastering-toolbar,.master-chain-order,.master-device-rack'))return field('mastering',()=>engine.masteringSettings,value=>{engine.setMastering(value);masteringPlayback?.graph?.update(value);ownerProject.mastering=value;masteringRevision++});
+ if(input.id==='masterVolume'||input.matches?.('[data-master-setting]'))return field('master-settings',()=>engine.masterSettings,value=>{engine.setMaster(value);ownerProject.masterSettings=value});
+ const volume=input.dataset?.vol,pan=input.dataset?.pan,mute=input.dataset?.mute,solo=input.dataset?.solo;
+ const index=Number(volume??pan??mute??solo),key=volume!==undefined?'volume':pan!==undefined?'pan':mute!==undefined?'mute':solo!==undefined?'solo':null;
+ if(key){const id=project.tracks[index]?.id,get=()=>ownerProject.tracks.find(track=>track.id===id);if(!id)return null;return field(`mixer-${id}-${key}`,()=>get()[key],value=>get()[key]=value,()=>validProject()&&Boolean(get()));}
+ return null;
+}
+function refreshSharedHistory(){for(const selector of ['#undoArrangement','#undoProjectEdit','[data-loop-history-undo]']){const button=$(selector);if(button)button.disabled=!arrangementHistory.undoStack.length||navigationBlocked()||loopCaptureActive()}for(const selector of ['#redoArrangement','#redoProjectEdit','[data-loop-history-redo]']){const button=$(selector);if(button)button.disabled=!arrangementHistory.redoStack.length||navigationBlocked()||loopCaptureActive()}}
+let sharedHistoryRoot=null,sharedHistoryOwner=null,disposeSharedHistory=()=>{};
 function render(){
+ if(!sharedHistoryRoot||sharedHistoryOwner!==project){disposeSharedHistory();sharedHistoryOwner=project;sharedHistoryRoot=$('#main');disposeSharedHistory=bindEditTransactions(sharedHistoryRoot,{resolve:resolveSharedEdit,history:arrangementHistory,onCommit:refreshSharedHistory,onRestore:()=>{engine.syncTracks(project.tracks,project.bpm,project.masterFx);save();refreshEqEditors()}})}
  editorSession.retain(project);disposeSamplerUI();disposeDrumRackUI();loopViewController?.abort();disposeMasterWaveformView();arrangementWorkspace?.dispose();arrangementWorkspace=null;
  if(view!=='arrange')cancelMasterWaveformRender();
  workspaceNavigation.sync(view);
@@ -864,7 +900,7 @@ function render(){
   arrangementWorkspace=mountArrangementWorkspace({root:$('#main'),project,buffers,state:arrangementWorkspaceState,scale:timelineScale(),zoom,grid:()=>snapGrid,selectedTrack,selectedClip,checkpoint:checkpointArrangement,commit:commitArrangement,save,notify,idFactory:uid,render,onLayout:()=>tick(playhead),getTrackWaveform:id=>trackWavePeaks.get(id),openClip:openInstrumentClip,openClipEditor:(id,index)=>{selectedClip=id;selectedTrack=index;render();requestAnimationFrame(()=>$('.clip-device')?.scrollIntoView({behavior:'smooth',block:'nearest'}))},createClip:addPatternClip,selectTrack:selectArrangementTrack,selectClip:(id,index)=>{selectedClip=id;selectedTrack=index;render()},activateClip:(id,index)=>{selectedClip=id;selectedTrack=index},setZoom:setArrangementZoom,seek:async seconds=>{const playing=engine.playing;if(playing)engine.stop();playhead=seconds;engine.offset=seconds;tick(seconds);if(playing)try{await engine.play(project,buffers,seconds)}catch(error){notify(error.message)}},playFrom:async beat=>{try{playhead=beat*60/project.bpm;await engine.play(project,buffers,playhead)}catch(error){notify(error.message)}},copyClip:copySelectedClip,pasteClip,duplicateClip:duplicateSelectedClip,deleteClip:deleteSelectedClip});
   mountArrangementChrome({root:$('#main'),project,selectedTrack,selectedClip,state:arrangementWorkspaceState,addTrack:openTrackSetup,moveTrack:moveArrangementTrack,addEffect:type=>{arrangementWorkspaceState.devicesOpen=true;const select=$('#addTrackEffect');select.value=type;select.dispatchEvent(new Event('change',{bubbles:true}))},selectMaster:()=>{arrangementWorkspaceState.masterSelected=true;arrangementWorkspaceState.devicesOpen=true;render()},selectContext:(id,index)=>{selectedClip=id;selectArrangementTrack(index)},onLayout:()=>tick(playhead)});
   mountMasterOutputWaveform();
-  mountTrackActions($('#main'),{tracks:project.tracks,edit:id=>openTrackSetup('audio',project.tracks.find(track=>track.id===id)),move:moveArrangementTrack,remove:removeArrangementTrack,
+  mountTrackActions($('#main'),{tracks:project.tracks,edit:id=>openTrackSetup('audio',project.tracks.find(track=>track.id===id)),move:moveArrangementTrack,remove:removeArrangementTrack,duplicate:id=>{if(navigationBlocked()||loopCaptureActive()||recordingStudio.pending)return navigationWarning();arrangementHistory.checkpoint(project.tracks,project,true);const copy=duplicateProjectTrack(project,id,uid);selectedTrack=project.tracks.indexOf(copy);selectedClip=null;commitArrangement();notify('Duplicated saved track and Loop material; shared source audio and backing selection are preserved.')},
    effects:id=>{arrangementWorkspaceState.devicesOpen=true;selectArrangementTrack(project.tracks.findIndex(track=>track.id===id));$('.effect-chain')?.scrollIntoView({block:'nearest'})},
    mixer:id=>{if(!matchMedia('(max-width:850px)').matches)arrangementWorkspaceState.mixerOpen=true;selectArrangementTrack(project.tracks.findIndex(track=>track.id===id));if(matchMedia('(max-width:850px)').matches)$('#main [data-track-mixer-launch]')?.click();else $(`#main [data-mixer-track="${selectedTrack}"] input`)?.focus()}});
   restoreDeviceUi($('#main'),deviceUi);
@@ -912,23 +948,37 @@ async function saveLoopMicTake(session,result=session.capture?.finishedResult){
  if(session.finalizing)return session.finalizing;
  session.state='Saving';updateLoopMicControls(session);
  session.finalizing=(async()=>{
+  if(session.project!==project||!project.tracks.includes(session.track))throw new Error('The recording owner changed. Original capture is retained for recovery.');
   const projectTrack=session.track;
-  session.pending||={...result,id:uid(),assetId:uid(),name:`${projectTrack.name} Take ${(projectTrack.clips||[]).filter(clip=>clip.recording).length+1}`,startFrame:session.startFrame,bars:session.bars,bpm:session.bpm,buffer:null,wavBytes:null,assetStored:false,clip:null,before:{patterns:structuredClone(projectTrack.patterns||[]),clips:structuredClone(projectTrack.clips||[])}};
+  session.pending||={...result,id:uid(),assetId:uid(),name:`${projectTrack.name} Take ${(projectTrack.clips||[]).filter(clip=>clip.recording).length+1}`,startFrame:session.startFrame,bars:session.bars,bpm:session.bpm,buffer:null,wavBytes:null,assetStored:false,clip:null,before:{layer:session.previousLayer,patterns:structuredClone(projectTrack.patterns||[]),clips:structuredClone(projectTrack.clips||[])}};
   const pending=session.pending;
   pending.buffer||=assembleTakeBuffer(pending,(channels,frames,rate)=>session.context.createBuffer(channels,frames,rate));
   pending.wavBytes||=await encodeWavAsync([pending.buffer.getChannelData(0)],pending.sampleRate,{bitDepth:32,dither:false});
   if(!pending.assetStored){await recordingStudio.storeAsset(pending.assetId,new File([pending.wavBytes],`${pending.name}.wav`,{type:'audio/wav'}),pending.buffer);pending.assetStored=true}
+  if(session.mode==='smart'){
+   pending.smartPlan||=inferSmartLoop({frames:pending.frames,sampleRate:pending.sampleRate,bpm:pending.bpm,family:session.smartFamily});
+   pending.processedBuffer||=await prepareSmartLoop(pending.buffer,pending.smartPlan,(...args)=>session.context.createBuffer(...args));
+   pending.processedId||=uid();pending.processedWav||=await encodeWavAsync([pending.processedBuffer.getChannelData(0)],pending.sampleRate,{bitDepth:32,dither:false});
+   if(!pending.processedStored){await recordingStudio.storeAsset(pending.processedId,new File([pending.processedWav],`${pending.name} Smart.wav`,{type:'audio/wav'}),pending.processedBuffer);pending.processedStored=true}
+   session.bars=pending.bars=pending.smartPlan.bars;session.layer.bars=pending.bars;
+  }
   if(!pending.clip){
    const timing={position:0,offsetMs:0,playbackLatency:0,startFrame:pending.startFrame},clip=createRecordingTake({id:pending.id,assetId:pending.assetId,groupId:`${projectTrack.id}-loop-${pending.id}`,name:pending.name,timing,frames:pending.frames,sampleRate:pending.sampleRate,bpm:pending.bpm});
    clip.kind='audio';clip.bar=0;clip.start=0;clip.end=pending.frames/pending.sampleRate;clip.startFrame=0;clip.endFrame=pending.frames;clip.sourceSampleRate=pending.sampleRate;clip.rate=1;clip.gain=1;clip.loop=true;clip.loopStudio=true;clip.loopBars=pending.bars;clip.phaseBars=0;
+   if(session.mode==='smart'){
+    clip.asset=pending.processedId;clip.end=pending.smartPlan.targetFrames/pending.sampleRate;clip.endFrame=pending.smartPlan.targetFrames;
+    clip.audioProcessing={version:1,kind:'smart-loop',originalAssetId:pending.assetId,processedAssetId:pending.processedId,...pending.smartPlan};
+    const audioTime=engine.ctx.currentTime,frame=smartLoopAdmissionFrame({audioTime,position:engine.positionAt(audioTime),bars:pending.bars,bpm:pending.bpm,sampleRate:engine.ctx.sampleRate});
+    engine.loopJoins||=new Map();engine.loopJoins.set(clip.id,frame/engine.ctx.sampleRate);
+   }
    if(session.mode==='free'&&!session.autoSync){clip.freeDurationSeconds=pending.frames/pending.sampleRate;clip.freePhaseSeconds=Math.max(0,engine.position()+.15)}
    if(!projectTrack.loopOverdub)projectTrack.clips=projectTrack.clips.filter(item=>!item.loopStudio);
    projectTrack.clips.push(clip);pending.clip=clip;
   }
-  if(!pending.historyRecorded){const history=loopEditHistory.get(projectTrack.id)||{undo:[],redo:[]};history.undo.push({before:pending.before,after:{patterns:structuredClone(projectTrack.patterns||[]),clips:structuredClone(projectTrack.clips||[])}});if(history.undo.length>32)history.undo.shift();history.redo=[];loopEditHistory.set(projectTrack.id,history);pending.historyRecorded=true}
+  if(!pending.historyRecorded){const history=loopEditHistory.get(projectTrack.id)||{undo:[],redo:[]};history.undo.push({before:pending.before,after:{layer:structuredClone(session.layer),patterns:structuredClone(projectTrack.patterns||[]),clips:structuredClone(projectTrack.clips||[])}});if(history.undo.length>32)history.undo.shift();history.redo=[];loopEditHistory.set(projectTrack.id,history);pending.historyRecorded=true}
   save();session.pending=null;session.busy=false;session.state='Playing';session.capture=null;session.finalizing=null;clearInterval(session.timer);session.metronomeStop?.();document.removeEventListener('visibilitychange',session.onVisibility);session.context?.removeEventListener('statechange',session.onContext);
   if(engine.playing){const playback=loopPlaybackProject();engine.syncTracks(playback.tracks,project.bpm,project.masterFx);engine.updatePlayback(playback,buffers)}
-  updateLoopMicControls(session);if(view==='loop')mountLoopStudio();notify('Microphone take saved as an original dry PCM asset and added to the Loop layer.');
+  updateLoopMicControls(session);if(view==='loop')mountLoopStudio();notify(session.mode==='smart'?`Smart Loop: ${pending.bars} bars; ${pending.smartPlan.trimFrames?'trimmed':pending.smartPlan.padFrames?'silence padded':'exact'} duration. Original capture retained. Joins at its next musical boundary.`:'Microphone take saved as an original dry PCM asset and added to the Loop layer.');
  })().catch(error=>{session.busy=false;session.state='Recovery required';session.error=`${describeCaptureError(error)} Buffered PCM is still held in this tab; retry Save or download the recovery WAV.`;session.finalizing=null;updateLoopMicControls(session);notify(`Loop take not saved. ${session.error}`)});
  return session.finalizing;
 }
@@ -936,7 +986,7 @@ async function startLoopMicrophoneCapture(track,row){
  if(loopMicSession?.busy)return notify('A microphone Loop capture is already active.');if(loopMicSession?.pending)return notify('Save or download the buffered microphone take before starting another.');
  const layer=loopLayers().find(item=>item.trackId===track.id);if(!layer)return;
  const message=$('[data-loop-notification]');if(message)message.textContent='';
- const session=loopMicSession={track,layer,layerId:track.id,busy:true,cancelled:false,state:'Requesting microphone',capture:null,pending:null,context:null,timer:0,metronomeStop:null,finalizing:null};updateLoopMicControls(session);
+ const session=loopMicSession={project,track,layer,previousLayer:structuredClone(layer),layerId:track.id,busy:true,cancelled:false,state:'Requesting microphone',capture:null,pending:null,context:null,timer:0,metronomeStop:null,finalizing:null};updateLoopMicControls(session);
  try{
   if(!navigator.mediaDevices?.getUserMedia)throw new Error('This browser does not support microphone capture.');
   const selector=row.querySelector('[data-loop-mic-device]'),devices=await navigator.mediaDevices.enumerateDevices().catch(()=>[]),inputs=devices.filter(item=>item.kind==='audioinput'),selected=selector?.value||'';
@@ -944,8 +994,8 @@ async function startLoopMicrophoneCapture(track,row){
   session.context=await engine.init();if(session.cancelled)return;session.capture=new RecordingCapture(session.context,{onInterrupted:message=>{session.state=`Recovery required · ${message}`;updateLoopMicControls(session);requestLoopMicStop(session,'interrupted')},onLimit:()=>{session.state='Finishing 16-bar limit';updateLoopMicControls(session);saveLoopMicTake(session,session.capture?.finishedResult)},onFinished:result=>saveLoopMicTake(session,result)});
   if(!await session.capture.prepare({deviceId:selector?.value||''})){if(session.cancelled)return;throw new Error('Microphone acquisition was cancelled.')}if(session.cancelled){session.capture.cancel();return}
   if(!engine.playing)await engine.play(loopPlaybackProject(),buffers,0);if(session.cancelled){session.capture.cancel();return}
-  const bpm=project.bpm,countInBars=Number($('#main [data-loop-count-in]')?.value||0),bars=layer.bars,currentBeat=engine.position()*bpm/60,fixed=row.querySelector('[data-loop-capture-mode]').value==='fixed',autoSync=Boolean(layer.autoSync??project.loopStudio?.autoSync??false),quantized=fixed||autoSync,startBeat=quantized?(Math.floor(currentBeat/4)+1+countInBars)*4:currentBeat+countInBars*4,delay=Math.max(0,(startBeat-currentBeat)*60/bpm);
-  session.bpm=bpm;session.bars=bars;session.mode=fixed?'fixed':'free';session.autoSync=autoSync;session.startBeat=startBeat;session.startTime=session.context.currentTime+delay;session.startPosition=engine.position()+delay;session.startFrame=Math.round(session.startTime*session.context.sampleRate);
+  const bpm=project.bpm,countInBars=Number($('#main [data-loop-count-in]')?.value||0),bars=layer.bars,currentBeat=engine.position()*bpm/60,mode=row.querySelector('[data-loop-capture-mode]').value,fixed=mode==='fixed',smart=mode==='smart',autoSync=Boolean(layer.autoSync??project.loopStudio?.autoSync??false),quantized=fixed||smart||autoSync,startBeat=quantized?(Math.floor(currentBeat/4)+1+countInBars)*4:currentBeat+countInBars*4,delay=Math.max(0,(startBeat-currentBeat)*60/bpm);
+  session.bpm=bpm;session.bars=bars;session.mode=smart?'smart':fixed?'fixed':'free';session.smartFamily=layer.smartFamily||'binary';session.autoSync=autoSync;session.startBeat=startBeat;session.startTime=session.context.currentTime+delay;session.startPosition=engine.position()+delay;session.startFrame=Math.round(session.startTime*session.context.sampleRate);
   const endFrame=fixed?Math.round((session.startTime+bars*4*60/bpm)*session.context.sampleRate):null,maxFrames=fixed?endFrame-session.startFrame:Math.round(16*4*60/bpm*session.context.sampleRate);
   session.capture.begin(session.startFrame,endFrame,maxFrames);session.capture.setMonitoring(row.querySelector('[data-loop-mic-monitor]').checked);
   session.state=countInBars?'Counting in':'Armed';session.metronomeStop=scheduleLoopMetronome(session.context,session.startTime-countInBars*4*60/bpm,bpm,{countInBars,takeBars:fixed?bars:16,mode:project.loopStudio?.clickMode==='continuous'?'off':project.loopStudio?.clickMode||'take',volume:project.loopStudio?.clickVolume??.15});
@@ -955,7 +1005,7 @@ async function startLoopMicrophoneCapture(track,row){
   session.timer=setInterval(()=>{
    if(!session.busy)return;const now=session.context.currentTime,analyser=session.capture?.analyser,canvas=row.querySelector('[data-loop-mic-waveform]');
    if(['Armed','Counting in'].includes(session.state)&&now>=session.startTime){session.state='Recording';updateLoopMicControls(session)}
-   if(analyser&&canvas){const data=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(data);let peak=0;for(const value of data)peak=Math.max(peak,Math.abs(value));const g=canvas.getContext('2d');g.clearRect(0,0,canvas.width,canvas.height);g.strokeStyle='#77d9c4';g.beginPath();for(let x=0;x<canvas.width;x++){const y=(1-data[Math.floor(x*data.length/canvas.width)])*canvas.height/2;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();const level=row.querySelector('[data-loop-mic-level]');if(level)level.textContent=`Input peak ${(peak*100).toFixed(1)}%`}
+   if(analyser&&canvas){const data=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(data);let peak=0;for(const value of data)peak=Math.max(peak,Math.abs(value));const g=canvas.getContext('2d');g.clearRect(0,0,canvas.width,canvas.height);g.strokeStyle='#77d9c4';g.beginPath();for(let x=0;x<canvas.width;x++){const y=(1-data[Math.floor(x*data.length/canvas.width)])*canvas.height/2;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();const level=row.querySelector('[data-loop-mic-level]');if(level)level.textContent=`Input peak ${(peak*100).toFixed(1)}%${session.mode==='smart'?` - ${Math.max(0,Math.ceil(session.startTime+16*240/session.bpm-now))} s capacity`:''}`}
   },40);
   updateLoopMicControls(session);
  }catch(error){session.capture?.cancel();clearInterval(session.timer);session.busy=false;session.state='Idle';updateLoopMicControls(session);if(!session.cancelled)notify(`Microphone Loop capture could not start: ${describeCaptureError(error)}`)}
@@ -964,25 +1014,25 @@ async function requestLoopMicStop(session,reason='finish'){
  if(!session?.capture||session.finalizing)return;
  const now=session.context.currentTime,rate=session.context.sampleRate;let stopFrame=Math.ceil(now*rate);
  if(session.pendingStop){
-  if(reason!=='finish'){session.state=reason==='emergency'?'Emergency stop - saving buffered PCM':'Recovery required - finalizing buffered PCM';updateLoopMicControls(session);void session.capture.stopAt(stopFrame)}
+  if(reason!=='finish'){session.state=session.mode==='smart'?'Preparing Smart Loop':reason==='emergency'?'Emergency stop - saving buffered PCM':'Recovery required - finalizing buffered PCM';updateLoopMicControls(session);void session.capture.stopAt(stopFrame)}
   return session.pendingStop;
  }
  if(reason==='finish'){
-  if(session.mode==='free'&&!session.autoSync)stopFrame=Math.round(now*rate);
+  if(session.mode==='smart'||session.mode==='free'&&!session.autoSync)stopFrame=Math.round(now*rate);
   else{
   const bpm=session.bpm,elapsedBeats=Math.max(0,(now-session.startTime)*bpm/60);let stopBeat=Math.ceil((elapsedBeats-1e-8)/4)*4;if(stopBeat<4)stopBeat=4;
   stopFrame=Math.round((session.startTime+stopBeat*60/bpm)*rate);
   }
  }
- session.state=reason==='emergency'?'Emergency stop · saving buffered PCM':reason==='interrupted'||reason==='visibility'||reason==='suspension'?'Recovery required · finalizing at the audio clock':'Finishing at the next bar';updateLoopMicControls(session);
- try{session.pendingStop=session.capture.stopAt(stopFrame);const result=await session.pendingStop;session.pendingStop=null;if(session.cancelled||result.cancelled)return;const beatSeconds=60/session.bpm,actualBars=Math.max(1,Math.min(16,Math.round(result.frames/(rate*beatSeconds*4))));session.bars=actualBars;session.layer.bars=actualBars;await saveLoopMicTake(session,result)}catch(error){session.pendingStop=null;session.state='Recovery required';session.busy=false;session.error=`${error.message} Captured PCM remains buffered.`;updateLoopMicControls(session);notify(session.error)}
+ session.state=session.mode==='smart'?'Preparing Smart Loop':reason==='emergency'?'Emergency stop · saving buffered PCM':reason==='interrupted'||reason==='visibility'||reason==='suspension'?'Recovery required · finalizing at the audio clock':'Finishing at the next bar';updateLoopMicControls(session);
+ try{session.pendingStop=session.capture.stopAt(stopFrame);const result=await session.pendingStop;session.pendingStop=null;if(session.cancelled||result.cancelled)return;const beatSeconds=60/session.bpm,actualBars=session.mode==='fixed'?session.bars:session.mode==='smart'?inferSmartLoop({frames:Math.max(1,result.frames),sampleRate:rate,bpm:session.bpm,family:session.smartFamily||'binary'}).bars:Math.max(1,Math.min(16,Math.round(result.frames/(rate*beatSeconds*4))));session.bars=actualBars;session.layer.bars=actualBars;await saveLoopMicTake(session,result)}catch(error){session.pendingStop=null;session.state='Recovery required';session.busy=false;session.error=`${error.message} Captured PCM remains buffered.`;updateLoopMicControls(session);notify(session.error)}
 }
 function cancelLoopMicrophoneCapture(session){if(!session?.busy||!confirm('Discard this unfinished microphone Loop take? Saved takes are unchanged.'))return;session.cancelled=true;session.capture?.cancel();session.metronomeStop?.();clearInterval(session.timer);document.removeEventListener('visibilitychange',session.onVisibility);session.context?.removeEventListener('statechange',session.onContext);session.busy=false;session.state='Cancelled';loopMicSession=null;updateTransportButton();if(view==='loop')mountLoopStudio();notify('Unfinished microphone take cancelled; previously saved loops are unchanged.')}
 function mountLoopStudio(){
  loopViewController?.abort();loopViewController=new AbortController();
  engine.setLoopClick(project.loopStudio?.clickMode==='continuous',project.loopStudio?.clickVolume??.15);
  clearInterval(loopMeterTimer);
- const root=$('#main');root.innerHTML=renderLoopStudio(project,assets,buffers);
+ const root=$('#main');root.innerHTML=renderLoopStudio(project,assets,buffers);for(const host of root.querySelectorAll('[data-loop-mic-device]'))host.closest('.loop-settings-grid').insertAdjacentHTML('beforebegin',recordingInputMarkup());mountRecordingInputControls(root);
  const updateBacking=()=>{
   if(loopCaptureActive())return notify('Finish the active take before changing Arrangement backing.');
   const startBar=Math.max(0,Math.floor(Number(root.querySelector('[data-loop-backing-start]').value)||1)-1),endBar=Math.floor(Number(root.querySelector('[data-loop-backing-end]').value)||5)-1;
@@ -1050,7 +1100,17 @@ function mountLoopStudio(){
   };
   const monitorControl=row.querySelector('[data-loop-mic-monitor]');if(monitorControl)monitorControl.checked=loopMonitorSettings.get(track.id)||false;
   const isAudio=!track.sampler&&!track.drumRack;
+  if(isAudio){const inspector=row.querySelector('.loop-settings-grid'),analyze=document.createElement('button'),cancel=document.createElement('button'),result=document.createElement('output');analyze.type=cancel.type='button';analyze.textContent='Analyze timing (experimental)';cancel.textContent='Cancel analysis';cancel.hidden=true;result.setAttribute('role','status');inspector.append(analyze,cancel,result);let analysisController;
+   cancel.onclick=()=>analysisController?.abort();loopViewController.signal.addEventListener('abort',()=>analysisController?.abort(),{once:true});
+   analyze.onclick=async()=>{const clip=track.clips.find(item=>item.loopStudio&&item.asset),buffer=buffers.get(clip?.asset);if(!buffer)return notify('Record or assign audio first.');analysisController=new AbortController();analyze.disabled=true;cancel.hidden=false;result.textContent='Analyzing original timing...';try{const analysis=await analyzeTimingInWorker(buffer,project.bpm,{signal:analysisController.signal});if(project!==ownerProject||!project.tracks.includes(track)||!row.isConnected)return;result.textContent=`${analysis.onsets.length} candidate onsets - ${(analysis.confidence*100).toFixed(0)}% grid proximity. ${analysis.message}`}catch(error){if(row.isConnected)result.textContent=error.name==='AbortError'?'Analysis cancelled; audio unchanged.':error.message}finally{analyze.disabled=false;cancel.hidden=true}};
+  }
   const audioClip=track.clips.find(clip=>clip.loopStudio),audioBuffer=buffers.get(audioClip?.asset);
+  if(audioClip?.audioProcessing){const processing=audioClip.audioProcessing,host=row.querySelector('.loop-settings-grid');
+   for(const [label,id]of [['Preview original',processing.originalAssetId],['Preview Smart',processing.processedAssetId]]){const button=document.createElement('button');button.type='button';button.textContent=label;button.onclick=()=>previewAsset(id);host.append(button)}
+   const bypass=document.createElement('button');bypass.type='button';bypass.dataset.loopProcessingBypass='';bypass.textContent='Original timing';bypass.setAttribute('aria-pressed',String(Boolean(processing.bypassed)));host.append(bypass);
+   bypass.onclick=()=>{if(loopCaptureActive()||recordingStudio.pending)return navigationWarning();checkpointArrangement();const next=!processing.bypassed;audioClip.audioProcessing={...processing,bypassed:next};audioClip.asset=next?processing.originalAssetId:processing.processedAssetId;const buffer=buffers.get(audioClip.asset);audioClip.endFrame=buffer.length;audioClip.end=buffer.duration;if(next){audioClip.freeDurationSeconds=buffer.duration;audioClip.freePhaseSeconds=0}else{delete audioClip.freeDurationSeconds;delete audioClip.freePhaseSeconds}save();mountLoopStudio()};
+  }
+
   if(isAudio&&audioBuffer&&row.querySelector('[data-loop-waveform]'))drawWave(row.querySelector('[data-loop-waveform]'),audioBuffer,track.color,audioClip.start,audioClip.end);
   const history=loopEditHistory.get(track.id),undoButton=row.querySelector('[data-loop-undo]'),redoButton=row.querySelector('[data-loop-redo]');if(undoButton)undoButton.disabled=!history?.undo.length;if(redoButton)redoButton.disabled=!history?.redo.length;
   const sampleChoice=row.querySelector('[data-loop-sample]');
@@ -1058,6 +1118,7 @@ function mountLoopStudio(){
    row.querySelector('[data-loop-assign]').onclick=async()=>{const id=sampleChoice.value;if(!id)return notify('Choose a sample first.');const button=row.querySelector('[data-loop-assign]');button.disabled=true;try{await assets.get(id)?.load?.();if(!project.tracks.includes(track)||!loopLayers().some(layer=>layer.trackId===track.id))return;const buffer=buffers.get(id);if(!buffer)throw new Error('This sample could not be decoded. Choose another sample.');if(isAudio){const bars=loopLayers().find(layer=>layer.trackId===track.id)?.bars||1;createAudioSampleLoopClip(track,id,buffer,bars,uid)}else if(track.sampler){track.sampler.asset=id;track.sampler.start=0;track.sampler.end=buffer.duration;track.sampler.rootNote??=60}else{const pad=track.drumRack.pads.find(item=>item.id===track.drumRack.selectedPadId)||track.drumRack.pads[0];pad.asset=id;pad.name=assets.get(id)?.name.replace(/\.[^.]+$/,'')||pad.name;track.drumRack.selectedPadId=pad.id}save();if(view==='loop')mountLoopStudio();notify(`Sample assigned to ${track.name}.`)}catch(error){notify(`Sample could not be loaded: ${error.message}`)}finally{button.disabled=false}};
   }
   const micSession=loopMicSession?.track.id===track.id?loopMicSession:null;if(micSession)updateLoopMicControls(micSession);
+  for(const [selector,key]of [['[data-loop-capture-mode]','captureMode'],['[data-loop-smart-family]','smartFamily']])row.querySelector(selector)?.addEventListener('change',event=>{if(loopCaptureActive())return;const layer=loopLayers().find(item=>item.trackId===track.id);layer[key]=event.target.value;save()});
   row.querySelector('[data-loop-mic-record]')?.addEventListener('click',()=>startLoopMicrophoneCapture(track,row));
   row.querySelector('[data-loop-mic-finish]')?.addEventListener('click',()=>requestLoopMicStop(loopMicSession,'finish'));
   row.querySelector('[data-loop-mic-stop]')?.addEventListener('click',()=>requestLoopMicStop(loopMicSession,'emergency'));
@@ -1084,8 +1145,8 @@ function mountLoopStudio(){
    clearInterval(loopUiTimer);loopUiTimer=setInterval(()=>{if(!engine.ctx||capture.startTime===null)return;const now=engine.ctx.currentTime,expected=capture.startTime+capture.bars*4*60/capture.bpm;if(now>=expected){const state=row.querySelector('[data-loop-state]');if(state)state.textContent='Saving fixed-length take';if(!capture.finishTimer)capture.finishTimer=setTimeout(()=>finishLoopCapture(track.id,true),500);return}const state=row.querySelector('[data-loop-state]');row.dataset.captureState=now<capture.startTime?'waiting':'recording';if(state)state.textContent=now<capture.startTime?'Counting in':'Recording pattern'},25);
   }catch(error){row.dataset.capturing='false';notify(`Pattern capture could not start: ${error.message}`)}});
   row.querySelector('[data-loop-finish]')?.addEventListener('click',()=>finishLoopCapture(track.id,false));
-  row.querySelector('[data-loop-undo]')?.addEventListener('click',()=>{if(navigationBlocked()||loopCaptureActive()||recordingStudio.pending)return navigationWarning();const history=loopEditHistory.get(track.id),item=history?.undo.pop();if(!item)return notify('There is no loop take to undo.');if(track.sampler||track.drumRack)track.patterns=structuredClone(item.before.patterns||[]);else delete track.patterns;track.clips=structuredClone(item.before.clips);history.redo.push(item);save();mountLoopStudio()});
-  row.querySelector('[data-loop-redo]')?.addEventListener('click',()=>{if(navigationBlocked()||loopCaptureActive()||recordingStudio.pending)return navigationWarning();const history=loopEditHistory.get(track.id),item=history?.redo.pop();if(!item)return notify('There is no loop take to redo.');if(track.sampler||track.drumRack)track.patterns=structuredClone(item.after.patterns||[]);else delete track.patterns;track.clips=structuredClone(item.after.clips);history.undo.push(item);save();mountLoopStudio()});
+  row.querySelector('[data-loop-undo]')?.addEventListener('click',()=>{if(navigationBlocked()||loopCaptureActive()||recordingStudio.pending)return navigationWarning();const history=loopEditHistory.get(track.id),item=history?.undo.pop();if(!item)return notify('There is no loop take to undo.');if(track.sampler||track.drumRack)track.patterns=structuredClone(item.before.patterns||[]);else delete track.patterns;track.clips=structuredClone(item.before.clips);if(item.before.layer)Object.assign(loopLayers().find(layer=>layer.trackId===track.id),structuredClone(item.before.layer));history.redo.push(item);save();mountLoopStudio()});
+  row.querySelector('[data-loop-redo]')?.addEventListener('click',()=>{if(navigationBlocked()||loopCaptureActive()||recordingStudio.pending)return navigationWarning();const history=loopEditHistory.get(track.id),item=history?.redo.pop();if(!item)return notify('There is no loop take to redo.');if(track.sampler||track.drumRack)track.patterns=structuredClone(item.after.patterns||[]);else delete track.patterns;track.clips=structuredClone(item.after.clips);if(item.after.layer)Object.assign(loopLayers().find(layer=>layer.trackId===track.id),structuredClone(item.after.layer));history.undo.push(item);save();mountLoopStudio()});
   row.querySelector('[data-loop-transfer]').onclick=()=>{
    const destinationBar=Number(row.querySelector('[data-loop-destination]').value)-1,durationBars=loopLayers().find(layer=>layer.trackId===track.id)?.bars||1;
    if(!track.clips.some(clip=>clip.loopStudio))return notify('Assign or record Loop material before copying.');
@@ -1449,7 +1510,7 @@ function drawSample(){drawWave($('#sampleWave'),recordBuffer)}
 function wireSample(){ $('#record').onclick=async()=>{try{savedSampleId=null;$('#makeSampler').disabled=true;$('#makeRack').disabled=true;await engine.init();recordStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});chunks=[];recorder=new MediaRecorder(recordStream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=async()=>{recordBlob=new Blob(chunks,{type:recorder.mimeType});recordBuffer=await engine.ctx.decodeAudioData(await recordBlob.arrayBuffer());edit={start:0,end:recordBuffer.duration,gain:1,fadeIn:0,fadeOut:0,reverse:false};recordStream.getTracks().forEach(t=>t.stop());renderSample();notify('Recording captured. Edit and preview before saving.')};recorder.start();$('#record').disabled=true;$('#finishRecord').disabled=false;$('#recordState').textContent='● Recording…'}catch(e){notify(`Microphone unavailable: ${e.message}`)}};$('#finishRecord').onclick=()=>{if(recorder?.state==='recording')recorder.stop()};$('#loadSample').onclick=()=>{const f=document.createElement('input');f.type='file';f.accept='audio/*';f.onchange=async()=>{try{recordBuffer=await(await engine.init()).decodeAudioData(await f.files[0].arrayBuffer());savedSampleId=null;edit={start:0,end:recordBuffer.duration,gain:1,fadeIn:0,fadeOut:0,reverse:false};renderSample();$('#sampleName').value=f.files[0].name}catch(e){notify(e.message)}};f.click()};for(const [sel,k] of [['#trimStart','start'],['#trimEnd','end'],['#editGain','gain'],['#fadeIn','fadeIn'],['#fadeOut','fadeOut']])$(sel).oninput=e=>{edit[k]=+e.target.value;savedSampleId=null;$('#makeSampler').disabled=true;$('#makeRack').disabled=true};$('#reverse').onchange=e=>{edit.reverse=e.target.checked;savedSampleId=null;$('#makeSampler').disabled=true;$('#makeRack').disabled=true};$('#sampleName').oninput=()=>{savedSampleId=null;$('#makeSampler').disabled=true;$('#makeRack').disabled=true};$('#normalize').onclick=()=>{if(!recordBuffer)return notify('Record or load a sample first');let peak=0;for(let c=0;c<recordBuffer.numberOfChannels;c++)for(const x of recordBuffer.getChannelData(c))peak=Math.max(peak,Math.abs(x));edit.gain=peak?Math.min(3,.95/peak):1;$('#editGain').value=edit.gain;savedSampleId=null;$('#makeSampler').disabled=true;$('#makeRack').disabled=true;notify(`Gain set to ${edit.gain.toFixed(2)}×`)};$('#previewEdit').onclick=async()=>{if(!recordBuffer)return notify('No sample loaded');await engine.init();try{previewSource?.stop()}catch{}const b=processSample(engine.ctx,recordBuffer,edit),s=engine.ctx.createBufferSource();s.buffer=b;s.connect(engine.ctx.destination);s.start();previewSource=s};$('#saveSample').onclick=()=>saveSample().catch(error=>notify(`Sample save failed: ${error.message}`));$('#makeSampler').onclick=()=>savedSampleId&&createSamplerTrack(savedSampleId);$('#makeRack').onclick=()=>savedSampleId&&createDrumRack(savedSampleId)}
 async function nextFolderFileName(directory,name){const dot=name.lastIndexOf('.'),stem=dot>0?name.slice(0,dot):name,extension=dot>0?name.slice(dot):'';let candidate=name,index=2;while(true){try{await directory.getFileHandle(candidate);candidate=`${stem} (${index++})${extension}`}catch(error){if(error.name==='NotFoundError')return candidate;throw error}}}
 async function saveSample(){if(!recordBuffer)return notify('Record or load a sample first');if(edit.end<=edit.start)return notify('End must be greater than start');const b=processSample(await engine.init(),recordBuffer,edit),name=($('#sampleName').value.trim()||'Sample').replace(/\.wav$/i,'')+'.wav',blob=toWav(b),file=new File([blob],name,{type:'audio/wav'});savedSampleId=await addAsset(file);let savedName=null,folderError=null;if(folderHandle){try{savedName=await nextFolderFileName(folderHandle,name);const h=await folderHandle.getFileHandle(savedName,{create:true}),w=await h.createWritable();await w.write(blob);await w.close()}catch(error){folderError=error}}if(!savedName)download(blob,name);renderSample();notify(folderError?`Folder save failed (${folderError.message}); downloaded ${name}.`:`${name} ready in sample library${savedName?` and saved as ${savedName}`:' (downloaded)'}.`)}
-function renderSampleBatch003(){const filename=sampleFilename||'My_Sample.wav';$('#main').innerHTML=renderSampleStudioHTML(sampleEditor,filename,Boolean(savedSampleId));wireSampleStudio($('#main'),{editor:sampleEditor,engine,bpm:project.bpm,notify,onRecord:startSampleRecording,onStopRecord:()=>{if(recorder?.state==='recording')recorder.stop()},onCancelRecord:cancelSampleRecording,onDiscardSample:discardSampleStudio,onLoad:loadSampleForEditing,onSave:saveEditedSample,onEdit:()=>{savedSampleId=null},onStructureChange:renderSampleBatch003,onPlaybackChange:updateTransportButton,onCreateSampler:()=>savedSampleId&&createSamplerTrack(savedSampleId),onCreateRack:()=>savedSampleId&&createDrumRack(savedSampleId),recording:recorder?.state==='recording',recordingElapsed:(performance.now()-recordingStartedAt)/1000});organizeSampleStudio($('#main'));mountMobileEditors()}
+function renderSampleBatch003(){const filename=sampleFilename||'My_Sample.wav';$('#main').innerHTML=renderSampleStudioHTML(sampleEditor,filename,Boolean(savedSampleId));wireSampleStudio($('#main'),{editor:sampleEditor,engine,bpm:project.bpm,notify,onRecord:startSampleRecording,onStopRecord:()=>{if(recorder?.state==='recording')recorder.stop()},onCancelRecord:cancelSampleRecording,onDiscardSample:discardSampleStudio,onLoad:loadSampleForEditing,onSave:saveEditedSample,onEdit:()=>{savedSampleId=null},onStructureChange:renderSampleBatch003,onPlaybackChange:updateTransportButton,onCreateSampler:()=>savedSampleId&&createSamplerTrack(savedSampleId),onCreateRack:()=>savedSampleId&&createDrumRack(savedSampleId),recording:recorder?.state==='recording',recordingElapsed:(performance.now()-recordingStartedAt)/1000});organizeSampleStudio($('#main'));const profileHost=$('#main .record-controls');if(profileHost)profileHost.insertAdjacentHTML('afterend',recordingInputMarkup());mountRecordingInputControls($('#main'));mountMobileEditors()}
 let sampleFilename='My_Sample.wav';
 function resetSampleEditor(buffer,name){stopSampleStudioPreview();recordBuffer=buffer;sampleEditor=new SampleEditor(buffer);sampleFilename=name||'My_Sample.wav';savedSampleId=null;if(view==='sample'){renderSampleBatch003();requestAnimationFrame(()=>{const viewport=$('#waveViewport'),canvas=$('#sampleWave');if(viewport&&canvas){canvas.style.width=`${Math.max(280,viewport.clientWidth)*sampleEditor.view.zoom}px`;drawSampleStudioWave(canvas,sampleEditor)}})}}
 function drawRecordingWave(){if(!recorder||recorder.state!=='recording'||!recordingAnalyser)return;const canvas=$('#sampleWave'),ctx=canvas?.getContext('2d');if(!canvas||!ctx){recordingRaf=requestAnimationFrame(drawRecordingWave);return}const width=canvas.clientWidth,height=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2),data=new Float32Array(recordingAnalyser.fftSize);recordingAnalyser.getFloatTimeDomainData(data);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);ctx.strokeStyle='#79d5c1';ctx.lineWidth=1;let peak=0;ctx.beginPath();for(let i=0;i<data.length;i++){peak=Math.max(peak,Math.abs(data[i]));const x=i/(data.length-1)*width,y=height/2-data[i]*height*.42;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();const level=peak?`${(20*Math.log10(peak)).toFixed(1)} dBFS`:'−∞ dBFS';$('#inputMeter').textContent=`Input ${level}`;$('#recordState').textContent=`● Recording · ${((performance.now()-recordingStartedAt)/1000).toFixed(1)} s`;recordingRaf=requestAnimationFrame(drawRecordingWave)}
@@ -1463,7 +1524,7 @@ async function startSampleRecording(){
  let stream;const token=++recordingToken;sampleCapturePending=true;mountMobileEditors();
  try{
   await engine.init();if(token!==recordingToken)return;
-  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  stream=await acquireRecordingInput();
   if(token!==recordingToken){stream.getTracks().forEach(track=>track.stop());return}
   recordStream=stream;chunks=[];recordingSource=engine.ctx.createMediaStreamSource(stream);recordingAnalyser=engine.ctx.createAnalyser();recordingAnalyser.fftSize=2048;recordingSource.connect(recordingAnalyser);recordingStartedAt=performance.now();
   const activeRecorder=new MediaRecorder(stream);recorder=activeRecorder;
@@ -1722,6 +1783,7 @@ function renderExport(){
    :'Clipping detected in the decoded export. Lower the mix or adjust mastering before release.';
  wireExportStudio();
  organizeExportStudio($('#main'));
+ if(!restoreFocus)mountMobileEditors();
  if(restoreFocus){mountMobileEditors();$('#main .mobile-focus-trigger')?.click();if(focusStage)$('#main .mobile-focus-workflow [data-focus-stage="'+focusStage+'"]')?.click()}
 }
 function openExportStudio(settings={}){
@@ -1933,6 +1995,7 @@ function renderMaster(){
  organizeMasteringStudio($('#main'),settings,workflowFocus);
  Object.defineProperty($('.mastering-studio'),'auditionSession',{get:()=>masteringPlayback});
  eqEditors.push(mountMasterEq($('#main'),engine,()=>normalizeMasteringSettings(project.mastering),setMasteringControl,error=>notify(`EQ visualization failed: ${error.message}`),()=>masteringPlayback?masteringPlayback.graph:engine.masteringGraph));
+ if(!restoreFocus)mountMobileEditors();
  if(restoreFocus){mountMobileEditors();$('#main .mobile-focus-trigger')?.click();if(focusStage)$('#main .mobile-focus-workflow [data-focus-stage="'+focusStage+'"]')?.click()}
 }
 function setMasterPath(settings,path,value){const parts=path.split('.');let target=settings;for(const part of parts.slice(0,-1))target=target[part];target[parts.at(-1)]=value}

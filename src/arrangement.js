@@ -19,6 +19,7 @@ export class ArrangementHistory {
     if(this.undoStack.length>this.limit)this.undoStack.shift();
     this.redoStack=[];
   }
+  pushEdit(edit){this.undoStack.push({edit});if(this.undoStack.length>this.limit)this.undoStack.shift();this.redoStack=[]}
   restore(tracks,snapshot,project){
     if(snapshot.trackState){
       tracks.splice(0,tracks.length,...structuredClone(snapshot.trackState));
@@ -35,6 +36,7 @@ export class ArrangementHistory {
   }
   undo(tracks,project){
     if(!this.undoStack.length)return false;
+    if(this.undoStack.at(-1).edit){const entry=this.undoStack.at(-1);if(!entry.edit.apply('undo'))return false;this.undoStack.pop();this.redoStack.push(entry);return true}
     const current=historySnapshot(tracks,project,Boolean(this.undoStack.at(-1).trackState));
     this.redoStack.push(current);
     this.restore(tracks,this.undoStack.pop(),project);
@@ -42,6 +44,7 @@ export class ArrangementHistory {
   }
   redo(tracks,project){
     if(!this.redoStack.length)return false;
+    if(this.redoStack.at(-1).edit){const entry=this.redoStack.at(-1);if(!entry.edit.apply('redo'))return false;this.redoStack.pop();this.undoStack.push(entry);return true}
     const current=historySnapshot(tracks,project,Boolean(this.redoStack.at(-1).trackState));
     this.undoStack.push(current);
     this.restore(tracks,this.redoStack.pop(),project);

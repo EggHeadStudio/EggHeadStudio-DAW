@@ -1,0 +1,47 @@
+[
+  {
+    "name": "node",
+    "command": "npm.cmd test",
+    "started": "2026-12-20T22:01:28.589Z",
+    "finished": "2026-12-20T22:01:46.318Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\accepted\\node.log",
+    "build": "a82c7aa6551a2d788c0b"
+  },
+  {
+    "name": "loop",
+    "command": "node --test tests/loop-studio.test.js",
+    "started": "2026-12-20T22:01:46.323Z",
+    "finished": "2026-12-20T22:01:48.088Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\accepted\\loop.log",
+    "build": "a82c7aa6551a2d788c0b"
+  },
+  {
+    "name": "build",
+    "command": "npm.cmd run build",
+    "started": "2026-12-20T22:01:48.096Z",
+    "finished": "2026-12-20T22:01:51.272Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\accepted\\build.log",
+    "build": "a82c7aa6551a2d788c0b"
+  },
+  {
+    "name": "deterministic",
+    "command": "node scripts/verify-ui-build.mjs",
+    "started": "2026-12-20T22:01:51.278Z",
+    "finished": "2026-12-20T22:02:28.064Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\accepted\\deterministic.log",
+    "build": "a82c7aa6551a2d788c0b"
+  },
+  {
+    "name": "built",
+    "command": "node scripts/run-built-qa.mjs runAudioSampleLoopAcceptance runLoopInstrumentCaptureSmoke runLoopDrumCaptureSmoke runLoopMicrophoneStorageRecoveryAcceptance runRecordingStudioFaultRecoveryAcceptance runLoopTransportPauseResumeAcceptance runLoopCaptureInterruptionAcceptance runRecordingStudioInterruptionAcceptance",
+    "started": "2026-12-20T22:02:28.072Z",
+    "finished": "2026-12-20T22:04:23.411Z",
+    "exitCode": 1,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\accepted\\built.log",
+    "build": "a82c7aa6551a2d788c0b"
+  }
+]

@@ -179,8 +179,8 @@ export function mountPwaUpdates({getSafety,queryTimeoutMs=UPDATE_QUERY_TIMEOUT_M
       if (!result?.ok) {
         notice.dataset.updateState = 'failed';
         updateButton.disabled = false;
-        updateButton.textContent = 'Update now';
-        message.textContent = `Update paused: ${[...new Set(result?.blockers || ['Update safety could not be verified.'])].join(' ')}`;
+        updateButton.textContent = 'Retry update';
+        message.textContent = `Update paused: ${[...new Set(result?.blockers || ['Update safety could not be verified.'])].join(' ')} Resolve the blocker, then Retry update. Your current version is still running.`;
         return;
       }
       startApprovedUpdate(result.version);

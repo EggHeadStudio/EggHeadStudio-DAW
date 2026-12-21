@@ -1,0 +1,30 @@
+{
+  "identity": {
+    "buildId": "8781cd0e74d42e445453",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "85ddd28e6d4e66fe5897dd5a3bd5060df6f5793d",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/8781cd0e74d42e445453/src/",
+    "uiFixtureRevision": "37427b0af12513073df4f6efe6e3c030d4168f15ac0c3b74ad6dbf29cddbadc2",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "checks": [],
+  "errors": [],
+  "waveform": {
+    "status": "Final output ? 8.3 s",
+    "width": 924,
+    "height": 83,
+    "nonzero": 0
+  },
+  "failure": "TypeError: Cannot read properties of null (reading 'tracks')\n    at runUiAudit (file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/tests/ui-qa045-host.js:27:31)\n    at async file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/scripts/run-ui-qa.mjs:46:647"
+}

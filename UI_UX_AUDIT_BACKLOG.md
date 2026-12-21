@@ -1,5 +1,29 @@
 # EggHeadStudio DAW - QA-04 UI/UX Audit Backlog
 
+## Current backlog — QA-04.5 — 2026-12-21
+
+Current authority: [QA-04.5 report](./docs/QA045_REPORT.md) and
+[remaining-gate ledger](./artifacts/qa04/qa045/remaining-release-gates.json).
+**B — QA-04 SUBSTANTIAL PARTIAL COMPLETION.**
+
+Implemented: owner-scoped grouped mixer/device/master/take history, cancellation
+that preserves nested EQ identities, keyboard/wheel transaction grouping,
+Recording/Mastering Undo/Redo, visible track duplication, contextual Smart/profile
+controls and retained real Master waveform with explicit Updating state.
+
+Still open: full 21-control/29-object operation/protected/stale/restore matrix,
+independent Loop layer/take duplication, complete Audio/Drum/Loop-linked duplicate
+UI cases, all parameter gesture/preset/context combinations, long-press/multitouch
+and cross-track cases, same-project Journey 1/5, full resource retainers, Smart
+instrument/correction/transfer/offline and new-task PWA blocker matrix. Fresh
+host-stopped recording has new passing evidence; read the current ledger for
+unresponsive-client acceptance rather than reusing the historical R09 status.
+
+Actual [desktop/mobile visual review](./artifacts/qa04/qa045/visual-review.html)
+retains the original EggHeadStudio identity. Human usability/accessibility and
+physical device acceptance remain open. QA-05 has not started. Sections below
+are historical; completed subcases above must not be re-reported as missing.
+
 ## QA-04.4 continuation
 
 Current authority: QA-04_REPORT.md and artifacts/qa04/qa044/. The family/owner,

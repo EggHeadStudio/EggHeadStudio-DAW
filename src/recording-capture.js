@@ -1,3 +1,4 @@
+import {acquireRecordingInput} from './recording-input.js';
 export function describeCaptureError(error){
   const messages={NotAllowedError:'Microphone permission was denied. Allow microphone access for this site in the browser settings and try again.',SecurityError:'Microphone access is blocked on this page (HTTPS or localhost is required).',NotFoundError:'No microphone was found. Connect an input device and try again.',NotReadableError:'The microphone is in use by another application or cannot be opened.',OverconstrainedError:'The microphone does not support the requested capture settings.',AbortError:'Microphone access was interrupted before it started.'};
   return messages[error?.name]||error?.message||'Unknown recording error.';
@@ -14,8 +15,7 @@ export class RecordingCapture{
     try{
       await this.context.audioWorklet.addModule(new URL('./recording-processor.js',import.meta.url));
       if(token!==this.token)return false;
-      const audio={echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1};if(deviceId)audio.deviceId={exact:deviceId};
-      const stream=await navigator.mediaDevices.getUserMedia({audio});
+      const stream=await acquireRecordingInput(deviceId);this.inputInfo=stream.ehsInputInfo;
       if(token!==this.token){stream.getTracks().forEach(track=>track.stop());return false}
       this.stream=stream;this.deviceId=stream.getAudioTracks()[0]?.getSettings?.().deviceId||'';this.source=this.context.createMediaStreamSource(stream);this.analyser=this.context.createAnalyser();this.analyser.fftSize=1024;
       this.node=new AudioWorkletNode(this.context,'ehs-recording-capture',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});
@@ -42,7 +42,7 @@ export class RecordingCapture{
   }
   whenFinished(timeoutMs){
     if(this.finishedResult)return Promise.resolve(this.finishedResult);
-    return new Promise(resolve=>{(this.waiters ||= []).push(resolve);setTimeout(()=>resolve(null),timeoutMs)});
+    return new Promise(resolve=>{const done=result=>{clearTimeout(timer);const index=this.waiters?.indexOf(done)??-1;if(index>=0)this.waiters.splice(index,1);resolve(result)},timer=setTimeout(()=>done(null),timeoutMs);(this.waiters ||= []).push(done)});
   }
   setMonitoring(enabled){if(this.monitor)this.monitor.gain.setTargetAtTime(enabled?1:0,this.context.currentTime,.01)}
   stop(){
@@ -81,12 +81,13 @@ export class RecordingCapture{
   cancel(){
     ++this.token;this.node?.port.postMessage({type:'cancel'});clearTimeout(this.stopTimeout);
     this.release();this.state='idle';this.chunks=[];this.frames=0;
-    this.resolveStop?.({chunks:[],frames:0,sampleRate:this.context.sampleRate,cancelled:true});
+    const result={chunks:[],frames:0,sampleRate:this.context.sampleRate,cancelled:true};this.resolveStop?.(result);this.waiters?.splice(0).forEach(resolve=>resolve(result));
   }
   release(){
     if(this.onStopContextState){this.context.removeEventListener?.('statechange',this.onStopContextState);this.onStopContextState=null}
     for(const track of this.stream?.getTracks()||[]){track.onended=null;track.stop()}
     for(const node of [this.source,this.node,this.silent,this.monitor,this.analyser])node?.disconnect();
-    if(this.node)this.node.port.onmessage=null;
+    if(this.node){this.node.port.onmessage=null;this.node.onprocessorerror=null;this.node.port.close?.()}
+    this.stream=this.source=this.node=this.silent=this.monitor=this.analyser=null;
   }
 }

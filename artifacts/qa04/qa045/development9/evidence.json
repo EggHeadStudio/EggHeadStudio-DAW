@@ -1,0 +1,233 @@
+{
+  "identity": {
+    "buildId": "6830c97b46b0eed74675",
+    "testFixtureRevision": "c53d0469726877e3ff3986dca1a37428dfe12093026186795c2263abc518e889",
+    "sourceRevision": "85ddd28e6d4e66fe5897dd5a3bd5060df6f5793d",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/6830c97b46b0eed74675/src/",
+    "uiFixtureRevision": "17f11ba9a394594ba17b19cdb72494a1fef321519ac5434e1f1e2be41f84087f",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "mixer keyboard history and independent track duplicate Undo/Redo",
+      "passed": true
+    },
+    {
+      "name": "track FX continuous drag one transaction and Redo",
+      "passed": true
+    },
+    {
+      "name": "EQ pointer cancellation preserves owner and subsequent keyboard edit",
+      "passed": true
+    },
+    {
+      "name": "Mastering and Recording take shared history in their workspaces",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "waveform": {
+    "status": "Final output · 18.3 s",
+    "width": 924,
+    "height": 83,
+    "nonzero": 66228
+  },
+  "historyHome": 0,
+  "historyUndo1": 0,
+  "historyUndo2": 0.85,
+  "waveformDuringPlayback": {
+    "stale": "true",
+    "width": 924,
+    "status": "Updating after playback / recording..."
+  },
+  "starvation": {
+    "frames": 43200,
+    "sampleRate": 48000,
+    "minimum10msRms": 0.1263677907828946,
+    "maximum10msRms": 0.1280586540513225,
+    "immediateStops": 0,
+    "diagnostics": {
+      "windows": 958,
+      "starvations": 1,
+      "maxLatenessSeconds": 0.22066666666666634
+    },
+    "blockedMainThreadMs": 350
+  },
+  "smart": [
+    {
+      "requestedBars": 1.13,
+      "bars": 1,
+      "processing": {
+        "version": 1,
+        "kind": "smart-loop",
+        "originalAssetId": "51800c28-f373-4dec-a633-3487b1aac04e",
+        "processedAssetId": "ecfc412d-c061-4831-bce0-69f168ecc0db",
+        "bars": 1,
+        "actualBars": 1.1893333333333334,
+        "targetFrames": 48000,
+        "trimFrames": 9088,
+        "padFrames": 0,
+        "family": "binary",
+        "policy": "trim-or-silence-pad",
+        "fadeMs": 5
+      }
+    },
+    {
+      "requestedBars": 2.08,
+      "bars": 2,
+      "processing": {
+        "version": 1,
+        "kind": "smart-loop",
+        "originalAssetId": "1073fc86-dac5-4190-8ed1-f95b72346eed",
+        "processedAssetId": "2fbebf9c-ac16-455b-a407-e57ed372acf1",
+        "bars": 2,
+        "actualBars": 2.12,
+        "targetFrames": 96000,
+        "trimFrames": 5760,
+        "padFrames": 0,
+        "family": "binary",
+        "policy": "trim-or-silence-pad",
+        "fadeMs": 5
+      }
+    },
+    {
+      "requestedBars": 3.15,
+      "bars": 4,
+      "processing": {
+        "version": 1,
+        "kind": "smart-loop",
+        "originalAssetId": "1e9302e9-9926-4bff-b927-a6faa5e8751f",
+        "processedAssetId": "88f611f9-bc64-458b-8437-943c02fe9233",
+        "bars": 4,
+        "actualBars": 3.2,
+        "targetFrames": 192000,
+        "trimFrames": 0,
+        "padFrames": 38400,
+        "family": "binary",
+        "policy": "trim-or-silence-pad",
+        "fadeMs": 5
+      }
+    },
+    {
+      "requestedBars": 1.04,
+      "bars": 1,
+      "processing": {
+        "version": 1,
+        "kind": "smart-loop",
+        "originalAssetId": "dab722e4-1cd7-42e9-96cb-5847e8616929",
+        "processedAssetId": "b8ce5796-5a9a-4d61-acd2-364ba2275949",
+        "bars": 1,
+        "actualBars": 1.0853333333333333,
+        "targetFrames": 48000,
+        "trimFrames": 4096,
+        "padFrames": 0,
+        "family": "binary",
+        "policy": "trim-or-silence-pad",
+        "fadeMs": 5
+      }
+    }
+  ],
+  "waveformPcm": [
+    {
+      "maximumError": 0,
+      "frames": 807030,
+      "sampleRate": 44100,
+      "bins": 2196
+    },
+    {
+      "maximumError": 0,
+      "frames": 807030,
+      "sampleRate": 44100,
+      "bins": 2196
+    }
+  ],
+  "analysis": "1 candidate onsets - 0% grid proximity. Insufficient rhythmic evidence; original timing retained.",
+  "portable": {
+    "bytes": 4196287,
+    "assets": [
+      {
+        "id": "62296195-a6d4-417b-a9a0-44eda9275d77",
+        "sha256": "074f614b9294dd49c024034bf0f55ccb3ec7a910c3cb77b8dcab05e341a26757",
+        "bytes": 96044
+      },
+      {
+        "id": "570d1432-ac0f-4ba5-866a-fd301bc715c7",
+        "sha256": "d212f16ab9f6569f30e7bc0ab364486b030e9155dc9d094840ec30a1d11ebee6",
+        "bytes": 96044
+      },
+      {
+        "id": "d4236941-1057-447c-8f21-986f31f23666",
+        "sha256": "bdf72d2e198643b7e7cc3019e0eeba70fe010fc828464403783ac142720afc85",
+        "bytes": 96044
+      },
+      {
+        "id": "eb59146a-7971-452a-88df-2132316bd998",
+        "sha256": "290679120cc1aa9770d009700c46b7fa1b9c21cce09403ae7e44c1cdf5aefbf0",
+        "bytes": 384044
+      },
+      {
+        "id": "1ff4c22c-549c-4fe0-9277-7deec3d488a4",
+        "sha256": "043c34ddd93410b2fbcae70abc94ebc7c4d7d8d16a5fba61f98d7ed7800872c3",
+        "bytes": 134700
+      },
+      {
+        "id": "ec01221a-6a04-40f8-8997-03424e49a846",
+        "sha256": "76592f7a8fa741e7b8053489e3ded2f34fe646aa18dcd55163b0cfa3cb90ac2d",
+        "bytes": 384044
+      },
+      {
+        "id": "ecfc412d-c061-4831-bce0-69f168ecc0db",
+        "sha256": "865b36d3f7a4adad1828a2e806a3b527d72ed68fb4b7908ff6cf36022bca51e3",
+        "bytes": 192044
+      },
+      {
+        "id": "51800c28-f373-4dec-a633-3487b1aac04e",
+        "sha256": "446fb1d8cc484564b7faa43af71669eb4e0643ecbd5535d33fdf1a6fd85a978a",
+        "bytes": 228396
+      },
+      {
+        "id": "2fbebf9c-ac16-455b-a407-e57ed372acf1",
+        "sha256": "229016a75701527af59788f592025cc2ed02ee1d962b7d35f0731dbb234c9174",
+        "bytes": 384044
+      },
+      {
+        "id": "1073fc86-dac5-4190-8ed1-f95b72346eed",
+        "sha256": "7eabd5333e3b8d16784fcf8daccd09051719526984efb12c9d7250f3181947a0",
+        "bytes": 407084
+      },
+      {
+        "id": "88f611f9-bc64-458b-8437-943c02fe9233",
+        "sha256": "c025ed1cff5a4ce4de1ba93bc8c082f988fb90632bc2d5ed558ee3e705d53deb",
+        "bytes": 768044
+      },
+      {
+        "id": "1e9302e9-9926-4bff-b927-a6faa5e8751f",
+        "sha256": "ed4fc7472974840f3c43848e5f995e2a7f05bc6940dd1f9c09206e52c44e73b3",
+        "bytes": 614444
+      },
+      {
+        "id": "b8ce5796-5a9a-4d61-acd2-364ba2275949",
+        "sha256": "e4e7512a03b0152061dbfeecafc4b5cf6e70adec62e695992c6e0c7b9e7adc72",
+        "bytes": 192044
+      },
+      {
+        "id": "dab722e4-1cd7-42e9-96cb-5847e8616929",
+        "sha256": "000c684ddb7e5d0194fe5d371eb4a5f849eb91ed1899e17e2532661791c87dfb",
+        "bytes": 208428
+      }
+    ],
+    "cleanOrigin": true,
+    "allOriginalDerivedHashesIdentical": true
+  }
+}

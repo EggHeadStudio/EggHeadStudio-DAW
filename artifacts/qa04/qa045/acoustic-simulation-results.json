@@ -1,0 +1,12 @@
+{
+  "status": "not executed - no application reference-AEC implementation",
+  "browserProfile": "experimental, actual settings reported independently",
+  "digitalIsolation": "fresh existing dry-capture acceptance is a separate gate",
+  "reason": "No validated local reference processor was integrated, so ERLE/double-talk/convergence numbers would be meaningless. Browser AEC is not exercised acoustically by synthetic MediaStream fixtures.",
+  "remaining": [
+    "Select and license-review a local AEC implementation",
+    "Integrate actual speaker-reference clock/delay alignment while retaining original PCM",
+    "Define music-quality and double-talk thresholds before simulation",
+    "Run changing delay/room/noise/stereo fixtures and physical speaker comparisons"
+  ]
+}

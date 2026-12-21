@@ -1,0 +1,164 @@
+{
+  "package": "E offline mixed-source shell/factory/user/microphone/Loop/Arrangement/project/archive/WAV",
+  "build": "6830c97b46b0eed74675",
+  "fixtureRevision": "0e6c9b976ec186038c55dc2e309b7b127018c2e13c46445d0371ef3db48c1c34",
+  "serviceWorkerVersion": "6830c97b46b0eed74675",
+  "offline": true,
+  "serverStopped": true,
+  "freshOffline": {
+    "id": "9b7ea633-911b-4672-bb06-5d9cb99accd4",
+    "asset": "424a9a60-baa2-455e-8a4a-e33600b7befe",
+    "frames": 43168,
+    "sampleRate": 48000,
+    "rms": 0.12727996959377996,
+    "frequency": 523.7212750185323
+  },
+  "first": {
+    "projectId": "8ba944e3-bff2-446b-b1e6-4b5ff364b61a",
+    "tracks": 4,
+    "assetIds": [
+      "38907cf8-170b-4370-8b18-2457c93685b4",
+      "c421db56-7088-4f8b-8e8c-f21c9403304e",
+      "6e81c767-f6a0-4338-9371-8b374e50c871",
+      "f7106e2d-3812-4f77-9a1e-d7eaec1fe8a1",
+      "39fb9226-032d-49f7-a54d-607ad28b8d99",
+      "143dea70-934d-4da2-af13-ca61535d6537"
+    ],
+    "loopAcceptance": {
+      "freeDuration": 0.7093333333333334,
+      "autoSyncFrames": 96000,
+      "liveMix": {
+        "frequencies": [
+          110,
+          180,
+          660,
+          523.25
+        ],
+        "maximum": [
+          0.16379555230011322,
+          0.11299021541105787,
+          0.11421370376206345,
+          0.2216921131826052
+        ],
+        "solo": [
+          0.07970147389934754,
+          0.07970147389934754
+        ],
+        "quiet": [
+          0.02811048786864701,
+          0.02811048786864701
+        ],
+        "panLeft": [
+          0.11259438271074737,
+          1.203148399811012e-12
+        ],
+        "panRight": [
+          2.2737367544323206e-13,
+          0.11263415334817667
+        ],
+        "muted": [
+          2.908056841006738e-26,
+          1.0067163255188291e-11
+        ],
+        "allFourSourcesAudible": true,
+        "gainPanMuteSolo": true
+      },
+      "overdubPreserved": true,
+      "replaceUndo": true,
+      "sourceFrequencies": [
+        110,
+        180,
+        660,
+        523.25
+      ],
+      "projectId": "8ba944e3-bff2-446b-b1e6-4b5ff364b61a",
+      "tracks": 4,
+      "notes": [
+        {
+          "id": "0ac1d555-51fe-43a1-a49f-c7c884e5c0ba",
+          "notes": 6
+        },
+        {
+          "id": "558eda31-d231-45a7-b4a1-0b28ee352d78",
+          "notes": 2
+        },
+        {
+          "id": "9786078c-b5db-4d64-852d-94326369088f",
+          "notes": 0
+        },
+        {
+          "id": "84f75d68-73af-4430-b51d-9f7a4ce8144f",
+          "notes": 0
+        }
+      ],
+      "isolatedPeak": 0,
+      "transferredClips": 7,
+      "atomicUndoRedo": true,
+      "selectedTransfer": true,
+      "existingMaterialPreserved": true
+    }
+  },
+  "restored": {
+    "projectId": "8ba944e3-bff2-446b-b1e6-4b5ff364b61a",
+    "trackIds": [
+      "0ac1d555-51fe-43a1-a49f-c7c884e5c0ba",
+      "558eda31-d231-45a7-b4a1-0b28ee352d78",
+      "9786078c-b5db-4d64-852d-94326369088f",
+      "84f75d68-73af-4430-b51d-9f7a4ce8144f"
+    ],
+    "assetIds": [
+      "38907cf8-170b-4370-8b18-2457c93685b4",
+      "c421db56-7088-4f8b-8e8c-f21c9403304e",
+      "6e81c767-f6a0-4338-9371-8b374e50c871",
+      "f7106e2d-3812-4f77-9a1e-d7eaec1fe8a1",
+      "39fb9226-032d-49f7-a54d-607ad28b8d99",
+      "143dea70-934d-4da2-af13-ca61535d6537"
+    ],
+    "render": {
+      "frames": 807030,
+      "channels": 2,
+      "sampleRate": 44100,
+      "rms": 0.15761038512108025
+    },
+    "build": "6830c97b46b0eed74675"
+  },
+  "factory": {
+    "frames": 31200,
+    "rms": 0.13599150569548088
+  },
+  "arrangementPcm": 0.236033206210911,
+  "offlineArchive": {
+    "bytes": 1333793,
+    "assets": 7,
+    "factoryEmbedded": true,
+    "recordedPcmEmbedded": true
+  },
+  "liveMasterPcm": {
+    "rms": 0.19173921198209637,
+    "context": "running",
+    "seconds": 2.2106666666666666,
+    "taps": [
+      {
+        "state": "running",
+        "time": 2.2106666666666666
+      },
+      {
+        "state": "closed",
+        "time": 18.306031746031746
+      },
+      {
+        "state": "closed",
+        "time": 18.306031746031746
+      }
+    ]
+  },
+  "download": {
+    "name": "QA03_offline_mixed_production_master.wav",
+    "bytes": 4842274,
+    "duration": 18.3,
+    "sampleRate": 48000,
+    "channels": 2,
+    "rms": 0.1566391078756108,
+    "peak": 0.8019000291824341
+  }
+}

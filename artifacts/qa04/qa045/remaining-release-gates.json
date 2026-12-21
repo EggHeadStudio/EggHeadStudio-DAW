@@ -1,0 +1,102 @@
+{
+  "decision": "B — QA-04 SUBSTANTIAL PARTIAL COMPLETION",
+  "candidate": "6830c97b46b0eed74675",
+  "ordinaryEngineering": [
+    {
+      "id": "R01",
+      "status": "partial",
+      "requirement": "Shared history and object management",
+      "remaining": "Mixer/FX/mastering/take transactions and track duplication implemented. Complete remaining owner/input/stale/restore combinations; independent Loop layer/take duplication and Audio/Drum/Loop-linked actual UI duplicate matrix.",
+      "evidence": "final/intelligence/evidence.json"
+    },
+    {
+      "id": "R02",
+      "status": "partial",
+      "requirement": "State and lifecycle transitions",
+      "remaining": "Complete preset/reload/EHS and held-voice, permission/count-in/finalizing/recovery/project replacement matrix for every distinct integration; 21 control and 29 object families are not all certified.",
+      "evidence": "final/lifecycle/evidence.json"
+    },
+    {
+      "id": "R03",
+      "status": "partial",
+      "requirement": "Musical input combinations",
+      "remaining": "Finish long press, compatible/incompatible cross-track, lost-capture, long-pattern and resize/multitouch contexts. Eight-size actual interaction and pinch cases are scoped evidence.",
+      "evidence": "final-resume/arrangement-gestures/evidence.json"
+    },
+    {
+      "id": "R04",
+      "status": "partial",
+      "requirement": "Parameter/context/mastering/sidechain acceptance",
+      "remaining": "Exercise every device parameter with input/fine/cancel/preset variants in track/sample/master/mastering and sidechain contexts. Existing signal and response fixtures remain bounded.",
+      "evidence": "final-continuation/engineering/evidence.json"
+    },
+    {
+      "id": "R05",
+      "status": "partial",
+      "requirement": "Continuity and recording isolation combinations",
+      "remaining": "Finish family-specific Clear/Take Delete/Finish/Redo/common-cycle and monitoring/backing/interruption/retry/take-edit/EHS/export combinations, native discard dialogs and Arrangement content rescheduling.",
+      "evidence": "final/transform/evidence.json"
+    },
+    {
+      "id": "R06",
+      "status": "open",
+      "requirement": "One continuous all-studio production journey",
+      "remaining": "Connect organization to the same Sample producer in Journey 1. Author one composition including new Recording take, Smart transfers/overdub/replace, sidechain/master, WAV/MP3 and EHS; separate four-source/Smart and mobile song fixtures are not one journey.",
+      "evidence": "final-resume/journeys/evidence.json"
+    },
+    {
+      "id": "R07",
+      "status": "closed in tested Edge synthetic-input scope",
+      "requirement": "Fresh recording after actual host stops",
+      "remaining": "Actual server stopped; new Recording captured 43168 frames at 48000 Hz, saved and packaged. Physical permission/hardware acceptance remains separate.",
+      "evidence": "final/qa03-offline.json"
+    },
+    {
+      "id": "R08",
+      "status": "partial",
+      "requirement": "All retained production resources",
+      "remaining": "Forced-GC/remount cases passed; complete owner/retainer counts for every audio node/stream/worklet/Worker/PCM/URL/timer/cache/render job through repeated sample assignment, deletion, processing and project replacement. Finish long-task/input/waveform timing.",
+      "evidence": "final-continuation/engineering/evidence.json"
+    },
+    {
+      "id": "R09",
+      "status": "closed in tested two-client scope",
+      "requirement": "Actual unresponsive-client update timeout/retry",
+      "remaining": "Real same-scope JS-paused client blocked activation; visible retry, old assets and project/PCM retained; resolved blocker and safe update verified. New Smart/analysis/processing blocker combinations remain in J scope.",
+      "evidence": "final-pwa/qa03-pwa-update.json"
+    }
+  ],
+  "packageScopeRemaining": {
+    "A": "Full actual onset/miss/duplicate/jitter/drift instrumentation across every workspace and 4/8/16 mixed workloads; shared device/output-route latency invalidation.",
+    "B": "Complete explicit add/remove/gain/pan/EQ/compressor/mastering/mute/solo/sidechain invalidation and zoom/scroll matrix against float WAV; timing under representative large songs.",
+    "C": "Unified device chooser and latency, software input gain with original/derived ownership, bounded optional normalization, Sample Studio PCM consolidation, percussion/vocal/noise fixtures and full recovery/export matrix.",
+    "D": "Every meaningful operation and protected/stale state across 21 control families and 29 object types; valid Audio/Drum/Loop-linked duplication UI matrix, independent layer/take duplication, remaining control/preset contexts.",
+    "E": "Smart instrument recording; explicit reprocess/correction from original; Smart-only 1/2/4/1 cycle expansion with PCM at all wraps; 1/3/6/12 browser coverage; incompatible bounded-cycle/independent Free combinations; overdub/replace/Undo/recovery and selected/all Smart transfer/export.",
+    "F": "Validated channel-coherent pitch-preserving transient-aware warp, confidence/strength/material controls, safe-boundary switching, quality/pitch/spectral/seam/latency fixtures and four-workspace UI/EHS/export integration.",
+    "G": "Local reference AEC, alignment/drift/room/double-talk processing, synthetic ERLE/distortion/desired-signal fixtures; actual device music-quality and speaker tests. No application AEC result is claimed.",
+    "H": "Complete all parameter/input/state/desktop/mobile interaction combinations, selected Master row visibility/large sessions, human keyboard/screen-reader usability.",
+    "I": "Remaining R01-R06/R08 and exact Journey 1/5 links, full recovery/continuity/resource combinations. R07 fresh host-stopped recording and R09 actual JS-paused-client timeout/retry passed and close their named prior gates. New Smart/analysis/processing blocker matrix remains.",
+    "J": "One actual UI-authored end-to-end composition including Sample Studio edit, new Recording Studio vocal, all Smart transfers, sidechain/master processing, WAV/MP3 and clean-origin EHS; Smart offline/processing cancellation/PWA-task matrix and physical/human release acceptance."
+  },
+  "separateReleaseGates": [
+    {
+      "id": "E01",
+      "classification": "browser capability",
+      "requirement": "Supported WebKit/Safari full audio acceptance",
+      "freshEvidence": "final-resume/browser-engines.json"
+    },
+    {
+      "id": "P01",
+      "classification": "physical and human",
+      "requirement": "iPhone/Android/Windows PWA real mic/headphones/speakers, routing, offline/update safety and low/mid-tier performance",
+      "guide": "../../../QA-05_DEVICE_ACCEPTANCE.md"
+    },
+    {
+      "id": "P02",
+      "classification": "human accessibility",
+      "requirement": "Practical keyboard/focus, screen reader, hearing/visual usability, reduced motion and physical touch"
+    }
+  ],
+  "nextStep": "Finish shared input gain/device/latency and reversible processing, Smart instruments/reprocessing/wrap PCM; follow docs/QA045_REPORT.md exact work list. QA-05 not started.",
+  "commandScope": "Extend missing cases first, then rebuild and use a new EHS_QA045_RUN label. Rerunning existing scoped commands alone does not close requirements."
+}

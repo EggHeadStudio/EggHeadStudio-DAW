@@ -57,3 +57,11 @@ Chromium on the test host. These measurements are not device performance
 guarantees and do not replace physical output listening.
 
 See [QA-01.4](../QA-01_4_REPORT.md) for the complete scope and limitations.
+
+## QA-04.5 waveform update policy
+
+The full rendered Arrangement waveform is retained dimmed while changes wait for
+safe rendering. Export range remains only an overlay; Loop-only and preview/input
+signals stay excluded. See MASTER_WAVEFORM.md for revision ownership, debounce,
+current-view status updates and remaining acceptance. Export processing/order and
+existing deterministic numerical limits are unchanged.

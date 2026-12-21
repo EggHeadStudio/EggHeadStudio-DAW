@@ -74,11 +74,11 @@ test('three- and four-bar Loop layers remain event-exact through a simulated ten
  engine.stop(true);assert.equal(engine.scheduledLoopEvents.size,0,'stopping releases all scheduled Loop deduplication keys');
 });
 
-test('lookahead underrun recovery replaces old voices instead of doubling them',()=>{
+test('lookahead underrun recovery preserves old voices without doubling them',()=>{
   const {engine,ctx,sources}=fixture(),old=sources[0];
   ctx.currentTime=.8;engine.scheduleAhead();
-  assert.equal(old.stopTime,undefined);
-  assert.equal(engine.sources.length,1);assert.deepEqual(engine.sources[0].startArgs,[.8,.8]);
+  assert.equal(old.stopTime,4,'The original audio-thread stop boundary stays scheduled');
+  assert.equal(engine.sources.length,1);assert.equal(engine.sources[0],old);assert.equal(sources.length,1);assert.deepEqual(old.startArgs,[0,0]);
 });
 
 test('stop freezes the current loop-relative position',()=>{
@@ -132,4 +132,13 @@ test('piano notes render at the top of their own pitch lane, not a second global
   assert.match(lane,/left:120px/);assert.match(lane,/top:0;/);
   assert.doesNotMatch(lane,/top:770px/);
   assert.match(html,/<option value="\.0625">1\/64<\/option>/);
+});
+
+
+test('legacy chords without note IDs retain every voice including repeated unison notes',()=>{
+ const {engine,ctx,sources,project,track,buffers}=fixture();engine.stop(true);sources.length=0;
+ track.clips=[];track.sampler={asset:'a',mode:'melodic',rootNote:60};track.pattern={notes:[60,64,60].map(midi=>({midi,beat:0,durationBeats:2,velocity:.8}))};
+ engine.syncTracks(project.tracks);engine.playing=true;engine.updatePlayback(project,buffers,0);
+ assert.equal(sources.length,3);assert.equal(new Set(sources.map(source=>source.loopEventKey)).size,3);
+ ctx.currentTime=.4;engine.scheduleAhead();assert.equal(sources.length,3,'Late-wake recovery duplicated a legacy chord');
 });

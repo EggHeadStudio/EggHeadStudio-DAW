@@ -1,0 +1,56 @@
+[
+  {
+    "name": "node",
+    "command": "npm.cmd test",
+    "started": "2026-12-20T22:06:49.810Z",
+    "finished": "2026-12-20T22:07:07.151Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\verified\\node.log",
+    "build": "297249d42d6a71a01d99"
+  },
+  {
+    "name": "loop",
+    "command": "node --test tests/loop-studio.test.js",
+    "started": "2026-12-20T22:07:07.157Z",
+    "finished": "2026-12-20T22:07:08.821Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\verified\\loop.log",
+    "build": "297249d42d6a71a01d99"
+  },
+  {
+    "name": "build",
+    "command": "npm.cmd run build",
+    "started": "2026-12-20T22:07:08.829Z",
+    "finished": "2026-12-20T22:07:12.023Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\verified\\build.log",
+    "build": "297249d42d6a71a01d99"
+  },
+  {
+    "name": "deterministic",
+    "command": "node scripts/verify-ui-build.mjs",
+    "started": "2026-12-20T22:07:12.027Z",
+    "finished": "2026-12-20T22:07:23.411Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\verified\\deterministic.log",
+    "build": "297249d42d6a71a01d99"
+  },
+  {
+    "name": "built",
+    "command": "node scripts/run-built-qa.mjs runAudioSampleLoopAcceptance runLoopInstrumentCaptureSmoke runLoopDrumCaptureSmoke runLoopMicrophoneStorageRecoveryAcceptance runRecordingStudioFaultRecoveryAcceptance runLoopTransportPauseResumeAcceptance runLoopCaptureInterruptionAcceptance runRecordingStudioInterruptionAcceptance",
+    "started": "2026-12-20T22:07:23.426Z",
+    "finished": "2026-12-20T22:09:19.560Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\verified\\built.log",
+    "build": "297249d42d6a71a01d99"
+  },
+  {
+    "name": "closure",
+    "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs closure",
+    "started": "2026-12-20T22:09:19.565Z",
+    "finished": "2026-12-20T22:10:31.927Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\verified\\closure.log",
+    "build": "297249d42d6a71a01d99"
+  }
+]

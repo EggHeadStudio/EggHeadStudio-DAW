@@ -1,0 +1,8 @@
+{
+  "reason": "Journey viewport transition displayed existing orientation dialog; fixture attempted navigation without answering. Added actual Continue Editing action after viewport settles. No runtime or numeric threshold change.",
+  "supersededBy": "../final-resume/",
+  "retainedFailure": "journeys.log",
+  "changed": [
+    "tests/mobile-production-matrix.js"
+  ]
+}

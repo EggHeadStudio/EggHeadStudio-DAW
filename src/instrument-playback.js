@@ -24,7 +24,7 @@ export function* instrumentEvents(track,buffers,bpm,programBeats,fromBeat=0,toBe
     if(!pattern)throw new Error(`Missing pattern for instrument clip ${clip.id}.`);
     const start=clip.bar*4,end=start+clip.durationBeats,offset=clip.offsetBeats||0,length=pattern.lengthBeats;
     if(start>=toBeat||(!clip.legacy&&end<=fromBeat))continue;
-    for(const note of pattern.notes){
+    for(const [noteIndex,note]of pattern.notes.entries()){
       const voice=instrumentVoice(track,note,buffers,bpm);
       if(!voice)continue;
       const tail=voice.duration/secondsPerBeat;
@@ -33,7 +33,7 @@ export function* instrumentEvents(track,buffers,bpm,programBeats,fromBeat=0,toBe
       for(let cycle=first;cycle<last;cycle++){
         const at=start+cycle*length+note.beat-offset,until=clip.legacy||clip.legacyTail?Infinity:end;
         if(at>=end||at>=toBeat||at+tail<=Math.max(start,fromBeat)||at>=until)continue;
-        yield{note,voice,sampler:track.sampler,at:at*secondsPerBeat,visibleFrom:Math.max(start,at)*secondsPerBeat,until:until*secondsPerBeat,gain:clip.gain??1,clipId:clip.id};
+        yield{note,noteIndex,voice,sampler:track.sampler,at:at*secondsPerBeat,visibleFrom:Math.max(start,at)*secondsPerBeat,until:until*secondsPerBeat,gain:clip.gain??1,clipId:clip.id};
       }
     }
   }

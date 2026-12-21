@@ -1,0 +1,14 @@
+{
+  "checked": "2026-12-20T23:01:24.211638+00:00",
+  "candidate": "6830c97b46b0eed74675",
+  "frozenFiles": 240,
+  "sourceChangesAfterLastFreeze": [],
+  "distributionManifestChanges": [],
+  "priorFreezeObservationChanges": [
+    "tests/ui-engineering-host.js",
+    "tests/mobile-production-matrix.js",
+    "scripts/run-pwa-update-qa.mjs"
+  ],
+  "runtimeUnchangedAcrossFinalRuns": true,
+  "freeze": "final-pwa/source-freeze.json"
+}

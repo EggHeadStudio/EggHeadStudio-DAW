@@ -167,3 +167,15 @@ The continuation preserves the protocol above. Exact final-candidate execution
 belongs under artifacts/qa04/qa044/ and QA-04_REPORT.md. Source-tree changes do
 not identify the deployed version. Check deployed version.json independently.
 Standalone update acceptance runs after other owned QA browser contexts close.
+
+## QA-04.5 processing and unresponsive clients
+
+Local timing-analysis module Workers and their imports are versioned shell assets.
+Analysis tasks block safe activation. Smart preparation remains under the existing
+Loop busy/pending-recovery blocker. Raw/Smart/Speaker preferences are browser-local;
+updates do not clear them or any projects/audio. A failed safety response offers
+Retry update with blocker guidance. The extended acceptance pauses JavaScript in
+a real second same-scope client against an actual waiting build, observes the
+debugger pause, verifies no unsafe activation, then resumes it and retries.
+Lifecycle freezing alone allowed SW messages and did not establish the intended
+fault; that failed trial remains recorded. Read qa045 evidence for the final outcome.

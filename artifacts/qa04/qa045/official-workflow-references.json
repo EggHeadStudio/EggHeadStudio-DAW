@@ -1,0 +1,31 @@
+{
+  "consulted": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.ableton.com/en/live-manual/12/arrangement-view/",
+      "principle": "Arrangement hierarchy and contextual mixer; no copied layout or artwork"
+    },
+    {
+      "url": "https://www.ableton.com/en/manual/working-with-instruments-and-effects/",
+      "principle": "Contextual device editing"
+    },
+    {
+      "url": "https://loopypro.com/manual/",
+      "principle": "Separate fixed recording length from manually completed musical capture"
+    }
+  ],
+  "technicalReferences": [
+    {
+      "url": "https://www.w3.org/TR/mediacapture-streams/",
+      "use": "recognized constraints versus capabilities/applied settings"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc7874",
+      "use": "controllable echo processing and musical limitations"
+    },
+    {
+      "url": "https://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_processing/aec3/",
+      "use": "identified established AEC implementation; not bundled/benchmarked"
+    }
+  ]
+}

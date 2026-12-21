@@ -1,0 +1,351 @@
+{
+  "request": "QA-04.5",
+  "started": "2026-12-20T21:29:01.453187+00:00",
+  "head": "85ddd28e6d4e66fe5897dd5a3bd5060df6f5793d",
+  "initialWorktree": "clean",
+  "previousEvidence": "../qa044/reviewed/",
+  "packages": [
+    {
+      "id": "A",
+      "objective": "Audio reliability, timing, latency and resource measurement",
+      "dependsOn": [],
+      "status": "partial",
+      "acceptance": "QA-04.5 attachment package A",
+      "commands": [
+        "npm.cmd test",
+        "node scripts/run-built-qa.mjs runAudioSampleLoopAcceptance runLoopInstrumentCaptureSmoke runLoopDrumCaptureSmoke runLoopMicrophoneStorageRecoveryAcceptance runRecordingStudioFaultRecoveryAcceptance runLoopTransportPauseResumeAcceptance runLoopCaptureInterruptionAcceptance runRecordingStudioInterruptionAcceptance",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs transport",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/intelligence",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-continuation/engineering"
+      ],
+      "evidence": [
+        "final/node.log",
+        "final/built.log",
+        "final/transport.log",
+        "final/intelligence.log",
+        "final-continuation/engineering.log"
+      ],
+      "implementation": "Source continuity after main-thread starvation, original-onset deduplication including legacy chords, timing diagnostics, one-clock Smart admission and released capture resources.",
+      "remaining": "Full actual onset/miss/duplicate/jitter/drift instrumentation across every workspace and 4/8/16 mixed workloads; shared device/output-route latency invalidation.",
+      "acceptanceCriteria": "Implemented subcases passed named gates; full package remains partial. Full actual onset/miss/duplicate/jitter/drift instrumentation across every workspace and 4/8/16 mixed workloads; shared device/output-route latency invalidation.",
+      "gates": [
+        "node",
+        "built",
+        "transport",
+        "intelligence",
+        "engineering"
+      ]
+    },
+    {
+      "id": "B",
+      "objective": "Full-song export-equivalent Master waveform restoration",
+      "dependsOn": [
+        "A",
+        "D"
+      ],
+      "status": "implemented; acceptance partial",
+      "acceptance": "QA-04.5 attachment package B",
+      "commands": [
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs closure",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/intelligence",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-continuation/engineering"
+      ],
+      "evidence": [
+        "final/closure.log",
+        "final/intelligence.log",
+        "final-continuation/engineering.log"
+      ],
+      "implementation": "Retained/dimmed real full-song Master peaks, coalesced invalidation, stale generation/project guards, current mounted status.",
+      "remaining": "Complete explicit add/remove/gain/pan/EQ/compressor/mastering/mute/solo/sidechain invalidation and zoom/scroll matrix against float WAV; timing under representative large songs.",
+      "acceptanceCriteria": "Implemented subcases passed named gates; full package remains partial. Complete explicit add/remove/gain/pan/EQ/compressor/mastering/mute/solo/sidechain invalidation and zoom/scroll matrix against float WAV; timing under representative large songs.",
+      "gates": [
+        "closure",
+        "intelligence",
+        "engineering"
+      ]
+    },
+    {
+      "id": "C",
+      "objective": "Shared microphone profiles and reversible quality controls",
+      "dependsOn": [
+        "A",
+        "D"
+      ],
+      "status": "partial",
+      "acceptance": "QA-04.5 attachment package C",
+      "commands": [
+        "npm.cmd test",
+        "node scripts/run-built-qa.mjs runAudioSampleLoopAcceptance runLoopInstrumentCaptureSmoke runLoopDrumCaptureSmoke runLoopMicrophoneStorageRecoveryAcceptance runRecordingStudioFaultRecoveryAcceptance runLoopTransportPauseResumeAcceptance runLoopCaptureInterruptionAcceptance runRecordingStudioInterruptionAcceptance",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs dry",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-resume/recording-states",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs offline"
+      ],
+      "evidence": [
+        "final/node.log",
+        "final/built.log",
+        "final/dry.log",
+        "final-resume/recording-states.log",
+        "final/offline.log"
+      ],
+      "implementation": "Shared Raw/Smart(browser options)/Speaker profiles and requested/actual settings; Raw worklet and float encoder calibrated at nine frequency/level combinations.",
+      "remaining": "Unified device chooser and latency, software input gain with original/derived ownership, bounded optional normalization, Sample Studio PCM consolidation, percussion/vocal/noise fixtures and full recovery/export matrix.",
+      "acceptanceCriteria": "Implemented subcases passed named gates; full package remains partial. Unified device chooser and latency, software input gain with original/derived ownership, bounded optional normalization, Sample Studio PCM consolidation, percussion/vocal/noise fixtures and full recovery/export matrix.",
+      "gates": [
+        "node",
+        "built",
+        "dry",
+        "recording-states",
+        "offline"
+      ]
+    },
+    {
+      "id": "D",
+      "objective": "Owner-scoped history, duplication and lifecycle",
+      "dependsOn": [
+        "A"
+      ],
+      "status": "partial",
+      "acceptance": "QA-04.5 attachment package D",
+      "commands": [
+        "npm.cmd test",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/intelligence",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/completion",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/lifecycle",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-continuation/engineering"
+      ],
+      "evidence": [
+        "final/node.log",
+        "final/intelligence.log",
+        "final/completion.log",
+        "final/lifecycle.log",
+        "final-continuation/engineering.log"
+      ],
+      "implementation": "Scoped shared transactions, identity-preserving cancel, direct EQ keyboard/wheel history, visible Recording/Mastering Undo; track duplicate with new musical IDs/shared PCM.",
+      "remaining": "Every meaningful operation and protected/stale state across 21 control families and 29 object types; valid Audio/Drum/Loop-linked duplication UI matrix, independent layer/take duplication, remaining control/preset contexts.",
+      "acceptanceCriteria": "Implemented subcases passed named gates; full package remains partial. Every meaningful operation and protected/stale state across 21 control families and 29 object types; valid Audio/Drum/Loop-linked duplication UI matrix, independent layer/take duplication, remaining control/preset contexts.",
+      "gates": [
+        "node",
+        "intelligence",
+        "completion",
+        "lifecycle",
+        "engineering"
+      ]
+    },
+    {
+      "id": "E",
+      "objective": "Smart Loop nearest musical length and continuous playback",
+      "dependsOn": [
+        "A",
+        "C",
+        "D"
+      ],
+      "status": "partial",
+      "acceptance": "QA-04.5 attachment package E",
+      "commands": [
+        "npm.cmd test",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/intelligence",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs closure",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs backing",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs tempo",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs safety"
+      ],
+      "evidence": [
+        "final/node.log",
+        "final/intelligence.log",
+        "final/closure.log",
+        "final/backing.log",
+        "final/tempo.log",
+        "final/safety.log"
+      ],
+      "implementation": "Microphone Smart Finish infers nearest family, stores distinct original/trimmed-or-padded PCM, exact target frames, edge fades, phase admission and portable references.",
+      "remaining": "Smart instrument recording; explicit reprocess/correction from original; Smart-only 1/2/4/1 cycle expansion with PCM at all wraps; 1/3/6/12 browser coverage; incompatible bounded-cycle/independent Free combinations; overdub/replace/Undo/recovery and selected/all Smart transfer/export.",
+      "acceptanceCriteria": "Implemented subcases passed named gates; full package remains partial. Smart instrument recording; explicit reprocess/correction from original; Smart-only 1/2/4/1 cycle expansion with PCM at all wraps; 1/3/6/12 browser coverage; incompatible bounded-cycle/independent Free combinations; overdub/replace/Undo/recovery and selected/all Smart transfer/export.",
+      "gates": [
+        "node",
+        "intelligence",
+        "closure",
+        "backing",
+        "tempo",
+        "safety"
+      ]
+    },
+    {
+      "id": "F",
+      "objective": "Real onset analysis and validated pitch-preserving synchronization",
+      "dependsOn": [
+        "C",
+        "E"
+      ],
+      "status": "experimental analysis only",
+      "acceptance": "QA-04.5 attachment package F",
+      "commands": [
+        "npm.cmd test",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/intelligence"
+      ],
+      "evidence": [
+        "final/node.log",
+        "final/intelligence.log"
+      ],
+      "implementation": "Actual local Worker RMS-onset/grid candidate analysis, bounded copy/time, owner cancellation and update blocker; tone/ambiguous material unchanged.",
+      "remaining": "Validated channel-coherent pitch-preserving transient-aware warp, confidence/strength/material controls, safe-boundary switching, quality/pitch/spectral/seam/latency fixtures and four-workspace UI/EHS/export integration.",
+      "acceptanceCriteria": "Implemented subcases passed named gates; full package remains partial. Validated channel-coherent pitch-preserving transient-aware warp, confidence/strength/material controls, safe-boundary switching, quality/pitch/spectral/seam/latency fixtures and four-workspace UI/EHS/export integration.",
+      "gates": [
+        "node",
+        "intelligence"
+      ]
+    },
+    {
+      "id": "G",
+      "objective": "Optional browser AEC and reference-based acoustic research",
+      "dependsOn": [
+        "C"
+      ],
+      "status": "experimental browser capability only",
+      "acceptance": "QA-04.5 attachment package G",
+      "commands": [
+        "npm.cmd test",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs dry",
+        "node scripts/run-built-qa.mjs runAudioSampleLoopAcceptance runLoopInstrumentCaptureSmoke runLoopDrumCaptureSmoke runLoopMicrophoneStorageRecoveryAcceptance runRecordingStudioFaultRecoveryAcceptance runLoopTransportPauseResumeAcceptance runLoopCaptureInterruptionAcceptance runRecordingStudioInterruptionAcceptance"
+      ],
+      "evidence": [
+        "final/node.log",
+        "final/dry.log",
+        "final/built.log"
+      ],
+      "implementation": "Optional browser AEC; NS/AGC independent; requested support is not reported as applied processing; digital boundary retained.",
+      "remaining": "Local reference AEC, alignment/drift/room/double-talk processing, synthetic ERLE/distortion/desired-signal fixtures; actual device music-quality and speaker tests. No application AEC result is claimed.",
+      "acceptanceCriteria": "Implemented subcases passed named gates; full package remains partial. Local reference AEC, alignment/drift/room/double-talk processing, synthetic ERLE/distortion/desired-signal fixtures; actual device music-quality and speaker tests. No application AEC result is claimed.",
+      "gates": [
+        "node",
+        "dry",
+        "built"
+      ]
+    },
+    {
+      "id": "H",
+      "objective": "Consistent desktop/mobile UX with actual visual review",
+      "dependsOn": [
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "status": "partial",
+      "acceptance": "QA-04.5 attachment package H",
+      "commands": [
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/ui",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/completion",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-continuation/engineering",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-resume/recording-states",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-resume/arrangement-gestures"
+      ],
+      "evidence": [
+        "final/ui.log",
+        "final/completion.log",
+        "final-continuation/engineering.log",
+        "final-resume/recording-states.log",
+        "final-resume/arrangement-gestures.log"
+      ],
+      "implementation": "Shared native profile/Smart inspectors, original circular surface, shared Undo buttons, stale waveform indicator; official artwork unchanged.",
+      "remaining": "Complete all parameter/input/state/desktop/mobile interaction combinations, selected Master row visibility/large sessions, human keyboard/screen-reader usability.",
+      "acceptanceCriteria": "Implemented subcases passed named gates; full package remains partial. Complete all parameter/input/state/desktop/mobile interaction combinations, selected Master row visibility/large sessions, human keyboard/screen-reader usability.",
+      "gates": [
+        "ui",
+        "completion",
+        "engineering",
+        "recording-states",
+        "arrangement-gestures"
+      ]
+    },
+    {
+      "id": "I",
+      "objective": "Previous R01-R09, journeys and PWA closure",
+      "dependsOn": [
+        "D",
+        "H"
+      ],
+      "status": "partial",
+      "acceptance": "QA-04.5 attachment package I",
+      "commands": [
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs offline",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-pwa-update-qa.mjs",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/lifecycle",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-resume/journeys",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-continuation/engineering"
+      ],
+      "evidence": [
+        "final/offline.log",
+        "final-pwa/pwa.log",
+        "final/lifecycle.log",
+        "final-resume/journeys.log",
+        "final-continuation/engineering.log"
+      ],
+      "implementation": "Prior backlog retained; actual JS-paused-client PWA timeout/retry and host-stopped fresh Recording acceptance passed.",
+      "remaining": "Remaining R01-R06/R08 and exact Journey 1/5 links, full recovery/continuity/resource combinations. R07 fresh host-stopped recording and R09 actual JS-paused-client timeout/retry passed and close their named prior gates. New Smart/analysis/processing blocker matrix remains.",
+      "acceptanceCriteria": "Implemented subcases passed named gates; full package remains partial. Remaining R01-R06/R08 and exact Journey 1/5 links, full recovery/continuity/resource combinations. R07 fresh host-stopped recording and R09 actual JS-paused-client timeout/retry passed and close their named prior gates. New Smart/analysis/processing blocker matrix remains.",
+      "gates": [
+        "offline",
+        "pwa",
+        "lifecycle",
+        "journeys",
+        "engineering"
+      ]
+    },
+    {
+      "id": "J",
+      "objective": "Integrated composition, final frozen regression and deterministic builds",
+      "dependsOn": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "status": "partial",
+      "acceptance": "QA-04.5 attachment package J",
+      "commands": [
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs connected",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs offline",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/intelligence",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-resume/journeys",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-source-qa.mjs",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-cross-engine-qa.mjs",
+        "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-pwa-update-qa.mjs"
+      ],
+      "evidence": [
+        "final/connected.log",
+        "final/offline.log",
+        "final/intelligence.log",
+        "final-resume/journeys.log",
+        "final-resume/source.log",
+        "final-resume/engines.log",
+        "final-pwa/pwa.log"
+      ],
+      "implementation": "Serial frozen-source regression and eight-studio/Smart archive acceptance infrastructure, all original thresholds retained.",
+      "remaining": "One actual UI-authored end-to-end composition including Sample Studio edit, new Recording Studio vocal, all Smart transfers, sidechain/master processing, WAV/MP3 and clean-origin EHS; Smart offline/processing cancellation/PWA-task matrix and physical/human release acceptance.",
+      "acceptanceCriteria": "Implemented subcases passed named gates; full package remains partial. One actual UI-authored end-to-end composition including Sample Studio edit, new Recording Studio vocal, all Smart transfers, sidechain/master processing, WAV/MP3 and clean-origin EHS; Smart offline/processing cancellation/PWA-task matrix and physical/human release acceptance.",
+      "gates": [
+        "connected",
+        "offline",
+        "intelligence",
+        "journeys",
+        "source",
+        "engines",
+        "pwa"
+      ]
+    }
+  ],
+  "candidate": "6830c97b46b0eed74675",
+  "finalEvidenceRun": [
+    "final",
+    "final-continuation",
+    "final-resume",
+    "final-pwa"
+  ],
+  "decision": "B — QA-04 SUBSTANTIAL PARTIAL COMPLETION",
+  "commandLedger": "final-command-ledger.json"
+}

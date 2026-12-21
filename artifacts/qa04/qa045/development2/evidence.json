@@ -1,0 +1,32 @@
+{
+  "identity": {
+    "buildId": "8781cd0e74d42e445453",
+    "testFixtureRevision": "f7157a1522fe71b7cf07f569903cb2c5346fee546733f0c3b71a7c20057b4a17",
+    "sourceRevision": "85ddd28e6d4e66fe5897dd5a3bd5060df6f5793d",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/8781cd0e74d42e445453/src/",
+    "uiFixtureRevision": "407e99d847a3b61e81db583b67bb1c401e844ff9a4a2623eb54567848a6daba4",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "checks": [],
+  "errors": [
+    "Cannot read properties of undefined (reading 'length')"
+  ],
+  "waveform": {
+    "status": "Rendering final output…",
+    "width": 924,
+    "height": 83,
+    "nonzero": 55916
+  },
+  "failure": "Error: Grouped keyboard mixer Undo failed\n    at check (file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/tests/ui-qa045-host.js:7:42)\n    at runUiAudit (file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/tests/ui-qa045-host.js:29:98)\n    at async file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/scripts/run-ui-qa.mjs:46:647"
+}

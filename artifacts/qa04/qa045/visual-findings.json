@@ -1,0 +1,28 @@
+{
+  "candidate": "6830c97b46b0eed74675",
+  "identity": "Professional Comic-Tech Lite preserved; no logo/icon changes.",
+  "resolved": [
+    "Explicit stale real Master waveform and current mounted status",
+    "Contextual Smart/profile and shared history actions use existing components"
+  ],
+  "observations": [
+    "Full-song timeline and permanent Master row. Broad UI capture is early Rendering, not ready-state waveform proof; see supplemental ready captures.",
+    "Original circular performance tiles, shared transport and contextual inspector; desktop density and two-column phone layout retained.",
+    "Real stereo sample, shared knobs/numeric/reset and non-destructive save. Long phone workspace scrolls; disabled assignment reflects the fixture.",
+    "Shared Undo/Redo and profile disclosure added; Record/Stop/Cancel and recovery state retain their distinct meanings.",
+    "Shared Undo/Redo added. Selected EQ/device fits phone; actual unrendered analyzers remain empty, not decorative.",
+    "Scope and format hierarchy retained. Analysis is populated only after encoding; full-page mobile stitch includes the fixed navigation at capture position.",
+    "Selected Master range explicitly distinguished from full song; actual rendered duration includes tails.",
+    "Desktop disclosure and phone menu stay inside viewport with original backup wording.",
+    "Note/velocity editing surface and Fit controls retain hierarchy; mobile performance is a separate explicit surface.",
+    "Playable keys, velocity, octave and sustain with shared Done action; landscape uses available width.",
+    "Selected pad, steps and inspector use shared controls; fixture has one assigned pad.",
+    "Selected pad inspector, existing knobs/numeric/reset and protected final pad semantics retained.",
+    "One real assigned pad; unavailable banks correctly disabled. No fake populated pads."
+  ],
+  "remaining": [
+    "Human usability, keyboard/screen-reader and physical device acceptance",
+    "Exhaustive all-control/state/gesture matrix",
+    "Large-project Master visibility/update-latency cases"
+  ]
+}

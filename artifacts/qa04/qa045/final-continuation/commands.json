@@ -1,0 +1,20 @@
+[
+  {
+    "name": "engineering",
+    "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-continuation/engineering",
+    "started": "2026-12-20T22:44:52.444Z",
+    "finished": "2026-12-20T22:46:34.731Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-continuation\\engineering.log",
+    "build": "6830c97b46b0eed74675"
+  },
+  {
+    "name": "journeys",
+    "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-continuation/journeys",
+    "started": "2026-12-20T22:46:34.738Z",
+    "finished": "2026-12-20T22:48:46.387Z",
+    "exitCode": 1,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-continuation\\journeys.log",
+    "build": "6830c97b46b0eed74675"
+  }
+]

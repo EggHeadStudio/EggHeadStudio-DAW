@@ -570,3 +570,6 @@ button:disabled,.parameter-disabled{opacity:.55}
   .master-export-range>.master-range-handle{width:30px;min-width:30px}
   .master-export-range>.master-range-body{min-height:44px}
 }
+
+/* A retained render is explicitly marked while its replacement is deferred. */
+.master-output-waveform[data-stale="true"]{opacity:.42}

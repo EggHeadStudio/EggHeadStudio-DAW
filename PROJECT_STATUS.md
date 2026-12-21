@@ -1,5 +1,27 @@
 # EggHeadStudio DAW — Project Status
 
+## Current checkpoint — QA-04.5 — 2026-12-21
+
+**B — QA-04 SUBSTANTIAL PARTIAL COMPLETION.** Runtime build
+`6830c97b46b0eed74675`, from clean HEAD
+`85ddd28e6d4e66fe5897dd5a3bd5060df6f5793d`; source changes remain uncommitted.
+
+Delivered subpackages: scheduler starvation continuity; identity-safe grouped
+history and track duplicate; actual Master waveform retained during invalidation;
+shared browser recording profiles and calibrated Raw PCM; microphone Smart Loop
+with separate original/derived assets and portable restoration; cancellable
+experimental timing analysis. No complete A–J package is fully certified.
+
+Current authority: [QA-04.5 report](./docs/QA045_REPORT.md),
+[execution ledger](./artifacts/qa04/qa045/execution-ledger.json) and
+[remaining gates](./artifacts/qa04/qa045/remaining-release-gates.json).
+Next work: shared gain/device/latency; Smart instruments/reprocessing and boundary
+PCM; complete lifecycle/continuity/invalidation/resource matrices; one UI-authored
+all-studio composition; validated warp/AEC before production claims.
+QA-05 has not started; physical/human gates remain separate. No publication.
+
+The QA-04.4 and earlier sections below preserve historical checkpoint details.
+
 Last status update: 2026-12-20
 
 ## Current checkpoint - QA-04.4

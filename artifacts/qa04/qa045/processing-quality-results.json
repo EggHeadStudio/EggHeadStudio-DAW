@@ -1,0 +1,12 @@
+{
+  "smartDurationPolicy": "non-destructive trim/silence-pad plus 5 ms fades; no pitch change or internal warping",
+  "rawCapture": "Nine calibrated worklet/float-WAV cases; final Node log is authority",
+  "intelligentSync": "experimental analysis only; no applied correction",
+  "notMeasured": [
+    "production pitch-preserving warp quality",
+    "speech/vocal/polyphonic warp listening acceptance",
+    "AEC ERLE/convergence/double-talk quality",
+    "physical microphone gain, routing or speaker leakage"
+  ],
+  "retainedOriginalProcessedEvidence": "final/intelligence/smart-production.ehs"
+}

@@ -1,5 +1,5 @@
 // Track menus keep stable IDs. All mutations are delegated to the existing app actions.
-export function mountTrackActions(root,{tracks,edit,mixer,effects,move,remove}){
+export function mountTrackActions(root,{tracks,edit,mixer,effects,move,remove,duplicate}){
   for(const label of root.querySelectorAll('.track-label[data-track]')){
     const track=tracks[Number(label.dataset.track)];
     const trigger=document.createElement('button');trigger.type='button';trigger.textContent='⋯';
@@ -23,6 +23,7 @@ export function mountTrackActions(root,{tracks,edit,mixer,effects,move,remove}){
       const index=tracks.findIndex(item=>item.id===track.id);
       action('Move earlier',id=>move(id,-1),index===0);action('Move later',id=>move(id,1),index===tracks.length-1);
       action('Delete track…',remove).className='danger';
+      if(duplicate)action('Duplicate track',duplicate);
       action('Cancel',()=>{});
       dialog.oncancel=event=>{event.preventDefault();close()};
       // Touch release can retarget its compatibility click into the newly opened dialog.

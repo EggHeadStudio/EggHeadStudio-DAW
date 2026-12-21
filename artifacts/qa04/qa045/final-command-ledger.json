@@ -1,0 +1,575 @@
+{
+  "decision": "B — QA-04 SUBSTANTIAL PARTIAL COMPLETION",
+  "candidate": "6830c97b46b0eed74675",
+  "latestPerGate": [
+    {
+      "name": "node",
+      "command": "npm.cmd test",
+      "started": "2026-12-20T22:26:04.312Z",
+      "finished": "2026-12-20T22:26:22.548Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\node.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "loop",
+      "command": "node --test tests/loop-studio.test.js",
+      "started": "2026-12-20T22:26:22.553Z",
+      "finished": "2026-12-20T22:26:24.356Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\loop.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "build",
+      "command": "npm.cmd run build",
+      "started": "2026-12-20T22:26:24.362Z",
+      "finished": "2026-12-20T22:26:31.928Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\build.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "deterministic",
+      "command": "node scripts/verify-ui-build.mjs",
+      "started": "2026-12-20T22:26:31.932Z",
+      "finished": "2026-12-20T22:26:41.574Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\deterministic.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "built",
+      "command": "node scripts/run-built-qa.mjs runAudioSampleLoopAcceptance runLoopInstrumentCaptureSmoke runLoopDrumCaptureSmoke runLoopMicrophoneStorageRecoveryAcceptance runRecordingStudioFaultRecoveryAcceptance runLoopTransportPauseResumeAcceptance runLoopCaptureInterruptionAcceptance runRecordingStudioInterruptionAcceptance",
+      "started": "2026-12-20T22:26:41.580Z",
+      "finished": "2026-12-20T22:28:19.700Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\built.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "closure",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs closure",
+      "started": "2026-12-20T22:28:19.704Z",
+      "finished": "2026-12-20T22:29:31.133Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\closure.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "transport",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs transport",
+      "started": "2026-12-20T22:29:31.137Z",
+      "finished": "2026-12-20T22:30:24.527Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\transport.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "dry",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs dry",
+      "started": "2026-12-20T22:30:24.533Z",
+      "finished": "2026-12-20T22:31:15.018Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\dry.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "backing",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs backing",
+      "started": "2026-12-20T22:31:15.023Z",
+      "finished": "2026-12-20T22:32:02.936Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\backing.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "tempo",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs tempo",
+      "started": "2026-12-20T22:32:02.942Z",
+      "finished": "2026-12-20T22:32:31.006Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\tempo.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "safety",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs safety",
+      "started": "2026-12-20T22:32:31.013Z",
+      "finished": "2026-12-20T22:32:58.014Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\safety.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "connected",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs connected",
+      "started": "2026-12-20T22:32:58.018Z",
+      "finished": "2026-12-20T22:33:45.276Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\connected.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "offline",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs offline",
+      "started": "2026-12-20T22:33:45.282Z",
+      "finished": "2026-12-20T22:34:40.348Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\offline.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "intelligence",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/intelligence",
+      "started": "2026-12-20T22:34:40.353Z",
+      "finished": "2026-12-20T22:36:13.227Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\intelligence.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "ui",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/ui",
+      "started": "2026-12-20T22:36:13.231Z",
+      "finished": "2026-12-20T22:37:21.331Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\ui.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "completion",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/completion",
+      "started": "2026-12-20T22:37:21.336Z",
+      "finished": "2026-12-20T22:39:11.509Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\completion.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "lifecycle",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/lifecycle",
+      "started": "2026-12-20T22:39:11.513Z",
+      "finished": "2026-12-20T22:40:46.092Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\lifecycle.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "transform",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/transform",
+      "started": "2026-12-20T22:40:46.098Z",
+      "finished": "2026-12-20T22:41:50.736Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\transform.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "engineering",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-continuation/engineering",
+      "started": "2026-12-20T22:44:52.444Z",
+      "finished": "2026-12-20T22:46:34.731Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-continuation\\engineering.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-continuation"
+    },
+    {
+      "name": "journeys",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-resume/journeys",
+      "started": "2026-12-20T22:49:56.893Z",
+      "finished": "2026-12-20T22:51:56.993Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-resume\\journeys.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-resume"
+    },
+    {
+      "name": "recording-states",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-resume/recording-states",
+      "started": "2026-12-20T22:51:56.998Z",
+      "finished": "2026-12-20T22:52:54.651Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-resume\\recording-states.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-resume"
+    },
+    {
+      "name": "arrangement-gestures",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-resume/arrangement-gestures",
+      "started": "2026-12-20T22:52:54.656Z",
+      "finished": "2026-12-20T22:53:40.091Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-resume\\arrangement-gestures.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-resume"
+    },
+    {
+      "name": "source",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-source-qa.mjs",
+      "started": "2026-12-20T22:53:40.095Z",
+      "finished": "2026-12-20T22:54:03.836Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-resume\\source.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-resume"
+    },
+    {
+      "name": "engines",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-cross-engine-qa.mjs",
+      "started": "2026-12-20T22:54:03.843Z",
+      "finished": "2026-12-20T22:54:39.884Z",
+      "exitCode": 1,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-resume\\engines.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-resume"
+    },
+    {
+      "name": "pwa",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-pwa-update-qa.mjs",
+      "started": "2026-12-20T22:56:58.912Z",
+      "finished": "2026-12-20T22:58:06.255Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-pwa\\pwa.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-pwa"
+    },
+    {
+      "name": "diff",
+      "command": "git --no-pager diff --check",
+      "started": "2026-12-20T22:58:06.260Z",
+      "finished": "2026-12-20T22:58:06.808Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-pwa\\diff.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-pwa"
+    }
+  ],
+  "allAttempts": [
+    {
+      "name": "node",
+      "command": "npm.cmd test",
+      "started": "2026-12-20T22:26:04.312Z",
+      "finished": "2026-12-20T22:26:22.548Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\node.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "loop",
+      "command": "node --test tests/loop-studio.test.js",
+      "started": "2026-12-20T22:26:22.553Z",
+      "finished": "2026-12-20T22:26:24.356Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\loop.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "build",
+      "command": "npm.cmd run build",
+      "started": "2026-12-20T22:26:24.362Z",
+      "finished": "2026-12-20T22:26:31.928Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\build.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "deterministic",
+      "command": "node scripts/verify-ui-build.mjs",
+      "started": "2026-12-20T22:26:31.932Z",
+      "finished": "2026-12-20T22:26:41.574Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\deterministic.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "built",
+      "command": "node scripts/run-built-qa.mjs runAudioSampleLoopAcceptance runLoopInstrumentCaptureSmoke runLoopDrumCaptureSmoke runLoopMicrophoneStorageRecoveryAcceptance runRecordingStudioFaultRecoveryAcceptance runLoopTransportPauseResumeAcceptance runLoopCaptureInterruptionAcceptance runRecordingStudioInterruptionAcceptance",
+      "started": "2026-12-20T22:26:41.580Z",
+      "finished": "2026-12-20T22:28:19.700Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\built.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "closure",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs closure",
+      "started": "2026-12-20T22:28:19.704Z",
+      "finished": "2026-12-20T22:29:31.133Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\closure.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "transport",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs transport",
+      "started": "2026-12-20T22:29:31.137Z",
+      "finished": "2026-12-20T22:30:24.527Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\transport.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "dry",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs dry",
+      "started": "2026-12-20T22:30:24.533Z",
+      "finished": "2026-12-20T22:31:15.018Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\dry.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "backing",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs backing",
+      "started": "2026-12-20T22:31:15.023Z",
+      "finished": "2026-12-20T22:32:02.936Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\backing.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "tempo",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs tempo",
+      "started": "2026-12-20T22:32:02.942Z",
+      "finished": "2026-12-20T22:32:31.006Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\tempo.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "safety",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs safety",
+      "started": "2026-12-20T22:32:31.013Z",
+      "finished": "2026-12-20T22:32:58.014Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\safety.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "connected",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs connected",
+      "started": "2026-12-20T22:32:58.018Z",
+      "finished": "2026-12-20T22:33:45.276Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\connected.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "offline",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs offline",
+      "started": "2026-12-20T22:33:45.282Z",
+      "finished": "2026-12-20T22:34:40.348Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\offline.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "intelligence",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/intelligence",
+      "started": "2026-12-20T22:34:40.353Z",
+      "finished": "2026-12-20T22:36:13.227Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\intelligence.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "ui",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/ui",
+      "started": "2026-12-20T22:36:13.231Z",
+      "finished": "2026-12-20T22:37:21.331Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\ui.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "completion",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/completion",
+      "started": "2026-12-20T22:37:21.336Z",
+      "finished": "2026-12-20T22:39:11.509Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\completion.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "lifecycle",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/lifecycle",
+      "started": "2026-12-20T22:39:11.513Z",
+      "finished": "2026-12-20T22:40:46.092Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\lifecycle.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "transform",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/transform",
+      "started": "2026-12-20T22:40:46.098Z",
+      "finished": "2026-12-20T22:41:50.736Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\transform.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "engineering",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final/engineering",
+      "started": "2026-12-20T22:41:50.740Z",
+      "finished": "2026-12-20T22:43:23.564Z",
+      "exitCode": 1,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final\\engineering.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final"
+    },
+    {
+      "name": "engineering",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-continuation/engineering",
+      "started": "2026-12-20T22:44:52.444Z",
+      "finished": "2026-12-20T22:46:34.731Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-continuation\\engineering.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-continuation"
+    },
+    {
+      "name": "journeys",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-continuation/journeys",
+      "started": "2026-12-20T22:46:34.738Z",
+      "finished": "2026-12-20T22:48:46.387Z",
+      "exitCode": 1,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-continuation\\journeys.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-continuation"
+    },
+    {
+      "name": "journeys",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-resume/journeys",
+      "started": "2026-12-20T22:49:56.893Z",
+      "finished": "2026-12-20T22:51:56.993Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-resume\\journeys.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-resume"
+    },
+    {
+      "name": "recording-states",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-resume/recording-states",
+      "started": "2026-12-20T22:51:56.998Z",
+      "finished": "2026-12-20T22:52:54.651Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-resume\\recording-states.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-resume"
+    },
+    {
+      "name": "arrangement-gestures",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa045/final-resume/arrangement-gestures",
+      "started": "2026-12-20T22:52:54.656Z",
+      "finished": "2026-12-20T22:53:40.091Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-resume\\arrangement-gestures.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-resume"
+    },
+    {
+      "name": "source",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-source-qa.mjs",
+      "started": "2026-12-20T22:53:40.095Z",
+      "finished": "2026-12-20T22:54:03.836Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-resume\\source.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-resume"
+    },
+    {
+      "name": "engines",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-cross-engine-qa.mjs",
+      "started": "2026-12-20T22:54:03.843Z",
+      "finished": "2026-12-20T22:54:39.884Z",
+      "exitCode": 1,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-resume\\engines.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-resume"
+    },
+    {
+      "name": "pwa",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-pwa-update-qa.mjs",
+      "started": "2026-12-20T22:54:39.890Z",
+      "finished": "2026-12-20T22:56:09.554Z",
+      "exitCode": 1,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-resume\\pwa.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-resume"
+    },
+    {
+      "name": "pwa",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-pwa-update-qa.mjs",
+      "started": "2026-12-20T22:56:58.912Z",
+      "finished": "2026-12-20T22:58:06.255Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-pwa\\pwa.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-pwa"
+    },
+    {
+      "name": "diff",
+      "command": "git --no-pager diff --check",
+      "started": "2026-12-20T22:58:06.260Z",
+      "finished": "2026-12-20T22:58:06.808Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\final-pwa\\diff.log",
+      "build": "6830c97b46b0eed74675",
+      "run": "final-pwa"
+    }
+  ],
+  "supplementalCommands": [
+    {
+      "command": "npm.cmd exec --yes --package=playwright -- node artifacts/qa04/qa045/inspect-final-browser.mjs",
+      "exitCode": 0,
+      "evidence": "master-float-review.json"
+    },
+    {
+      "command": "npm.cmd exec --yes --package=playwright -- node artifacts/qa04/qa045/inspect-final-browser.mjs --gallery-only",
+      "exitCode": 0,
+      "evidence": "gallery-check.json"
+    },
+    {
+      "commands": "final-syntax-and-diff.json",
+      "scope": "32 explicit node --check commands and final git diff --check"
+    }
+  ],
+  "note": "Retains superseded fixture failures. Engine capability exit code is not relabelled as pass. Runtime source unchanged across final runs."
+}

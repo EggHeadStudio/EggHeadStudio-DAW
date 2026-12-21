@@ -896,3 +896,30 @@ PWA and physical-device acceptance remain open. The earlier product vision and
 batch ledgers above remain historical evidence, not replacement instructions
 for this current implementation state. See
 [QA-03 Audio Closure](./QA-03_AUDIO_CLOSURE_REPORT.md).
+
+## QA-04.5 architecture and roadmap preservation
+
+One AudioEngine and musical clock continue to own scheduling. Sounding sources
+must survive a delayed scheduler wake. New processing preserves available original
+PCM, bounds work and retires stale owners. Browser acoustic AEC is distinct from
+digital isolation and from application reference-based echo cancellation. Never
+label length fitting or transient detection as validated internal audio warping.
+Current acceptance authority remains QA-04_REPORT.md, with new evidence qa045.
+
+Preserve the post-v1.0 roadmap: professional synthesizers/bass and sound libraries,
+advanced FX, automation envelopes, expanded existing sidechain, groups, sends and
+returns, advanced warping, take comping, optional MIDI/controllers/MIDI Learn,
+sustain/pitch/modulation, optional browser plugin architecture and an optional
+local desktop bridge for compatible external VSTs. Native VST binaries do not run
+directly inside the static browser application. No mandatory external MIDI/backend.
+
+## Current QA-04.5 checkpoint — 2026-12-21
+
+Runtime `6830c97b46b0eed74675`; **B — QA-04 SUBSTANTIAL PARTIAL COMPLETION**.
+See [current delivery](./docs/QA045_REPORT.md) and
+[remaining gates](./artifacts/qa04/qa045/remaining-release-gates.json).
+Production improvements and original/derived Smart microphone assets are present;
+Smart instruments, accepted warp/AEC and full engineering matrices remain open.
+Older checkpoint labels above are historical. The agreed post-v1 roadmap and
+permanent original EggHeadStudio design identity remain unchanged. QA-05 has not
+started. No commit, push or deployment.

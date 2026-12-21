@@ -1,0 +1,20 @@
+[
+  {
+    "name": "dry",
+    "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs dry",
+    "started": "2026-12-20T22:24:22.901Z",
+    "finished": "2026-12-20T22:25:13.310Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\resource-preflight\\dry.log",
+    "build": "6830c97b46b0eed74675"
+  },
+  {
+    "name": "safety",
+    "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs safety",
+    "started": "2026-12-20T22:25:13.317Z",
+    "finished": "2026-12-20T22:25:39.549Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa045\\resource-preflight\\safety.log",
+    "build": "6830c97b46b0eed74675"
+  }
+]

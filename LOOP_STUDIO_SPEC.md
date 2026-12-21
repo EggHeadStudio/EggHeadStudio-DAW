@@ -187,3 +187,12 @@ an unmeasured optimization.
 - Desktop and all required viewport workflows pass, followed by physical
   iOS/Android and installed-PWA acceptance. QA-03 must record exact browser,
   device, build and measured evidence.
+
+## QA-04.5 microphone Smart capture
+
+See docs/SMART_LOOP.md for the exact length/tie/frame policy, original/derived
+ownership, 16-bar bound, 1/3/6/12 alternative, session boundary admission and open
+instrument/processing acceptance. Analysis is separate: docs/INTELLIGENT_AUDIO_SYNC.md.
+The existing Free, Fixed, independent and bounded-LCM policies remain available.
+New microphone profiles use the shared recording-input controller, never output
+capture. Reference-based acoustic cancellation is not implemented.

@@ -1,0 +1,17 @@
+{
+  "build": "6830c97b46b0eed74675",
+  "fixtureRevision": "0e6c9b976ec186038c55dc2e309b7b127018c2e13c46445d0371ef3db48c1c34",
+  "result": {
+    "off": 0.11147956139047456,
+    "on": 0.22004876443842444,
+    "zero": 0.11090014625661368,
+    "repeated": 0.22432454083213377,
+    "rangeRepeat": true,
+    "selectedTracks": true,
+    "backingLevelIndependent": true,
+    "recordedWhileBacking": true,
+    "wholeArrangement": true,
+    "originalMixerPreserved": true,
+    "sharedClock": true
+  }
+}

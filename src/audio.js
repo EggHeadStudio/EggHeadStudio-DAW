@@ -344,9 +344,10 @@ export class AudioEngine{
   this.sourceNodes.delete(source);
   this.sourceTrackIds.delete(source);
  }
- stop(reset=false){this.outputClick?.cancel();this.offset=reset?0:this.position();this.playing=false;clearInterval(this.timer);if(this.raf!=null)globalThis.cancelAnimationFrame?.(this.raf);for(const source of [...this.sources]){try{source.stop()}catch{}this.releaseSource(source)}this.onTick(this.offset);this.onMeter(this.readMeters())}
- position(){
-  const position=this.playing?this.offset+Math.max(0,this.ctx.currentTime-this.startedAt):this.offset;
+ stop(reset=false){this.loopJoins?.clear();this.outputClick?.cancel();this.offset=reset?0:this.position();this.playing=false;clearInterval(this.timer);if(this.raf!=null)globalThis.cancelAnimationFrame?.(this.raf);for(const source of [...this.sources]){try{source.stop()}catch{}this.releaseSource(source)}this.onTick(this.offset);this.onMeter(this.readMeters())}
+ position(){return this.positionAt(this.ctx?.currentTime??0)}
+ positionAt(audioTime){
+  const position=this.playing?this.offset+Math.max(0,audioTime-this.startedAt):this.offset;
   const loop=this.transportLoop;
   return this.playing&&loop&&position>=loop.end?loop.start+(position-loop.start)%(loop.end-loop.start):position;
  }
@@ -459,9 +460,13 @@ export class AudioEngine{
  }
  scheduleAhead(){
   if(!this.playing)return;
-  const horizon=this.ctx.currentTime+.15;
+  const now=this.ctx.currentTime;
+  this.timingDiagnostics||={windows:0,starvations:0,maxLatenessSeconds:0};
+  const horizon=now+.15;this.timingDiagnostics.windows++;
+  for(const [id,at]of this.loopJoins||[])if(at<=now)this.loopJoins.delete(id);
   if(this.scheduleTime<this.ctx.currentTime){
-   for(const source of [...this.sources]){try{source.stop()}catch{}this.releaseSource(source)}
+   // Sounding sources already run on the audio thread. Preserve them on a late wake.
+   this.timingDiagnostics.starvations++;this.timingDiagnostics.maxLatenessSeconds=Math.max(this.timingDiagnostics.maxLatenessSeconds,now-this.scheduleTime);
    this.schedulePosition=this.position();this.scheduleTime=this.ctx.currentTime;this.scheduleInitial=true;
   }
   while(this.scheduleTime<horizon){
@@ -486,12 +491,12 @@ export class AudioEngine{
    for(const clip of track.clips){
     const b=buffers.get(clip.asset);if(!b||clip.mute)continue;
     const occurrences=loopClipOccurrences(clip,from,to,project.bpm,{enabled:project.loopStudioPlayback,stopAt,includeOverlap:initial});
-    for(const occurrence of occurrences){const when=contextStart+Math.max(0,occurrence.at-from),eventKey=clip.loopStudio&&project.loopStudioPlayback?`${track.id}:${clip.id}:${Math.round(when*this.ctx.sampleRate)}`:null;if(eventKey&&this.scheduledLoopEvents.has(eventKey))continue;const source=this.ctx.createBufferSource(),g=this.ctx.createGain();source.buffer=b;source.playbackRate.value=clip.rate||1;source.connect(g).connect(node.input);
+    for(const occurrence of occurrences){if(Math.round((contextStart+Math.max(0,occurrence.at-from))*this.ctx.sampleRate)<Math.round((this.loopJoins?.get(clip.id)??-Infinity)*this.ctx.sampleRate))continue;const when=contextStart+Math.max(0,occurrence.at-from),eventKey=`${track.id}:${clip.id}:${Math.round((contextStart+occurrence.at-from)*this.ctx.sampleRate)}`;if(eventKey&&this.scheduledLoopEvents.has(eventKey))continue;const source=this.ctx.createBufferSource(),g=this.ctx.createGain();source.buffer=b;source.playbackRate.value=clip.rate||1;source.connect(g).connect(node.input);
      if(eventKey){source.loopEventKey=eventKey;this.scheduledLoopEvents.add(eventKey)}scheduleClipSource(this.ctx,source,g,clip,when,occurrence.skip,occurrence.duration,project.bpm);this.registerSource(source,[g],track.id);
     }
    }
    for(const event of instrumentEvents(track,buffers,project.bpm,max/beat,from/beat,to/beat,patternBeats)){
-    const when=contextStart+Math.max(0,event.visibleFrom-from),loopInstrument=project.loopStudioPlayback&&track.clips?.some(clip=>clip.loopStudio&&clip.id===event.clipId),eventKey=loopInstrument?`${track.id}:${event.clipId}:${event.note.id}:${Math.round(when*this.ctx.sampleRate)}`:null;
+    const when=contextStart+Math.max(0,event.visibleFrom-from),loopInstrument=project.loopStudioPlayback&&track.clips?.some(clip=>clip.loopStudio&&clip.id===event.clipId),eventKey=`${track.id}:${event.clipId||'legacy'}:${event.note.id??`index-${event.noteIndex}`}:${Math.round((contextStart+event.at-from)*this.ctx.sampleRate)}`;
     if(eventKey&&this.scheduledLoopEvents.has(eventKey))continue;
     const voice=scheduleInstrumentEvent(this.ctx,node.input,event,from,to,contextStart,initial,stopAt);
     if(voice){if(eventKey){voice.source.loopEventKey=eventKey;this.scheduledLoopEvents.add(eventKey)}this.registerSource(voice.source,voice.nodes,track.id)}

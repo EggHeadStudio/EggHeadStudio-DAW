@@ -78,6 +78,24 @@ try{
   await blocked(label,expected);
   await second.evaluate(()=>globalThis.__pwaClosure.leave());
  }
+ // Lifecycle-frozen pages can wake for SW messages. Pause this real client's JS
+ // and observe Debugger.paused so its production safety handler cannot answer.
+ const frozen=await context.newCDPSession(second);await frozen.send('Debugger.enable');
+ const paused=new Promise(resolve=>frozen.once('Debugger.paused',resolve));
+ await frozen.send('Debugger.pause');await paused;
+ const unresponsiveStarted=Date.now();
+ try{
+  await first.locator('[data-pwa-update-now]').click();
+  await first.waitForFunction(()=>document.querySelector('#pwaUpdateNotice').dataset.updateState==='failed',null,{timeout:25000});
+  const message=await first.locator('[data-pwa-update-message]').textContent();
+  assert(message.includes('could not confirm')||message.includes('did not confirm'),`Missing unresponsive-client guidance: ${message}`);
+  assert((await first.locator('[data-pwa-update-now]').textContent()).includes('Retry'),'Timeout lacks visible Retry');
+  assert(await controller(first)===buildA.version,'Unresponsive client allowed activation');
+  assert(await first.evaluate(version=>caches.has(`ehs-shell-${version}`),buildA.version),'Unresponsive blocker lost old cache');
+  await mkdir(join(root,artifactDirectory),{recursive:true});await first.screenshot({path:join(root,artifactDirectory,'pwa-unresponsive-timeout.png')});
+  checks.push({label:'real JS-paused same-scope client',debuggerPausedObserved:true,message,elapsedMs:Date.now()-unresponsiveStarted,activationBlocked:true,retryVisible:true});
+ }finally{await frozen.send('Debugger.resume');await frozen.detach()}
+ assert((await second.locator('meta[name="ehs-build"]').getAttribute('content'))===buildA.version,'Frozen client reloaded unsafely');
  for(const page of [first,second]){
   const retained=await page.evaluate(async version=>({cached:await caches.has(`ehs-shell-${version}`),asset:(await fetch(`/assets/${version}/src/app.js`)).status}),buildA.version);
   assert(retained.cached&&retained.asset===200,'Old versioned assets were removed while A clients remained.');

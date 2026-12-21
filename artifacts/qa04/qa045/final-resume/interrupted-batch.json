@@ -1,0 +1,8 @@
+{
+  "reason": "Page lifecycle frozen is insufficient to prevent service-worker message handling. Candidate B activated, so the intended no-response fault was not established. Replaced lifecycle freeze with observed Debugger.paused on the real second client. Runtime and safety protocol unchanged.",
+  "supersededPwaBy": "../final-pwa/",
+  "retainedFailure": "pwa.log",
+  "changed": [
+    "scripts/run-pwa-update-qa.mjs"
+  ]
+}

@@ -140,3 +140,16 @@ Recording Studio backing and full/range exports until copied. Save EHS includes
 referenced Loop audio, editable notes/pads, phase and saved-take identities.
 Physical input/acoustic behavior and installed-device release checks remain
 separate from synthetic desktop browser acceptance.
+
+## QA-04.5: Smart microphone workflow
+
+Open a microphone layer inspector. Choose Capture: Smart Loop and the compatible
+length family. Record, play your phrase, then press Finish. Smart chooses a nearby
+length, keeps your original and prepares a separate trimmed/silence-padded float
+WAV. Existing layers continue; the new part waits for its own musical boundary.
+Preview original/Smart or toggle Original timing in the inspector. Use the shared
+Undo edit for bypass and the layer Undo take for the committed capture. The Length
+control is not a reprocessing tool for an already fitted derivative.
+Analyze timing is experimental information only: it never changes the performance.
+See docs/SMART_LOOP.md for limits and pending acceptance; Smart instruments remain
+on their existing Fixed recording path.

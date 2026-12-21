@@ -202,3 +202,16 @@ portable fields. User effect-chain presets retain their existing browser-local
 array store. User mastering presets retain their existing named object store and
 existing EHS inclusion. Library rename/duplicate/remove never modifies settings
 already applied to a track or master. No format version or PCM encoding changed.
+
+## QA-04.5 optional Smart Loop fields
+
+Container version stays 1. Optional layer `captureMode`: fixed/user/smart;
+`smartFamily`: binary/ternary. Optional clip `audioProcessing` version 1 records
+kind smart-loop, originalAssetId, processedAssetId, bars, actualBars, targetFrames,
+trimFrames, padFrames, family, policy trim-or-silence-pad, fadeMs and optional
+bypassed state. Recording metadata continues to describe the original acquisition.
+Clip source-frame boundaries describe its currently selected asset. Both original
+and derived IDs are collected, packaged and remapped on import. Undo transactions,
+analysis Workers, temporary admissions and input-device preferences are session/
+browser state, not portable engine clocks. Old projects without these fields retain
+their previous behavior. Do not remove a shared audio asset with one clip instance.
