@@ -1,5 +1,8 @@
 # QA-04.6 local review and optional Git publication
 
+> Authorized publication checkpoint: corrected canonical runtime `e68c41d1e95154b71f1a`. The owner authorized direct publication to `main` on 2026-12-21. Earlier unpublished-candidate statements and IDs below describe frozen prepublication reviews. See [deployment investigation](PAGES_DEPLOYMENT.md) for the Markdown normalization follow-up; final CI/public verification is recorded by the Pages workflow. Existing QA completion limits remain open.
+
+
 Latest local continuation build: **`980e9dfdb7c6b08a8142`**. Read [PAGES_DEPLOYMENT.md](./PAGES_DEPLOYMENT.md) for the canonical build/version correction, current scoped checks, authenticated-settings/archive access limits and proposed CI gates. The owner-audio full regression below remains labelled `2465...`. These changes remain unpublished.
 
 No commit, push, deployment or QA-05 device run has been performed by this batch. The current decision is B; read QA046_REPORT.md and the final command ledger for the candidate and exact open requirements. Use an unused browser origin/profile for destructive QA fixtures, which deliberately create and replace test projects.

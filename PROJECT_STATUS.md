@@ -1,5 +1,8 @@
 # EggHeadStudio DAW — Project Status
 
+> Authorized publication checkpoint: corrected canonical runtime `e68c41d1e95154b71f1a`. The owner authorized direct publication to `main` on 2026-12-21. Earlier unpublished-candidate statements and IDs below describe frozen prepublication reviews. See [deployment investigation](docs/PAGES_DEPLOYMENT.md) for the Markdown normalization follow-up; final CI/public verification is recorded by the Pages workflow. Existing QA completion limits remain open.
+
+
 ## Pages deployment identity continuation (2026-12-21)
 
 Canonical local runtime `980e9dfdb7c6b08a8142` remains unpublished. The public QA-04.5/Windows identifier discrepancy was traced to newline bytes, with all 113 public historical outputs matching the independent LF build. The corrected build and proposed cross-platform/artifact/public verification gates are documented in [docs/PAGES_DEPLOYMENT.md](docs/PAGES_DEPLOYMENT.md). Runtime audio/source and user-data/PWA activation safeguards remain unchanged; previous full acceptance keeps its original build label, new checks are scoped separately, and QA-04 remains B. No commit, push, deployment or QA-05.

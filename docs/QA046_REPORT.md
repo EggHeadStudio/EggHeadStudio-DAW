@@ -1,5 +1,8 @@
 # QA-04.6 - Intelligent music production and engineering closure
 
+> Authorized publication checkpoint: corrected canonical runtime `e68c41d1e95154b71f1a`. The owner authorized direct publication to `main` on 2026-12-21. Earlier unpublished-candidate statements and IDs below describe frozen prepublication reviews. See [deployment investigation](PAGES_DEPLOYMENT.md) for the Markdown normalization follow-up; final CI/public verification is recorded by the Pages workflow. Existing QA completion limits remain open.
+
+
 ## Latest continuation: Pages build determinism
 
 The deployment/version investigation and corrected canonical build **`980e9dfdb7c6b08a8142`** are documented in [PAGES_DEPLOYMENT.md](./PAGES_DEPLOYMENT.md). Public QA-04.5 `23978...` and Windows `6830...` were reproduced from the same commit using different newline bytes; every historical public output file matches the independent LF build. The following owner-audio full regression remains evidence for **`2465...`**, not a relabelled full regression for the canonical rebuild. Runtime source inputs remain unchanged; new scoped continuation checks are recorded in the deployment report. Overall decision B and all previously open packages remain. No publication.

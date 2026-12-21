@@ -1,5 +1,8 @@
 # EggHeadStudio DAW — Browser DAW (prototype v0.1)
 
+> Authorized publication checkpoint: corrected canonical runtime `e68c41d1e95154b71f1a`. The owner authorized direct publication to `main` on 2026-12-21. Earlier unpublished-candidate statements and IDs below describe frozen prepublication reviews. See [deployment investigation](docs/PAGES_DEPLOYMENT.md) for the Markdown normalization follow-up; final CI/public verification is recorded by the Pages workflow. Existing QA completion limits remain open.
+
+
 ## Current continuation - Pages deployment identity
 
 Canonical local build **`980e9dfdb7c6b08a8142`**, unpublished. The apparent QA-04.5 mismatch (`23978...` public / `6830...` Windows) was reproduced as a newline-dependent fingerprint of the same commit; all 113 historical public files match the independent LF build. Text bytes and path ordering are now canonical. Proposed CI compares native Windows/Linux outputs, verifies the downloaded Pages artifact, and requires bounded public version/HTML/provenance/asset verification after deployment. See [deployment investigation, tests and limitations](./docs/PAGES_DEPLOYMENT.md). No commit, push or deployment; QA-04 decision B remains.

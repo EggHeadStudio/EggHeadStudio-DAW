@@ -8,7 +8,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 // Hash and publish the same canonical text bytes on Windows and Linux.
 // Audio, images and other binary formats must remain byte-identical.
 export function canonicalBuildBytes(name,bytes){
- return /\.(?:html|css|js|mjs|json|webmanifest|svg|txt|map)$/i.test(name)
+ return /\.(?:html|css|js|mjs|json|webmanifest|svg|txt|map|md|yml|yaml)$/i.test(name)
   ?Buffer.from(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes).replace(/\r\n/g,'\n')):bytes;
 }
 

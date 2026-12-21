@@ -1,8 +1,16 @@
 # GitHub Pages identity investigation and release verification
 
+## Publication follow-up: complete text normalization
+
+The first authorized release commit `a4f58392847680b217d2ff1dc8fce825cf11e6ff` passed both native CI platforms and public artifact verification, producing `9879b77a08fd3f1dc4a4`. Independent local/public comparison nevertheless found that the local tree produced `980e9dfdb7c6b08a8142`. Comparing every committed runtime input with the working copy isolated **only `vendor/lamejs/README.md`**: Markdown was included in the shipped vendor tree but omitted from builder text normalization, while `.gitattributes` normalized it during staging. Thus clean Windows and Linux checkouts agreed with each other, but not with the original working copy.
+
+The follow-up includes Markdown and YAML in canonical text handling, aligning the supported text types with `.gitattributes`. The complete standalone LF/CRLF fixture now includes vendor Markdown and both YAML extensions. Both canonical-byte and full-distribution tests failed before the correction, reproducing the missing-extension defect. The corrected local runtime is `e68c41d1e95154b71f1a`; native CI parity and actual public artifact verification remain mandatory for its publication. No audio processing or PWA activation logic changed in this follow-up. Older candidate IDs and their frozen evidence below remain historical.
+
+Raw execution logs and exact packaged-byte snapshots are marked binary in Git to preserve their captured bytes and embedded whitespace. Application source, build scripts and tests retain normal whitespace checks. The first release's downloaded Linux/Windows manifests, Pages configuration and successful public verification report were inspected locally; its verified publishing source is `workflow`.
+
 ## Authorized checkpoint publication, 2026-12-21
 
-The owner subsequently authorized committing this checkpoint directly to `main` and publishing it through GitHub Pages. The intended canonical runtime is `980e9dfdb7c6b08a8142`. Statements below describing an unpublished local candidate or unavailable authenticated CI evidence describe the preceding investigation, before this authorization. Publication requires fresh local tests/build/diff checks, successful Tests and Pages runs, and public verification against the actual CI release manifest. The Actions release manifests and public verification report record the final commit, build and observed public bytes; publication success must be established from those results. Existing QA completion grades and physical-device limitations remain applicable.
+The owner subsequently authorized committing this checkpoint directly to `main` and publishing it through GitHub Pages. The initial intended canonical runtime was `980e9dfdb7c6b08a8142`; the publication follow-up above supersedes it. Statements below describing an unpublished local candidate or unavailable authenticated CI evidence describe the preceding investigation, before this authorization. Publication requires fresh local tests/build/diff checks, successful Tests and Pages runs, and public verification against the actual CI release manifest. The Actions release manifests and public verification report record the final commit, build and observed public bytes; publication success must be established from those results. Existing QA completion grades and physical-device limitations remain applicable.
 
 ## Confirmed cause: nonportable build identity, 2026-12-21
 

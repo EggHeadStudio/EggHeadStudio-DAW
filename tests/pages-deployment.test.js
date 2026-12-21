@@ -22,7 +22,9 @@ async function fixture(t){
   'scripts/build-static.mjs':await readFile(new URL('../scripts/build-static.mjs',import.meta.url),'utf8'),
   'src/app.js':'export const value=1;\n', 'src/style.css':'body { color: red; }\n',
   'src/a/child.js':'export const child=1;\n','src/aA.js':'export const sibling=1;\n',
-  'vendor/dsp.js':'export const dsp=1;\n'
+  'vendor/dsp.js':'export const dsp=1;\n',
+  'vendor/README.md':'# Bundled encoder\nLicense notice.\n',
+  'vendor/config.yml':'mode: bundled\n', 'vendor/config.yaml':'license: retained\n'
  };
  for(const [name,value]of Object.entries(files))await writeFile(join(source,name),value);
  for(const name of ['icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','icon-1024.png'])await writeFile(join(source,'icons',name),binary);
@@ -47,6 +49,7 @@ const fast={attempts:1,delayMs:0,timeoutMs:1000,budgetMs:5000};
 
 test('canonical deployment text normalizes CRLF while binary audio and icons retain every byte',()=>{
  assert.deepEqual(canonicalBuildBytes('a.js',Buffer.from('x\r\ny\n')),Buffer.from('x\ny\n'));
+ for(const name of ['README.md','config.yml','config.yaml'])assert.deepEqual(canonicalBuildBytes(name,Buffer.from('x\r\ny\n')),Buffer.from('x\ny\n'));
  assert.deepEqual(canonicalBuildBytes('tone.wav',binary),binary);
  assert.deepEqual(canonicalBuildBytes('icon.png',binary),binary);
  assert.throws(()=>canonicalBuildBytes('a.js',Buffer.from([255])));
