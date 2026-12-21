@@ -1,0 +1,11 @@
+[
+  {
+    "name": "node",
+    "command": "npm.cmd test",
+    "started": "2026-12-21T18:32:04.721Z",
+    "finished": "2026-12-21T18:32:26.455Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\candidate-2\\node.log",
+    "build": "638174fbf8b88f67dbd8"
+  }
+]

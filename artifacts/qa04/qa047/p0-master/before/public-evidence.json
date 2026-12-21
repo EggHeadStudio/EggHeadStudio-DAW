@@ -1,0 +1,191 @@
+{
+  "label": "public",
+  "errors": [],
+  "console": [
+    "Master waveform diagnostic JSHandle@object",
+    "Could not render the final output waveform. JSHandle@object",
+    "Master waveform diagnostic JSHandle@object",
+    "Could not render the final output waveform. JSHandle@object",
+    "Master waveform diagnostic JSHandle@object",
+    "Could not render the final output waveform. JSHandle@object",
+    "Master waveform diagnostic JSHandle@object",
+    "Could not render the final output waveform. JSHandle@object",
+    "Master waveform diagnostic JSHandle@object",
+    "Could not render the final output waveform. JSHandle@object"
+  ],
+  "httpErrors": [],
+  "takes": [
+    {
+      "id": "cd5fbc82-d3c2-4dc6-92f8-79d53259224d",
+      "name": "Microphone 5",
+      "color": "#77bdb2",
+      "volume": 0.85,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "clips": [
+        {
+          "id": "652e1d24-a6ca-43e2-88a2-29424252e3fe",
+          "asset": "bd85009b-a6c4-4d0f-bdad-45be9970f852",
+          "bar": 0,
+          "start": 0,
+          "end": 2,
+          "rate": 1,
+          "gain": 1,
+          "fadeIn": 0,
+          "fadeOut": 0,
+          "mute": false,
+          "recording": {
+            "takeId": "652e1d24-a6ca-43e2-88a2-29424252e3fe",
+            "groupId": "cd5fbc82-d3c2-4dc6-92f8-79d53259224d-loop-652e1d24-a6ca-43e2-88a2-29424252e3fe",
+            "name": "Microphone 5 Take 1",
+            "positionSeconds": 0,
+            "startFrame": 194432,
+            "sampleRate": 48000,
+            "frames": 111360,
+            "offsetMs": 0,
+            "inputLatency": 0,
+            "outputLatency": 0
+          },
+          "kind": "audio",
+          "startFrame": 0,
+          "endFrame": 96000,
+          "sourceSampleRate": 48000,
+          "loop": true,
+          "loopStudio": true,
+          "loopBars": 1,
+          "phaseBars": 0,
+          "audioProcessing": {
+            "version": 1,
+            "kind": "smart-loop",
+            "originalAssetId": "fa858a05-5709-4460-81ca-532b1f2d17ee",
+            "processedAssetId": "bd85009b-a6c4-4d0f-bdad-45be9970f852",
+            "bars": 1,
+            "actualBars": 1.16,
+            "targetFrames": 96000,
+            "trimFrames": 15360,
+            "padFrames": 0,
+            "family": "binary",
+            "policy": "trim-or-silence-pad",
+            "fadeMs": 5
+          }
+        }
+      ],
+      "pattern": {
+        "notes": []
+      },
+      "fx": {
+        "filterType": "lowpass",
+        "cutoff": 20000,
+        "resonance": 0.7,
+        "delay": 0,
+        "delayTime": 0.25,
+        "feedback": 0.25
+      }
+    },
+    {
+      "id": "1553cf2f-9d8f-4744-98cb-38f2e612f153",
+      "name": "Microphone 6",
+      "color": "#77bdb2",
+      "volume": 0.85,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "clips": [
+        {
+          "id": "4b01f45a-de6c-43c1-961a-3e10d22478a8",
+          "asset": "556dccaa-f5f6-473d-bb70-e1bc06a8b785",
+          "bar": 0,
+          "start": 0,
+          "end": 4,
+          "rate": 1,
+          "gain": 1,
+          "fadeIn": 0,
+          "fadeOut": 0,
+          "mute": false,
+          "recording": {
+            "takeId": "4b01f45a-de6c-43c1-961a-3e10d22478a8",
+            "groupId": "1553cf2f-9d8f-4744-98cb-38f2e612f153-loop-4b01f45a-de6c-43c1-961a-3e10d22478a8",
+            "name": "Microphone 6 Take 1",
+            "positionSeconds": 0,
+            "startFrame": 482432,
+            "sampleRate": 48000,
+            "frames": 204928,
+            "offsetMs": 0,
+            "inputLatency": 0,
+            "outputLatency": 0
+          },
+          "kind": "audio",
+          "startFrame": 0,
+          "endFrame": 192000,
+          "sourceSampleRate": 48000,
+          "loop": true,
+          "loopStudio": true,
+          "loopBars": 2,
+          "phaseBars": 0,
+          "audioProcessing": {
+            "version": 1,
+            "kind": "smart-loop",
+            "originalAssetId": "5772d384-0eaa-47bc-ace3-72e15b0f3296",
+            "processedAssetId": "556dccaa-f5f6-473d-bb70-e1bc06a8b785",
+            "bars": 2,
+            "actualBars": 2.1346666666666665,
+            "targetFrames": 192000,
+            "trimFrames": 12928,
+            "padFrames": 0,
+            "family": "binary",
+            "policy": "trim-or-silence-pad",
+            "fadeMs": 5
+          }
+        }
+      ],
+      "pattern": {
+        "notes": []
+      },
+      "fx": {
+        "filterType": "lowpass",
+        "cutoff": 20000,
+        "resonance": 0.7,
+        "delay": 0,
+        "delayTime": 0.25,
+        "feedback": 0.25
+      }
+    }
+  ],
+  "loaded": {
+    "html": "c349be11e738be78c6d7",
+    "runtimeAssets": [
+      "https://eggheadstudio.github.io/EggHeadStudio-DAW/assets/c349be11e738be78c6d7/src/app.js"
+    ],
+    "registrations": [
+      {
+        "scope": "https://eggheadstudio.github.io/EggHeadStudio-DAW/",
+        "active": "https://eggheadstudio.github.io/EggHeadStudio-DAW/service-worker.js",
+        "version": {
+          "version": "c349be11e738be78c6d7"
+        }
+      }
+    ]
+  },
+  "beforePlay": {
+    "status": "Output waveform unavailable",
+    "title": "Could not render the final output waveform: ctx.suspend is not a function",
+    "width": 0,
+    "height": 0,
+    "pixels": 0
+  },
+  "playing": {
+    "status": "Output waveform unavailable",
+    "title": "Could not render the final output waveform: ctx.suspend is not a function",
+    "width": 0,
+    "height": 0,
+    "pixels": 0
+  },
+  "stopped": {
+    "status": "Output waveform unavailable",
+    "title": "Could not render the final output waveform: ctx.suspend is not a function",
+    "width": 0,
+    "height": 0,
+    "pixels": 0
+  }
+}

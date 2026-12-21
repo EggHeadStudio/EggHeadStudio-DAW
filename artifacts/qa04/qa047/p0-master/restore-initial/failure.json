@@ -1,0 +1,16 @@
+{
+  "errors": [],
+  "console": [],
+  "states": [
+    {
+      "label": "ehs-restored",
+      "build": "2cce4692eebfe9e6b4bc",
+      "status": "Final output · rendering Mobile synthetic take stereo waveform…",
+      "nonzero": 5832,
+      "width": 934,
+      "height": 83,
+      "readyCount": 1
+    }
+  ],
+  "failure": "page.evaluate: blob.arrayBuffer is not a function\n@debugger eval code line 377 > eval:3:366\nasync*evaluate@debugger eval code:379:16\n@debugger eval code:1:47\n@debugger eval code:1:1241\n\n    at C:\\Users\\mfi0alta\\AppData\\Local\\Temp\\ehs-qa047-restore.mjs:8:56"
+}

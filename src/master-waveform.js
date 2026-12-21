@@ -1,4 +1,3 @@
-import {getWaveformRangePeaks} from './waveform.js';
 import {copyTimeRange,pasteTimeRange} from './arrangement.js';
 import {estimateProjectRender} from './audio.js';
 
@@ -13,20 +12,7 @@ export function createTrackWaveformProject(project,trackId){
  return isolated;
 }
 
-export function createMasterWaveformPeaks(buffer,{samplesPerSecond=120,maxSamples=65536}={}){
- if(!buffer||!Number.isInteger(buffer.length)||buffer.length<1||!Number.isFinite(buffer.sampleRate)||buffer.sampleRate<=0||!Number.isInteger(buffer.numberOfChannels)||buffer.numberOfChannels<1)throw new TypeError('A decoded audio buffer is required to build the master waveform.');
- if(!Number.isFinite(samplesPerSecond)||samplesPerSecond<=0||!Number.isInteger(maxSamples)||maxSamples<1)throw new RangeError('Master waveform resolution must be positive.');
- const count=Math.max(1,Math.min(maxSamples,Math.ceil(buffer.length/buffer.sampleRate*samplesPerSecond))),channels=[];
- for(let channel=0;channel<Math.min(2,buffer.numberOfChannels);channel++){
-  const minimum=new Float32Array(count),maximum=new Float32Array(count);
-  for(let index=0;index<count;index++){
-   const start=Math.floor(index*buffer.length/count),end=Math.max(start+1,Math.floor((index+1)*buffer.length/count)),peak=getWaveformRangePeaks(buffer,channel,start,Math.min(buffer.length,end));
-   minimum[index]=peak.minimum;maximum[index]=peak.maximum;
-  }
-  channels.push({minimum,maximum});
- }
- return{duration:buffer.length/buffer.sampleRate,channels};
-}
+export {createMasterWaveformPeaks} from './waveform-peaks.js';
 
 export function masterRangeInSeconds(range,bpm){
  if(!range||![range.startBeat,range.endBeat,bpm].every(Number.isFinite)||range.startBeat<0||range.endBeat-range.startBeat<1||bpm<=0)throw new RangeError('Master export range must span at least one beat.');
@@ -60,4 +46,17 @@ export function cropMasterAudioBuffer(buffer,range,bpm,createBuffer){
   if(available)target.set(source.subarray(sourceStart,sourceStart+available));
  }
  return output;
+}
+
+const renderedBufferIds=new WeakMap();let renderedBufferId=0;
+export function masterWaveformRevision(project,buffers,{masterSettings,mastering}={}){
+ const tracks=project.tracks.map(track=>{
+  const {name,color,height,collapsed,loopOverdub,...sound}=track;
+  sound.clips=(track.clips||[]).filter(clip=>!clip.loopStudio).map(clip=>{const {name,color,...renderClip}=clip;return renderClip});
+  if(Array.isArray(track.patterns)){const used=new Set(sound.clips.map(clip=>clip.patternId).filter(Boolean));sound.patterns=track.patterns.filter(pattern=>used.has(pattern.id))}
+  return sound;
+ });
+ const ids=new Set();for(const track of tracks){for(const clip of track.clips)if(clip.asset)ids.add(clip.asset);if(track.sampler?.asset)ids.add(track.sampler.asset);for(const pad of track.drumRack?.pads||[])if(pad.asset)ids.add(pad.asset)}
+ const sources=[...ids].sort().map(id=>{const buffer=buffers.get(id);if(!buffer)return[id,0];if(!renderedBufferIds.has(buffer))renderedBufferIds.set(buffer,++renderedBufferId);return[id,renderedBufferIds.get(buffer)]});
+ return JSON.stringify({bpm:project.bpm,patternBeats:project.patternBeats||16,tracks,masterFx:project.masterFx,masterSettings,mastering,sources});
 }

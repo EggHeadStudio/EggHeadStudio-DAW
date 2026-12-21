@@ -1,0 +1,642 @@
+{
+  "schema": 1,
+  "version": "8aa199574dc9e864cbf6",
+  "commit": "b6c325fedf8e95421df9c16219bf48e881785336",
+  "files": [
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/assets/factory-samples/bass/saw-bass-c2.wav",
+      "bytes": 132344,
+      "sha256": "cac7c9cc12712963d40bbcec87b8b3904110c077b263483bc408c15554f03fe1"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/assets/factory-samples/bass/sub-bass-c2.wav",
+      "bytes": 132344,
+      "sha256": "43f72ae07d8e49ae549cb789cc96a3b708ca2b2129c9b7ab6763622400903089"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/assets/factory-samples/drums/clap.wav",
+      "bytes": 35324,
+      "sha256": "a6c75f96a611057a779eec0e3f5154d3320b8acf4e63542084c4dd1327e96c8b"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/assets/factory-samples/drums/closed-hat.wav",
+      "bytes": 11510,
+      "sha256": "ed16dbf4d006351e0e08b9d2ed4327e2b54fd7da7b0ecb7ac5a924e0c6883f95"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/assets/factory-samples/drums/kick.wav",
+      "bytes": 57374,
+      "sha256": "fba934165694f704e53f4a9d49024afd7579a55e8ed3805e3caf0ecac3424e83"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/assets/factory-samples/drums/open-hat.wav",
+      "bytes": 61784,
+      "sha256": "fa8bcbc1ffb444d6db78ef882d71df11c103c23d9d3ce4465b65e2bdcdd031d2"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/assets/factory-samples/drums/snare.wav",
+      "bytes": 35324,
+      "sha256": "4a686d874333ef8d1d7d9cce1134802f3c608fef6660997b2a5818d03c28557f"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/assets/factory-samples/synth/pluck-c4.wav",
+      "bytes": 105884,
+      "sha256": "4ef225dff4112e277617e883ee620f072a00617716ec84e0d2e81d9c0876f84b"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/assets/factory-samples/synth/soft-saw-c4.wav",
+      "bytes": 132344,
+      "sha256": "dddf30861f2e2a47320b2438253b19d54171baba32b5b5e489bda30aec607b87"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/acoustic-cleanup.js",
+      "bytes": 3431,
+      "sha256": "19cf2121932e59086fa5fe6aa997a2c941e53a973e4f1c281a9805c5461686f2"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/app.js",
+      "bytes": 311838,
+      "sha256": "0a6b6c15631cd2b51e4a01d3ae847e1d45e4814988fec67501b4bccaceb6b8fc"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/archive-worker.js",
+      "bytes": 814,
+      "sha256": "60dc149910c5e5b5fa57aaa02ef70f0183ba860c5e7e8727e2eac7367846d481"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/archive-zip.js",
+      "bytes": 1456,
+      "sha256": "0fbf1311493ca6ddb75af13a3249deab08f63bf74fecbbec2ec431029fa91ae7"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/arrangement-workspace.js",
+      "bytes": 44134,
+      "sha256": "5d2ecd63da19569857e610c7472d89cff9176bde462b820e6b01f480b3dbbfab"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/arrangement.css",
+      "bytes": 12007,
+      "sha256": "193471814c86e7fa2bd6fb563dfbe41faaa20311d324a4d1133bab5270978abf"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/arrangement.js",
+      "bytes": 11534,
+      "sha256": "bba7fc1699da8c72360efdfa1653143ed14c6d728b4517101ac56f5d1e0efe15"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/audio-jobs.js",
+      "bytes": 288,
+      "sha256": "6a133609aa67f004c81869f10c7fc1af34a6983909e59da83bb1726f4c5836a0"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/audio-timing-analysis.js",
+      "bytes": 2002,
+      "sha256": "04210acd27056b52d973c4d67603f43a1c556c538ca72985ab20bee6534a02ac"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/audio-timing-job.js",
+      "bytes": 1611,
+      "sha256": "e62b025125709a89b95ec75b5a0b21751421530a255a8c88a2ab6741db67494f"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/audio-timing-worker.js",
+      "bytes": 465,
+      "sha256": "033d4601002c15f4b68bf5374af01e6e2672ae6e375035640e4673d528bd9255"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/audio.js",
+      "bytes": 55525,
+      "sha256": "b35578e5cbbb09a467efea9751509724271ea0b43ab24d2631bf0e379f919967"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/build-identity.js",
+      "bytes": 1618,
+      "sha256": "3e154e72364fd92944f3b5801658e7122b789179e2a9e3d8ccf483e7adfe094c"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/confirm-action.js",
+      "bytes": 1169,
+      "sha256": "2993324d2a9e73ccebc968ef274897671f4dfe9e194c8cb54db4513b4f6f5912"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/design-tokens.css",
+      "bytes": 1157,
+      "sha256": "0c87ef751743d3a1b616626e81d3e24a40bac8de2081682d577134e9eda9eac5"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/device-ui.js",
+      "bytes": 6340,
+      "sha256": "478dc5cf2adb5bcdb6e968f3622812a765fe7feeace29c86452c242ae70138ce"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/drum-pads.js",
+      "bytes": 5236,
+      "sha256": "36475c0ea312c20f2774011ecefc6c5feba43f2b32dedd56799519e659d2275f"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/drum-rack-ui.js",
+      "bytes": 14150,
+      "sha256": "d2548aaf09250d378c4fa060c57b174af6967666cb5e96ff834b90128a53388d"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/edit-transaction.js",
+      "bytes": 3144,
+      "sha256": "c333467af9869f09a472eefd52f67b15232a0a252c65a01ca78530243769340b"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/editor-session.js",
+      "bytes": 643,
+      "sha256": "bc7241d02ea9005836e3d0221d1ebc47086de19fb5560d0f69263de685a5fda6"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/eq-analyzer.js",
+      "bytes": 1094,
+      "sha256": "d330ae5ba68d0914c661101a91ed784921a648daef8343a9493718f9b5c44af5"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/eq-model.js",
+      "bytes": 3929,
+      "sha256": "3cb7b7817d1c6c58796dea9b57f6e9d62bfa4fd4e90dc2a9d293850e8a006449"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/eq-visualizer.js",
+      "bytes": 15779,
+      "sha256": "c8aaff5a14b8800270c824eba107c8888cbf4877070725a89e0fd4c95bd08d46"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/eq-workspace.js",
+      "bytes": 4066,
+      "sha256": "de4605101ef7617b3bd093bc32f0cc3b27248706b0d4d7e486e8b42c840be153"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/export-dsp.js",
+      "bytes": 13937,
+      "sha256": "bfe6e7e43c777c1b73e1e6c8cc522d690efae6182c894a1ff76267a9e12b9473"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/export-worker.js",
+      "bytes": 1562,
+      "sha256": "465ad71568326b7c357d385b62496632fec4e5fe39c95a91d75ecb7a129ae1cb"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/export.js",
+      "bytes": 2940,
+      "sha256": "8f1d71f71fc29644d4522a7aaf3cd31bf552c4638b66a9420ae9d48fe9f54e09"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/factory-library.js",
+      "bytes": 1594,
+      "sha256": "666a2abc52b9cd594ab55acefef68afb0f78e741bdad99e37346e7404124f24c"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/instrument-clips.js",
+      "bytes": 7080,
+      "sha256": "6ef7435abbfdb5302fc70079eedbf0203c0167cf6858f838de80b7dbafeed849"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/instrument-playback.js",
+      "bytes": 4630,
+      "sha256": "beca721dc2601b2bc05dc63f6595a94e96d8fb419c49b919152be530b6be2974"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/instrument-source.js",
+      "bytes": 3066,
+      "sha256": "d645b8b30a05cd0636d43aa0c2b52db58b7604e458731757e900677f73f63751"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/loop-backing.js",
+      "bytes": 1997,
+      "sha256": "7c145561c9973734eaaceceff8b88fb9d639e86100659adb3de37d63d02f1d25"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/loop-duplicate.js",
+      "bytes": 1753,
+      "sha256": "1c6e2ae706bba09177cb0fc634df40be0145c8c6516fead8ccddc2662f9bff8e"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/loop-layer-actions.js",
+      "bytes": 4265,
+      "sha256": "c4fa3501f913d5d3dace98c5548d5788473502180ff7d3ba428992e013282f89"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/loop-refit-view.js",
+      "bytes": 3277,
+      "sha256": "af40d446b5423f6caef39927a3ade983e54bca91e075dcb287146c9ee5070f69"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/loop-studio-view.js",
+      "bytes": 19573,
+      "sha256": "fe080ab758a599358353fdf0404a5c8f6b0fe36442574551629635d13685676c"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/loop-studio.js",
+      "bytes": 25146,
+      "sha256": "f2a8bdc7df2a4b706b6ce6503088c378456b77d9254a1dd9fd4413a63a6dd09a"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/loop-tempo.js",
+      "bytes": 1512,
+      "sha256": "e8074860ea118166a1356f1da8a2f2e0f52749e09f475ed2f3f6f578261f9283"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/loop-tiles.js",
+      "bytes": 2094,
+      "sha256": "e266873326d06214d7ca7d40618b74270ee53c3a33037eb1654ae84c1123f3d6"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/master-waveform-job.js",
+      "bytes": 2642,
+      "sha256": "e8f03130ce2abf47809bc38f0aa92b2dab52b3f3d3c9529e250905f3916cbac8"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/master-waveform-worker.js",
+      "bytes": 577,
+      "sha256": "daa4f53f7e0f345f356d42feb223d529899421133ac47307123e8bac93e7cb4c"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/master-waveform.js",
+      "bytes": 4704,
+      "sha256": "f244caf7d42ffeae506c8aac8bcf399c1af178441d5ec98025e1dde683c7fe4d"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/mastering-analysis-worker.js",
+      "bytes": 513,
+      "sha256": "b2bc764c2106cde2f051133f246d9c9c28ddb73695f45818d7702a15a5e9e092"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/mastering-dsp.js",
+      "bytes": 19644,
+      "sha256": "44c8233da387ad93eae0315fc874d6c697c1c1fd51170f8a9de1c3c7dd716fdd"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/mastering-processor.js",
+      "bytes": 2806,
+      "sha256": "4f21573a059d040bc3fbb67d06287eb1411e5f50dd77d8d505386f57f11d0088"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/mastering.js",
+      "bytes": 19874,
+      "sha256": "9401e5a7e56684c6583b7689d21e29b4a5a737fa5800e441ff783efed56bb594"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/meter-ui.js",
+      "bytes": 1733,
+      "sha256": "bd58f64bc8d81400bcc96cb639b3447379e2d767b9653e9279f38a9dcd6baa02"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/mobile-focus.js",
+      "bytes": 15370,
+      "sha256": "e6be73ad2beee3cf10dedc8f8d37e429c8b75344047595993d13993e661138bd"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/mobile-performance.js",
+      "bytes": 15042,
+      "sha256": "99c6293f5c490cd8fedcf41687395acd2a96f5008792406cdda01f3bafb7dfff"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/mobile-workspace.js",
+      "bytes": 9946,
+      "sha256": "f554870a109e1a9f396a2f24034a00f67c4358b485848124cadac0ba940163ff"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/mobile.css",
+      "bytes": 12793,
+      "sha256": "fc10859a02fbc7277963b88f80bad53c322884122907e7b6c401bfd7ae2ad9c3"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/music.js",
+      "bytes": 3143,
+      "sha256": "048349863c549149add353307a8a8160316e2eb10fb22c039f88bbbd07145522"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/offline-scheduler.js",
+      "bytes": 2946,
+      "sha256": "1c567e46eb7bdf60d60fab1b1eb2462861d2aa925ccb1a8bad678e450573c3d8"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/ordered-audio-bus.js",
+      "bytes": 1079,
+      "sha256": "58b6491a86b91df004f5daf03a0df9f7e27ea30bb7400e340146b44daf10a008"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/output-click.js",
+      "bytes": 1602,
+      "sha256": "23403aaef173c84e47429db538b9ceee851123b54206ee997118e2ac6c5aff94"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/pattern-editor.js",
+      "bytes": 1201,
+      "sha256": "61b406987f2026c32e64012f433da2c346d9e31f1265854a6ec6c4cbe8af1bd2"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/performance-input-events.js",
+      "bytes": 1017,
+      "sha256": "42113018a7388c2455fcbd988b91510cee3b911eac18a5dce5ca3485eadff09f"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/piano-layout.js",
+      "bytes": 2152,
+      "sha256": "dac89ed9b055270c9e1b559081ddb520572d8109f69538aabd42f630a9f07d61"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/piano-model.js",
+      "bytes": 5246,
+      "sha256": "39ee579fa0485cde3102d5f459464e50b9f062dabcf8025374dc8590f36462af"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/portable-project.js",
+      "bytes": 37861,
+      "sha256": "2bc7a2f9193be5795abf9554343d1cb3ffb3146af8e80a9288ab574db4a114bd"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/preset-library.js",
+      "bytes": 5556,
+      "sha256": "1486335ef59a9a7ff267b2909fe47652fb263939c094247c03f4b5c39f72abc3"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/production.css",
+      "bytes": 25331,
+      "sha256": "c5891553d4ac05bb700504900f4b229d1b077cf6655d136c7a32ddc2e89e83c5"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/project-state.js",
+      "bytes": 17283,
+      "sha256": "98121190b29a65dce293d4dc1d11b921260a256927aad1e08ae1227a36e30b9a"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/project-storage.js",
+      "bytes": 183,
+      "sha256": "661712bf74f3f8130a24d6d7e7407da2509a524aa18d3a24298f0f7b573f43c7"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/pwa-updates.js",
+      "bytes": 9576,
+      "sha256": "490511d5af6911ad9d913b244df5945076bec4531c1591eb083b206b7277b50d"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/recording-capture.js",
+      "bytes": 6967,
+      "sha256": "4fb29bf81611a6c2319227602a1d9550dd361ba18eb94aac3366f27d682747ff"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/recording-input.js",
+      "bytes": 10675,
+      "sha256": "28dfe37ed30cee2e89885922739753c936d6c47ac263828d5540154fad191614"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/recording-latency.js",
+      "bytes": 6193,
+      "sha256": "94b006ae69f5ee01c78aa3c180d7643882a9a5d67b335cce784556d6d6e686fb"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/recording-model.js",
+      "bytes": 11356,
+      "sha256": "10fe1ed1a54139d68fe3b84d09f12b0fb759ce2a029a6ed6e39068298b2624a6"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/recording-processing-job.js",
+      "bytes": 1508,
+      "sha256": "26cf443a7a98e0b6dea4154cf52a9be676675ad2dbbc4498eaaaa26f2f35f465"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/recording-processing-worker.js",
+      "bytes": 405,
+      "sha256": "aa233037edb0d0c9c05f9b0d5b47eb64963c06c95a4a7772749c2aacca04dc10"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/recording-processing.js",
+      "bytes": 5292,
+      "sha256": "582caa6756692c35465714507928878f5cc4fe3cd32144eb986c6878f94771d3"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/recording-processor.js",
+      "bytes": 1550,
+      "sha256": "6208855e7374aa972f85a60b7c9e1ba2bac2daffe67c3c1148ffcf982cc98f94"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/recording-session.js",
+      "bytes": 2398,
+      "sha256": "315cdae96e3e2e54b5465ba3a01282a5173bd21a936ddaa6c6705838102c8b82"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/recording-studio.js",
+      "bytes": 32634,
+      "sha256": "fcca6fdabe30f5ac36d877620d94ec47237b27a0fc2827289de65bd632d35073"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/release-metadata.js",
+      "bytes": 7679,
+      "sha256": "0ae2196aa7550dd954369dcdace5cf776f20480731229f4734d9079b7a4c88b5"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/rhythmic-sync.js",
+      "bytes": 3655,
+      "sha256": "84807a24ffea0f70257c494a304e7c72d38e065e15c99e6bc29abc9b15b133be"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/sample-dsp.js",
+      "bytes": 4206,
+      "sha256": "8617b8ba09255aa019848bda99ac83087830ce08ac61ef5879a0bac6d9f1f19c"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/sample-editor.js",
+      "bytes": 53126,
+      "sha256": "01a263060d92d3453db038f92eb1cb144349220cc42e75689ad1757d3d49b88b"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/sample-library.js",
+      "bytes": 9001,
+      "sha256": "a3592c75be36091dff2ba1b68d66e99a0c2cb84f3c708769e354929086280734"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/sample-lifecycle.js",
+      "bytes": 344,
+      "sha256": "5875b70b9b55c855878cbeb752e92af87afba6650897997ed67fb5142e707b42"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/sample-preview.js",
+      "bytes": 3199,
+      "sha256": "4cce903d28cabf8cdc2f63834b17cf353e7c92630969a60b9594e24e34b0d211"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/sampler-ui.js",
+      "bytes": 30509,
+      "sha256": "fc113757a594d17569e588a6ab86409ba980027dc386b229331c30e23f4296a3"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/sampler.css",
+      "bytes": 29431,
+      "sha256": "d9b4dc8762a27a6133e7d453aca96037242effa7ffa2ef55e9ea70bcb6781543"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/sidechain-processor.js",
+      "bytes": 2732,
+      "sha256": "633da90a396dee100aec5f7fcbe39f0f040f05185912c126b6550f4fa9de1949"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/smart-loop.js",
+      "bytes": 4191,
+      "sha256": "4e39d93e52642d1b4e22bc39c845ceb5e4b607e51c5de2487876ff69d2d87a50"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/studio-workflows.js",
+      "bytes": 21101,
+      "sha256": "6bba9ca56d9432955b04d5e8ae26d6fec0b90468834012ac02819145c5139657"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/studio.css",
+      "bytes": 24776,
+      "sha256": "2e9bae176451b794bd1f87771162f2363c442bd8b94a4088136d032017893f11"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/style.css",
+      "bytes": 17169,
+      "sha256": "b32f98c442e7db5e653b553ad2dfee6c538b7da5b3c9e0f37b46e3bac37f3929"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/timeline.js",
+      "bytes": 4553,
+      "sha256": "8be4aed2b6e8b0b9589918c3e0d7b6412b3023fe5acc45fbbd675cc546859d4c"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/timing-correction-view.js",
+      "bytes": 5456,
+      "sha256": "a757e63706079c36475ab1976706a7a3a65315dad81c0047726fa2e01d4271fa"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/track-actions.js",
+      "bytes": 4218,
+      "sha256": "decdc0227b37218fde80dcaa9a9b3bcc2fca47d9b536419629ec894be5441500"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/track-duplicate.js",
+      "bytes": 2330,
+      "sha256": "3f44ba3994240b676973b13dc7b5fd4a6e0af0e8934fbf21099649b674329324"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/track-ui.js",
+      "bytes": 3655,
+      "sha256": "2e120d814d1c9b2a47dbf130bb36c26201b8337f1167a064342b4e8256c45ce0"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/transport-shortcuts.js",
+      "bytes": 836,
+      "sha256": "899cc3e445279190e382f7e5d04bf26c23369be6d3bab97dd0d4762ddfb43365"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/ui-controls.js",
+      "bytes": 9630,
+      "sha256": "3131cbef67b0b10a20d4d24ef04e2281299b707d894247928595e8ea24fa3846"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/waveform-peaks.js",
+      "bytes": 3161,
+      "sha256": "de1ef83be4f7629ce815564ad8a7d56789ece4e9acf639a0daf027baba2438de"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/waveform.js",
+      "bytes": 2166,
+      "sha256": "f21258633e30c23dd5c028733192164b88d88b48866715dd75e924948b7b1f32"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/workspace-layout.js",
+      "bytes": 8565,
+      "sha256": "4ad7e57c7dd57bef62e7bd4293d88861e7fb46799a7662757a4b4c04e349a949"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/workspace-ui.js",
+      "bytes": 17040,
+      "sha256": "048db6a91d940ad22dd80d801a59d4abc78c78055cdd3f2fed3b8e438277c8fc"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/src/workspace.css",
+      "bytes": 50670,
+      "sha256": "be14e36eb6ad95d52b37fcd243e79d546c99e07ea125783454f3726465b36bdc"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/vendor/fflate/LICENSE.txt",
+      "bytes": 1069,
+      "sha256": "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/vendor/fflate/fflate.js",
+      "bytes": 89198,
+      "sha256": "8cc1f687e0159e977addb6b85e274dbd11e622cf151f4fcb7b85d49622ea43e7"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/vendor/lamejs/LGPL-3.0.txt",
+      "bytes": 7652,
+      "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/vendor/lamejs/README.md",
+      "bytes": 496,
+      "sha256": "6a3d1350ade620d659af1ccc9d81cd8fe9e71276ac88e66cf0bbd5cb6ee0dba6"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/vendor/lamejs/UPSTREAM-LICENSE-NOTICE.txt",
+      "bytes": 424,
+      "sha256": "cd144ca132e3842b01f5ed2d6f3a32141e24a1cc15e115aa5f19a2294ce0a379"
+    },
+    {
+      "path": "assets/8aa199574dc9e864cbf6/vendor/lamejs/lamejs.js",
+      "bytes": 259508,
+      "sha256": "1c5f944911ccf2f6e29ab36c2e568363210ab16f50c0d76077060f40ecf91d28"
+    },
+    {
+      "path": "deployment.json",
+      "bytes": 98,
+      "sha256": "734cde1409e263961367de5995a1166b0d22ce358c85ea26ee3ee0ddd1118d33"
+    },
+    {
+      "path": "icons/apple-touch-icon.png",
+      "bytes": 43785,
+      "sha256": "73be0d4b8dfa8f6371ab819bd4c384fa772d4882f4aed7060cdc6ecd5c8ac4e9"
+    },
+    {
+      "path": "icons/icon-1024.png",
+      "bytes": 1185535,
+      "sha256": "e428a74ebf4031e1d1df096f746b8174ed9d44335ab900389234496c9ba64997"
+    },
+    {
+      "path": "icons/icon-192.png",
+      "bytes": 49093,
+      "sha256": "9b8e72ed65c185f3eb54810c6f4dbfea20570b1ddcf55a3bc15dd53112d53e97"
+    },
+    {
+      "path": "icons/icon-512.png",
+      "bytes": 308821,
+      "sha256": "336ac472744a30d7ada8fc0c2e51aad0981e114e033a7bb7aa95c1b51da62225"
+    },
+    {
+      "path": "icons/icon-maskable-512.png",
+      "bytes": 136817,
+      "sha256": "3b03e466d15dfde1057f303922139fde019e2ab00cb713d9c420b6033a573a91"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1638,
+      "sha256": "1035e10a7a4877b85310d6e308924aa1609864c67c6d0db955aca7e6edf299cb"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 804,
+      "sha256": "9071a9865e0cb17d6536f354d5dcb92a33d61ed17640a4df29d67748548ab7ef"
+    },
+    {
+      "path": "service-worker.js",
+      "bytes": 12165,
+      "sha256": "6d7990db0d5c54e67c2396c878fc3035a7782a2b46372edd6579f96471300dc8"
+    },
+    {
+      "path": "version.json",
+      "bytes": 35,
+      "sha256": "421fa0c3f5f2d3115715d79d688e6507348e1fc908e20a5cc3a4ff4c377f0cda"
+    }
+  ]
+}

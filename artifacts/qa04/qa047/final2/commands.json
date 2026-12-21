@@ -1,0 +1,110 @@
+[
+  {
+    "name": "node",
+    "command": "npm.cmd test",
+    "started": "2026-12-21T19:30:23.457Z",
+    "finished": "2026-12-21T19:30:44.942Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final2\\node.log",
+    "build": "b166b7e2818e235e130b"
+  },
+  {
+    "name": "loop",
+    "command": "node --test tests/loop-studio.test.js",
+    "started": "2026-12-21T19:30:44.976Z",
+    "finished": "2026-12-21T19:30:46.914Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final2\\loop.log",
+    "build": "b166b7e2818e235e130b"
+  },
+  {
+    "name": "build",
+    "command": "npm.cmd run build",
+    "started": "2026-12-21T19:30:46.973Z",
+    "finished": "2026-12-21T19:30:51.463Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final2\\build.log",
+    "build": "b166b7e2818e235e130b"
+  },
+  {
+    "name": "deterministic",
+    "command": "node scripts/verify-ui-build.mjs",
+    "started": "2026-12-21T19:30:51.529Z",
+    "finished": "2026-12-21T19:31:03.389Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final2\\deterministic.log",
+    "build": "b166b7e2818e235e130b"
+  },
+  {
+    "name": "canonical",
+    "command": "node scripts/verify-qa047-canonical.mjs",
+    "started": "2026-12-21T19:31:03.430Z",
+    "finished": "2026-12-21T19:31:23.849Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final2\\canonical.log",
+    "build": "b166b7e2818e235e130b"
+  },
+  {
+    "name": "master-firefox",
+    "command": "node scripts/run-qa047-master.mjs",
+    "started": "2026-12-21T19:31:23.883Z",
+    "finished": "2026-12-21T19:33:01.833Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final2\\master-firefox.log",
+    "build": "b166b7e2818e235e130b"
+  },
+  {
+    "name": "master-edge",
+    "command": "set EHS_QA_BROWSER=chromium&& node scripts/run-qa047-master.mjs",
+    "started": "2026-12-21T19:33:01.876Z",
+    "finished": "2026-12-21T19:34:37.075Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final2\\master-edge.log",
+    "build": "b166b7e2818e235e130b"
+  },
+  {
+    "name": "master-float",
+    "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/inspect-qa046-master.mjs",
+    "started": "2026-12-21T19:34:37.113Z",
+    "finished": "2026-12-21T19:35:00.116Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final2\\master-float.log",
+    "build": "b166b7e2818e235e130b"
+  },
+  {
+    "name": "recording-latency",
+    "command": "node scripts/run-qa047-recording.mjs",
+    "started": "2026-12-21T19:35:00.151Z",
+    "finished": "2026-12-21T19:35:22.539Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final2\\recording-latency.log",
+    "build": "b166b7e2818e235e130b"
+  },
+  {
+    "name": "ui",
+    "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa047/final2/ui",
+    "started": "2026-12-21T19:35:22.595Z",
+    "finished": "2026-12-21T19:36:25.778Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final2\\ui.log",
+    "build": "b166b7e2818e235e130b"
+  },
+  {
+    "name": "pwa",
+    "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-pwa-update-qa.mjs",
+    "started": "2026-12-21T19:36:25.821Z",
+    "finished": "2026-12-21T19:37:50.351Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final2\\pwa.log",
+    "build": "b166b7e2818e235e130b"
+  },
+  {
+    "name": "diff",
+    "command": "git --no-pager diff --check",
+    "started": "2026-12-21T19:37:50.384Z",
+    "finished": "2026-12-21T19:37:50.953Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final2\\diff.log",
+    "build": "b166b7e2818e235e130b"
+  }
+]

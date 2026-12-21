@@ -1,0 +1,28 @@
+--- ff551/src/app.js
++++ b166b7e2818e235e130b/src/app.js
+@@ -216,7 +216,7 @@
+  const dpr=Math.min(devicePixelRatio||1,2),origin=timelineContentOrigin(ruler,arrangement),left=Math.max(0,arrangement.scrollLeft-origin),width=Math.max(1,Math.min(arrangement.clientWidth,lane.scrollWidth-left)),height=Math.max(1,lane.clientHeight);
+  canvas.style.left=`${left}px`;canvas.style.width=`${width}px`;canvas.width=Math.ceil(width*dpr);canvas.height=Math.ceil(height*dpr);
+  const context=canvas.getContext('2d');context.scale(dpr,dpr);context.clearRect(0,0,width,height);
+- const range=effectiveMasterRange(),rangeStart=range.startBeat*60/project.bpm,rangeEnd=range.endBeat*60/project.bpm;
++ context.globalAlpha=1;
+  const pixelsPerSecond=timelineScale().pixelsPerBeat*project.bpm/60,bins=masterWavePeaks.channels[0].minimum.length;
+  for(let channel=0;channel<Math.min(2,masterWavePeaks.channels.length);channel++){
+   const peaks=masterWavePeaks.channels[channel],center=height*(channel===0?.27:.73),amplitude=height*.22;
+@@ -227,7 +227,6 @@
+    const first=Math.max(0,Math.min(bins-1,Math.floor(fromSeconds/masterWavePeaks.duration*bins))),last=Math.max(first+1,Math.min(bins,Math.ceil(toSeconds/masterWavePeaks.duration*bins)));
+    let minimum=1,maximum=-1;
+    for(let index=first;index<last;index++){minimum=Math.min(minimum,peaks.minimum[index]);maximum=Math.max(maximum,peaks.maximum[index])}
+-   context.globalAlpha=(fromSeconds<rangeEnd&&toSeconds>rangeStart)?1:.22;
+    context.moveTo(x+.5,center-maximum*amplitude);context.lineTo(x+.5,center-minimum*amplitude);
+   }
+   context.strokeStyle=channel===0?'#9ce8d6':'#72bfb0';context.lineWidth=1;context.stroke();
+--- ff551/src/master-waveform.js
++++ b166b7e2818e235e130b/src/master-waveform.js
+@@ -58,5 +58,5 @@
+  });
+  const ids=new Set();for(const track of tracks){for(const clip of track.clips)if(clip.asset)ids.add(clip.asset);if(track.sampler?.asset)ids.add(track.sampler.asset);for(const pad of track.drumRack?.pads||[])if(pad.asset)ids.add(pad.asset)}
+  const sources=[...ids].sort().map(id=>{const buffer=buffers.get(id);if(!buffer)return[id,0];if(!renderedBufferIds.has(buffer))renderedBufferIds.set(buffer,++renderedBufferId);return[id,renderedBufferIds.get(buffer)]});
+- return JSON.stringify({bpm:project.bpm,tracks,masterFx:project.masterFx,masterSettings,mastering,sources});
++ return JSON.stringify({bpm:project.bpm,patternBeats:project.patternBeats||16,tracks,masterFx:project.masterFx,masterSettings,mastering,sources});
+ }

@@ -1,0 +1,10 @@
+{
+  "beforeBuild": "ff551597aa919f2c7971",
+  "afterBuild": "b166b7e2818e235e130b",
+  "assetCount": 116,
+  "changedAssets": [
+    "src/app.js",
+    "src/master-waveform.js"
+  ],
+  "audioEngineSchedulerDspCaptureWorkerAndCssUnchanged": true
+}

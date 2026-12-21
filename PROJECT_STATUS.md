@@ -1,5 +1,10 @@
 # EggHeadStudio DAW — Project Status
 
+## Current QA-04.7 owner-testing checkpoint
+
+Current authority: [QA047 report](docs/QA047_REPORT.md). Local owner-testing build **b166b7e2818e235e130b**, **573/573 Node tests**, actual Firefox/Edge Master pixels and zero-error stereo float-WAV comparisons. Confirmed missing offline-suspend, whole-path range dimming and legacy revision-cache omissions were corrected. Shared microphone route alignment and streamed peak Workers are implemented. **Overall B:** exact remaining engineering and physical/human gates remain; QA-05 has not started. The owner has authorized publication directly to main. Fresh local checks passed; CI and public artifact verification must establish deployment success. Earlier checkpoint sections below are historical.
+
+
 > QA-04.6 Master waveform follow-up: `c349be11e738be78c6d7`. Automatic recovery, no timeline maintenance buttons, and no dependency on disabled mastering processors. [Details and validation](docs/MASTER_WAVEFORM.md). Earlier checkpoint notes below are historical.
 
 

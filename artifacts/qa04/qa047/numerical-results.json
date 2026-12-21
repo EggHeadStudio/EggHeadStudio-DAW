@@ -1,0 +1,577 @@
+{
+  "candidate": "b166b7e2818e235e130b",
+  "limits": {
+    "pcmMaximumError": 0.0001,
+    "pcmRmsError": 1e-06,
+    "deterministicSchedulerSeconds": 0.0001,
+    "digitalDryLeakageDb": -50,
+    "exactFramesAndFrequency": "unchanged"
+  },
+  "masterBrowsers": {
+    "master-firefox": {
+      "browser": "162.0",
+      "passed": true,
+      "build": "b166b7e2818e235e130b",
+      "states": [
+        {
+          "label": "new-two-microphones-transferred",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 2851,
+          "width": 934,
+          "height": 83,
+          "readyCount": 1,
+          "previewFrames": 366031
+        },
+        {
+          "label": "ehs-restored",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 5832,
+          "width": 934,
+          "height": 83,
+          "readyCount": 2,
+          "previewFrames": 366031
+        },
+        {
+          "label": "master-gain",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 5793,
+          "width": 934,
+          "height": 83,
+          "readyCount": 3,
+          "previewFrames": 366031
+        },
+        {
+          "label": "master-gain-undo",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 5832,
+          "width": 934,
+          "height": 83,
+          "readyCount": 4,
+          "previewFrames": 366031
+        },
+        {
+          "label": "master-gain-redo",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 5793,
+          "width": 934,
+          "height": 83,
+          "readyCount": 5,
+          "previewFrames": 366031
+        },
+        {
+          "label": "master-effect-added",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 6202,
+          "width": 934,
+          "height": 83,
+          "readyCount": 6,
+          "previewFrames": 366031
+        },
+        {
+          "label": "mastering-preset",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 6716,
+          "width": 934,
+          "height": 83,
+          "readyCount": 7,
+          "previewFrames": 366031
+        },
+        {
+          "label": "playing-edit",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 6699,
+          "width": 934,
+          "height": 83,
+          "readyCount": 8,
+          "previewFrames": 366031
+        },
+        {
+          "label": "stopped",
+          "build": "b166b7e2818e235e130b",
+          "status": "Updating waveform...",
+          "nonzero": 6699,
+          "width": 934,
+          "height": 83,
+          "readyCount": 8,
+          "previewFrames": 366031
+        },
+        {
+          "label": "width-320",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 4015,
+          "width": 320,
+          "height": 83,
+          "readyCount": 8,
+          "previewFrames": 366031
+        },
+        {
+          "label": "width-360",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 4349,
+          "width": 360,
+          "height": 83,
+          "readyCount": 8,
+          "previewFrames": 366031
+        },
+        {
+          "label": "width-390",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 4630,
+          "width": 390,
+          "height": 83,
+          "readyCount": 8,
+          "previewFrames": 366031
+        },
+        {
+          "label": "width-430",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 4998,
+          "width": 430,
+          "height": 83,
+          "readyCount": 9,
+          "previewFrames": 366031
+        },
+        {
+          "label": "width-768",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 6699,
+          "width": 768,
+          "height": 83,
+          "readyCount": 9,
+          "previewFrames": 366031
+        },
+        {
+          "label": "width-844",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 6699,
+          "width": 844,
+          "height": 83,
+          "readyCount": 9,
+          "previewFrames": 366031
+        },
+        {
+          "label": "width-1280",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 6699,
+          "width": 1152,
+          "height": 83,
+          "readyCount": 9,
+          "previewFrames": 366031
+        },
+        {
+          "label": "width-1920",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 6699,
+          "width": 1792,
+          "height": 83,
+          "readyCount": 9,
+          "previewFrames": 366031
+        },
+        {
+          "label": "indexeddb-reloaded",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 6699,
+          "width": 934,
+          "height": 83,
+          "readyCount": 1,
+          "previewFrames": 366031
+        },
+        {
+          "label": "offline-reloaded",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 6699,
+          "width": 934,
+          "height": 83,
+          "readyCount": 1,
+          "previewFrames": 366031
+        }
+      ],
+      "checks": [
+        {
+          "label": "restored-full-mix",
+          "pcm": {
+            "maxError": 0,
+            "rmsError": 0,
+            "peakError": 0,
+            "frames": 366031,
+            "channels": 2,
+            "sourceFrames": 366031
+          }
+        },
+        {
+          "label": "master-effect-mix",
+          "pcm": {
+            "maxError": 0,
+            "rmsError": 0,
+            "peakError": 0,
+            "frames": 366031,
+            "channels": 2,
+            "sourceFrames": 366031
+          }
+        },
+        {
+          "label": "range-independent",
+          "before": {
+            "count": 6,
+            "frames": 366031,
+            "width": 934,
+            "height": 83,
+            "maximumAlpha": 255,
+            "rgbaSha256": "4839eeec91d24c2007a6668f2fdda34051eedb765324fa169f3039afa4dea463"
+          },
+          "after": {
+            "count": 6,
+            "frames": 366031,
+            "width": 934,
+            "height": 83,
+            "maximumAlpha": 255,
+            "rgbaSha256": "4839eeec91d24c2007a6668f2fdda34051eedb765324fa169f3039afa4dea463"
+          }
+        },
+        {
+          "label": "processed-mastering",
+          "pcm": {
+            "maxError": 0,
+            "rmsError": 0,
+            "peakError": 0,
+            "frames": 366031,
+            "channels": 2,
+            "sourceFrames": 366031
+          }
+        },
+        {
+          "label": "ehs-export",
+          "name": "Untitled_Project.ehs"
+        },
+        {
+          "label": "clean-origin-ehs-restoration",
+          "pixels": 6699,
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s"
+        }
+      ],
+      "errors": [],
+      "console": []
+    },
+    "master-edge": {
+      "browser": "159.0.4402.72",
+      "passed": true,
+      "build": "b166b7e2818e235e130b",
+      "states": [
+        {
+          "label": "new-two-microphones-transferred",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 2774,
+          "width": 924,
+          "height": 83,
+          "readyCount": 1,
+          "previewFrames": 366031
+        },
+        {
+          "label": "ehs-restored",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 5391,
+          "width": 924,
+          "height": 83,
+          "readyCount": 2,
+          "previewFrames": 366031
+        },
+        {
+          "label": "master-gain",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 5368,
+          "width": 924,
+          "height": 83,
+          "readyCount": 3,
+          "previewFrames": 366031
+        },
+        {
+          "label": "master-gain-undo",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 5391,
+          "width": 924,
+          "height": 83,
+          "readyCount": 4,
+          "previewFrames": 366031
+        },
+        {
+          "label": "master-gain-redo",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 5368,
+          "width": 924,
+          "height": 83,
+          "readyCount": 5,
+          "previewFrames": 366031
+        },
+        {
+          "label": "master-effect-added",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 5955,
+          "width": 924,
+          "height": 83,
+          "readyCount": 6,
+          "previewFrames": 366031
+        },
+        {
+          "label": "mastering-preset",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 5912,
+          "width": 924,
+          "height": 83,
+          "readyCount": 7,
+          "previewFrames": 366031
+        },
+        {
+          "label": "playing-edit",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 5876,
+          "width": 924,
+          "height": 83,
+          "readyCount": 8,
+          "previewFrames": 366031
+        },
+        {
+          "label": "stopped",
+          "build": "b166b7e2818e235e130b",
+          "status": "Updating waveform...",
+          "nonzero": 6101,
+          "width": 924,
+          "height": 83,
+          "readyCount": 8,
+          "previewFrames": 366031
+        },
+        {
+          "label": "width-320",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 3420,
+          "width": 320,
+          "height": 83,
+          "readyCount": 8,
+          "previewFrames": 366031
+        },
+        {
+          "label": "width-360",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 3737,
+          "width": 360,
+          "height": 83,
+          "readyCount": 8,
+          "previewFrames": 366031
+        },
+        {
+          "label": "width-390",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 3999,
+          "width": 390,
+          "height": 83,
+          "readyCount": 9,
+          "previewFrames": 366031
+        },
+        {
+          "label": "width-430",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 4344,
+          "width": 430,
+          "height": 83,
+          "readyCount": 9,
+          "previewFrames": 366031
+        },
+        {
+          "label": "width-768",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 5876,
+          "width": 768,
+          "height": 83,
+          "readyCount": 9,
+          "previewFrames": 366031
+        },
+        {
+          "label": "width-844",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 5876,
+          "width": 844,
+          "height": 83,
+          "readyCount": 9,
+          "previewFrames": 366031
+        },
+        {
+          "label": "width-1280",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 5876,
+          "width": 1142,
+          "height": 83,
+          "readyCount": 9,
+          "previewFrames": 366031
+        },
+        {
+          "label": "width-1920",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 5876,
+          "width": 1782,
+          "height": 83,
+          "readyCount": 9,
+          "previewFrames": 366031
+        },
+        {
+          "label": "indexeddb-reloaded",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 5876,
+          "width": 924,
+          "height": 83,
+          "readyCount": 1,
+          "previewFrames": 366031
+        },
+        {
+          "label": "offline-reloaded",
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s",
+          "nonzero": 5876,
+          "width": 924,
+          "height": 83,
+          "readyCount": 1,
+          "previewFrames": 366031
+        }
+      ],
+      "checks": [
+        {
+          "label": "restored-full-mix",
+          "pcm": {
+            "maxError": 0,
+            "rmsError": 0,
+            "peakError": 0,
+            "frames": 366031,
+            "channels": 2,
+            "sourceFrames": 366031
+          }
+        },
+        {
+          "label": "master-effect-mix",
+          "pcm": {
+            "maxError": 0,
+            "rmsError": 0,
+            "peakError": 0,
+            "frames": 366031,
+            "channels": 2,
+            "sourceFrames": 366031
+          }
+        },
+        {
+          "label": "range-independent",
+          "before": {
+            "count": 6,
+            "frames": 366031,
+            "width": 924,
+            "height": 83,
+            "maximumAlpha": 255,
+            "rgbaSha256": "7f7983105a8016b58278958813ff612a77efcec7f8c65208c8cc5653ceaf4af7"
+          },
+          "after": {
+            "count": 6,
+            "frames": 366031,
+            "width": 924,
+            "height": 83,
+            "maximumAlpha": 255,
+            "rgbaSha256": "7f7983105a8016b58278958813ff612a77efcec7f8c65208c8cc5653ceaf4af7"
+          }
+        },
+        {
+          "label": "processed-mastering",
+          "pcm": {
+            "maxError": 0,
+            "rmsError": 0,
+            "peakError": 0,
+            "frames": 366031,
+            "channels": 2,
+            "sourceFrames": 366031
+          }
+        },
+        {
+          "label": "ehs-export",
+          "name": "Untitled_Project.ehs"
+        },
+        {
+          "label": "clean-origin-ehs-restoration",
+          "pixels": 5876,
+          "build": "b166b7e2818e235e130b",
+          "status": "Final output \u00b7 8.3 s"
+        }
+      ],
+      "errors": [],
+      "console": []
+    }
+  },
+  "actualUiFloatWav": {
+    "frames": 366031,
+    "sampleRate": 44100,
+    "channels": 2,
+    "maximumError": 0,
+    "rmsError": 0,
+    "envelopeMaximumError": 0,
+    "bins": 997
+  },
+  "recordingLatency": {
+    "preferences": {
+      "offsetMs": 50,
+      "outputRoute": "system"
+    },
+    "observation": {
+      "seconds": 0.10083333333333333,
+      "source": "loopback",
+      "roundTripSeconds": 0.09566666666666666,
+      "lookaheadSeconds": 0.005166666666666667,
+      "classification": "measured",
+      "manualOffsetMs": 50,
+      "totalSeconds": 0.15083333333333332,
+      "reported": {
+        "baseLatency": 0.01,
+        "outputLatency": 0.04
+      },
+      "inputLatencyMeasured": true,
+      "route": {
+        "inputDeviceId": "synthetic-7b",
+        "outputDeviceId": "system-default",
+        "sampleRate": 48000,
+        "profile": "raw",
+        "outputRoute": "system"
+      },
+      "calibrationStatus": "current"
+    }
+  },
+  "manualPlacementErrorSeconds": 0,
+  "scope": "Controlled generated MediaStreams and real persisted PCM/assets; no physical microphone/speaker or all-load certification."
+}

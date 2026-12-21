@@ -1,0 +1,101 @@
+[
+  {
+    "name": "node",
+    "command": "npm.cmd test",
+    "started": "2026-12-21T18:38:30.883Z",
+    "finished": "2026-12-21T18:38:52.386Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\candidate-4\\node.log",
+    "build": "ff551597aa919f2c7971"
+  },
+  {
+    "name": "loop",
+    "command": "node --test tests/loop-studio.test.js",
+    "started": "2026-12-21T18:38:52.417Z",
+    "finished": "2026-12-21T18:38:54.214Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\candidate-4\\loop.log",
+    "build": "ff551597aa919f2c7971"
+  },
+  {
+    "name": "build",
+    "command": "npm.cmd run build",
+    "started": "2026-12-21T18:38:54.280Z",
+    "finished": "2026-12-21T18:38:58.298Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\candidate-4\\build.log",
+    "build": "ff551597aa919f2c7971"
+  },
+  {
+    "name": "deterministic",
+    "command": "node scripts/verify-ui-build.mjs",
+    "started": "2026-12-21T18:38:58.358Z",
+    "finished": "2026-12-21T18:39:09.497Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\candidate-4\\deterministic.log",
+    "build": "ff551597aa919f2c7971"
+  },
+  {
+    "name": "sync",
+    "command": "node scripts/measure-qa046-sync.mjs",
+    "started": "2026-12-21T18:39:09.538Z",
+    "finished": "2026-12-21T18:39:13.296Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\candidate-4\\sync.log",
+    "build": "ff551597aa919f2c7971"
+  },
+  {
+    "name": "acoustics",
+    "command": "node scripts/measure-qa046-acoustics.mjs",
+    "started": "2026-12-21T18:39:13.342Z",
+    "finished": "2026-12-21T18:39:17.311Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\candidate-4\\acoustics.log",
+    "build": "ff551597aa919f2c7971"
+  },
+  {
+    "name": "production",
+    "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa047/candidate-4/intelligent-production",
+    "started": "2026-12-21T18:39:17.372Z",
+    "finished": "2026-12-21T18:41:33.985Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\candidate-4\\production.log",
+    "build": "ff551597aa919f2c7971"
+  },
+  {
+    "name": "master-firefox",
+    "command": "node scripts/run-qa047-master.mjs",
+    "started": "2026-12-21T18:41:34.024Z",
+    "finished": "2026-12-21T18:43:07.564Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\candidate-4\\master-firefox.log",
+    "build": "ff551597aa919f2c7971"
+  },
+  {
+    "name": "master-edge",
+    "command": "set EHS_QA_BROWSER=chromium&& node scripts/run-qa047-master.mjs",
+    "started": "2026-12-21T18:43:07.600Z",
+    "finished": "2026-12-21T18:44:41.647Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\candidate-4\\master-edge.log",
+    "build": "ff551597aa919f2c7971"
+  },
+  {
+    "name": "master-float",
+    "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/inspect-qa046-master.mjs",
+    "started": "2026-12-21T18:44:41.686Z",
+    "finished": "2026-12-21T18:45:03.696Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\candidate-4\\master-float.log",
+    "build": "ff551597aa919f2c7971"
+  },
+  {
+    "name": "built",
+    "command": "node scripts/run-built-qa.mjs runAudioSampleLoopAcceptance runLoopInstrumentCaptureSmoke runLoopDrumCaptureSmoke runLoopMicrophoneStorageRecoveryAcceptance runRecordingStudioFaultRecoveryAcceptance runLoopTransportPauseResumeAcceptance runLoopCaptureInterruptionAcceptance runRecordingStudioInterruptionAcceptance",
+    "started": "2026-12-21T18:45:03.746Z",
+    "finished": "2026-12-21T18:46:57.442Z",
+    "exitCode": 1,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\candidate-4\\built.log",
+    "build": "ff551597aa919f2c7971"
+  }
+]

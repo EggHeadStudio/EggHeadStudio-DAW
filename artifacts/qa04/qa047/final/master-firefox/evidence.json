@@ -1,0 +1,469 @@
+{
+  "engine": "firefox",
+  "fixture": "production.ehs",
+  "fixtureSha256": "7df576eb81b4152d6d434066574d21c4fca2da793eeb3720440a79ac8f64b50d",
+  "errors": [],
+  "console": [],
+  "states": [
+    {
+      "label": "new-two-microphones-transferred",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 3086,
+      "width": 934,
+      "height": 83,
+      "readyCount": 1,
+      "previewFrames": 366031
+    },
+    {
+      "label": "ehs-restored",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 5832,
+      "width": 934,
+      "height": 83,
+      "readyCount": 2,
+      "previewFrames": 366031
+    },
+    {
+      "label": "master-gain",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 5793,
+      "width": 934,
+      "height": 83,
+      "readyCount": 3,
+      "previewFrames": 366031
+    },
+    {
+      "label": "master-gain-undo",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 5832,
+      "width": 934,
+      "height": 83,
+      "readyCount": 4,
+      "previewFrames": 366031
+    },
+    {
+      "label": "master-gain-redo",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 5793,
+      "width": 934,
+      "height": 83,
+      "readyCount": 5,
+      "previewFrames": 366031
+    },
+    {
+      "label": "master-effect-added",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 6202,
+      "width": 934,
+      "height": 83,
+      "readyCount": 6,
+      "previewFrames": 366031
+    },
+    {
+      "label": "mastering-preset",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 6698,
+      "width": 934,
+      "height": 83,
+      "readyCount": 7,
+      "previewFrames": 366031
+    },
+    {
+      "label": "playing-edit",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 6691,
+      "width": 934,
+      "height": 83,
+      "readyCount": 8,
+      "previewFrames": 366031
+    },
+    {
+      "label": "stopped",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Updating waveform...",
+      "nonzero": 6691,
+      "width": 934,
+      "height": 83,
+      "readyCount": 8,
+      "previewFrames": 366031
+    },
+    {
+      "label": "width-320",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 4012,
+      "width": 320,
+      "height": 83,
+      "readyCount": 8,
+      "previewFrames": 366031
+    },
+    {
+      "label": "width-360",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 4346,
+      "width": 360,
+      "height": 83,
+      "readyCount": 8,
+      "previewFrames": 366031
+    },
+    {
+      "label": "width-390",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 4627,
+      "width": 390,
+      "height": 83,
+      "readyCount": 8,
+      "previewFrames": 366031
+    },
+    {
+      "label": "width-430",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 4994,
+      "width": 430,
+      "height": 83,
+      "readyCount": 8,
+      "previewFrames": 366031
+    },
+    {
+      "label": "width-768",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 6691,
+      "width": 768,
+      "height": 83,
+      "readyCount": 8,
+      "previewFrames": 366031
+    },
+    {
+      "label": "width-844",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 6691,
+      "width": 844,
+      "height": 83,
+      "readyCount": 9,
+      "previewFrames": 366031
+    },
+    {
+      "label": "width-1280",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 6691,
+      "width": 1152,
+      "height": 83,
+      "readyCount": 9,
+      "previewFrames": 366031
+    },
+    {
+      "label": "width-1920",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 6691,
+      "width": 1792,
+      "height": 83,
+      "readyCount": 9,
+      "previewFrames": 366031
+    },
+    {
+      "label": "indexeddb-reloaded",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 6691,
+      "width": 934,
+      "height": 83,
+      "readyCount": 1,
+      "previewFrames": 366031
+    },
+    {
+      "label": "offline-reloaded",
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s",
+      "nonzero": 6691,
+      "width": 934,
+      "height": 83,
+      "readyCount": 1,
+      "previewFrames": 366031
+    }
+  ],
+  "checks": [
+    {
+      "label": "restored-full-mix",
+      "pcm": {
+        "maxError": 0,
+        "rmsError": 0,
+        "peakError": 0,
+        "frames": 366031,
+        "channels": 2,
+        "sourceFrames": 366031
+      }
+    },
+    {
+      "label": "master-effect-mix",
+      "pcm": {
+        "maxError": 0,
+        "rmsError": 0,
+        "peakError": 0,
+        "frames": 366031,
+        "channels": 2,
+        "sourceFrames": 366031
+      }
+    },
+    {
+      "label": "range-independent",
+      "before": {
+        "count": 6,
+        "frames": 366031
+      },
+      "after": {
+        "count": 6,
+        "frames": 366031
+      }
+    },
+    {
+      "label": "processed-mastering",
+      "pcm": {
+        "maxError": 0,
+        "rmsError": 0,
+        "peakError": 0,
+        "frames": 366031,
+        "channels": 2,
+        "sourceFrames": 366031
+      }
+    },
+    {
+      "label": "ehs-export",
+      "name": "Untitled_Project.ehs"
+    },
+    {
+      "label": "clean-origin-ehs-restoration",
+      "pixels": 6691,
+      "build": "8aa199574dc9e864cbf6",
+      "status": "Final output · 8.3 s"
+    }
+  ],
+  "server": {
+    "buildId": "8aa199574dc9e864cbf6",
+    "testFixtureRevision": "71bd0ef9a8af0dd9350b01521eab1eefddc152650bf32bea3c5d5def6426cc13",
+    "sourceRevision": "b6c325fedf8e95421df9c16219bf48e881785336",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/8aa199574dc9e864cbf6/src/"
+  },
+  "browserVersion": "162.0",
+  "contents": {
+    "tracks": [
+      {
+        "name": "Drum Rack 1",
+        "type": "drums",
+        "recordings": 0,
+        "arrangementClips": 3,
+        "effects": []
+      },
+      {
+        "name": "Sampler 1",
+        "type": "sampler",
+        "recordings": 0,
+        "arrangementClips": 3,
+        "effects": [
+          "compressor"
+        ]
+      },
+      {
+        "name": "Mobile synthetic take",
+        "type": "audio",
+        "recordings": 1,
+        "arrangementClips": 1,
+        "effects": [
+          "eq"
+        ]
+      },
+      {
+        "name": "QA046 gained input",
+        "type": "audio",
+        "recordings": 1,
+        "arrangementClips": 1,
+        "effects": []
+      },
+      {
+        "name": "Microphone 3",
+        "type": "audio",
+        "recordings": 2,
+        "arrangementClips": 1,
+        "effects": []
+      },
+      {
+        "name": "Microphone 4",
+        "type": "audio",
+        "recordings": 2,
+        "arrangementClips": 1,
+        "effects": []
+      },
+      {
+        "name": "Audio Sample 5",
+        "type": "audio",
+        "recordings": 0,
+        "arrangementClips": 1,
+        "effects": []
+      }
+    ],
+    "masterEffects": {
+      "effects": []
+    },
+    "mastering": {
+      "mode": "advanced",
+      "preset": "Clean / Transparent",
+      "eq": {
+        "enabled": true,
+        "lowCut": 20,
+        "highCut": 20000,
+        "bands": [
+          {
+            "type": "lowshelf",
+            "frequency": 80,
+            "gain": 0,
+            "q": 0.707,
+            "enabled": true
+          },
+          {
+            "type": "peaking",
+            "frequency": 180,
+            "gain": 0,
+            "q": 1,
+            "enabled": true
+          },
+          {
+            "type": "peaking",
+            "frequency": 1223.0601088657368,
+            "gain": 1.761119891623391,
+            "q": 1,
+            "enabled": true
+          },
+          {
+            "type": "peaking",
+            "frequency": 1800,
+            "gain": 0,
+            "q": 1,
+            "enabled": true
+          },
+          {
+            "type": "peaking",
+            "frequency": 6000,
+            "gain": 0,
+            "q": 1,
+            "enabled": true
+          },
+          {
+            "type": "highshelf",
+            "frequency": 12000,
+            "gain": 0,
+            "q": 0.707,
+            "enabled": true
+          }
+        ]
+      },
+      "saturation": {
+        "enabled": false,
+        "drive": 1.5,
+        "mix": 0.15
+      },
+      "imager": {
+        "enabled": true,
+        "width": 0.8
+      },
+      "multiband": {
+        "enabled": true,
+        "crossovers": [
+          250,
+          2500
+        ],
+        "bands": [
+          {
+            "enabled": true,
+            "solo": false,
+            "threshold": -24,
+            "ratio": 2,
+            "attack": 0.01,
+            "release": 0.15,
+            "knee": 6,
+            "makeup": 0,
+            "outputGain": 0
+          },
+          {
+            "enabled": true,
+            "solo": false,
+            "threshold": -22,
+            "ratio": 2,
+            "attack": 0.01,
+            "release": 0.15,
+            "knee": 6,
+            "makeup": 0,
+            "outputGain": 0
+          },
+          {
+            "enabled": true,
+            "solo": false,
+            "threshold": -20,
+            "ratio": 2,
+            "attack": 0.005,
+            "release": 0.12,
+            "knee": 6,
+            "makeup": 0,
+            "outputGain": 0
+          }
+        ]
+      },
+      "chainOrder": [
+        "eq",
+        "saturation",
+        "imager",
+        "multiband"
+      ],
+      "chainBypass": false,
+      "limiter": {
+        "enabled": true,
+        "ceiling": -1.5,
+        "lookaheadMs": 5,
+        "release": 0.1
+      },
+      "inputGainDb": 0,
+      "outputGainDb": -2
+    }
+  },
+  "workspaceAudit": [
+    {
+      "view": "arrange",
+      "text": "Samples\nInstruments\nEffects\nSAMPLE BROWSER\n＋ Folder\n＋ Files\n▾\nFactory Library\n9\n⋯\n▾\nbass\n⋯\n♫ Sub Bass C2.wav\n▶\n＋\n⋯\n♫ Saw Bass C2.wav\n▶\n＋\n⋯\n▾\ndrums\n⋯\n♫ Kick.wav\n▶\n＋\n⋯\n♫ Snare.wav\n▶\n＋\n⋯\n♫ Closed Hat.wav\n▶\n＋\n⋯\n♫ Open Hat.wav\n▶\n＋\n⋯\n♫ Clap.wav\n▶\n＋\n⋯\n▾\nsynth\n⋯\n♫ Soft Saw C4.wav\n▶\n＋\n⋯\n♫ Pluck C4.wav\n▶\n＋\n⋯\n▾\nMy Samples\n16\n⋯\n♫ Rhythmic timing.wav\n▶\n＋\n⋯\n♫ Mobile synthetic take Take 1.wav\n▶\n＋\n⋯\n♫ Microphone 3 Take 1.wav\n▶\n＋\n⋯\n♫ Microphone 6 Take 1 Smart.wav\n▶\n＋\n⋯\n♫ Microphone 3 Take 1 Smart.wav\n▶\n＋\n⋯\n♫ Microphone 4 Take 1 Smart.wav\n▶\n＋\n⋯\n♫ QA046 gained input Take 1 Processed.wav\n▶\n＋\n⋯\n♫ Microphone 4 Take 1.wav\n▶\n＋\n⋯\n♫ Microphone 5 Take 1 Smart.wav\n▶\n＋\n⋯\n♫ QA046 gained input Take 1.wav\n▶\n＋\n⋯\n♫ My_Recording.wav\n▶\n＋\n⋯\n♫ Microphone 6 Take 1.wav\n▶\n＋\n⋯\n♫ Microphone 5 Take 1.wav\n▶\n＋\n⋯\n▾\nQA046 Studio\n⋯\n♫ mobile-production-processed.wav\n▶\n＋\n⋯\n♫ mobile-production-source.wav\n▶\n＋\n⋯\n♫ qa046-gained-microphone.wav\n▶\n＋\n⋯\n\nDrag samples to a track or click +. On mobile, + inserts at the snapped playhead on the selected Audio track.\n\n● Record Own Sample\nEdit\nSnap\nUndo\nRedo\nZoom 100%\nScroll / select\nSamples\nView / tools\nTRACKS\n1\n1.2\n1.3\n1.4\n2\n2.2\n2.3\n2.4\n3\n3.2\n3.3\n3.4\n4\n4.2\n4.3\n4.4\n5\n5.2\n5.3\n5.4\n6\n6.2\n6.3\n6.4\n7\n7.2\n7.3\n7.4\n8\n8.2\n8.3\n8.4\n9\n9.2\n9.3\n9.4\n10\n10.2\n10.3\n10.4\n11\n11.2\n11.3\n11.4\n12\n12.2\n12.3\n12.4\n13\n13.2\n13.3\n13.4\n14\n14.2\n14.3\n14.4\n15\n15.2\n15.3\n15.4\n16\n16.2\n16.3\n16.4\n17\n[\nLoop\n]\n▾\nDrum Rack 1\n⋯\nDrums\nExpand\nDrum Rack 1 1 · LOOP\nDrum Rack 1 1 · LOOP\nDrum Rack 1 1-bar loop · LOOP\nDrum Rack 1 1-bar loop copy · LOOP\nVolume\n85%\nPan\nC\nM\nS\nFX\nEdit\n▾\nSampler 1\n⋯\nSampler\nExpand\nSampler 1 1 · LOOP\nSampler 1 1 · LOOP\nSampler 1 4-bar loop · LOOP\nSampler 1 4-bar loop copy · LOOP\nVolume\n85%\nPan\nC\nM\nS\nFX\nEdit\n▾\nMobile synthetic take\n⋯\nAudio\nExpand\nMobile synthetic take Take 1.wav\nVolume\n70%\nPan\n15% L\nM\nS\nFX\nEdit\n▾\nQA046 gained input\n⋯\nAudio\nExpand\nQA046 gained input Take 1 Processed.wav\nVolume\n85%\nPan\nC\nM\nS\nFX\nEdit\n▾\nMicrophone 3\n⋯\nAudio\nExpand\nMicrophone 3 Take 1 Smart.wav · LOOP\nMicrophone 3 Take 1 Smart.wav · LOOP\nVolume\n85%\nPan\nC\nM\nS\nFX\nEdit\n▾\nMicrophone 4\n⋯\nAudio\nExpand\nMicrophone 4 Take 1 Smart.wav · LOOP\nMicrophone 4 Take 1 Smart.wav · LOOP\nVolume\n85%\nPan\nC\nM\nS\nFX\nEdit\n▾\nAudio Sample 5\n⋯\nAudio\nExpand\nmobile-production-processed.wav · LOOP\nmobile-production-processed.wav · LOOP\nVolume\n85%\nPan\nC\nM\nS\nFX\nEdit\n▾\nMaster\nFinal output · fixed bus\nFinal output · 8.3 s\nVolume\n+ Add Track\nDEVICES & CLIP EDITOR\nSelected: Drum Rack 1\nPresets\nAdd effect \nCompact devices\nHide devices\n\nAdd an effect to process this track during playback and WAV export.\n\nDrum Rack\n\nSelect or create a pattern\n\nDrum Rack Setup (pads & samples)\nClip Editor\nSelect a clip to adjust trim, fades, loop and gain."
+    },
+    {
+      "view": "loop",
+      "text": "Loop Studio\nUndo edit\nRedo edit\n▶ Play\n■ Stop\nTempo\nBPM\nCycle 4 bars\nMaster\n0.0%\nCapture mode · new layers\nBars\nRecording finishes at the selected bar length.\n＋ Microphone\n＋ Sampler\n＋ Drum Rack\nOther sources\nMicrophone profile\nStudio / Raw\nTiming / click\nBacking\nMIC\nMicrophone 3\n⋯\nAUDIO1 bars\nEdit layer\nReady\n● Record\nM\nS\nLayer capture\nSmart lengths\nRecord your phrase, then press Finish.\nBoundary Auto Sync\nMicrophone profile Studio / Raw\nLevel\nMIC\nMicrophone 4\n⋯\nAUDIO2 bars\nEdit layer\nReady\n● Record\nM\nS\nLayer capture\nSmart lengths\nRecord your phrase, then press Finish.\nBoundary Auto Sync\nMicrophone profile Studio / Raw\nLevel\nKEYS\nSampler 1\n⋯\nSAMPLER4 bars\nEdit layer\nReady\n● Record\nM\nS\nLayer capture\nSmart lengths\nRecord your phrase, then press Finish.\nLevel\nDRUMS\nDrum Rack 1\n⋯\nDRUMS1 bars\nEdit layer\nReady\n● Record\nM\nS\nLayer capture\nSmart lengths\nRecord your phrase, then press Finish.\nLevel\nAUDIO\nAudio Sample 5\n⋯\nAUDIO1 bars\nEdit layer\nReady\nM\nS\nLevel\nArrangement\nCopy editable layer material without removing the originals.\nDestination bar\nTransfer length\nCopy all layers to Arrangement\nCopy selected layers\n\nAuto Sync aligns loop boundaries. Free keeps the recorded length."
+    },
+    {
+      "view": "recording",
+      "text": "Recording Studio\n\nVocal & Live Instrument Recording · existing Audio tracks, one microphone input.\n\nUndo edit\nRedo edit\nFocus Mode\n\nUse headphones. Monitoring starts off; only the microphone is recorded.\n\nBacking tracks · choose tracks & levels\nRecording track\n+ Audio Recording Track\nTrack name\nArm\nCount-in\nMetronome\nRecord\nStop & Save Take\nCancel Recording\nReady\n00:00.000\nMicrophone inactive\nAdvanced recording settings\nInput / monitoring help\nMicrophone profile Studio / Raw\nRecording Timeline\nDrum Rack 1\nSampler 1\nMobile synthetic take\nQA046 gained input\nMicrophone 3\nMicrophone 4\nAudio Sample 5\nTake review\n\nReview takes below, then use Open in Arrangement or Sample Studio to continue editing.\n\nTake name\nActive · 00:01.000 · 1.700 s\nActivate\nPreview\nIntelligent Audio Sync...\nOpen in Arrangement\nOpen in Sample Studio\nEdit / remove take\nAbout takes"
+    },
+    {
+      "view": "sample",
+      "text": "Sample Studio\n\nRecord or load audio, select precisely, edit non-destructively, preview, then save a new processed sample.\n\nFocus Mode\n1 Record / Import\n2 Edit\n3 Process\n4 Preview\n5 Save\n1 Record / Import\n● Record New Sound\n■ Finish Recording\nCancel Recording\n＋ Edit Existing Sample\nDiscard Sample\nMicrophone idle\nInput −∞ dBFS\nMicrophone profile Studio / Raw\n▶ Play Selection\n▶ Preview Entire Sample\nLoop Preview\n■ Stop\nA/B original\nNo sample loaded\n2 Edit\n−\nZoom\n＋\nFit\nZoom selection\n0.000 s · 0 Hz\nZero-crossing snap: on\nUndo\nRedo\nS\nE\n\nDrag the S/E handles or waveform to set exact sample-frame boundaries. Pinch or use Zoom to navigate. Ctrl/Cmd+Z undo, Ctrl/Cmd+Y redo, Space previews the selection.\n\nSave / assign\nSample name \nSave Processed Sample\nCreate Sampler\nAdd to Drum Rack\nEdits do not modify the original recording.\n\nOutput: lossless 32-bit float WAV. Save creates a new library asset; the original is unchanged. Use Export Studio for song WAV/MP3."
+    },
+    {
+      "view": "master",
+      "text": "Mastering Studio\n\nShape your mix, compare before and after, then export.\n\nUndo edit\nRedo edit\nFocus Mode\nMode\nPreset\nSave preset…\nManage user presets\nReset\nPrepare A/B comparison\nFinal arrangement mix\nNo rendered mix\n▶ Play\n■ Stop\nA / B Compare\nExport Options\nPrepare an original and mastered comparison.\nMaster processing chain\nProcessing order\nFinal limiter is fixed after output gain.\nBypass mastering modules (limiter remains active)\nInput\nInput gain\n0.0 dB\nParametric EQ · six bands\nEQUALIZER\nActive\nEarlier\nLater\nCollapse\nExpand Master Parametric EQ\n20501002005001k2k5k10k20k-18-1201218EQ dBdBFS0-50-100\nEQ active\nEnabled\nType\nFrequency\n80 Hz\nGain\n1.2 dB\nQ\n0.7\nReset filter\nAnalyzer\nTap\nFFT\nSmoothing\nPeak hold\nPost-EQ mono FFT | 11.72 Hz/bin | -100 to 0 dBFS | silent\nHarmonic saturation\nSATURATION\nActive\nEarlier\nLater\nCollapse\nExpand Master Saturation\nDrive\n1.8\nWet mix\n12%\nStereo image\nUTILITY\nActive\nEarlier\nLater\nCollapse\nExpand Master Stereo Image\nWidth\n112%\n3-band compressor · Linkwitz–Riley 4th-order crossovers\nMULTIBAND\nActive\nGR: 0.0 / 0.0 / 0.0 dB\nEarlier\nLater\nCollapse\nExpand Master Multiband\nLow\nMid\nHigh\nLow / mid crossover\n250 Hz\nMid / high crossover\n2500 Hz\nOutput\nCollapse\nExpand Master Output\nGain\n0.0 dB\nLookahead peak limiter\nLIMITER\nActive\nCollapse\nExpand Master Limiter\nCeiling\n-1.0 dB\nLookahead\n5.0 ms\nRelease\n0.100 s\nAnalysis & audition\nAnalysis & monitoring\nMonitoring modes affect audition only, never the WAV render.\nAnalysis source\nCorrelation\n—\nBalance\n—\nMono level change\n—\nAudition\nLoudness-match A/B\nRender to compare loudness.\nRMS (not LUFS)\n—\nSample peak\n—\nIntegrated loudness\n—\nShort-term loudness · 3 s\n—\nMomentary loudness · 400 ms\n—\nLoudness range\n—\nTrue peak · 4× interpolation estimate\n—\nLimiter gain reduction\n0.0 dB\n\nReference target: −14 LUFS (guidance only; no loudness normalization). Limiter ceiling: -1.0 dBTP.\n\nRender a mix to compare before/after measurements.\n\nLoudness history · 400 ms / 100 ms hop\n\nLUFS uses K-weighted BS.1770 gating; true peak is a 4× oversampled estimate. Presets are starting points, not mastering guarantees."
+    },
+    {
+      "view": "export",
+      "text": "Export Studio\n\nFinish your audio, prepare release information, or package your release.\n\nFocus Mode\nAudio Export\nRelease Information\nRelease Package\nSelected Master range\nBeats 0.000 - 4.000 / 0:02\nExport full song\nEdit Master range\nAudio Export\nMode\nFormat\nApply Mastering Studio chain\nExpected duration\n0:08 (including effect tails)\nOutput\nStereo · 44.1 kHz · 320 kbps MP3\n\nWAV: 44.1 to 96 kHz. MP3: 44.1 or 48 kHz. Dither is available for integer WAV.\n\nRender & Export\nReady to export.\n\nMP3 is encoded locally with LAMEJS, a separately loaded LGPL-3.0 component. No audio is uploaded.\n\nEncoded file analysis\n\nFinal loudness and peak measurements will be calculated from the encoded file after export.\n\nRelease Information & Artwork\nRelease package ZIP\n\nPackage mastered deliverables and matching metadata/artwork; this is separate from the editable .EHS project.\n\nWAV\nMP3\nExport Release Package\n\nFor an editable project with embedded samples, use Project > Save .EHS. A release ZIP contains deliverables, not an editable project."
+    }
+  ],
+  "passed": true
+}

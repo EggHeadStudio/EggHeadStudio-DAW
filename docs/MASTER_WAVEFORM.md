@@ -1,4 +1,4 @@
-# Actual Master output waveform - QA-04.6
+# Actual Master output waveform
 
 The overview uses the full committed offline render, including stateful effects, sidechain and mastering. It is not a fabricated live meter or an invalid isolated-section render. Existing float WAV equivalence thresholds are unchanged.
 
@@ -6,7 +6,7 @@ Invalidation retains previous real peaks, dims them and labels Updating or Defer
 
 A bounded full-render policy now permits background refresh during playback for projects with <=16 tracks and <=30 seconds estimated duration. Requests coalesce over 500 ms with at least two seconds between starts. Recording, finalization and buffered recovery defer the work. Larger playing projects remain truthfully deferred until Stop. Isolated track waveform work is skipped while playing. These are preparation limits, not reductions in audio quality or effect bypasses.
 
-The ready event reports actual render milliseconds and whether playback was active. Peak extraction is still on the main thread; a dedicated peak Worker and general long-song mobile performance certification remain open. Read QA046_REPORT.md for actual update latency, continuity and float-render evidence on the final candidate.
+The ready event reports actual render milliseconds and whether playback was active. QA-04.7 moves peak extraction to a streamed owned Worker, transferring at most 262,144 copied frames at a time. Live AudioBuffer storage is never detached. Missing/failed Workers use the same chunked cooperative accumulator. General long-song mobile performance certification remains open. Read QA046_REPORT.md for actual update latency, continuity and float-render evidence on the final candidate.
 
 ## Owner-reported regression diagnostics
 
@@ -23,3 +23,15 @@ A reproduced renderer defect was an unconditional offline mastering AudioWorklet
 The retained published `704002...` artifact failed with an injected offline mastering module-load error on two audio tracks plus an empty third track. The corrected renderer produced a nonzero mix from the same project. Node regression cases cover missing offline AudioWorklet, rejected module loads with disabled processors, and explicit rejection for each enabled processor. This establishes that error path, not the exact exception in the owner's inaccessible original browser session. Existing projects, assets and update safety guards are preserved.
 
 Validation for build `c349be11e738be78c6d7`: **535/535 Node tests passed** (including seven focused renderer/recovery cases), build and Git whitespace checks passed. The actual overview-controller functions recover after one injected transient failure and stop after the initial attempt plus two retries for persistent failure. A disposable browser recorded two Smart microphone layers, transferred them to Arrangement and displayed actual Master pixels before Play / Play / Stop with offline mastering module loading deliberately rejected; no JS, console or HTTP errors and no maintenance controls. The normal native two-audio/empty-third-track comparison retained identical duration and left-channel Float32 SHA-256 before/after. Evidence: [before/after](../artifacts/qa04/qa046/master-auto-recovery/before-after.json), [normal render comparison](../artifacts/qa04/qa046/master-auto-recovery/normal-render-equivalence.json), [browser](../artifacts/qa04/qa046/master-auto-recovery/local-browser.json), [inspected screenshot](../artifacts/qa04/qa046/master-auto-recovery/master-waveform.png). The exact owner session exception remains unconfirmed.
+
+## QA-04.7: confirmed Firefox failure
+
+The actual public c349be11e738be78c6d7 production interface failed after two AudioWorklet microphone captures and Loop-to-Arrangement transfer in Firefox 162: `TypeError: ctx.suspend is not a function`. The browser supports offline rendering but does not implement offline suspension. This is a separate, concretely reproduced cause from the earlier optional mastering module failure above.
+
+The scheduler now feature-detects suspend/resume. Without them it prepares quantum-aligned source windows incrementally, yields to the UI, then starts one continuous native offline render. Stateful track/Master/sidechain/mastering processing remains intact. Sources are retained until completion; this fallback can use more memory for long dense projects and requires workload-specific measurement. No effects or acceptance thresholds are bypassed.
+
+Revision identity excludes labels, colors, layout, unused patterns, Loop-only material and export selection. It includes audible project fields, referenced patterns, source AudioBuffer identity, Master gain/effects and mastering. Asset hydration/replacement invalidates cached output. Revision/generation/abort checks run again after asynchronous peak preparation. Previous valid real peaks remain while a replacement is prepared. PWA replacement waits for pending/rendering output work as well as existing capture/export guards.
+
+See [QA047 report](QA047_REPORT.md) for exact candidate evidence and boundaries. Earlier c349 evidence above remains historical and did not establish Firefox compatibility. The owner's original EHS/browser details have been requested; no existing browser storage is cleared.
+
+The final QA-04.7 drawing correction preserves full waveform opacity independently of export selection. Range highlighting is a separate overlay. The previous Canvas path used the final segment's alpha for the whole channel; an actual-function regression and built-browser RGBA equality check now prevent that failure. Legacy global pattern length is also part of the audible revision key. See the current candidate report for exact build identities; earlier c349/ff551/8aa results remain historical.

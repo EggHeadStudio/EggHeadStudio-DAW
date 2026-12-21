@@ -1,0 +1,11 @@
+[
+  {
+    "name": "resources",
+    "command": "node scripts/run-qa047-resources.mjs",
+    "started": "2026-12-21T19:25:36.002Z",
+    "finished": "2026-12-21T19:29:00.065Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\resource-final1\\resources.log",
+    "build": "b166b7e2818e235e130b"
+  }
+]

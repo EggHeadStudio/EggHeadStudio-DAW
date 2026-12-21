@@ -7,7 +7,10 @@ export async function runUiAudit(page,{phase,root,identity,axePath}){
  const capture=async name=>{
   const record={name,screenshots:[]};
   for(const [size,width,height]of [['desktop',1280,900],['mobile',390,844]]){
-   await page.setViewportSize({width,height});await page.evaluate(()=>window.scrollTo(0,0));
+   await page.setViewportSize({width,height});await page.evaluate(()=>{window.scrollTo(0,0);return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))) });
+   if(name==='export'||name==='export-range'){
+    const geometry=await page.evaluate(()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('#main *')].map(e=>{const r=e.getBoundingClientRect();return{id:e.id,class:String(e.className),right:r.right,width:r.width}}).filter(r=>r.width>0&&r.right>innerWidth+1)}));record.layout||=[];record.layout.push({size,...geometry});if(geometry.scrollWidth>width+1)evidence.failures.push({name:`${name}-${size}-page-overflow`,geometry});
+   }
    if(name==='sample')await page.waitForFunction(()=>{
     const canvas=document.querySelector('#sampleWave'),end=document.querySelector('#endMarker'),start=document.querySelector('#startMarker'),viewport=document.querySelector('#waveViewport');
     const frames=Number(canvas.dataset.length),expectedEnd=Number(canvas.dataset.end)/frames*canvas.clientWidth,expectedStart=Number(canvas.dataset.start)/frames*canvas.clientWidth;

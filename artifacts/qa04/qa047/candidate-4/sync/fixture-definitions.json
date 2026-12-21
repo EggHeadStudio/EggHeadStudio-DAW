@@ -1,0 +1,64 @@
+{
+  "seed": 46,
+  "durationSeconds": 5,
+  "tempos": [
+    80,
+    120,
+    180
+  ],
+  "sampleRates": [
+    44100,
+    48000
+  ],
+  "offsetSeconds": [
+    0.03,
+    -0.03,
+    0.035,
+    -0.025,
+    0.025,
+    -0.03,
+    0.03,
+    -0.02
+  ],
+  "rhythmicFrequencies": [
+    80,
+    440,
+    1000,
+    8000
+  ],
+  "otherMaterials": [
+    "sustained",
+    "vocal-like",
+    "polyphonic",
+    "noise",
+    "silence"
+  ],
+  "targets": {
+    "declaredBeforeExecution": true,
+    "recording": {
+      "maximumGainDb": 24,
+      "ceilingDb": -1,
+      "silenceRmsDb": -70,
+      "noiseGuard": "no automatic boost of stationary noise",
+      "rawMaximumPcmError": 0
+    },
+    "rhythmicWarp": {
+      "onsetErrorAfterMs": 5,
+      "onsetErrorReductionMinimum": 0.7,
+      "pitchCentsMaximum": 10,
+      "stereoCoherenceMaximumError": 0.000001,
+      "originalMaximumError": 0,
+      "targetFrames": "exact",
+      "maximumLocalRatio": 2,
+      "peakMaximum": 1
+    },
+    "aec": {
+      "erleSteadyDbMinimum": 12,
+      "desiredAttenuationDbMaximum": 1,
+      "desiredSignalSnrDbMinimum": 15,
+      "originalMaximumError": 0,
+      "mode": "experimental post-capture only",
+      "scope": "linear acoustic reference; no universal removal or physical-device certification"
+    }
+  }
+}

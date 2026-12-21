@@ -67,6 +67,6 @@ export function renderProfessionalLoopStudio(project,assets,buffers,loopLengths=
   <div class="loop-layers loop-card-grid">${cards||'<p class="loop-empty">Add a microphone, sample or instrument layer. Record a part, finish, then build your next layer while it plays.</p>'}</div>
 
   <section class="loop-transfer-all"><div><strong>Arrangement</strong><span>Copy editable layer material without removing the originals.</span></div><label>Destination bar <input data-loop-all-destination type="number" min="1" max="1000001" step="1" value="1"></label><label>Transfer length <select data-loop-all-duration>${Array.from({length:64},(_,index)=>index+1).map(n=>`<option value="${n}" ${n===(project.loopStudio?.layers?.length?Math.min(64,layers.reduce((l,item)=>l/gcd(l,item.bars)*item.bars,1)):1)?'selected':''}>${n} ${n===1?'bar':'bars'}</option>`).join('')}</select></label><button type="button" data-loop-transfer-all ${hasLoop?'':'disabled'}>Copy all layers to Arrangement</button><button type="button" data-loop-copy-selected>Copy selected layers</button></section>
-  <p class="loop-sync-note">Audio source frames and pitch are preserved. Auto Sync aligns recording boundaries; it does not time-stretch samples. Free Loop retains its captured duration and phase.</p>
+  <p class="loop-sync-note">Auto Sync aligns loop boundaries. Free keeps the recorded length.</p>
  </section>`;
 }

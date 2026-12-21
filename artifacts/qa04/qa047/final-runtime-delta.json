@@ -1,0 +1,9 @@
+{
+  "beforeBuild": "ff551597aa919f2c7971",
+  "afterBuild": "8aa199574dc9e864cbf6",
+  "assetCount": 116,
+  "changedAssets": [
+    "src/master-waveform.js"
+  ],
+  "dspAudioEngineUnchanged": true
+}

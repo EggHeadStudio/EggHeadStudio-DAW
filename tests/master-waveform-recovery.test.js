@@ -49,7 +49,7 @@ async function overviewHarness(failures){
  const state={project,view:'arrange',buffers:new Map(),masterWaveOwner:project,masterWavePeaks:null,masterWaveSignature:'',masterWaveRequestedKey:'',masterWaveFailureRevision:'',masterWaveFailureCount:0,masterWaveTimer:0,masterWaveController:null,masterWaveGeneration:0,masterWaveLastStarted:-Infinity,masterWaveAllowPlayback:false,trackWavePeaks:new Map(),trackWaveFailures:new Set(),recordingStudio:{busy:false},sampleCapturePending:false,sampleCaptureFinalizing:false,samplePcmPending:null,
   engine:{playing:false,render:async()=>{renders++;if(renders<=failures)throw Error('Transient renderer failure');return{}}},
   setTimeout(fn,delay){const id=++serial;timers.set(id,{fn,delay});return id},clearTimeout:id=>timers.delete(id),performance:{now:()=>clock},AbortController,
-  masterWaveformStateKey:()=> 'revision',masterWaveStatus:()=>status,loopCaptureActive:()=>false,estimateProjectRender:()=>({durationSeconds:1}),instrumentType:()=> 'sampler',queueMasterWaveformDraw(){},retainMasterWaveFailure(){},createMasterWaveformPeaks:()=>({duration:1}),$:()=>null,CustomEvent:class{},console:{error(){}}
+  masterWaveformStateKey:()=> 'revision',masterWaveStatus:()=>status,loopCaptureActive:()=>false,estimateProjectRender:()=>({durationSeconds:1}),instrumentType:()=> 'sampler',queueMasterWaveformDraw(){},retainMasterWaveFailure(){},createMasterWaveformPeaks:()=>({duration:1}),prepareMasterWaveformPeaks:async()=>({duration:1}),$:()=>null,CustomEvent:class{},console:{error(){}}
  };
  const context=vm.createContext(state);
  const cancel=source.slice(source.indexOf('function cancelMasterWaveformRender(){'),source.indexOf("const masterWaveDiagnosticKey="));
@@ -63,4 +63,13 @@ test('actual overview controller automatically recovers once without a user acti
 });
 test('actual overview controller bounds persistent failures to the first attempt plus two retries',async()=>{
  const {renders,state,status}=await overviewHarness(Infinity);assert.equal(renders,3);assert.equal(state.masterWaveFailureCount,3);assert.equal(state.masterWaveController,null);assert.equal(status.textContent,'Output waveform unavailable');
+});
+
+test('actual Master canvas keeps the entire real stereo waveform opaque independently of export selection',async()=>{
+ const source=await readFile(new URL('../src/app.js',import.meta.url),'utf8'),alphas=[];
+ const context={globalAlpha:1,scale(){},clearRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){alphas.push(this.globalAlpha)}};
+ const canvas={style:{},dataset:{},getContext:()=>context},lane={scrollWidth:10,clientHeight:100},arrangement={scrollLeft:0,clientWidth:10},ruler={};
+ const state={masterWaveSignature:'current',masterWaveRequestedKey:'current',masterWavePeaks:{duration:8,channels:Array.from({length:2},()=>({minimum:new Float32Array(8).fill(-.5),maximum:new Float32Array(8).fill(.5)}))},project:{bpm:60},devicePixelRatio:1,timelineContentOrigin:()=>0,timelineScale:()=>({pixelsPerBeat:1}),effectiveMasterRange:()=>({startBeat:0,endBeat:2}),paintMasterExportRange(){},$:selector=>({'#masterOutputWaveform':canvas,'.master-track-lane':lane,'.arrangement':arrangement,'#ruler':ruler}[selector])};
+ const scope=vm.createContext(state);vm.runInContext(source.slice(source.indexOf('function drawMasterOutputWaveform(){'),source.indexOf('function queueMasterWaveformDraw(){')),scope);scope.drawMasterOutputWaveform();
+ assert.deepEqual(alphas,[1,1]);assert.equal(canvas.dataset.stale,'false');
 });

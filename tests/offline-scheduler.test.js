@@ -61,3 +61,24 @@ for(const seconds of [180,300])test(`${seconds}-second offline scheduling has bo
  await renderOfflineWindows(ctx,{schedule(from,to){assert.equal(from,until);assert.ok(to-from<=OFFLINE_WINDOW_SECONDS);until=to;count++},release(){}});
  assert.equal(until,seconds);assert.equal(count,ctx.resumed+1);
 });
+
+
+test('browsers without offline suspend prepare every window before one continuous render',async()=>{
+ const seconds=12,length=44100*seconds,scheduled=[];let starts=0,releases=0,finished=false;
+ const ctx={sampleRate:44100,length,startRendering:async()=>{starts++;assert.equal(scheduled.at(-1)[1],seconds);finished=true;return{length}}};
+ const progress=[];
+ const result=await renderOfflineWindows(ctx,{schedule(from,to){assert.equal(finished,false);assert.equal(from,scheduled.at(-1)?.[1]||0);scheduled.push([from,to])},release(){releases++},onProgress:value=>progress.push(value)});
+ assert.equal(starts,1);assert.equal(releases,0);assert.equal(result.length,length);assert.deepEqual(progress,[1]);assert.equal(scheduled.length,Math.ceil(length/(Math.floor(44100/128)*128)));
+});
+test('non-suspend preparation yields and can cancel before starting native audio rendering',async()=>{
+ const controller=new AbortController();let windows=0,disposed=false;
+ const ctx={sampleRate:44100,length:44100*100,startRendering(){assert.fail('cancelled preparation must not start rendering')}};
+ setTimeout(()=>controller.abort(),0);
+ await assert.rejects(renderOfflineWindows(ctx,{signal:controller.signal,schedule(){windows++},dispose(){disposed=true}}),{name:'AbortError'});
+ assert.equal(windows,8);assert.equal(disposed,true);
+});
+test('non-suspend render failure disposes the graph and propagates the actual failure',async()=>{
+ const error=new Error('native offline failure');let disposed=false;
+ const ctx={sampleRate:44100,length:44100,startRendering:()=>Promise.reject(error)};
+ await assert.rejects(renderOfflineWindows(ctx,{schedule(){},dispose(){disposed=true}}),value=>value===error);assert.equal(disposed,true);
+});

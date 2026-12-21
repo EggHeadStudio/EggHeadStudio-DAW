@@ -1,0 +1,83 @@
+[
+  {
+    "name": "node",
+    "command": "npm.cmd test",
+    "started": "2026-12-21T19:15:57.167Z",
+    "finished": "2026-12-21T19:16:22.705Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final\\node.log",
+    "build": "8aa199574dc9e864cbf6"
+  },
+  {
+    "name": "loop",
+    "command": "node --test tests/loop-studio.test.js",
+    "started": "2026-12-21T19:16:22.753Z",
+    "finished": "2026-12-21T19:16:24.836Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final\\loop.log",
+    "build": "8aa199574dc9e864cbf6"
+  },
+  {
+    "name": "build",
+    "command": "npm.cmd run build",
+    "started": "2026-12-21T19:16:24.895Z",
+    "finished": "2026-12-21T19:16:28.784Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final\\build.log",
+    "build": "8aa199574dc9e864cbf6"
+  },
+  {
+    "name": "deterministic",
+    "command": "node scripts/verify-ui-build.mjs",
+    "started": "2026-12-21T19:16:28.822Z",
+    "finished": "2026-12-21T19:16:42.541Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final\\deterministic.log",
+    "build": "8aa199574dc9e864cbf6"
+  },
+  {
+    "name": "canonical",
+    "command": "node scripts/verify-qa047-canonical.mjs",
+    "started": "2026-12-21T19:16:42.595Z",
+    "finished": "2026-12-21T19:17:00.827Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final\\canonical.log",
+    "build": "8aa199574dc9e864cbf6"
+  },
+  {
+    "name": "production",
+    "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa047/final/intelligent-production",
+    "started": "2026-12-21T19:17:00.887Z",
+    "finished": "2026-12-21T19:19:15.028Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final\\production.log",
+    "build": "8aa199574dc9e864cbf6"
+  },
+  {
+    "name": "master-firefox",
+    "command": "node scripts/run-qa047-master.mjs",
+    "started": "2026-12-21T19:19:15.072Z",
+    "finished": "2026-12-21T19:20:47.691Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final\\master-firefox.log",
+    "build": "8aa199574dc9e864cbf6"
+  },
+  {
+    "name": "master-edge",
+    "command": "set EHS_QA_BROWSER=chromium&& node scripts/run-qa047-master.mjs",
+    "started": "2026-12-21T19:20:47.759Z",
+    "finished": "2026-12-21T19:22:22.181Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final\\master-edge.log",
+    "build": "8aa199574dc9e864cbf6"
+  },
+  {
+    "name": "resources",
+    "command": "node scripts/run-qa047-resources.mjs",
+    "started": "2026-12-21T19:22:22.217Z",
+    "finished": "2026-12-21T19:23:30.612Z",
+    "exitCode": 1,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\final\\resources.log",
+    "build": "8aa199574dc9e864cbf6"
+  }
+]

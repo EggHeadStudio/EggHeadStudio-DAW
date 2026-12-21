@@ -226,3 +226,7 @@ Instrument clips may store instrumentCaptures containing immutable original Smar
 ### QA-04.6 optional Loop capture defaults
 
 `project.loopStudio` may include `captureMode` (`fixed`, `user`, `smart`), `captureBars` (1/2/3/4/6/8/12/16), and `smartFamily` (`binary`, `ternary`). They initialize new layers into the existing concrete layer capture fields. Missing fields preserve legacy Fixed / 1 bar / binary behavior; changing a default does not rewrite existing layers. Free (`user`) applies to microphone capture; an instrument initialized under Free explicitly uses Fixed. Invalid optional defaults are rejected before project replacement. The portable container remains version 1. Runtime `RecordingCapture` first-frame observations are diagnostic results, not a second project recording model.
+
+## Optional QA-04.7 recording alignment metadata
+
+Loop microphone `clip.recording.compensation` can include `classification` (measured, estimated, manual or unavailable), integer `shiftFrames`, `sampleRate` and `routeKey`, alongside existing `source` and `seconds`. `recording.offsetMs` retains the signed manual component. Playback uses the ordinary integer-frame-derived `clip.loopOffset`; metadata is descriptive and never replaces an original source asset. Old projects without these fields retain their existing placement/phase. Hardware route preferences and local calibration are not portable proof of another device's latency. Format version remains 1.

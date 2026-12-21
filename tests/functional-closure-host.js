@@ -35,7 +35,7 @@ export async function verifyLoopOnlyUiIsolation(page,{rangeOnly=false}={}){
   await page.locator('#recordingMonitor').uncheck();await page.locator('#recordingMetronome').uncheck();await page.locator('#studioRecord').click();
   await page.waitForFunction(()=>globalThis.__isolationCapture?.frames>8192);const backingPeak=await live();check(backingPeak<1e-6,'Loop-only content leaked into Recording Studio backing');await page.locator('#studioCancel').click();
   await page.evaluate(()=>{globalThis.__isolationSource.stop();globalThis.__isolationSource.disconnect()});
-  await page.waitForFunction(()=>document.querySelector('#recordingStatus')?.textContent==='IDLE');
+  await page.waitForFunction(()=>document.querySelector('.recording-studio')?.dataset.recordingState==='idle');
   await page.locator('[data-view="export"]').click();await exported('wav');await exported('mp3');
   await page.locator('#exportFormat').selectOption('wav');
   return{waveform,arrangementPeak,backingPeak,outputs,thresholds:{renderPeak:1e-8,livePeak:1e-6,exportRms:1e-6,exportPeak:1e-5}};

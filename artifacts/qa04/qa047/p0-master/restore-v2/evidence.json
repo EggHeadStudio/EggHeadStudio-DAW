@@ -1,0 +1,49 @@
+{
+  "errors": [],
+  "console": [],
+  "states": [
+    {
+      "label": "ehs-restored",
+      "build": "2cce4692eebfe9e6b4bc",
+      "status": "Final output · rendering Mobile synthetic take stereo waveform…",
+      "nonzero": 5832,
+      "width": 934,
+      "height": 83,
+      "readyCount": 1
+    },
+    {
+      "label": "indexeddb-reloaded",
+      "build": "2cce4692eebfe9e6b4bc",
+      "status": "Final output · rendering Mobile synthetic take stereo waveform…",
+      "nonzero": 5832,
+      "width": 934,
+      "height": 83,
+      "readyCount": null
+    },
+    {
+      "label": "width-390",
+      "build": "2cce4692eebfe9e6b4bc",
+      "status": "Final output · 8.3 s",
+      "nonzero": 3976,
+      "width": 390,
+      "height": 83,
+      "readyCount": null
+    },
+    {
+      "label": "width-1280",
+      "build": "2cce4692eebfe9e6b4bc",
+      "status": "Final output · 8.3 s",
+      "nonzero": 5832,
+      "width": 1152,
+      "height": 83,
+      "readyCount": null
+    }
+  ],
+  "pcm": {
+    "maxError": 0,
+    "rmsError": 0,
+    "frames": 366031,
+    "channels": 2,
+    "sourceFrames": 366031
+  }
+}

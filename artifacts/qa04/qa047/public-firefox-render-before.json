@@ -1,0 +1,16 @@
+{
+  "build": "c349be11e738be78c6d7",
+  "capabilities": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+    "offline": "function",
+    "suspend": "undefined",
+    "resume": "function",
+    "worklet": "function"
+  },
+  "passed": false,
+  "error": {
+    "name": "TypeError",
+    "message": "ctx.suspend is not a function",
+    "stack": "renderOfflineWindows@https://eggheadstudio.github.io/EggHeadStudio-DAW/assets/c349be11e738be78c6d7/src/offline-scheduler.js:12:40\nrender@https://eggheadstudio.github.io/EggHeadStudio-DAW/assets/c349be11e738be78c6d7/src/audio.js:584:24\n@debugger eval code line 377 > eval:6:38\nasync*evaluate@debugger eval code:379:16\n@debugger eval code:1:47\n@debugger eval code:1:1141\n"
+  }
+}

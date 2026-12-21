@@ -1,0 +1,114 @@
+{
+  "errors": [],
+  "identity": {
+    "buildId": "b166b7e2818e235e130b",
+    "testFixtureRevision": "71bd0ef9a8af0dd9350b01521eab1eefddc152650bf32bea3c5d5def6426cc13",
+    "sourceRevision": "b6c325fedf8e95421df9c16219bf48e881785336",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/b166b7e2818e235e130b/src/"
+  },
+  "fixtureSha256": "ab5c031a81705f946cc43d42ea6a0b5486244abc0d1b726780f377539f172849",
+  "result": {
+    "timing": {
+      "timing": {
+        "startFrame": 201601,
+        "endFrame": 249601,
+        "playFrame": 105601,
+        "playContextTime": 2.2000208333333333,
+        "startContextTime": 4.200020833333333,
+        "countInSeconds": 2,
+        "backingStart": 0,
+        "position": 2,
+        "offsetMs": 0,
+        "playbackLatency": 0.015166666666666667,
+        "clipPosition": 1.9848333333333332,
+        "punch": {
+          "inSeconds": 2,
+          "outSeconds": 3,
+          "preRollSeconds": 2
+        }
+      },
+      "rate": 48000,
+      "frames": 48000,
+      "position": 1.9848333333333332,
+      "compensation": 0.015166666666666667,
+      "states": [
+        {
+          "value": "requesting",
+          "at": 2954.199999988079
+        },
+        {
+          "value": "count-in",
+          "at": 2996.5
+        },
+        {
+          "value": "pre-roll",
+          "at": 5578.699999988079
+        },
+        {
+          "value": "recording",
+          "at": 7578.399999991059
+        },
+        {
+          "value": "saving",
+          "at": 8580.199999988079
+        },
+        {
+          "value": "idle",
+          "at": 8608.59999999404
+        }
+      ]
+    },
+    "recovery": {
+      "frames": 48000,
+      "rms": 0.1414030495414688,
+      "message": "Take not saved. Browser storage is full. Free space (delete unused samples or projects) and retry, or download the buffered WAV. The captured audio is still buffered in memory; do not close this tab before retrying."
+    },
+    "offsetError": 0,
+    "denial": "Recording could not start: Microphone permission was denied. Allow microphone access for this site in the browser settings and try again.",
+    "calibration": {
+      "[\"synthetic-7b\",\"system-default\",48000,\"raw\",\"system\"]": {
+        "roundTripSeconds": 0.09566666666666666,
+        "correlation": 1,
+        "routeKey": "[\"synthetic-7b\",\"system-default\",48000,\"raw\",\"system\"]",
+        "session": "d0918adf-42df-470d-a148-4f4c55909248",
+        "generation": 0,
+        "measuredAt": "2026-12-21T19:35:16.710Z"
+      }
+    },
+    "interruption": {
+      "frames": 12288,
+      "tracksEnded": true,
+      "takes": 4
+    },
+    "sharedLatency": {
+      "preferences": {
+        "offsetMs": 50,
+        "outputRoute": "system"
+      },
+      "observation": {
+        "seconds": 0.10083333333333333,
+        "source": "loopback",
+        "roundTripSeconds": 0.09566666666666666,
+        "lookaheadSeconds": 0.005166666666666667,
+        "classification": "measured",
+        "manualOffsetMs": 50,
+        "totalSeconds": 0.15083333333333332,
+        "reported": {
+          "baseLatency": 0.01,
+          "outputLatency": 0.04
+        },
+        "inputLatencyMeasured": true,
+        "route": {
+          "inputDeviceId": "synthetic-7b",
+          "outputDeviceId": "system-default",
+          "sampleRate": 48000,
+          "profile": "raw",
+          "outputRoute": "system"
+        },
+        "calibrationStatus": "current"
+      }
+    }
+  },
+  "passed": true
+}

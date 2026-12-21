@@ -23,3 +23,6 @@
 artifacts/qa04/qa046/**/*.log binary
 artifacts/qa04/qa046/pages-deployment/current-dist/** binary
 artifacts/qa04/qa046/pages-deployment/package-roundtrip/** binary
+
+# QA-04.7 raw logs retain captured bytes, including terminal output whitespace.
+artifacts/qa04/qa047/**/*.log binary

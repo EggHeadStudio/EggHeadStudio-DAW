@@ -15,3 +15,7 @@ Use Refit / change loop length for a single saved Replace take. Preview original
 Saved-take and layer duplication create independent editable IDs while sharing immutable audio assets. These differ from Copy to Arrangement, which preserves the Loop originals. Portable projects include all referenced originals and derivatives. Cancel aborts unfinished preparation, leaves earlier takes intact and may leave an already stored original safely available in the sample library. Storage failure retains buffered PCM, Retry and recovery WAV.
 
 See QA046_REPORT.md for exact candidate evidence, unexecuted boundary/alternative-order matrices and physical limitations. No general professional instrument-capture certification is implied by unit tests alone.
+
+## QA-04.7 recording alignment
+
+New microphone captures use the shared [recording alignment](RECORDING_LATENCY.md) preference and route-specific calibration. Source phase is shifted in integer frames modulo the actual captured period; original WAV/frame ownership and Smart length inference are preserved. Previously saved loops are not retroactively moved. Sampler/Drum performance timestamp calibration is a separate open clock-domain task; a microphone loopback delay must not be blindly subtracted from touch/MIDI events.

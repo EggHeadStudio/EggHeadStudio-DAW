@@ -1,0 +1,43 @@
+{
+  "publicationAuthorized": false,
+  "localCandidate": "b166b7e2818e235e130b",
+  "attempts": [
+    {
+      "attempt": 1,
+      "version": "c349be11e738be78c6d7",
+      "htmlVersion": "c349be11e738be78c6d7",
+      "metadataMatch": true,
+      "assets": [
+        "./assets/c349be11e738be78c6d7/src/design-tokens.css",
+        "./assets/c349be11e738be78c6d7/src/style.css",
+        "./assets/c349be11e738be78c6d7/src/sampler.css",
+        "./assets/c349be11e738be78c6d7/src/arrangement.css",
+        "./assets/c349be11e738be78c6d7/src/workspace.css",
+        "./assets/c349be11e738be78c6d7/src/mobile.css",
+        "./assets/c349be11e738be78c6d7/src/production.css",
+        "./assets/c349be11e738be78c6d7/src/studio.css",
+        "./assets/c349be11e738be78c6d7/src/app.js"
+      ],
+      "headers": [
+        {
+          "name": "version.json",
+          "headers": {
+            "etag": "\"6b296528-23\"",
+            "last-modified": "Mon, 21 Dec 2026 17:43:04 GMT",
+            "age": "0",
+            "x-cache": "MISS"
+          }
+        },
+        {
+          "name": "index.html",
+          "headers": {
+            "etag": "W/\"6b296528-666\"",
+            "last-modified": "Mon, 21 Dec 2026 17:43:04 GMT",
+            "age": "0",
+            "x-cache": "MISS"
+          }
+        }
+      ]
+    }
+  ]
+}

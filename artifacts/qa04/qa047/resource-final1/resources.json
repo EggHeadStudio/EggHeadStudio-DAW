@@ -1,0 +1,249 @@
+{
+  "scope": "Actual populated built UI; owned peak Worker lifetime, mixer invalidation and 4/8/16 render/UI observations, not physical/all-load audio certification",
+  "engines": [
+    {
+      "engine": "firefox",
+      "warnings": [],
+      "errors": [],
+      "workloads": [
+        {
+          "tracks": 4,
+          "processCpuSeconds": null,
+          "cpuProcessSetChanged": false,
+          "frameScope": "First 120 animation frames after Ready, including scheduled background output work",
+          "milliseconds": 7148,
+          "pixels": 5219,
+          "frameP95": 16.68000000000029,
+          "frameMaximum": 16.68000000000029,
+          "workers": {
+            "created": 3,
+            "terminated": 3,
+            "live": 0,
+            "maxLive": 1
+          },
+          "renders": [
+            1135,
+            1363,
+            1336
+          ],
+          "jobs": 0,
+          "heap": null
+        },
+        {
+          "tracks": 8,
+          "processCpuSeconds": null,
+          "cpuProcessSetChanged": false,
+          "frameScope": "First 120 animation frames after Ready, including scheduled background output work",
+          "milliseconds": 11479,
+          "pixels": 7079,
+          "frameP95": 16.68000000000029,
+          "frameMaximum": 16.68000000000029,
+          "workers": {
+            "created": 5,
+            "terminated": 5,
+            "live": 0,
+            "maxLive": 1
+          },
+          "renders": [
+            1490,
+            1483,
+            1473,
+            1642,
+            1877
+          ],
+          "jobs": 0,
+          "heap": null
+        },
+        {
+          "tracks": 16,
+          "processCpuSeconds": null,
+          "cpuProcessSetChanged": false,
+          "frameScope": "First 120 animation frames after Ready, including scheduled background output work",
+          "milliseconds": 18789,
+          "pixels": 9070,
+          "frameP95": 16.68000000000029,
+          "frameMaximum": 16.68000000000029,
+          "workers": {
+            "created": 9,
+            "terminated": 9,
+            "live": 0,
+            "maxLive": 1
+          },
+          "renders": [
+            1455,
+            1731,
+            1736,
+            1719,
+            1450,
+            1665,
+            1954,
+            1595,
+            1516
+          ],
+          "jobs": 0,
+          "heap": null
+        }
+      ],
+      "mixer": [
+        {
+          "name": "mute-track",
+          "pixels": 5697,
+          "ready": 2
+        },
+        {
+          "name": "unmute-track",
+          "pixels": 5832,
+          "ready": 3
+        },
+        {
+          "name": "solo-track",
+          "pixels": 210,
+          "ready": 4
+        },
+        {
+          "name": "unsolo-track",
+          "pixels": 5832,
+          "ready": 5
+        },
+        {
+          "name": "track-gain",
+          "pixels": 5832,
+          "ready": 6
+        },
+        {
+          "name": "track-pan",
+          "pixels": 5832,
+          "ready": 7
+        }
+      ],
+      "browser": "162.0",
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "warnings": [],
+      "errors": [],
+      "workloads": [
+        {
+          "tracks": 4,
+          "processCpuSeconds": 7.184966,
+          "cpuProcessSetChanged": false,
+          "frameScope": "First 120 animation frames after Ready, including scheduled background output work",
+          "milliseconds": 4448,
+          "pixels": 4995,
+          "frameP95": 16.899999999999864,
+          "frameMaximum": 17,
+          "workers": {
+            "created": 3,
+            "terminated": 3,
+            "live": 0,
+            "maxLive": 1
+          },
+          "renders": [
+            777,
+            996,
+            1405.5999999940395
+          ],
+          "jobs": 0,
+          "heap": 26039763
+        },
+        {
+          "tracks": 8,
+          "processCpuSeconds": 11.489854999999993,
+          "cpuProcessSetChanged": false,
+          "frameScope": "First 120 animation frames after Ready, including scheduled background output work",
+          "milliseconds": 8962,
+          "pixels": 6484,
+          "frameP95": 16.800000000000182,
+          "frameMaximum": 17,
+          "workers": {
+            "created": 5,
+            "terminated": 5,
+            "live": 0,
+            "maxLive": 1
+          },
+          "renders": [
+            1898.7000000029802,
+            1385,
+            1739.3999999910593,
+            1349.4000000059605,
+            1320.2000000029802
+          ],
+          "jobs": 0,
+          "heap": 27013653
+        },
+        {
+          "tracks": 16,
+          "processCpuSeconds": 23.868601999999992,
+          "cpuProcessSetChanged": false,
+          "frameScope": "First 120 animation frames after Ready, including scheduled background output work",
+          "milliseconds": 18063,
+          "pixels": 8837,
+          "frameP95": 16.899999999999977,
+          "frameMaximum": 17,
+          "workers": {
+            "created": 9,
+            "terminated": 9,
+            "live": 0,
+            "maxLive": 1
+          },
+          "renders": [
+            2661.7000000029802,
+            1773.5,
+            1706.0999999940395,
+            1538.2000000029802,
+            1961.9000000059605,
+            1799.5,
+            1731.2000000029802,
+            1450.2000000029802,
+            2006.0999999940395
+          ],
+          "jobs": 0,
+          "heap": 18759824
+        }
+      ],
+      "mixer": [
+        {
+          "name": "mute-track",
+          "pixels": 5166,
+          "ready": 2
+        },
+        {
+          "name": "unmute-track",
+          "pixels": 5391,
+          "ready": 3
+        },
+        {
+          "name": "solo-track",
+          "pixels": 167,
+          "ready": 4
+        },
+        {
+          "name": "unsolo-track",
+          "pixels": 5391,
+          "ready": 5
+        },
+        {
+          "name": "track-gain",
+          "pixels": 5392,
+          "ready": 6
+        },
+        {
+          "name": "track-pan",
+          "pixels": 5829,
+          "ready": 7
+        }
+      ],
+      "browser": "159.0.4402.72",
+      "passed": true
+    }
+  ],
+  "identity": {
+    "buildId": "b166b7e2818e235e130b",
+    "testFixtureRevision": "71bd0ef9a8af0dd9350b01521eab1eefddc152650bf32bea3c5d5def6426cc13",
+    "sourceRevision": "b6c325fedf8e95421df9c16219bf48e881785336",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/b166b7e2818e235e130b/src/"
+  },
+  "passed": true
+}

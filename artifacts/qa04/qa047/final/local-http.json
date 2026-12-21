@@ -1,0 +1,18 @@
+{
+  "version": "8aa199574dc9e864cbf6",
+  "commit": "b6c325fedf8e95421df9c16219bf48e881785336",
+  "url": "http://127.0.0.1:59502/EggHeadStudio-DAW/",
+  "passed": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-12-21T19:17:00.013Z",
+      "publicVersion": "8aa199574dc9e864cbf6",
+      "htmlVersion": "8aa199574dc9e864cbf6",
+      "publicCommit": "b6c325fedf8e95421df9c16219bf48e881785336",
+      "rootHtmlVersion": "8aa199574dc9e864cbf6",
+      "passed": true
+    }
+  ],
+  "elapsedMs": 445
+}

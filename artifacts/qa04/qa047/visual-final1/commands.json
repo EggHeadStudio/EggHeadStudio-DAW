@@ -1,0 +1,11 @@
+[
+  {
+    "name": "ui",
+    "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa047/visual-final1/ui",
+    "started": "2026-12-21T19:14:13.570Z",
+    "finished": "2026-12-21T19:15:23.450Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa047\\visual-final1\\ui.log",
+    "build": "8aa199574dc9e864cbf6"
+  }
+]

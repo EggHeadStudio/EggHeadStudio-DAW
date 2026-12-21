@@ -1,0 +1,22 @@
+{"masterStage":{"label":"new-two-microphones-transferred","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":3086,"width":934,"height":83,"readyCount":1,"previewFrames":366031}}
+{"masterStage":{"label":"ehs-restored","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":5832,"width":934,"height":83,"readyCount":2,"previewFrames":366031}}
+{"pcm":{"maxError":0,"rmsError":0,"peakError":0,"frames":366031,"channels":2,"sourceFrames":366031}}
+{"masterStage":{"label":"master-gain","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":5793,"width":934,"height":83,"readyCount":3,"previewFrames":366031}}
+{"masterStage":{"label":"master-gain-undo","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":5832,"width":934,"height":83,"readyCount":4,"previewFrames":366031}}
+{"masterStage":{"label":"master-gain-redo","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":5793,"width":934,"height":83,"readyCount":5,"previewFrames":366031}}
+{"masterStage":{"label":"master-effect-added","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":6202,"width":934,"height":83,"readyCount":6,"previewFrames":366031}}
+{"pcm":{"maxError":0,"rmsError":0,"peakError":0,"frames":366031,"channels":2,"sourceFrames":366031}}
+{"masterStage":{"label":"mastering-preset","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":6698,"width":934,"height":83,"readyCount":7,"previewFrames":366031}}
+{"pcm":{"maxError":0,"rmsError":0,"peakError":0,"frames":366031,"channels":2,"sourceFrames":366031}}
+{"masterStage":{"label":"playing-edit","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":6691,"width":934,"height":83,"readyCount":8,"previewFrames":366031}}
+{"masterStage":{"label":"stopped","build":"8aa199574dc9e864cbf6","status":"Updating waveform...","nonzero":6691,"width":934,"height":83,"readyCount":8,"previewFrames":366031}}
+{"masterStage":{"label":"width-320","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":4012,"width":320,"height":83,"readyCount":8,"previewFrames":366031}}
+{"masterStage":{"label":"width-360","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":4346,"width":360,"height":83,"readyCount":8,"previewFrames":366031}}
+{"masterStage":{"label":"width-390","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":4627,"width":390,"height":83,"readyCount":8,"previewFrames":366031}}
+{"masterStage":{"label":"width-430","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":4994,"width":430,"height":83,"readyCount":8,"previewFrames":366031}}
+{"masterStage":{"label":"width-768","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":6691,"width":768,"height":83,"readyCount":8,"previewFrames":366031}}
+{"masterStage":{"label":"width-844","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":6691,"width":844,"height":83,"readyCount":9,"previewFrames":366031}}
+{"masterStage":{"label":"width-1280","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":6691,"width":1152,"height":83,"readyCount":9,"previewFrames":366031}}
+{"masterStage":{"label":"width-1920","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":6691,"width":1792,"height":83,"readyCount":9,"previewFrames":366031}}
+{"masterStage":{"label":"indexeddb-reloaded","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":6691,"width":934,"height":83,"readyCount":1,"previewFrames":366031}}
+{"masterStage":{"label":"offline-reloaded","build":"8aa199574dc9e864cbf6","status":"Final output · 8.3 s","nonzero":6691,"width":934,"height":83,"readyCount":1,"previewFrames":366031}}

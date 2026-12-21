@@ -7,6 +7,33 @@ function checkCancelled(signal){
 export async function renderOfflineWindows(ctx,{schedule,release,dispose,signal,failure,onProgress}){
  checkCancelled(signal);
  const windowFrames=Math.max(128,Math.floor(OFFLINE_WINDOW_SECONDS*ctx.sampleRate/128)*128);
+ // Firefox can render offline audio but does not implement timed suspend().
+ // Pre-schedule bounded windows, yielding during preparation, then run one
+ // continuous native render. Never split the audio or reset effect state.
+ if(typeof ctx.suspend!=='function'||typeof ctx.resume!=='function'){
+  let rendering=null;
+  const processorFailure=failure?.then(()=>({}),error=>({error}));
+  try{
+   let windows=0;
+   for(let from=0;from<ctx.length;from+=windowFrames){
+    checkCancelled(signal);
+    schedule(from/ctx.sampleRate,Math.min(ctx.length,from+windowFrames)/ctx.sampleRate);
+    if(++windows%8===0)await new Promise(resolve=>setTimeout(resolve,0));
+   }
+   checkCancelled(signal);
+   rendering=ctx.startRendering();
+   const finished=rendering.then(buffer=>({buffer}),error=>({error}));
+   const result=await Promise.race(processorFailure?[finished,processorFailure]:[finished]);
+   if(result.error)throw result.error;
+   checkCancelled(signal);onProgress?.(1);
+   return result.buffer;
+  }catch(error){
+   dispose?.();
+   if(rendering)try{await rendering}catch{}
+   throw error;
+  }
+ }
+
  let boundary=Math.min(ctx.length,windowFrames);
  schedule(0,boundary/ctx.sampleRate);
  let suspended=boundary<ctx.length?ctx.suspend(boundary/ctx.sampleRate):null;

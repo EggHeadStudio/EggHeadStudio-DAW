@@ -1,0 +1,7 @@
+{
+  "source": "artifacts/qa04/qa047/final/intelligent-production/production.ehs",
+  "createdByBuild": "8aa199574dc9e864cbf6",
+  "usedAsStaticFixtureByBuild": "b166b7e2818e235e130b",
+  "sha256": "b7ca99056f6dab03f8e1421fdbb91bd9bc6129829b14567d9aba5dbd312a4f55",
+  "scope": "Exact archived connected production project used by the final UI float-WAV check. Not relabelled as a newly authored b166 journey; its audio renderer/DSP bytes are unchanged."
+}

@@ -1,0 +1,16 @@
+{
+  "runtime": "ff551597aa919f2c7971",
+  "sourceChangedDuringRun": false,
+  "stoppedAfter": "master-edge",
+  "reason": "Acceptance harness automatically dismissed unsaved-project replacement. The purported restored fixture remained the newly recorded two-microphone project. Raw evidence is retained; no mixed-instrument restoration claim is made from these two Master runs. Candidate-4 adds explicit dialog acceptance, fixture project identity, a newer ready event and instrument/recording composition assertions.",
+  "validScopes": [
+    "571 Node tests",
+    "canonical deterministic build",
+    "existing sync/acoustic fixtures",
+    "UI-authored connected production and clean-origin EHS journey",
+    "fresh two-microphone Master pixels in Firefox and Edge"
+  ],
+  "invalidatedScope": [
+    "candidate-3 Master runner mixed-fixture restoration labels and related mixed-fixture PCM claims"
+  ]
+}

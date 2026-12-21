@@ -2,7 +2,7 @@
 export async function runRecordingBrowserAcceptance(page){
  const check=(value,message)=>{if(!value)throw new Error(message)},click=selector=>page.locator(selector).click();
  await page.evaluate(async()=>{
-  const {RecordingStudio}=await import('./src/recording-studio.js'),start=RecordingStudio.prototype.start;
+  const {RecordingStudio}=await import(document.querySelector('meta[name="ehs-build"]')?`./assets/${document.querySelector('meta[name="ehs-build"]').content}/src/recording-studio.js`:'./src/recording-studio.js'),start=RecordingStudio.prototype.start;
   RecordingStudio.prototype.start=function(){window.__testStudio=this;return start.call(this)};
   window.__testMicMode='tone';window.__testMicTracks=[];window.__testMicNodes=[];window.__testStates=[];
   window.__testDownloads=[];const create=URL.createObjectURL;
@@ -31,7 +31,7 @@ export async function runRecordingBrowserAcceptance(page){
  if(await page.locator('.recording-advanced').count())await page.locator('.recording-advanced>summary').click();
  await page.evaluate(()=>{
   new MutationObserver(()=>{
-   const value=document.querySelector('#recordingStatus')?.textContent;
+   const value=document.querySelector('.recording-studio')?.dataset.recordingState;
    if(value&&window.__testStates.at(-1)?.value!==value)window.__testStates.push({value,at:performance.now()});
   }).observe(document.querySelector('main'),{subtree:true,childList:true});
  });
@@ -48,7 +48,7 @@ export async function runRecordingBrowserAcceptance(page){
  check(timing.frames===timing.rate,'Punch duration must be exactly one second.');
  check(timing.timing.countInSeconds===2,'Count-in timing is incorrect.');
  check(timing.timing.startFrame-timing.timing.playFrame===2*timing.rate,'Pre-roll timing is incorrect.');
- check(timing.states.some(s=>s.value==='COUNT-IN')&&timing.states.some(s=>s.value==='PRE-ROLL'),'Count-in/pre-roll states were not observed.');
+ check(timing.states.some(s=>s.value==='count-in')&&timing.states.some(s=>s.value==='pre-roll'),'Count-in/pre-roll states were not observed.');
  await page.locator('#recordingCountIn').selectOption('0');
  await page.locator('#recordingOffset').fill('50');await page.locator('#recordingOffset').dispatchEvent('change');
  await page.locator('.recording-punch summary').click();await page.locator('#punchPreRoll').selectOption('0');
@@ -73,7 +73,7 @@ export async function runRecordingBrowserAcceptance(page){
  const denial=await page.locator('#toast').textContent();
  await page.evaluate(()=>window.__testMicMode='loopback');await page.locator('.recording-calibration summary').click();await click('#calibrateRun');
  await page.waitForFunction(()=>window.__testStudio.state==='idle');
- const calibration=await page.evaluate(()=>JSON.parse(localStorage.getItem('ehs-recording-calibration')));
+ const calibration=await page.evaluate(()=>JSON.parse(localStorage.getItem('ehs-recording-latency-calibrations-v2')));
  const measured=Object.values(calibration)[0];
  check(measured&&measured.correlation>.99&&measured.roundTripSeconds>=.075&&measured.roundTripSeconds<.15,'Synthetic loopback calibration failed.');
  await page.evaluate(()=>{window.__restoreConnect();window.__testMicMode='tone'});
@@ -86,5 +86,6 @@ export async function runRecordingBrowserAcceptance(page){
  });
  check(interruption.frames>0&&interruption.tracksEnded,'Interrupted recording did not recover and release the microphone.');
  await page.evaluate(async()=>{for(const node of window.__testMicNodes){if(node.stop)node.stop();node.disconnect()}await window.__testStudio.engine.ctx.resume()});
- return{timing,recovery,offsetError,denial,calibration,interruption};
+ const sharedLatency=await page.evaluate(()=>({preferences:JSON.parse(localStorage.getItem('ehs-recording-latency-v1')),observation:window.__testStudio.compensationInfo}));check(sharedLatency.preferences.offsetMs===50&&sharedLatency.observation.classification==='measured','Shared preference or measured route calibration was not used for the next take');
+ return{timing,recovery,offsetError,denial,calibration,interruption,sharedLatency};
 }

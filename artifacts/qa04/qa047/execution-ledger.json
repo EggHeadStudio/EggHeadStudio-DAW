@@ -1,0 +1,86 @@
+{
+  "baseline": {
+    "commit": "b6c325fedf8e95421df9c16219bf48e881785336",
+    "build": "c349be11e738be78c6d7",
+    "nodeTests": 535,
+    "worktreeInitiallyClean": true,
+    "publicationAuthorized": false
+  },
+  "delta": [
+    {
+      "id": "P0-master",
+      "classification": "confirmed defect",
+      "status": "verified in actual b166 populated Firefox/Edge production UI; owner original project remains unconfirmed",
+      "rootCause": "Offline scheduler unconditionally calls ctx.suspend. Actual Firefox 162 public production build exposes no offline suspend; real Loop microphone capture/transfer in production UI yields unavailable status and zero pixels.",
+      "before": "p0-master/before/public-evidence.json",
+      "afterInitial": "p0-master/after-initial/public-evidence.json",
+      "ownerOriginalProject": "Requested asynchronously; not supplied yet.",
+      "finalEvidence": "final2/master-firefox/evidence.json",
+      "secondBrowser": "final2/master-edge/evidence.json",
+      "drawingCorrection": "Whole stereo canvas stays opaque independently of export range; exact RGBA equality passed."
+    },
+    {
+      "id": "UI-production",
+      "classification": "missing permanent requirement/audit",
+      "status": "Permanent rules documented; developer controls absent in reviewed workspaces, footer identity moved to tested About dialog; essential recovery retained."
+    },
+    {
+      "id": "A-latency",
+      "classification": "implemented but incomplete",
+      "status": "Shared microphone preference/route model implemented; 21 focused model tests and actual browser loopback/manual-placement passed. Performance-input clock work remains."
+    },
+    {
+      "id": "B-continuity",
+      "classification": "implemented but incompletely verified",
+      "status": "Scoped PCM regression passed; b166 4/8/16 render/UI/CPU/Worker observations passed. Full all-load/native-memory/mobile PCM continuity remains open."
+    },
+    {
+      "id": "C-smart",
+      "classification": "already implemented and scoped verified",
+      "status": "Retain QA046 Smart mic/instrument capture, original refit, families, Free periods; delta matrices pending. Named current regressions retained in final-command-ledger.json; no blanket remaining-matrix closure."
+    },
+    {
+      "id": "D-sync",
+      "classification": "experimental capability",
+      "status": "Existing reversible rhythmic segment correction; quality matrix remains. Named current regressions retained in final-command-ledger.json; no blanket remaining-matrix closure."
+    },
+    {
+      "id": "E-input",
+      "classification": "already implemented and incompletely verified",
+      "status": "Shared Raw/Smart input and digital gain originals exist; calibrated quality matrix pending. Named current regressions retained in final-command-ledger.json; no blanket remaining-matrix closure."
+    },
+    {
+      "id": "F-speaker",
+      "classification": "experimental capability",
+      "status": "Browser AEC profile retained; failed local NLMS remains disconnected; physical acoustic validation required."
+    },
+    {
+      "id": "H-lifecycle",
+      "classification": "incompletely verified",
+      "status": "Existing 21-control/29-object inventories remain authoritative; delta audit pending. Named current regressions retained in final-command-ledger.json; no blanket remaining-matrix closure."
+    },
+    {
+      "id": "I-ux",
+      "classification": "incompletely verified",
+      "status": "Eight-viewport actual production screenshot/control matrix pending. Named current regressions retained in final-command-ledger.json; no blanket remaining-matrix closure."
+    },
+    {
+      "id": "J-integration",
+      "classification": "incompletely verified",
+      "status": "Existing R01-R05/R08 gates carry forward; execute deltas after source freeze. Named current regressions retained in final-command-ledger.json; no blanket remaining-matrix closure."
+    },
+    {
+      "id": "K-pwa",
+      "classification": "already implemented and scoped verified",
+      "status": "b166 full LF/CRLF 127-file parity, tar/local HTTP verification and two-build/two-client PWA acceptance passed locally. No new GitHub execution/publication."
+    },
+    {
+      "id": "physical",
+      "classification": "physical and human requirement",
+      "status": "No owner hardware or human listening/screen-reader certification; Windows WebKit lacks native AudioContext in prior scope."
+    }
+  ],
+  "candidate": "b166b7e2818e235e130b",
+  "decision": "B - Substantial partial completion",
+  "commandLedger": "final-command-ledger.json"
+}

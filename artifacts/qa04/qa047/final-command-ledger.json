@@ -1,0 +1,419 @@
+{
+  "candidate": "b166b7e2818e235e130b",
+  "baseCommit": "b6c325fedf8e95421df9c16219bf48e881785336",
+  "publicationAuthorized": false,
+  "overallDecision": "B - substantial partial completion",
+  "sourceScope": "Every command retains its actual build/fixture identity. Earlier ff551 broad DSP acceptance is supplemented by b166 draw/cache deltas and exact runtime byte comparison; no historical execution is relabelled.",
+  "latestByCommand": [
+    {
+      "name": "node",
+      "command": "npm.cmd test",
+      "started": "2026-12-21T19:30:23.457Z",
+      "finished": "2026-12-21T19:30:44.942Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/final2/node.log",
+      "build": "b166b7e2818e235e130b",
+      "run": "final2"
+    },
+    {
+      "name": "loop",
+      "command": "node --test tests/loop-studio.test.js",
+      "started": "2026-12-21T19:30:44.976Z",
+      "finished": "2026-12-21T19:30:46.914Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/final2/loop.log",
+      "build": "b166b7e2818e235e130b",
+      "run": "final2"
+    },
+    {
+      "name": "build",
+      "command": "npm.cmd run build",
+      "started": "2026-12-21T19:30:46.973Z",
+      "finished": "2026-12-21T19:30:51.463Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/final2/build.log",
+      "build": "b166b7e2818e235e130b",
+      "run": "final2"
+    },
+    {
+      "name": "deterministic",
+      "command": "node scripts/verify-ui-build.mjs",
+      "started": "2026-12-21T19:30:51.529Z",
+      "finished": "2026-12-21T19:31:03.389Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/final2/deterministic.log",
+      "build": "b166b7e2818e235e130b",
+      "run": "final2"
+    },
+    {
+      "name": "sync",
+      "command": "node scripts/measure-qa046-sync.mjs",
+      "started": "2026-12-21T18:39:09.538Z",
+      "finished": "2026-12-21T18:39:13.296Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-4/sync.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-4"
+    },
+    {
+      "name": "acoustics",
+      "command": "node scripts/measure-qa046-acoustics.mjs",
+      "started": "2026-12-21T18:39:13.342Z",
+      "finished": "2026-12-21T18:39:17.311Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-4/acoustics.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-4"
+    },
+    {
+      "name": "production",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa047/final/intelligent-production",
+      "started": "2026-12-21T19:17:00.887Z",
+      "finished": "2026-12-21T19:19:15.028Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/final/production.log",
+      "build": "8aa199574dc9e864cbf6",
+      "run": "final"
+    },
+    {
+      "name": "master-firefox",
+      "command": "node scripts/run-qa047-master.mjs",
+      "started": "2026-12-21T19:31:23.883Z",
+      "finished": "2026-12-21T19:33:01.833Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/final2/master-firefox.log",
+      "build": "b166b7e2818e235e130b",
+      "run": "final2"
+    },
+    {
+      "name": "master-edge",
+      "command": "set EHS_QA_BROWSER=chromium&& node scripts/run-qa047-master.mjs",
+      "started": "2026-12-21T19:33:01.876Z",
+      "finished": "2026-12-21T19:34:37.075Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/final2/master-edge.log",
+      "build": "b166b7e2818e235e130b",
+      "run": "final2"
+    },
+    {
+      "name": "master-float",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/inspect-qa046-master.mjs",
+      "started": "2026-12-21T19:34:37.113Z",
+      "finished": "2026-12-21T19:35:00.116Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/final2/master-float.log",
+      "build": "b166b7e2818e235e130b",
+      "run": "final2"
+    },
+    {
+      "name": "built",
+      "command": "node scripts/run-built-qa.mjs runAudioSampleLoopAcceptance runLoopInstrumentCaptureSmoke runLoopDrumCaptureSmoke runLoopMicrophoneStorageRecoveryAcceptance runRecordingStudioFaultRecoveryAcceptance runLoopTransportPauseResumeAcceptance runLoopCaptureInterruptionAcceptance runRecordingStudioInterruptionAcceptance",
+      "started": "2026-12-21T18:48:12.951Z",
+      "finished": "2026-12-21T18:49:54.100Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-5/built.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-5"
+    },
+    {
+      "name": "recording-latency",
+      "command": "node scripts/run-qa047-recording.mjs",
+      "started": "2026-12-21T19:35:00.151Z",
+      "finished": "2026-12-21T19:35:22.539Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/final2/recording-latency.log",
+      "build": "b166b7e2818e235e130b",
+      "run": "final2"
+    },
+    {
+      "name": "closure",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs closure",
+      "started": "2026-12-21T18:51:31.314Z",
+      "finished": "2026-12-21T18:52:30.454Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-6/closure.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "transport",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs transport",
+      "started": "2026-12-21T18:52:30.508Z",
+      "finished": "2026-12-21T18:53:21.292Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-6/transport.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "dry",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs dry",
+      "started": "2026-12-21T18:53:21.326Z",
+      "finished": "2026-12-21T18:54:13.085Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-6/dry.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "backing",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs backing",
+      "started": "2026-12-21T18:54:13.122Z",
+      "finished": "2026-12-21T18:54:56.454Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-6/backing.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "tempo",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs tempo",
+      "started": "2026-12-21T18:54:56.499Z",
+      "finished": "2026-12-21T18:55:20.569Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-6/tempo.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "safety",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs safety",
+      "started": "2026-12-21T18:55:20.610Z",
+      "finished": "2026-12-21T18:55:44.257Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-6/safety.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "connected",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs connected",
+      "started": "2026-12-21T18:55:44.293Z",
+      "finished": "2026-12-21T18:56:34.370Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-6/connected.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "offline",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs offline",
+      "started": "2026-12-21T18:56:34.406Z",
+      "finished": "2026-12-21T18:57:29.057Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-6/offline.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "intelligence",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa047/candidate-6/intelligence",
+      "started": "2026-12-21T18:57:29.095Z",
+      "finished": "2026-12-21T18:58:55.124Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-6/intelligence.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "ui",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa047/final2/ui",
+      "started": "2026-12-21T19:35:22.595Z",
+      "finished": "2026-12-21T19:36:25.778Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/final2/ui.log",
+      "build": "b166b7e2818e235e130b",
+      "run": "final2"
+    },
+    {
+      "name": "completion",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa047/candidate-6/completion",
+      "started": "2026-12-21T18:59:58.573Z",
+      "finished": "2026-12-21T19:01:41.831Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-6/completion.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "lifecycle",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa047/candidate-6/lifecycle",
+      "started": "2026-12-21T19:01:41.874Z",
+      "finished": "2026-12-21T19:03:16.940Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-6/lifecycle.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "transform",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa047/candidate-6/transform",
+      "started": "2026-12-21T19:03:16.991Z",
+      "finished": "2026-12-21T19:04:17.726Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-6/transform.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "engineering",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa047/candidate-6/engineering",
+      "started": "2026-12-21T19:04:17.763Z",
+      "finished": "2026-12-21T19:05:51.572Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-6/engineering.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "journeys",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa047/candidate-6/journeys",
+      "started": "2026-12-21T19:05:51.610Z",
+      "finished": "2026-12-21T19:07:37.388Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-6/journeys.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "recording-states",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa047/candidate-6/recording-states",
+      "started": "2026-12-21T19:07:37.428Z",
+      "finished": "2026-12-21T19:08:24.834Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-6/recording-states.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "arrangement-gestures",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa047/candidate-6/arrangement-gestures",
+      "started": "2026-12-21T19:08:24.877Z",
+      "finished": "2026-12-21T19:09:00.999Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-6/arrangement-gestures.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "source",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-source-qa.mjs",
+      "started": "2026-12-21T19:09:01.035Z",
+      "finished": "2026-12-21T19:09:19.934Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/candidate-6/source.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "engines",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-cross-engine-qa.mjs",
+      "started": "2026-12-21T19:09:19.977Z",
+      "finished": "2026-12-21T19:09:42.893Z",
+      "exitCode": 1,
+      "log": "artifacts/qa04/qa047/candidate-6/engines.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    },
+    {
+      "name": "pwa",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-pwa-update-qa.mjs",
+      "started": "2026-12-21T19:36:25.821Z",
+      "finished": "2026-12-21T19:37:50.351Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/final2/pwa.log",
+      "build": "b166b7e2818e235e130b",
+      "run": "final2"
+    },
+    {
+      "name": "diff",
+      "command": "git --no-pager diff --check",
+      "started": "2026-12-21T19:37:50.384Z",
+      "finished": "2026-12-21T19:37:50.953Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/final2/diff.log",
+      "build": "b166b7e2818e235e130b",
+      "run": "final2"
+    },
+    {
+      "name": "canonical",
+      "command": "node scripts/verify-qa047-canonical.mjs",
+      "started": "2026-12-21T19:31:03.430Z",
+      "finished": "2026-12-21T19:31:23.849Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/final2/canonical.log",
+      "build": "b166b7e2818e235e130b",
+      "run": "final2"
+    },
+    {
+      "name": "resources",
+      "command": "node scripts/run-qa047-resources.mjs",
+      "started": "2026-12-21T19:25:36.002Z",
+      "finished": "2026-12-21T19:29:00.065Z",
+      "exitCode": 0,
+      "log": "artifacts/qa04/qa047/resource-final1/resources.log",
+      "build": "b166b7e2818e235e130b",
+      "run": "resource-final1"
+    }
+  ],
+  "uniqueCommands": 35,
+  "zeroExitCommands": 34,
+  "nonzeroCommands": [
+    {
+      "name": "engines",
+      "command": "npm.cmd exec --offline --yes --package=playwright --package=axe-core -- node scripts/run-cross-engine-qa.mjs",
+      "started": "2026-12-21T19:09:19.977Z",
+      "finished": "2026-12-21T19:09:42.893Z",
+      "exitCode": 1,
+      "log": "artifacts/qa04/qa047/candidate-6/engines.log",
+      "build": "ff551597aa919f2c7971",
+      "run": "candidate-6"
+    }
+  ],
+  "investigationNotQualityPass": [
+    "acoustics: investigation completed; research quality failed and processor remains disconnected"
+  ],
+  "rawRuns": [
+    {
+      "file": "candidate-1/commands.json",
+      "commands": 7
+    },
+    {
+      "file": "candidate-2/commands.json",
+      "commands": 1
+    },
+    {
+      "file": "candidate-3/commands.json",
+      "commands": 9
+    },
+    {
+      "file": "candidate-4/commands.json",
+      "commands": 11
+    },
+    {
+      "file": "candidate-5/commands.json",
+      "commands": 5
+    },
+    {
+      "file": "candidate-6/commands.json",
+      "commands": 23
+    },
+    {
+      "file": "final/commands.json",
+      "commands": 9
+    },
+    {
+      "file": "final2/commands.json",
+      "commands": 12
+    },
+    {
+      "file": "resource-final1/commands.json",
+      "commands": 1
+    },
+    {
+      "file": "visual-final1/commands.json",
+      "commands": 1
+    }
+  ],
+  "currentResourceAndFinalFreezeIdentical": true
+}

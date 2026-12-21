@@ -1,0 +1,21 @@
+{
+  "candidate": "b166b7e2818e235e130b",
+  "head": "b6c325fedf8e95421df9c16219bf48e881785336",
+  "branch": "main",
+  "sourceAndFixtureFreezeStillMatches": true,
+  "untrackedFileTypes": {
+    ".png": 477,
+    ".json": 109,
+    ".mjs": 6,
+    "[none]": 5,
+    ".log": 81,
+    ".wav": 31,
+    ".ehs": 16,
+    ".patch": 1,
+    ".md": 3,
+    ".js": 6
+  },
+  "untrackedDisposableProfileOrCredentialNames": [],
+  "stagedFiles": [],
+  "publicationPerformed": false
+}

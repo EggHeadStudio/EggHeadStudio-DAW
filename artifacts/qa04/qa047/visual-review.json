@@ -1,0 +1,108 @@
+{
+  "currentCandidate": "b166b7e2818e235e130b",
+  "images": [
+    {
+      "file": "p0-master/before/public-master-before-play.png",
+      "width": 1280,
+      "height": 900,
+      "openedForVisualInspection": true
+    },
+    {
+      "file": "final2/master-firefox/ehs-restored.png",
+      "width": 1280,
+      "height": 900,
+      "openedForVisualInspection": true
+    },
+    {
+      "file": "final2/master-firefox/width-390.png",
+      "width": 390,
+      "height": 900,
+      "openedForVisualInspection": true
+    },
+    {
+      "file": "final2/ui/loop-desktop.png",
+      "width": 1280,
+      "height": 900,
+      "openedForVisualInspection": true
+    },
+    {
+      "file": "final2/ui/loop-mobile.png",
+      "width": 390,
+      "height": 2115,
+      "openedForVisualInspection": true
+    },
+    {
+      "file": "final2/ui/recording-desktop.png",
+      "width": 1280,
+      "height": 900,
+      "openedForVisualInspection": true
+    },
+    {
+      "file": "final2/ui/recording-mobile.png",
+      "width": 390,
+      "height": 1448,
+      "openedForVisualInspection": true
+    },
+    {
+      "file": "final2/ui/sample-desktop.png",
+      "width": 1280,
+      "height": 900,
+      "openedForVisualInspection": true
+    },
+    {
+      "file": "final2/ui/sample-mobile.png",
+      "width": 390,
+      "height": 2597,
+      "openedForVisualInspection": true
+    },
+    {
+      "file": "final2/ui/sampler-piano-desktop.png",
+      "width": 1280,
+      "height": 900,
+      "openedForVisualInspection": true
+    },
+    {
+      "file": "final2/ui/sampler-piano-mobile.png",
+      "width": 390,
+      "height": 1346,
+      "openedForVisualInspection": true
+    },
+    {
+      "file": "final2/ui/rack-performance-desktop.png",
+      "width": 1280,
+      "height": 900,
+      "openedForVisualInspection": true
+    },
+    {
+      "file": "final2/ui/rack-performance-mobile.png",
+      "width": 390,
+      "height": 844,
+      "openedForVisualInspection": true
+    },
+    {
+      "file": "final2/ui/master-desktop.png",
+      "width": 1280,
+      "height": 900,
+      "openedForVisualInspection": true
+    },
+    {
+      "file": "final2/ui/master-mobile.png",
+      "width": 390,
+      "height": 3229,
+      "openedForVisualInspection": true
+    },
+    {
+      "file": "final2/ui/export-desktop.png",
+      "width": 1280,
+      "height": 900,
+      "openedForVisualInspection": true
+    },
+    {
+      "file": "final2/ui/export-mobile.png",
+      "width": 390,
+      "height": 1481,
+      "openedForVisualInspection": true
+    }
+  ],
+  "gallery": "visual-review.md"
+}

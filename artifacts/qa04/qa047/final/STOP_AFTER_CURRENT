@@ -1,0 +1,1 @@
+Visual review found export-range globalAlpha applied to the entire canvas path. Preserve this run and correct drawing before the final visible-waveform acceptance.

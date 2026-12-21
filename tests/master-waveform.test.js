@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createMasterRangeRenderPlan,createMasterWaveformPeaks,createTrackWaveformProject,cropMasterAudioBuffer,fitMasterRange,masterRangeInSeconds} from '../src/master-waveform.js';
+import {masterWaveformRevision,createMasterRangeRenderPlan,createMasterWaveformPeaks,createTrackWaveformProject,cropMasterAudioBuffer,fitMasterRange,masterRangeInSeconds} from '../src/master-waveform.js';
 import {playheadHeightToMaster} from '../src/timeline.js';
 
 function buffer(channels,sampleRate){
@@ -92,4 +92,26 @@ test('playhead extent ends at the Master row bottom for any track count',()=>{
  assert.equal(playheadHeightToMaster(566,84,72),578);
  assert.equal(playheadHeightToMaster(40,24,72),0);
  assert.throws(()=>playheadHeightToMaster(-1,84,72),RangeError);
+});
+
+
+test('Master revision excludes export selection, names, layout and Loop-only changes',()=>{
+ const p={bpm:120,masterRange:{startBeat:0,endBeat:4},tracks:[{id:'one',name:'A',color:'red',volume:.8,clips:[{id:'audio',name:'take',asset:'song'},{id:'loop',asset:'loop',loopStudio:true}],patterns:[{id:'unused',notes:[]}]}]},buffers=new Map([['song',{}]]);
+ const key=masterWaveformRevision(p,buffers);p.masterRange.endBeat=8;p.tracks[0].name='B';p.tracks[0].color='blue';p.tracks[0].height=240;p.tracks[0].clips[0].name='renamed';p.tracks[0].clips[1].gain=.1;p.tracks[0].patterns[0].notes.push({beat:2});
+ assert.equal(masterWaveformRevision(p,buffers),key);
+});
+test('Master revision observes buffer hydration/replacement and audible processing changes',()=>{
+ const p={bpm:120,tracks:[{id:'one',volume:.8,pan:0,clips:[{id:'audio',asset:'song'}],fx:{effects:[]}}]},buffers=new Map();let key=masterWaveformRevision(p,buffers);
+ for(const change of [()=>buffers.set('song',{}),()=>buffers.set('song',{}),()=>p.tracks[0].volume=.7,()=>p.tracks[0].pan=.2,()=>p.tracks[0].clips[0].loopOffset=.02,()=>p.tracks[0].fx.effects.push({id:'eq',type:'eq',enabled:true,params:{}}),()=>p.masterFx={effects:[{type:'utility'}]}]){change();const next=masterWaveformRevision(p,buffers);assert.notEqual(next,key);key=next}
+ assert.notEqual(masterWaveformRevision(p,buffers,{masterSettings:{volume:.8}}),masterWaveformRevision(p,buffers,{masterSettings:{volume:1}}));
+ assert.notEqual(masterWaveformRevision(p,buffers,{mastering:{outputGainDb:0}}),masterWaveformRevision(p,buffers,{mastering:{outputGainDb:1}}));
+});
+test('Master revision retains referenced typed patterns and legacy musical patterns',()=>{
+ for(const typed of [false,true]){const p={bpm:120,tracks:[{id:'keys',sampler:{asset:'piano'},clips:typed?[{id:'clip',kind:'instrument',patternId:'active'}]:[],...(typed?{patterns:[{id:'active',notes:[]}]}:{pattern:{notes:[]}})}]},b=new Map(),key=masterWaveformRevision(p,b);(typed?p.tracks[0].patterns[0]:p.tracks[0].pattern).notes.push({beat:0,midi:60});assert.notEqual(masterWaveformRevision(p,b),key)}
+});
+
+test('Master revision includes the legacy global pattern length and canonical default',()=>{
+ const p={bpm:120,tracks:[{id:'legacy',sampler:{asset:'piano'},clips:[],pattern:{notes:[{beat:20,midi:60}]}}]},buffers=new Map();
+ const defaultKey=masterWaveformRevision(p,buffers);p.patternBeats=16;assert.equal(masterWaveformRevision(p,buffers),defaultKey);
+ p.patternBeats=32;assert.notEqual(masterWaveformRevision(p,buffers),defaultKey);
 });

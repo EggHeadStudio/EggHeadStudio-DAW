@@ -1,0 +1,81 @@
+{
+  "baseline": {
+    "commit": "b6c325fedf8e95421df9c16219bf48e881785336",
+    "build": "c349be11e738be78c6d7",
+    "nodeTests": 535,
+    "worktreeInitiallyClean": true,
+    "publicationAuthorized": false
+  },
+  "delta": [
+    {
+      "id": "P0-master",
+      "classification": "confirmed defect",
+      "status": "local fix, broader acceptance pending",
+      "rootCause": "Offline scheduler unconditionally calls ctx.suspend. Actual Firefox 162 public production build exposes no offline suspend; real Loop microphone capture/transfer in production UI yields unavailable status and zero pixels.",
+      "before": "p0-master/before/public-evidence.json",
+      "afterInitial": "p0-master/after-initial/public-evidence.json",
+      "ownerOriginalProject": "Requested asynchronously; not supplied yet."
+    },
+    {
+      "id": "UI-production",
+      "classification": "missing permanent requirement/audit",
+      "status": "rules documented, implementation/audit pending"
+    },
+    {
+      "id": "A-latency",
+      "classification": "implemented but incomplete",
+      "status": "Recording Studio has measured/manual/reported compensation; Loop/Sample sharing and output-route keys remain."
+    },
+    {
+      "id": "B-continuity",
+      "classification": "implemented but incompletely verified",
+      "status": "Prior Edge scoped acceptance exists; 4/8/16 workloads and non-suspend fallback memory/performance remain."
+    },
+    {
+      "id": "C-smart",
+      "classification": "already implemented and scoped verified",
+      "status": "Retain QA046 Smart mic/instrument capture, original refit, families, Free periods; delta matrices pending."
+    },
+    {
+      "id": "D-sync",
+      "classification": "experimental capability",
+      "status": "Existing reversible rhythmic segment correction; quality matrix remains."
+    },
+    {
+      "id": "E-input",
+      "classification": "already implemented and incompletely verified",
+      "status": "Shared Raw/Smart input and digital gain originals exist; calibrated quality matrix pending."
+    },
+    {
+      "id": "F-speaker",
+      "classification": "experimental capability",
+      "status": "Browser AEC profile retained; failed local NLMS remains disconnected; physical acoustic validation required."
+    },
+    {
+      "id": "H-lifecycle",
+      "classification": "incompletely verified",
+      "status": "Existing 21-control/29-object inventories remain authoritative; delta audit pending."
+    },
+    {
+      "id": "I-ux",
+      "classification": "incompletely verified",
+      "status": "Eight-viewport actual production screenshot/control matrix pending."
+    },
+    {
+      "id": "J-integration",
+      "classification": "incompletely verified",
+      "status": "Existing R01-R05/R08 gates carry forward; execute deltas after source freeze."
+    },
+    {
+      "id": "K-pwa",
+      "classification": "already implemented and scoped verified",
+      "status": "Native Windows/Linux deployment pipeline passed before batch; new candidate needs local canonical/PWA verification; no publication."
+    },
+    {
+      "id": "physical",
+      "classification": "physical and human requirement",
+      "status": "No owner hardware or human listening/screen-reader certification; Windows WebKit lacks native AudioContext in prior scope."
+    }
+  ],
+  "scope": "Historical initial triage. Final current status is execution-ledger.json and remaining-release-gates.json."
+}

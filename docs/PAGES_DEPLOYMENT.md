@@ -1,5 +1,10 @@
 # GitHub Pages identity investigation and release verification
 
+## QA-04.7 publication boundary
+
+The starting published runtime for this batch is `c349be11e738be78c6d7`, HEAD `b6c325fedf8e95421df9c16219bf48e881785336`. Its Tests run 50860725201 and Pages run 50860725241 passed native Windows/Linux comparison, uploaded artifact verification and public verification before this batch. The older checkpoint statements below retain their historical identities. The owner has now authorized publication of the QA-04.7 owner-testing checkpoint directly to main. Fresh local checks, native CI comparison and public artifact verification are required before declaring publication successful. Local manifests using the base HEAD are verifier fixtures, not proof of a committed new build. See [QA047 report](QA047_REPORT.md) for current candidate checks. Existing user storage and PWA activation safeguards are preserved.
+
+
 ## Current owner-testing checkpoint
 
 The canonical runtime is **`7040025703752df39edb`**, with a **528/528** Node baseline. The requested earlier `980e9dfdb7c6b08a8142` identifier is superseded by the Markdown/YAML correction documented below. Build fingerprints are derived from actual canonical bytes; older identifiers are not forced onto corrected output.
@@ -107,3 +112,7 @@ The local base-commit value in review manifests must not be interpreted as a com
 No commit, push, workflow dispatch, deployment, Pages setting mutation, user Service Worker activation, or user IndexedDB/localStorage/audio/project/recovery deletion was performed. All browser checks use owned isolated origins/profiles. Existing application update blockers and activation handlers remain unchanged.
 
 Public HTTP verification samples the network vantage running the check; it is not a census of every CDN edge. Installed clients may intentionally retain an older active worker until existing save/capture/playback blockers are resolved. A green public HTTP check does not override those client safety guards or promise immediate activation in every browser.
+
+## QA-04.7 final local verification
+
+Unpublished local build **b166b7e2818e235e130b**, 573 Node tests. Full production inputs and standalone builders with LF/CRLF produced identical **127-file** prepared releases; tar extraction and bounded local project-subpath HTTP verification passed. [Canonical evidence](../artifacts/qa04/qa047/final2/canonical.json), [release manifest](../artifacts/qa04/qa047/final2/lf-release.json). This parity was executed on Windows, not a new native Linux CI run. The supplied b6c325f provenance is a local verifier fixture on a dirty worktree, not a new commit. Fresh public observation still shows c349 consistently in JSON/HTML/assets. No publication occurred. The existing CI matrix, artifact verification, post-deploy check and PWA user-data guards remain; the new peak jobs/pending preview now also participate in update blocking. Full current scope and remaining limits: [QA047 report](QA047_REPORT.md).

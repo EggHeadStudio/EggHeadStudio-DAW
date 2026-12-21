@@ -1,5 +1,10 @@
 # EggHeadStudio DAW - QA-04 UI/UX Audit Backlog
 
+## Current QA-04.7 owner-testing checkpoint
+
+Current authority: [QA047 report](docs/QA047_REPORT.md). Local owner-testing build **b166b7e2818e235e130b**, **573/573 Node tests**, actual Firefox/Edge Master pixels and zero-error stereo float-WAV comparisons. Confirmed missing offline-suspend, whole-path range dimming and legacy revision-cache omissions were corrected. Shared microphone route alignment and streamed peak Workers are implemented. **Overall B:** exact remaining engineering and physical/human gates remain; QA-05 has not started. The owner has authorized publication directly to main. Fresh local checks passed; CI and public artifact verification must establish deployment success. Earlier checkpoint sections below are historical.
+
+
 ## Current backlog - QA-04.6 - 2026-12-21
 
 [QA046 report](./docs/QA046_REPORT.md) and [delta remaining gates](./artifacts/qa04/qa046/remaining-release-gates.json) supersede earlier checkpoint status. **B - substantial partial completion.** New Smart/refit/timing/input controls use shared identity and state. Confirmed Folder, instrument-launcher, performance safety-dock, refit-history and stale Sample-processing defects were corrected. Final frozen-source regression completed: 510 Node, 25 focused Loop, eight built audio methods and the current named UI/offline/PWA gates passed; Windows WebKit audio remains capability-limited. The mobile Sample sticky-row obstruction was corrected and its full interaction matrix rerun.

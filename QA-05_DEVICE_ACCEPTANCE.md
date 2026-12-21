@@ -7,8 +7,8 @@ hyväksymää kandidaattia. Nykyinen build ja avoimet portit: QA-04_REPORT.md.
 ## Kirjaa jokaisesta ajosta
 
 Päivä, testaaja, laite, käyttöjärjestelmä, selainversio, selaimen/PWA:n tila,
-alatunnisteessa näkyvä build-tunniste ja raportin koko build ID, kuulokkeet/äänilaite
-sekä läpäisy tai tarkka virhe. Alatunniste voi näyttää vain tunnisteen alun.
+Project > About EggHeadStudio -näkymän build-tunniste ja raportin koko build ID, kuulokkeet/äänilaite
+sekä läpäisy tai tarkka virhe. About-näkymä näyttää tunnisteen alun; koko tunniste on HTML-metatiedoissa.
 Säilytä kuvakaappaukset, EHS ja WAV/MP3. Testaa erikseen iPhone/Safari/PWA,
 Android/Chrome/PWA ja Windows/Edge/PWA. Aiemmat laitehavainnot säilyvät tiedostossa
 MOBILE_PHYSICAL_DEVICE_TEST_CHECKLIST.md.
@@ -98,3 +98,15 @@ The QA-04.5 statement that timing is analysis-only is historical. QA-04.6 adds e
 - Verify original/processed EHS assets and folders, offline reload/new capture/processing, OS installation, interrupted recovery and safe multi-client update on the physical browsers/devices. Automation/synthetic streams are separate evidence.
 
 The exact candidate and remaining engineering gates are in docs/QA046_REPORT.md and artifacts/qa04/qa046/remaining-release-gates.json.
+
+## Prepared QA-04.7 device delta (QA-05 remains unstarted)
+
+Use the owner-approved build in Project > About EggHeadStudio. The current local candidate is not deployed automatically. Never clear an existing production profile to diagnose a missing waveform. Preserve the affected EHS and browser/version details.
+
+- Open an existing populated project before Play; inspect real stereo Master waveform on desktop/mobile and offline. Change track effects, sidechain, Mastering, gain, mute/solo and Undo/Redo. Check the complete song independently of export selection.
+- Record multiple physical microphones/takes and transfer Loop material into Arrangement; include Sampler/Drum Rack. Save EHS, restore it in a separate disposable origin/profile and compare the actual output.
+- Check wired, speakers and Bluetooth routes separately. Measure physical loopback when possible; unknown latency must remain labelled unknown/estimated. Change input/output/profile/rate and verify previous route calibration is not reused. Confirm positive/negative manual alignment while original samples remain intact.
+- Test real pointer/touch/MIDI timing and held notes; microphone compensation is not proof of performance-input clock alignment.
+- Review raw/smart low/mid/high/transient/sustained material by listening. Speaker AEC is experimental; digital no-leak tests do not establish acoustic cancellation or desired-voice preservation.
+- Check loading, stopping, editing, long dense projects and background rendering for audible continuity and UI response. No retry/debug buttons should appear in musical workspaces. Save/recovery actions must remain usable when actual data is at risk.
+- Run safe PWA updates only after saved/idle confirmation; do not force activation or erase storage. Physical mobile/installed-PWA, assistive-technology and human listening approval remain mandatory release gates.

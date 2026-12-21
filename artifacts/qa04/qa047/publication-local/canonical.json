@@ -1,0 +1,38 @@
+{
+  "scope": "Full production inputs, standalone LF/CRLF builders on this Windows host; local HTTP fixture, not publication",
+  "runs": [
+    {
+      "endings": "lf",
+      "build": {
+        "version": "b166b7e2818e235e130b",
+        "assets": 116,
+        "output": "C:\\Users\\mfi0alta\\AppData\\Local\\Temp\\ehs-qa047-canonical-0ukU7i\\lf\\dist"
+      },
+      "files": 127
+    },
+    {
+      "endings": "crlf",
+      "build": {
+        "version": "b166b7e2818e235e130b",
+        "assets": 116,
+        "output": "C:\\Users\\mfi0alta\\AppData\\Local\\Temp\\ehs-qa047-canonical-0ukU7i\\crlf\\dist"
+      },
+      "files": 127
+    }
+  ],
+  "inputCount": 126,
+  "provenanceFixtureOnly": "b6c325fedf8e95421df9c16219bf48e881785336",
+  "comparison": {
+    "version": "b166b7e2818e235e130b",
+    "commit": "b6c325fedf8e95421df9c16219bf48e881785336",
+    "files": 127,
+    "byteIdentical": true
+  },
+  "tar": {
+    "version": "b166b7e2818e235e130b",
+    "commit": "b6c325fedf8e95421df9c16219bf48e881785336",
+    "files": 127
+  },
+  "httpCli": "{\"attempt\":1,\"at\":\"2026-12-21T20:15:56.157Z\",\"publicVersion\":\"b166b7e2818e235e130b\",\"htmlVersion\":\"b166b7e2818e235e130b\",\"publicCommit\":\"b6c325fedf8e95421df9c16219bf48e881785336\",\"rootHtmlVersion\":\"b166b7e2818e235e130b\",\"passed\":true}\n{\"version\":\"b166b7e2818e235e130b\",\"commit\":\"b6c325fedf8e95421df9c16219bf48e881785336\",\"url\":\"http://127.0.0.1:56683/EggHeadStudio-DAW/\",\"passed\":true,\"attempts\":[{\"attempt\":1,\"at\":\"2026-12-21T20:15:56.157Z\",\"publicVersion\":\"b166b7e2818e235e130b\",\"htmlVersion\":\"b166b7e2818e235e130b\",\"publicCommit\":\"b6c325fedf8e95421df9c16219bf48e881785336\",\"rootHtmlVersion\":\"b166b7e2818e235e130b\",\"passed\":true}],\"elapsedMs\":301}\n",
+  "passed": true
+}

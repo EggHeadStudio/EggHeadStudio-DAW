@@ -19,3 +19,5 @@ Input processing runs in an owned Worker with a five-minute bound and 60-second 
 ## Acoustic investigation
 
 acoustic-cleanup.js is isolated research code and is NOT connected to production capture. Its delay-aligned NLMS experiment requires an echo-only training lead-in and a stable linear path. Synthetic reverberant, simultaneous double-talk, changing-delay and correlated-desired cases failed predeclared quality targets; correlated desired material can be removed. Actual mixture/processed WAVs and numerical failures are retained under the QA046 artifacts. Browser Speaker AEC is the only selectable acoustic option. Reference-bus integration, clock drift, robust double-talk/nonlinear paths and physical speaker/music acceptance remain open. No audio is uploaded.
+
+Shared recording alignment and route calibration are described in [Recording latency](RECORDING_LATENCY.md).

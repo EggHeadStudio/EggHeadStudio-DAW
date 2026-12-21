@@ -1,5 +1,14 @@
 # EGGHEADSTUDIO DAW — COMPLETE PRODUCT VISION AND AGENT DEVELOPMENT PLAN
 
+## Permanent production UI rule: musical workspaces
+
+Normal production workspaces must not expose developer diagnostics, debug/test controls, internal processing identifiers, implementation placeholders or manual refresh controls for automatic functionality. Keep technical information in internal logs and developer tools. Use concise, nonintrusive musical status or error feedback only when necessary. Do not mask failures or invent waveform/audio data.
+
+Master waveform generation is automatic and represents the complete processed stereo Arrangement, independently of export selection. Preserve valid previous peaks during refresh; use revision guards, caching, bounded recovery and safe background work. No Retry waveform, Diagnostics or Debug controls belong on the timeline.
+
+Preserve legitimate musical controls, accessibility announcements and essential data-recovery actions such as Retry Save, Download recovery WAV, cancel/export recovery and project protection. Recording, storage, export and integrity failures must remain visible and actionable. Unsupported or experimental musical processing requires truthful concise limits. This rule applies across all workspaces, QA-04.7 and subsequent development batches.
+
+
 ## Permanent visual identity (QA-04.3)
 
 EggHeadStudio must have an original, recognizable and coherent Professional
