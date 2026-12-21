@@ -196,3 +196,11 @@ instrument/processing acceptance. Analysis is separate: docs/INTELLIGENT_AUDIO_S
 The existing Free, Fixed, independent and bounded-LCM policies remain available.
 New microphone profiles use the shared recording-input controller, never output
 capture. Reference-based acoustic cancellation is not implemented.
+
+## QA-04.6 implementation delta
+
+Smart instrument capture uses the existing performance event stream and exact audio-clock timing. Pattern metadata retains original events; seam fitting wraps late onsets and splits held notes. Overdub pins the saved layer period; Replace infers a supported family length. Continuous live playback retains an absolute engine position and per-clip/track admission boundaries during common-cycle growth. Default bounded offline Loop previews retain their previous cycle behavior. Refit and independent take/layer duplication use existing structural history and portable references. See docs/SMART_LOOP.md for source bounds, explicit multi-take restriction and current acceptance.
+
+## QA-04.6 owner addendum: capture start safety
+
+Microphone capture reserves at least 50 ms for delivery of its AudioWorklet start command. Quantized Fixed / Smart / Boundary Auto Sync capture chooses the next safe bar boundary; Free uses an explicit 50 ms lead and retains its own captured duration/phase. A near boundary must be skipped when its lead is insufficient. Never conceal a late start by relaxing exact-frame acceptance or adding fabricated recorded input. The processor reports requested and actual first captured frames; browser acceptance compares them. This scheduling lead is distinct from input/output latency compensation, which retains its separately documented delivery status.

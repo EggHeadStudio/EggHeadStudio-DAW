@@ -1,0 +1,454 @@
+{
+  "identity": {
+    "buildId": "bf9135ba4e713aecd85f",
+    "testFixtureRevision": "04e84750f0169aaeec1622057d9d43dcc4c451208c4eb8e9f8e556c44d2ede3b",
+    "sourceRevision": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/bf9135ba4e713aecd85f/src/",
+    "uiFixtureRevision": "834058d83550b7aa071983e2ccacabd88e58dca324df0a2ab3305cf59024bdbc",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "stages": [
+    {
+      "number": 1,
+      "detail": "Visible source loaded at 390x844"
+    },
+    {
+      "number": 2,
+      "detail": "New Project via Project menu"
+    },
+    {
+      "number": 3,
+      "detail": "Imported four-second stereo 1 kHz source via file picker"
+    },
+    {
+      "number": 4,
+      "detail": "Both waveform handles, exact 0.25-3.75 s selection and zoom/fit"
+    },
+    {
+      "number": 5,
+      "detail": "Gain/EQ changed during active preview without restarting source; A/B"
+    },
+    {
+      "number": 6,
+      "detail": "Processed sample saved as new asset"
+    },
+    {
+      "number": 7,
+      "detail": "Created Rack from saved processed sample"
+    },
+    {
+      "number": 8,
+      "detail": "Assigned original and processed assets to different stable pads"
+    },
+    {
+      "number": 9,
+      "detail": "Four drum hits and pad preview through UI"
+    },
+    {
+      "number": 10,
+      "detail": "Created Sampler from same saved processed sample"
+    },
+    {
+      "number": 11,
+      "detail": "Touch-authored two-note melody and velocity editing"
+    },
+    {
+      "number": 12,
+      "detail": "Independent Rack and Sampler clips arranged at beat zero"
+    },
+    {
+      "number": 13,
+      "detail": "Selected beats 0-4 across both instrument tracks"
+    },
+    {
+      "number": 14,
+      "detail": "Duplicated two-track section to beats 4-8"
+    },
+    {
+      "number": 15,
+      "detail": "Recording track created, armed, one-bar count-in and backing selected"
+    },
+    {
+      "number": 16,
+      "detail": "Synthetic 523.25 Hz microphone captured over backing, live meter, Stop & Save"
+    },
+    {
+      "number": 17,
+      "detail": "Previewed, trimmed, faded, gained, moved and activated saved take; second count-in cancelled without losing take"
+    },
+    {
+      "number": 18,
+      "detail": "Take mixed through selected-track mobile Mixer and EQ device"
+    },
+    {
+      "number": 19,
+      "detail": "Mobile master modules, touch EQ, actual FFT 996.09375 Hz, live A/B and final analysis: -20.3 LUFS, -15.4 dBTP (4× estimate)"
+    },
+    {
+      "number": 20,
+      "detail": "Downloaded and independently decoded mastered WAV/MP3; recorded-take contribution measured"
+    },
+    {
+      "number": 21,
+      "detail": "Downloaded same-project .EHS: 1846052 bytes"
+    },
+    {
+      "number": 22,
+      "detail": "Empty-origin assets, clip/pattern/take/effect/master settings, source PCM hashes and numerical render verified"
+    }
+  ],
+  "failures": [],
+  "song": {
+    "passed": true,
+    "failures": [],
+    "uiFindings": [],
+    "steps": [
+      {
+        "number": 1,
+        "detail": "Visible source loaded at 390x844"
+      },
+      {
+        "number": 2,
+        "detail": "New Project via Project menu"
+      },
+      {
+        "number": 3,
+        "detail": "Imported four-second stereo 1 kHz source via file picker"
+      },
+      {
+        "number": 4,
+        "detail": "Both waveform handles, exact 0.25-3.75 s selection and zoom/fit"
+      },
+      {
+        "number": 5,
+        "detail": "Gain/EQ changed during active preview without restarting source; A/B"
+      },
+      {
+        "number": 6,
+        "detail": "Processed sample saved as new asset"
+      },
+      {
+        "number": 7,
+        "detail": "Created Rack from saved processed sample"
+      },
+      {
+        "number": 8,
+        "detail": "Assigned original and processed assets to different stable pads"
+      },
+      {
+        "number": 9,
+        "detail": "Four drum hits and pad preview through UI"
+      },
+      {
+        "number": 10,
+        "detail": "Created Sampler from same saved processed sample"
+      },
+      {
+        "number": 11,
+        "detail": "Touch-authored two-note melody and velocity editing"
+      },
+      {
+        "number": 12,
+        "detail": "Independent Rack and Sampler clips arranged at beat zero"
+      },
+      {
+        "number": 13,
+        "detail": "Selected beats 0-4 across both instrument tracks"
+      },
+      {
+        "number": 14,
+        "detail": "Duplicated two-track section to beats 4-8"
+      },
+      {
+        "number": 15,
+        "detail": "Recording track created, armed, one-bar count-in and backing selected"
+      },
+      {
+        "number": 16,
+        "detail": "Synthetic 523.25 Hz microphone captured over backing, live meter, Stop & Save"
+      },
+      {
+        "number": 17,
+        "detail": "Previewed, trimmed, faded, gained, moved and activated saved take; second count-in cancelled without losing take"
+      },
+      {
+        "number": 18,
+        "detail": "Take mixed through selected-track mobile Mixer and EQ device"
+      },
+      {
+        "number": 19,
+        "detail": "Mobile master modules, touch EQ, actual FFT 996.09375 Hz, live A/B and final analysis: -20.3 LUFS, -15.4 dBTP (4× estimate)"
+      },
+      {
+        "number": 20,
+        "detail": "Downloaded and independently decoded mastered WAV/MP3; recorded-take contribution measured"
+      },
+      {
+        "number": 21,
+        "detail": "Downloaded same-project .EHS: 1846052 bytes"
+      },
+      {
+        "number": 22,
+        "detail": "Empty-origin assets, clip/pattern/take/effect/master settings, source PCM hashes and numerical render verified"
+      }
+    ],
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "tracks": 3,
+    "outputs": [
+      {
+        "format": "wav",
+        "name": "Untitled_Project_master.wav",
+        "bytes": 2196280,
+        "frames": 398401,
+        "sampleRate": 48000,
+        "channels": 2,
+        "rms": 0.047635356704932054,
+        "peak": 0.1696566492319107,
+        "recordedToneAmplitude": 0.027614854743513842
+      },
+      {
+        "format": "mp3",
+        "name": "Untitled_Project_master.mp3",
+        "bytes": 333396,
+        "frames": 399986,
+        "sampleRate": 48000,
+        "channels": 2,
+        "rms": 0.04754180060667879,
+        "peak": 0.16973233222961426,
+        "recordedToneAmplitude": 0.02748051881810012
+      }
+    ],
+    "recordingSignal": {
+      "differenceRms": 0.008006917116013647,
+      "recordings": 1
+    },
+    "archiveBytes": 1846052,
+    "originalPcm": {
+      "frames": 366031,
+      "sampleRate": 44100,
+      "channels": 2,
+      "rms": 0.04763573787483529,
+      "peak": 0.1698267161846161
+    },
+    "repeated": {
+      "frames": 366031,
+      "sampleRate": 44100,
+      "channels": 2,
+      "assets": 3,
+      "sourcePcmIdentical": true,
+      "maxError": 0,
+      "rmsError": 0,
+      "rms": 0.04763573787483529,
+      "peak": 0.1698267161846161,
+      "bitIdentical": true,
+      "maximumAllowedError": 0.0001,
+      "maximumAllowedRmsError": 0.000001
+    },
+    "restored": {
+      "frames": 366031,
+      "sampleRate": 44100,
+      "channels": 2,
+      "assets": 3,
+      "sourcePcmIdentical": true,
+      "maxError": 0,
+      "rmsError": 0,
+      "rms": 0.04763573787483529,
+      "peak": 0.1698267161846161,
+      "bitIdentical": true,
+      "maximumAllowedError": 0.0001,
+      "maximumAllowedRmsError": 0.000001
+    },
+    "initial": {
+      "autosave": null,
+      "assets": 0
+    },
+    "pageErrors": []
+  },
+  "gestures": {
+    "results": [
+      {
+        "width": 320,
+        "height": 740,
+        "answeredOrientation": false,
+        "navigation": true,
+        "clipMove": true,
+        "clipResize": true,
+        "timeRange": true,
+        "multiTrackDuplicate": true,
+        "loopPlayhead": true,
+        "mixer": true,
+        "devices": true,
+        "pianoNotes": true,
+        "pianoVelocity": true,
+        "drumSteps": true,
+        "sampleWaveform": true,
+        "recordingReview": true,
+        "masterEq": true,
+        "exportControls": true,
+        "projectMenu": true
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "answeredOrientation": false,
+        "navigation": true,
+        "clipMove": true,
+        "clipResize": true,
+        "timeRange": true,
+        "multiTrackDuplicate": true,
+        "loopPlayhead": true,
+        "mixer": true,
+        "devices": true,
+        "pianoNotes": true,
+        "pianoVelocity": true,
+        "drumSteps": true,
+        "sampleWaveform": true,
+        "recordingReview": true,
+        "masterEq": true,
+        "exportControls": true,
+        "projectMenu": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "answeredOrientation": false,
+        "navigation": true,
+        "clipMove": true,
+        "clipResize": true,
+        "timeRange": true,
+        "multiTrackDuplicate": true,
+        "loopPlayhead": true,
+        "mixer": true,
+        "devices": true,
+        "pianoNotes": true,
+        "pianoVelocity": true,
+        "drumSteps": true,
+        "sampleWaveform": true,
+        "recordingReview": true,
+        "masterEq": true,
+        "exportControls": true,
+        "projectMenu": true
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "answeredOrientation": false,
+        "navigation": true,
+        "clipMove": true,
+        "clipResize": true,
+        "timeRange": true,
+        "multiTrackDuplicate": true,
+        "loopPlayhead": true,
+        "mixer": true,
+        "devices": true,
+        "pianoNotes": true,
+        "pianoVelocity": true,
+        "drumSteps": true,
+        "sampleWaveform": true,
+        "recordingReview": true,
+        "masterEq": true,
+        "exportControls": true,
+        "projectMenu": true
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "answeredOrientation": false,
+        "navigation": true,
+        "clipMove": true,
+        "clipResize": true,
+        "timeRange": true,
+        "multiTrackDuplicate": true,
+        "loopPlayhead": true,
+        "mixer": true,
+        "devices": true,
+        "pianoNotes": true,
+        "pianoVelocity": true,
+        "drumSteps": true,
+        "sampleWaveform": true,
+        "recordingReview": true,
+        "masterEq": true,
+        "exportControls": true,
+        "projectMenu": true
+      },
+      {
+        "width": 1280,
+        "height": 900,
+        "answeredOrientation": false,
+        "navigation": true,
+        "clipMove": true,
+        "clipResize": true,
+        "timeRange": true,
+        "multiTrackDuplicate": true,
+        "loopPlayhead": true,
+        "mixer": true,
+        "devices": true,
+        "pianoNotes": true,
+        "pianoVelocity": true,
+        "drumSteps": true,
+        "sampleWaveform": true,
+        "recordingReview": true,
+        "masterEq": true,
+        "exportControls": true,
+        "projectMenu": true
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "answeredOrientation": true,
+        "navigation": true,
+        "clipMove": true,
+        "clipResize": true,
+        "timeRange": true,
+        "multiTrackDuplicate": true,
+        "loopPlayhead": true,
+        "mixer": true,
+        "devices": true,
+        "pianoNotes": true,
+        "pianoVelocity": true,
+        "drumSteps": true,
+        "sampleWaveform": true,
+        "recordingReview": true,
+        "masterEq": true,
+        "exportControls": true,
+        "projectMenu": true
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "answeredOrientation": false,
+        "navigation": true,
+        "clipMove": true,
+        "clipResize": true,
+        "timeRange": true,
+        "multiTrackDuplicate": true,
+        "loopPlayhead": true,
+        "mixer": true,
+        "devices": true,
+        "pianoNotes": true,
+        "pianoVelocity": true,
+        "drumSteps": true,
+        "sampleWaveform": true,
+        "recordingReview": true,
+        "masterEq": true,
+        "exportControls": true,
+        "projectMenu": true
+      }
+    ],
+    "pageErrors": []
+  }
+}

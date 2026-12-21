@@ -18,13 +18,28 @@ function assertKnownProjectSchema(schemaVersion){
 export function normalizeProjectSchema(project){
   if(!project||typeof project!=='object'||!Array.isArray(project.tracks))throw new Error('Invalid project');
   assertKnownProjectSchema(project.schemaVersion);
+  if(project.derivedAudio!==undefined&&(!Array.isArray(project.derivedAudio)||project.derivedAudio.length>50000||project.derivedAudio.some(row=>!row||[row.originalAssetId,row.processedAssetId].some(id=>typeof id!=='string'||!id||id.length>256))))throw new Error('Invalid original/derived audio references.');
+  if(project.sampleOrganization!==undefined&&(!project.sampleOrganization||Array.isArray(project.sampleOrganization)||typeof project.sampleOrganization!=='object'||Object.keys(project.sampleOrganization).length>50000||Object.entries(project.sampleOrganization).some(([id,path])=>!id||id.length>256||typeof path!=='string'||path.length>512||path.includes('\\')||path.includes('\0')||path.split('/').some(part=>part==='.'||part==='..'))))throw new Error('Invalid portable sample organization.');
   if(project.masterFx!==undefined&&(!project.masterFx||!Array.isArray(project.masterFx.effects)))throw new Error('Invalid master effect chain');
   if(project.masterRange!==undefined&&project.masterRange!==null&&(!Number.isFinite(project.masterRange.startBeat)||!Number.isFinite(project.masterRange.endBeat)||project.masterRange.startBeat<0||project.masterRange.endBeat-project.masterRange.startBeat<1))throw new Error('Invalid master export range');
   if(project.loopStudio!==undefined){const state=project.loopStudio;if(!state||state.version!==1||!Array.isArray(state.layers)||state.layers.length>128)throw new Error('Invalid Loop Studio project data.');const ids=new Set();for(const layer of state.layers){if(!layer||typeof layer.trackId!=='string'||ids.has(layer.trackId)||!Number.isInteger(layer.bars)||layer.bars<1||layer.bars>16||!Number.isFinite(layer.phaseBars)||layer.phaseBars<0||layer.phaseBars>=layer.bars||layer.sourceType!==undefined&&!['instrument','audioSample','microphone'].includes(layer.sourceType))throw new Error('Invalid Loop Studio layer.');ids.add(layer.trackId);if(!project.tracks.some(track=>track.id===layer.trackId))throw new Error('Loop Studio layer references a missing track.')}}
+  if(project.loopStudio){const state=project.loopStudio;if(state.captureMode!==undefined&&!['fixed','user','smart'].includes(state.captureMode)||state.smartFamily!==undefined&&!['binary','ternary'].includes(state.smartFamily)||state.captureBars!==undefined&&![1,2,3,4,6,8,12,16].includes(state.captureBars))throw new Error('Invalid default Loop capture settings.');}
   for(const layer of project.loopStudio?.layers||[]){
     if(layer.captureMode!==undefined&&!['fixed','user','smart'].includes(layer.captureMode)||layer.smartFamily!==undefined&&!['binary','ternary'].includes(layer.smartFamily))throw new Error('Invalid Smart Loop mode or length family.');
   }
-  for(const track of project.tracks)for(const clip of track.clips||[]){const processing=clip.audioProcessing;if(processing!==undefined&&(processing?.version!==1||processing.kind!=='smart-loop'||typeof processing.originalAssetId!=='string'||!processing.originalAssetId||typeof processing.processedAssetId!=='string'||!processing.processedAssetId||!Number.isSafeInteger(processing.targetFrames)||processing.targetFrames<1||!['binary','ternary'].includes(processing.family)||![1,2,3,4,6,8,12,16].includes(processing.bars)))throw new Error('Invalid derived Smart Loop audio metadata.');}
+  for(const track of project.tracks)for(const clip of track.clips||[]){const processing=clip.audioProcessing;if(processing!==undefined&&(processing?.version!==1||!['smart-loop','recording-input','rhythmic-sync'].includes(processing.kind)||typeof processing.originalAssetId!=='string'||!processing.originalAssetId||typeof processing.processedAssetId!=='string'||!processing.processedAssetId||!Number.isSafeInteger(processing.targetFrames)||processing.targetFrames<1||processing.kind==='smart-loop'&&(!['binary','ternary'].includes(processing.family)||![1,2,3,4,6,8,12,16].includes(processing.bars))))throw new Error('Invalid derived audio metadata.');}
+  for(const track of project.tracks)for(const clip of track.clips||[]){
+    const region=clip.audioProcessing?.sourceRegion;if(region!==undefined&&(!region||!Number.isSafeInteger(region.startFrame)||!Number.isSafeInteger(region.endFrame)||region.startFrame<0||region.endFrame<=region.startFrame))throw new Error('Invalid original audio region.');
+    const input=clip.audioProcessing?.input;
+    if(input!==undefined&&(!input||!Number.isFinite(input.gain)||input.gain<0||input.gain>10**(24/20)+1e-8||!Number.isFinite(input.appliedGainDb)||input.appliedGainDb>24||input.appliedGainDb < -400))throw new Error('Invalid recording input processing.');
+    if(clip.instrumentCaptures!==undefined){
+      if(!Array.isArray(clip.instrumentCaptures)||clip.instrumentCaptures.length>2048)throw new Error('Invalid original instrument captures.');
+      const takeIds=new Set();for(const take of clip.instrumentCaptures){
+        if(!take||take.version!==1||take.mode!=='smart'||typeof take.takeId!=='string'||takeIds.has(take.takeId)||![1,2,3,4,6,8,12,16].includes(take.bars)||!['binary','ternary'].includes(take.family)||!Number.isSafeInteger(take.frames)||take.frames<1||!Number.isFinite(take.sampleRate)||take.sampleRate<8000||take.sampleRate>192000||take.frames>take.sampleRate*96||!Number.isFinite(take.bpm)||take.bpm<40||take.bpm>240||!Array.isArray(take.originalNotes)||take.originalNotes.length>100000)throw new Error('Invalid original instrument capture.');
+        takeIds.add(take.takeId);for(const note of take.originalNotes)if(!note||typeof note.id!=='string'||!Number.isFinite(note.beat)||note.beat<0||!Number.isFinite(note.durationBeats)||note.durationBeats<=0||note.durationBeats>384||!Number.isFinite(note.velocity)||note.velocity<0||note.velocity>1||(note.midi!==undefined&&(!Number.isInteger(note.midi)||note.midi<0||note.midi>127))||note.padId!==undefined&&!track.drumRack?.pads?.some(pad=>pad.id===note.padId))throw new Error('Invalid original instrument event.');
+      }
+    }
+  }
   const typed=hasTypedInstrumentClips(project);
   if(project.loopStudio?.clickMode!==undefined&&!['off','count-in','take','continuous'].includes(project.loopStudio.clickMode))throw new Error('Invalid Loop click mode.');
   if(project.loopStudio?.clickVolume!==undefined&&(!Number.isFinite(project.loopStudio.clickVolume)||project.loopStudio.clickVolume<0||project.loopStudio.clickVolume>.5))throw new Error('Invalid Loop click volume.');
@@ -87,6 +102,18 @@ export function createEmptyProject(name='Untitled Project'){
 export function serializeProject(project){
   if(!project||typeof project!=='object')throw new Error('Invalid project');
   assertKnownProjectSchema(project.schemaVersion);
+  for(const track of project.tracks)for(const clip of track.clips||[]){
+    const region=clip.audioProcessing?.sourceRegion;if(region!==undefined&&(!region||!Number.isSafeInteger(region.startFrame)||!Number.isSafeInteger(region.endFrame)||region.startFrame<0||region.endFrame<=region.startFrame))throw new Error('Invalid original audio region.');
+    const input=clip.audioProcessing?.input;
+    if(input!==undefined&&(!input||!Number.isFinite(input.gain)||input.gain<0||input.gain>10**(24/20)+1e-8||!Number.isFinite(input.appliedGainDb)||input.appliedGainDb>24||input.appliedGainDb < -400))throw new Error('Invalid recording input processing.');
+    if(clip.instrumentCaptures!==undefined){
+      if(!Array.isArray(clip.instrumentCaptures)||clip.instrumentCaptures.length>2048)throw new Error('Invalid original instrument captures.');
+      const takeIds=new Set();for(const take of clip.instrumentCaptures){
+        if(!take||take.version!==1||take.mode!=='smart'||typeof take.takeId!=='string'||takeIds.has(take.takeId)||![1,2,3,4,6,8,12,16].includes(take.bars)||!['binary','ternary'].includes(take.family)||!Number.isSafeInteger(take.frames)||take.frames<1||!Number.isFinite(take.sampleRate)||take.sampleRate<8000||take.sampleRate>192000||take.frames>take.sampleRate*96||!Number.isFinite(take.bpm)||take.bpm<40||take.bpm>240||!Array.isArray(take.originalNotes)||take.originalNotes.length>100000)throw new Error('Invalid original instrument capture.');
+        takeIds.add(take.takeId);for(const note of take.originalNotes)if(!note||typeof note.id!=='string'||!Number.isFinite(note.beat)||note.beat<0||!Number.isFinite(note.durationBeats)||note.durationBeats<=0||note.durationBeats>384||!Number.isFinite(note.velocity)||note.velocity<0||note.velocity>1||(note.midi!==undefined&&(!Number.isInteger(note.midi)||note.midi<0||note.midi>127))||note.padId!==undefined&&!track.drumRack?.pads?.some(pad=>pad.id===note.padId))throw new Error('Invalid original instrument event.');
+      }
+    }
+  }
   const typed=hasTypedInstrumentClips(project);
   if(typed){
     const copy={...project,schemaVersion:INSTRUMENT_CLIP_PROJECT_SCHEMA_VERSION};
@@ -101,6 +128,18 @@ export function parseProject(serialized){
   const project=JSON.parse(serialized);
   if(!project||!Array.isArray(project.tracks)||!Number.isFinite(project.bpm))throw new Error('Invalid project');
   assertKnownProjectSchema(project.schemaVersion);
+  for(const track of project.tracks)for(const clip of track.clips||[]){
+    const region=clip.audioProcessing?.sourceRegion;if(region!==undefined&&(!region||!Number.isSafeInteger(region.startFrame)||!Number.isSafeInteger(region.endFrame)||region.startFrame<0||region.endFrame<=region.startFrame))throw new Error('Invalid original audio region.');
+    const input=clip.audioProcessing?.input;
+    if(input!==undefined&&(!input||!Number.isFinite(input.gain)||input.gain<0||input.gain>10**(24/20)+1e-8||!Number.isFinite(input.appliedGainDb)||input.appliedGainDb>24||input.appliedGainDb < -400))throw new Error('Invalid recording input processing.');
+    if(clip.instrumentCaptures!==undefined){
+      if(!Array.isArray(clip.instrumentCaptures)||clip.instrumentCaptures.length>2048)throw new Error('Invalid original instrument captures.');
+      const takeIds=new Set();for(const take of clip.instrumentCaptures){
+        if(!take||take.version!==1||take.mode!=='smart'||typeof take.takeId!=='string'||takeIds.has(take.takeId)||![1,2,3,4,6,8,12,16].includes(take.bars)||!['binary','ternary'].includes(take.family)||!Number.isSafeInteger(take.frames)||take.frames<1||!Number.isFinite(take.sampleRate)||take.sampleRate<8000||take.sampleRate>192000||take.frames>take.sampleRate*96||!Number.isFinite(take.bpm)||take.bpm<40||take.bpm>240||!Array.isArray(take.originalNotes)||take.originalNotes.length>100000)throw new Error('Invalid original instrument capture.');
+        takeIds.add(take.takeId);for(const note of take.originalNotes)if(!note||typeof note.id!=='string'||!Number.isFinite(note.beat)||note.beat<0||!Number.isFinite(note.durationBeats)||note.durationBeats<=0||note.durationBeats>384||!Number.isFinite(note.velocity)||note.velocity<0||note.velocity>1||(note.midi!==undefined&&(!Number.isInteger(note.midi)||note.midi<0||note.midi>127))||note.padId!==undefined&&!track.drumRack?.pads?.some(pad=>pad.id===note.padId))throw new Error('Invalid original instrument event.');
+      }
+    }
+  }
   const typed=hasTypedInstrumentClips(project);
   if(typed&&project.schemaVersion!==INSTRUMENT_CLIP_PROJECT_SCHEMA_VERSION)throw new Error('Typed instrument clips require project schema 2.');
   if(!typed&&project.schemaVersion===INSTRUMENT_CLIP_PROJECT_SCHEMA_VERSION)throw new Error('Project schema 2 requires typed instrument clips.');

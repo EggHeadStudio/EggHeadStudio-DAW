@@ -1,0 +1,10 @@
+{
+  "yamlParsed": true,
+  "matrix": [
+    "ubuntu-latest",
+    "windows-latest"
+  ],
+  "artifactCheckedBeforeDeploy": true,
+  "publicCheckedAfterDeploy": true,
+  "scope": "Local YAML/structure validation; proposed GitHub Actions workflow has not been executed."
+}

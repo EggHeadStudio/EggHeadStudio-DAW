@@ -1,0 +1,12 @@
+{
+  "yamlParsed": true,
+  "nativeMatrixConfigured": [
+    "ubuntu-latest",
+    "windows-latest"
+  ],
+  "existingActionsSourceRequired": true,
+  "sourceSettingsAreNotChanged": true,
+  "artifactCheckedBeforeDeploy": true,
+  "publicCheckedAfterDeploy": true,
+  "scope": "Local YAML/structure validation only; new workflow not executed on GitHub."
+}

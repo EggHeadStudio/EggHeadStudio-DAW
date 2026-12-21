@@ -1,0 +1,374 @@
+{
+  "baseline": {
+    "started": "2026-12-21T08:48:35.487464+00:00",
+    "head": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+    "worktree": "clean",
+    "build": "6830c97b46b0eed74675",
+    "files": "baseline.json"
+  },
+  "priorGateSource": "../qa045/remaining-release-gates.json",
+  "preservedClosedGates": [
+    "R07",
+    "R09"
+  ],
+  "priorOpenRequirements": [
+    {
+      "id": "R01",
+      "status": "partial",
+      "requirement": "Shared history and object management",
+      "remaining": "Mixer/FX/mastering/take transactions and track duplication implemented. Complete remaining owner/input/stale/restore combinations; independent Loop layer/take duplication and Audio/Drum/Loop-linked actual UI duplicate matrix.",
+      "evidence": "../qa045/final/intelligence/evidence.json"
+    },
+    {
+      "id": "R02",
+      "status": "partial",
+      "requirement": "State and lifecycle transitions",
+      "remaining": "Complete preset/reload/EHS and held-voice, permission/count-in/finalizing/recovery/project replacement matrix for every distinct integration; 21 control and 29 object families are not all certified.",
+      "evidence": "../qa045/final/lifecycle/evidence.json"
+    },
+    {
+      "id": "R03",
+      "status": "partial",
+      "requirement": "Musical input combinations",
+      "remaining": "Finish long press, compatible/incompatible cross-track, lost-capture, long-pattern and resize/multitouch contexts. Eight-size actual interaction and pinch cases are scoped evidence.",
+      "evidence": "../qa045/final-resume/arrangement-gestures/evidence.json"
+    },
+    {
+      "id": "R04",
+      "status": "partial",
+      "requirement": "Parameter/context/mastering/sidechain acceptance",
+      "remaining": "Exercise every device parameter with input/fine/cancel/preset variants in track/sample/master/mastering and sidechain contexts. Existing signal and response fixtures remain bounded.",
+      "evidence": "../qa045/final-continuation/engineering/evidence.json"
+    },
+    {
+      "id": "R05",
+      "status": "partial",
+      "requirement": "Continuity and recording isolation combinations",
+      "remaining": "Finish family-specific Clear/Take Delete/Finish/Redo/common-cycle and monitoring/backing/interruption/retry/take-edit/EHS/export combinations, native discard dialogs and Arrangement content rescheduling.",
+      "evidence": "../qa045/final/transform/evidence.json"
+    },
+    {
+      "id": "R06",
+      "status": "open",
+      "requirement": "One continuous all-studio production journey",
+      "remaining": "Connect organization to the same Sample producer in Journey 1. Author one composition including new Recording take, Smart transfers/overdub/replace, sidechain/master, WAV/MP3 and EHS; separate four-source/Smart and mobile song fixtures are not one journey.",
+      "evidence": "../qa045/final-resume/journeys/evidence.json"
+    },
+    {
+      "id": "R07",
+      "status": "closed in tested Edge synthetic-input scope",
+      "requirement": "Fresh recording after actual host stops",
+      "remaining": "Actual server stopped; new Recording captured 43168 frames at 48000 Hz, saved and packaged. Physical permission/hardware acceptance remains separate.",
+      "evidence": "../qa045/final/qa03-offline.json"
+    },
+    {
+      "id": "R08",
+      "status": "partial",
+      "requirement": "All retained production resources",
+      "remaining": "Forced-GC/remount cases passed; complete owner/retainer counts for every audio node/stream/worklet/Worker/PCM/URL/timer/cache/render job through repeated sample assignment, deletion, processing and project replacement. Finish long-task/input/waveform timing.",
+      "evidence": "../qa045/final-continuation/engineering/evidence.json"
+    },
+    {
+      "id": "R09",
+      "status": "closed in tested two-client scope",
+      "requirement": "Actual unresponsive-client update timeout/retry",
+      "remaining": "Real same-scope JS-paused client blocked activation; visible retry, old assets and project/PCM retained; resolved blocker and safe update verified. New Smart/analysis/processing blocker combinations remain in J scope.",
+      "evidence": "../qa045/final-pwa/qa03-pwa-update.json"
+    }
+  ],
+  "packages": [
+    {
+      "id": "C",
+      "dependsOn": [],
+      "owners": [
+        "src/recording-input.js",
+        "src/recording-studio.js",
+        "src/app.js"
+      ],
+      "acceptance": "Shared reversible digital gain and bounded post-capture normalization; source PCM retained; all three capture workspaces",
+      "status": "implemented; physical and combination acceptance partial",
+      "commands": [
+        "scripts/run-qa046-final.mjs"
+      ],
+      "evidence": [
+        "final-command-ledger.json",
+        "remaining-release-gates.json"
+      ],
+      "result": "Shared reversible digital gain/Smart Level/device controller; Sample AudioWorklet consolidation; original-first recovery, actual all-three UI +12 dB capture and comparisons. Cross-panel preferences and fresh host-stopped processing verified.",
+      "sourceOwners": [
+        "src/recording-processing.js",
+        "src/recording-input.js",
+        "src/recording-studio.js",
+        "src/app.js"
+      ],
+      "remainingLimitation": "See docs/QA046_REPORT.md exact remaining implementation/acceptance table; no blanket package certification.",
+      "finalCandidate": "e0f186ea84326ba602a2",
+      "finalSerialExecutionComplete": true
+    },
+    {
+      "id": "A",
+      "dependsOn": [
+        "C"
+      ],
+      "owners": [
+        "src/loop-studio.js",
+        "src/smart-loop.js",
+        "src/app.js"
+      ],
+      "acceptance": "User-ended editable Smart instrument capture, original event recovery, explicit original-based refit and overdub semantics",
+      "status": "implemented; acceptance partial",
+      "commands": [
+        "scripts/run-qa046-final.mjs"
+      ],
+      "evidence": [
+        "final-command-ledger.json",
+        "remaining-release-gates.json"
+      ],
+      "result": "Smart mic/Sampler/Drum with retained original PCM/events; actual 1/2/4/1 example, short overdub/Replace/Stop, three-bar alternative, original-based refit and scoped Undo passed. Full ordering/boundary/sustain matrix remains open.",
+      "sourceOwners": [
+        "src/smart-loop.js",
+        "src/loop-studio.js",
+        "src/loop-refit-view.js",
+        "src/app.js"
+      ],
+      "remainingLimitation": "See docs/QA046_REPORT.md exact remaining implementation/acceptance table; no blanket package certification.",
+      "finalCandidate": "e0f186ea84326ba602a2",
+      "finalSerialExecutionComplete": true
+    },
+    {
+      "id": "E",
+      "dependsOn": [
+        "C"
+      ],
+      "owners": [
+        "src/app.js",
+        "src/master-waveform.js"
+      ],
+      "acceptance": "Bounded coalesced full render during playback; recording deferral and stale-owner safety; real PCM comparisons",
+      "status": "implemented; workload matrix partial",
+      "commands": [
+        "scripts/run-qa046-final.mjs"
+      ],
+      "evidence": [
+        "final-command-ledger.json",
+        "remaining-release-gates.json"
+      ],
+      "result": "Bounded actual background render and explicit deferred/empty/error/retry states. Original Master float-WAV and envelope differences 0/0. Main fixture gain probe did not commit; supplemental visible-edit evidence is separately identified. Final8 visible Master gain edit ready after 2495.4 ms while playing; keeper and post-edit float WAV errors 0.",
+      "sourceOwners": [
+        "src/app.js",
+        "scripts/inspect-qa046-master.mjs"
+      ],
+      "remainingLimitation": "See docs/QA046_REPORT.md exact remaining implementation/acceptance table; no blanket package certification.",
+      "finalCandidate": "e0f186ea84326ba602a2",
+      "finalSerialExecutionComplete": true
+    },
+    {
+      "id": "F",
+      "dependsOn": [
+        "A",
+        "E"
+      ],
+      "owners": [
+        "src/audio.js",
+        "src/recording-model.js"
+      ],
+      "acceptance": "Actual PCM timing/performance and route-aware latency workflow",
+      "status": "partial",
+      "commands": [
+        "scripts/run-qa046-final.mjs"
+      ],
+      "evidence": [
+        "final-command-ledger.json",
+        "remaining-release-gates.json"
+      ],
+      "result": "Absolute Loop clock/admission and actual keeper PCM maximum/RMS 5.2434e-11/1.0636e-13 with no immediate source stops during 1->2->4 growth. Free long-session Stop reset fixed. Shared latency and combined stress remain open.",
+      "sourceOwners": [
+        "src/audio.js",
+        "src/loop-studio.js",
+        "tests/ui-performance-host.js"
+      ],
+      "remainingLimitation": "See docs/QA046_REPORT.md exact remaining implementation/acceptance table; no blanket package certification.",
+      "finalCandidate": "e0f186ea84326ba602a2",
+      "finalSerialExecutionComplete": true
+    },
+    {
+      "id": "B",
+      "dependsOn": [
+        "A",
+        "C"
+      ],
+      "owners": [
+        "src/audio-timing-analysis.js",
+        "src/audio-timing-worker.js"
+      ],
+      "acceptance": "Real experimental rhythmic-only pitch-preserving transient alignment with declared quality targets",
+      "status": "experimental rhythmic implementation",
+      "commands": [
+        "scripts/run-qa046-final.mjs"
+      ],
+      "evidence": [
+        "final-command-ledger.json",
+        "remaining-release-gates.json"
+      ],
+      "result": "Real Worker transient segmentation; 29 synthetic quality/rejection cases pass. Actual Sample Apply and Loop previews; unsupported material unchanged. General warping/manual anchors/reference matching remain open.",
+      "sourceOwners": [
+        "src/rhythmic-sync.js",
+        "src/audio-timing-worker.js",
+        "src/timing-correction-view.js"
+      ],
+      "remainingLimitation": "See docs/QA046_REPORT.md exact remaining implementation/acceptance table; no blanket package certification.",
+      "finalCandidate": "e0f186ea84326ba602a2",
+      "finalSerialExecutionComplete": true
+    },
+    {
+      "id": "D",
+      "dependsOn": [
+        "C"
+      ],
+      "owners": [
+        "src/recording-capture.js",
+        "src/recording-processor.js"
+      ],
+      "acceptance": "Evaluate local post-capture reference cleanup with synthetic acoustic quality targets; keep experimental/off by default",
+      "status": "investigated; production quality rejected",
+      "commands": [
+        "scripts/run-qa046-final.mjs"
+      ],
+      "evidence": [
+        "final-command-ledger.json",
+        "remaining-release-gates.json"
+      ],
+      "result": "Actual NLMS/delay-alignment experiments and retained canonical WAVs; stable linear cases pass but reverberation/double-talk/changing-delay/correlated-desired fail. Prototype disconnected; browser AEC experimental.",
+      "sourceOwners": [
+        "src/acoustic-cleanup.js",
+        "scripts/measure-qa046-acoustics.mjs"
+      ],
+      "remainingLimitation": "See docs/QA046_REPORT.md exact remaining implementation/acceptance table; no blanket package certification.",
+      "finalCandidate": "e0f186ea84326ba602a2",
+      "finalSerialExecutionComplete": true
+    },
+    {
+      "id": "G",
+      "dependsOn": [
+        "A"
+      ],
+      "owners": [
+        "src/loop-layer-actions.js",
+        "src/app.js"
+      ],
+      "acceptance": "Independent saved layer/take duplication and extended owner/history coverage",
+      "status": "implemented delta; complete inventory remains partial",
+      "commands": [
+        "scripts/run-qa046-final.mjs"
+      ],
+      "evidence": [
+        "final-command-ledger.json",
+        "remaining-release-gates.json"
+      ],
+      "result": "Independent audio/instrument layer/take duplicates with UI Undo; refit structural history and nested metadata fixes; source bytes shared. Full 21/29 cross-state inventories remain open.",
+      "sourceOwners": [
+        "src/loop-duplicate.js",
+        "src/track-duplicate.js",
+        "src/arrangement.js"
+      ],
+      "remainingLimitation": "See docs/QA046_REPORT.md exact remaining implementation/acceptance table; no blanket package certification.",
+      "finalCandidate": "e0f186ea84326ba602a2",
+      "finalSerialExecutionComplete": true
+    },
+    {
+      "id": "H",
+      "dependsOn": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "G"
+      ],
+      "owners": [
+        "DESIGN_SYSTEM.md",
+        "src/loop-studio-view.js"
+      ],
+      "acceptance": "Shared contextual compact controls and actual before/after mobile/desktop inspection",
+      "status": "implemented delta; scoped visual regression passed",
+      "commands": [
+        "scripts/run-qa046-final.mjs"
+      ],
+      "evidence": [
+        "final-command-ledger.json",
+        "remaining-release-gates.json"
+      ],
+      "result": "Shared responsive dialogs, compact strength controls and reachable performance safety dock. All 28 actual baseline/candidate image pairs opened; new processing dialog images inspected. Physical/human ergonomics remain separate.",
+      "sourceOwners": [
+        "src/production.css",
+        "src/loop-tiles.js"
+      ],
+      "remainingLimitation": "See docs/QA046_REPORT.md exact remaining implementation/acceptance table; no blanket package certification.",
+      "finalCandidate": "e0f186ea84326ba602a2",
+      "finalSerialExecutionComplete": true
+    },
+    {
+      "id": "I",
+      "dependsOn": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "owners": [
+        "tests/",
+        "scripts/"
+      ],
+      "acceptance": "Delta remaining gate matrices; same-project journeys, retained resources and actual new-task PWA blockers",
+      "status": "implemented delta; broad remaining requirements partial",
+      "commands": [
+        "scripts/run-qa046-final.mjs"
+      ],
+      "evidence": [
+        "final-command-ledger.json",
+        "remaining-release-gates.json"
+      ],
+      "result": "One UI-authored song covers organization, sample edit/save, both instruments, Recording, all-source Smart, overdub/Replace/transfers, sidechain/master, WAV/MP3 and clean EHS restore. Fresh host-stopped processing and actual new-job PWA blockers have named results.",
+      "sourceOwners": [
+        "tests/ui-qa046-host.js",
+        "tests/mobile-production-browser.js",
+        "tests/pwa-closure-browser.js"
+      ],
+      "remainingLimitation": "See docs/QA046_REPORT.md exact remaining implementation/acceptance table; no blanket package certification.",
+      "finalCandidate": "e0f186ea84326ba602a2",
+      "finalSerialExecutionComplete": true
+    },
+    {
+      "id": "J",
+      "dependsOn": [
+        "I"
+      ],
+      "owners": [
+        "scripts/",
+        "docs/QA046_REPORT.md"
+      ],
+      "acceptance": "Frozen-source final Node/built/browser/offline/PWA and deterministic builds; honest dimensional verdict",
+      "status": "implemented delta; broad remaining requirements partial",
+      "commands": [
+        "scripts/run-qa046-final.mjs"
+      ],
+      "evidence": [
+        "final-command-ledger.json",
+        "remaining-release-gates.json"
+      ],
+      "result": "510 Node +25 Loop, eight built methods, deterministic build and 29 sync cases passed. All final relevant gates recorded in final-command-ledger.json with preserved fixture-only continuation. Physical and remaining feature/matrix requirements remain open.",
+      "sourceOwners": [
+        "scripts/run-qa046-final.mjs"
+      ],
+      "remainingLimitation": "See docs/QA046_REPORT.md exact remaining implementation/acceptance table; no blanket package certification.",
+      "finalCandidate": "e0f186ea84326ba602a2",
+      "finalSerialExecutionComplete": true
+    }
+  ],
+  "currentAcceptanceRun": "final-command-ledger.json",
+  "decision": "B - QA-04 SUBSTANTIAL PARTIAL COMPLETION",
+  "candidate": "e0f186ea84326ba602a2"
+}

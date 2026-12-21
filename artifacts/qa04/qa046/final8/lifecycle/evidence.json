@@ -1,0 +1,483 @@
+{
+  "identity": {
+    "buildId": "e0f186ea84326ba602a2",
+    "testFixtureRevision": "7e179386a2af04ae7440c4c9d342d439f35cdee4d373e3ed446f3d69cbe5a568",
+    "sourceRevision": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/e0f186ea84326ba602a2/src/",
+    "uiFixtureRevision": "834058d83550b7aa071983e2ccacabd88e58dca324df0a2ab3305cf59024bdbc",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "cases": [
+    {
+      "width": 320,
+      "height": 740,
+      "id": "20847889-54fe-4c75-b3f3-39a79edde1fa",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "id": "52e5b26c-5fac-476b-bdc1-270474e07051",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "id": "feb43d79-acfb-4819-8810-35491ab15223",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "id": "9c8da2ad-26a6-416c-9e43-062b96fa96a4",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "id": "20847889-54fe-4c75-b3f3-39a79edde1fa",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "id": "52e5b26c-5fac-476b-bdc1-270474e07051",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "id": "feb43d79-acfb-4819-8810-35491ab15223",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "id": "9c8da2ad-26a6-416c-9e43-062b96fa96a4",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "id": "20847889-54fe-4c75-b3f3-39a79edde1fa",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "id": "52e5b26c-5fac-476b-bdc1-270474e07051",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "id": "feb43d79-acfb-4819-8810-35491ab15223",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "id": "9c8da2ad-26a6-416c-9e43-062b96fa96a4",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "id": "20847889-54fe-4c75-b3f3-39a79edde1fa",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "id": "52e5b26c-5fac-476b-bdc1-270474e07051",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "id": "feb43d79-acfb-4819-8810-35491ab15223",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "id": "9c8da2ad-26a6-416c-9e43-062b96fa96a4",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "id": "20847889-54fe-4c75-b3f3-39a79edde1fa",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "id": "52e5b26c-5fac-476b-bdc1-270474e07051",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "id": "feb43d79-acfb-4819-8810-35491ab15223",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "id": "9c8da2ad-26a6-416c-9e43-062b96fa96a4",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "id": "20847889-54fe-4c75-b3f3-39a79edde1fa",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "id": "52e5b26c-5fac-476b-bdc1-270474e07051",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "id": "feb43d79-acfb-4819-8810-35491ab15223",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "id": "9c8da2ad-26a6-416c-9e43-062b96fa96a4",
+      "touch": true,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "id": "20847889-54fe-4c75-b3f3-39a79edde1fa",
+      "touch": false,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "id": "52e5b26c-5fac-476b-bdc1-270474e07051",
+      "touch": false,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "id": "feb43d79-acfb-4819-8810-35491ab15223",
+      "touch": false,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "id": "9c8da2ad-26a6-416c-9e43-062b96fa96a4",
+      "touch": false,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "20847889-54fe-4c75-b3f3-39a79edde1fa",
+      "touch": false,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "52e5b26c-5fac-476b-bdc1-270474e07051",
+      "touch": false,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "feb43d79-acfb-4819-8810-35491ab15223",
+      "touch": false,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "id": "9c8da2ad-26a6-416c-9e43-062b96fa96a4",
+      "touch": false,
+      "cancel": true,
+      "remove": true,
+      "clear": true,
+      "undo": true,
+      "redo": true,
+      "arrangementPreserved": true
+    }
+  ],
+  "failures": [],
+  "composition": {
+    "freeDuration": 0.712,
+    "autoSyncFrames": 96000,
+    "liveMix": {
+      "frequencies": [
+        110,
+        180,
+        660,
+        523.25
+      ],
+      "maximum": [
+        0.16752200072509552,
+        0.11332466418704462,
+        0.11349333373298376,
+        0.17599263041320934
+      ],
+      "solo": [
+        0.07968708288555736,
+        0.07968708288555736
+      ],
+      "quiet": [
+        0.028134500046644733,
+        0.028134500046644733
+      ],
+      "panLeft": [
+        0.11273306689809708,
+        0
+      ],
+      "panRight": [
+        2.0839141575178655e-12,
+        0.11272584816729807
+      ],
+      "muted": [
+        6.433955224425169e-23,
+        2.9331547831219182e-12
+      ],
+      "allFourSourcesAudible": true,
+      "gainPanMuteSolo": true
+    },
+    "overdubPreserved": true,
+    "replaceUndo": true,
+    "sourceFrequencies": [
+      110,
+      180,
+      660,
+      523.25
+    ],
+    "projectId": "3ceea653-42cb-4969-9334-f3f48f722ed7",
+    "tracks": 4,
+    "notes": [
+      {
+        "id": "20847889-54fe-4c75-b3f3-39a79edde1fa",
+        "notes": 6
+      },
+      {
+        "id": "52e5b26c-5fac-476b-bdc1-270474e07051",
+        "notes": 2
+      },
+      {
+        "id": "feb43d79-acfb-4819-8810-35491ab15223",
+        "notes": 0
+      },
+      {
+        "id": "9c8da2ad-26a6-416c-9e43-062b96fa96a4",
+        "notes": 0
+      }
+    ],
+    "isolatedPeak": 0,
+    "transferredClips": 7,
+    "atomicUndoRedo": true,
+    "selectedTransfer": true,
+    "existingMaterialPreserved": true
+  },
+  "accessibility": [],
+  "reload": true
+}

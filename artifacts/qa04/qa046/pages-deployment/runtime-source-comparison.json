@@ -1,0 +1,7 @@
+{
+  "previousBuild": "2465c5180a9e77656085",
+  "currentBuild": "980e9dfdb7c6b08a8142",
+  "rawSourceFilesCompared": 121,
+  "changedRuntimeSources": [],
+  "scope": "Runtime source/template/binary inputs unchanged; build, deployment, tests and attributes changed. Earlier full regression is retained under its original build identity."
+}

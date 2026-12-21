@@ -1,0 +1,230 @@
+{
+  "package": "E offline mixed-source shell/factory/user/microphone/Loop/Arrangement/project/archive/WAV",
+  "build": "2465c5180a9e77656085",
+  "fixtureRevision": "172b1103e1351512ff5bc8e55e5a038e6c068c7f89ea2953b2ac963867c4dce7",
+  "serviceWorkerVersion": "2465c5180a9e77656085",
+  "offline": true,
+  "serverStopped": true,
+  "freshOffline": {
+    "id": "c9072e39-2363-4a0a-81e9-34cbea038b1d",
+    "asset": "4d06df89-3616-44ff-9b65-b44d9e259650",
+    "frames": 42784,
+    "sampleRate": 48000,
+    "rms": 0.5067386532064844,
+    "frequency": 523.9341810022438
+  },
+  "offlineProcessing": {
+    "input": {
+      "version": 1,
+      "kind": "recording-input",
+      "originalAssetId": "672ed5b0-8625-4b14-9b75-5bf8b5d2877c",
+      "processedAssetId": "4d06df89-3616-44ff-9b65-b44d9e259650",
+      "targetFrames": 42784,
+      "input": {
+        "version": 1,
+        "kind": "recording-input",
+        "gainDb": 12,
+        "normalize": false,
+        "ceilingDb": -1,
+        "maxBoostDb": 24,
+        "appliedGainDb": 12,
+        "gain": 3.9810717055349722,
+        "input": {
+          "peak": 0.18000000715255737,
+          "rms": 0.12728699471834223,
+          "crest": 1.414127244899271,
+          "blockRmsVariation": 0.0013078700095314375,
+          "clipped": false,
+          "silent": false,
+          "stationaryNoise": false,
+          "truePeak": 0.18000000715255737
+        },
+        "outputPeak": 0.7165929354711388,
+        "outputTruePeak": 0.7165929354711388,
+        "outputRms": 0.5067386531557717,
+        "reason": "Manual constant gain"
+      }
+    },
+    "rhythmic": {
+      "applied": true,
+      "onsets": 5,
+      "frames": 144000,
+      "originalMaximumError": 0
+    },
+    "remainingJobs": 0,
+    "serverStopped": true
+  },
+  "offlineSmart": {
+    "trackId": "4c0dcbd4-4c23-48f5-9a60-c579fac93c3e",
+    "takeId": "06fb7958-a29a-4751-9bbe-dd3717b396b4",
+    "version": 1,
+    "mode": "smart",
+    "bars": 1,
+    "frames": 15872,
+    "sampleRate": 48000,
+    "bpm": 120,
+    "family": "binary",
+    "originalNotes": [
+      {
+        "beat": 0.240000000000002,
+        "velocity": 0.85,
+        "midi": 60,
+        "started": 8.930666666666667,
+        "durationBeats": 0.3200000000000003,
+        "id": "98123668-1a75-4371-86fb-b26eaf2d88f1"
+      }
+    ]
+  },
+  "first": {
+    "projectId": "ed22e9a6-5aae-47ef-9c77-240bb3751148",
+    "tracks": 4,
+    "assetIds": [
+      "97b0caff-ce0c-456c-af10-7739d4f8e27f",
+      "f279c935-0eb9-4a94-8795-cabd6ad46e9c",
+      "4a9d8e2a-bd93-4b0c-9890-e19496a7738d",
+      "d1632062-2c90-4fcb-8876-86b706ffdf37",
+      "e0c12cfb-4899-4c0f-992b-0ee196a2ff76",
+      "104fa40c-54b8-4bfe-960d-10e2844eed0a"
+    ],
+    "loopAcceptance": {
+      "freeDuration": 0.6886666666666666,
+      "autoSyncFrames": 96000,
+      "captureTiming": {
+        "requestedStartFrame": 864000,
+        "firstFrame": 864000
+      },
+      "liveMix": {
+        "frequencies": [
+          110,
+          180,
+          660,
+          523.25
+        ],
+        "maximum": [
+          0.1646969779840988,
+          0.11335335324064447,
+          0.1140607192233022,
+          0.2249140638506096
+        ],
+        "solo": [
+          0.07971097457689436,
+          0.07971097457689436
+        ],
+        "quiet": [
+          0.02810176077412114,
+          0.02810176077412114
+        ],
+        "panLeft": [
+          0.1126914398654935,
+          0
+        ],
+        "panRight": [
+          1.1368683772161603e-13,
+          0.11266630123317029
+        ],
+        "muted": [
+          6.672148755183416e-24,
+          5.1191722358257985e-12
+        ],
+        "allFourSourcesAudible": true,
+        "gainPanMuteSolo": true
+      },
+      "overdubPreserved": true,
+      "replaceUndo": true,
+      "sourceFrequencies": [
+        110,
+        180,
+        660,
+        523.25
+      ],
+      "projectId": "ed22e9a6-5aae-47ef-9c77-240bb3751148",
+      "tracks": 4,
+      "notes": [
+        {
+          "id": "4c0dcbd4-4c23-48f5-9a60-c579fac93c3e",
+          "notes": 6
+        },
+        {
+          "id": "ad68cc16-5474-427b-9453-29a2e4cd1d24",
+          "notes": 2
+        },
+        {
+          "id": "412c30a7-90cb-44ef-ae0f-8fa17c8e4a63",
+          "notes": 0
+        },
+        {
+          "id": "eaff5469-300f-4589-bc48-6e9b942c06e1",
+          "notes": 0
+        }
+      ],
+      "isolatedPeak": 0,
+      "transferredClips": 7,
+      "atomicUndoRedo": true,
+      "selectedTransfer": true,
+      "existingMaterialPreserved": true
+    }
+  },
+  "restored": {
+    "projectId": "ed22e9a6-5aae-47ef-9c77-240bb3751148",
+    "trackIds": [
+      "4c0dcbd4-4c23-48f5-9a60-c579fac93c3e",
+      "ad68cc16-5474-427b-9453-29a2e4cd1d24",
+      "412c30a7-90cb-44ef-ae0f-8fa17c8e4a63",
+      "eaff5469-300f-4589-bc48-6e9b942c06e1"
+    ],
+    "assetIds": [
+      "97b0caff-ce0c-456c-af10-7739d4f8e27f",
+      "f279c935-0eb9-4a94-8795-cabd6ad46e9c",
+      "4a9d8e2a-bd93-4b0c-9890-e19496a7738d",
+      "d1632062-2c90-4fcb-8876-86b706ffdf37",
+      "e0c12cfb-4899-4c0f-992b-0ee196a2ff76",
+      "104fa40c-54b8-4bfe-960d-10e2844eed0a"
+    ],
+    "render": {
+      "frames": 807030,
+      "channels": 2,
+      "sampleRate": 44100,
+      "rms": 0.10245766650817695
+    },
+    "build": "2465c5180a9e77656085"
+  },
+  "factory": {
+    "frames": 31200,
+    "rms": 0.13599150569548088
+  },
+  "arrangementPcm": 0.17175726628347962,
+  "offlineArchive": {
+    "bytes": 1500512,
+    "assets": 8,
+    "factoryEmbedded": true,
+    "recordedPcmEmbedded": true
+  },
+  "liveMasterPcm": {
+    "rms": 0.14589208208862572,
+    "context": "running",
+    "seconds": 2.8106666666666666,
+    "taps": [
+      {
+        "state": "running",
+        "time": 2.8106666666666666
+      },
+      {
+        "state": "closed",
+        "time": 18.306031746031746
+      },
+      {
+        "state": "closed",
+        "time": 18.306031746031746
+      }
+    ]
+  },
+  "download": {
+    "name": "QA03_offline_mixed_production_master.wav",
+    "bytes": 4842274,
+    "duration": 18.3,
+    "sampleRate": 48000,
+    "channels": 2,
+    "rms": 0.11768275384691637,
+    "peak": 0.6565616726875305
+  }
+}

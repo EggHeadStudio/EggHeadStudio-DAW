@@ -1,34 +1,17 @@
-# Smart Loop timing - QA-04.5
+# Smart Loop - QA-04.6
 
-Microphone layers offer Fixed, Free and Smart. Smart starts on the shared bar clock
-and records until Finish or the existing 16-bar safety limit. Finish stops at the
-actual audio frame, without waiting for the next bar. Nearest absolute musical
-length wins; exact ties choose the shorter length; very short captures choose one
-bar. Families: 1/2/4/8/16 (default) or 1/3/6/12. The requested 24-bar alternative is
-not enabled under the existing 16-bar / 96-second resource bound. Fixed and Free
-remain available. Six/twelve-bar layers fit the existing maximum 64-bar LCM policy;
-3/4-bar layers still have a 12-bar common cycle, never forced into a 4-bar cycle.
+Smart capture supports microphone, Sampler and Drum Rack. Fixed and Free remain separate modes. Instrument captures use PerformanceInputEventStream and editable patterns, not microphone audio. Set Capture to Smart in the layer inspector, record, perform, then Finish. The piano/pad launcher remains reachable after arming. The existing safety dock also works in performance focus.
 
-The original dry capture is stored first. A separate float WAV has exactly the
-chosen frame count: excess audio is trimmed, missing duration is explicit silence.
-Five-millisecond edge fades affect only that derivative. Preparation yields every
-65536 frames and never mutates the original. This is duration fitting, not internal
-beat correction or time stretching. Original and Smart previews and Original timing
-bypass are available in the inspector. Both assets are packaged/remapped in EHS.
+The shared AudioContext clock determines the actual duration. Supported families are 1/2/4/8/16 and 1/3/6/12 bars. Nearest absolute duration wins; ties choose the shorter length. Count-in is excluded. The 16-bar capture and 96-second preparation bounds remain. Larger compatible cycles use the existing bounded LCM policy; independent periods remain explicit. Continuous live playback retains absolute transport position while the displayed common cycle grows. Free playback normalizes its recurring phase within its own captured period after transport reset; new-capture admission is a separate session clock value. Stored originals and legacy absolute admission metadata are not overwritten.
 
-A newly saved microphone Smart clip joins at its next own musical boundary using
-an AudioEngine audio-clock admission time; unrelated layers keep their sources.
-The admission map is session-only and clears on Stop. Existing incremental Loop
-playback handles cycle growth; independent Free audio keeps its original semantics.
-Per-layer take Undo also restores the previous layer descriptor/cycle. Transfer
-uses the fitted PCM through the existing shared Arrangement transfer path.
+Microphone originals are stored before processing. Digital input gain is a constant, reversible derivative; boundary fitting trims or silence-pads to exact target frames with 5 ms edge fades. Optional Smart internal sync runs the experimental rhythmic processor after boundary fitting; inadequate evidence retains boundary-only timing. No tempo is silently changed.
 
-Smart instrument capture, changing an inferred result by reprocessing the original,
-full four-source continuity, long-limit/recovery and end-to-end export acceptance
-remain required before general production acceptance. The Length control alone is
-not a validated reprocess operation for an existing derivative.
+Instrument metadata retains original onsets, note-offs, velocity and stable pad references. Late onsets wrap into the chosen period. Held notes crossing a seam split into editable notes and retrigger there; this is explicit and is not seamless tied-note synthesis. Overdub preserves the existing layer length. Replace infers a new length. The 16-bar safety limit also closes held events. Visible Loop Stop and the global stop handler finalize Smart editable captures; unfinished Fixed capture retains its earlier cancellation policy. Explicit Cancel discards an unfinished take.
 
-Admission uses one captured AudioContext time for both musical position and the
-deadline; comparisons are rounded to sample frames. The retained deterministic
-quantum diagnosis reproduces how two clock reads could otherwise defer an entire
-cycle. A dedicated regression verifies the single-read/128-frame case.
+## Refit and recovery
+
+Use Refit / change loop length for a single saved Replace take. Preview original, preview fitted, Apply or Cancel. Every refit starts from original PCM or original instrument events. Original Audio Sample regions retain their exact source-frame bounds. Multiple overdub takes are deliberately rejected by Refit to protect their shared structure. Duplicate a layer or isolate a take first. Apply is one structural Undo item. Restore original event timing creates an explicit independent period. Per-layer Undo take restores the previous layer descriptor as well as saved material.
+
+Saved-take and layer duplication create independent editable IDs while sharing immutable audio assets. These differ from Copy to Arrangement, which preserves the Loop originals. Portable projects include all referenced originals and derivatives. Cancel aborts unfinished preparation, leaves earlier takes intact and may leave an already stored original safely available in the sample library. Storage failure retains buffered PCM, Retry and recovery WAV.
+
+See QA046_REPORT.md for exact candidate evidence, unexecuted boundary/alternative-order matrices and physical limitations. No general professional instrument-capture certification is implied by unit tests alone.

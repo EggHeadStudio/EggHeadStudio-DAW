@@ -1,0 +1,180 @@
+[
+  {
+    "at": "2026-12-21T12:43:24.552Z",
+    "build": "bf9135ba4e713aecd85f",
+    "error": {
+      "name": "Error",
+      "message": "Owner acceptance injected offline renderer failure",
+      "stack": "Error: Owner acceptance injected offline renderer failure\n    at AudioEngine.render (eval at evaluate (:377:30), <anonymous>:3:189)\n    at http://127.0.0.1:57146/assets/bf9135ba4e713aecd85f/src/app.js:299:32"
+    },
+    "projectId": "b7339d31-136f-4d54-8926-9b639bf21dbe",
+    "generation": 7,
+    "revision": {
+      "generation": 7,
+      "serializedLength": 14631
+    },
+    "playing": false,
+    "capabilities": {
+      "offlineAudioContext": "function",
+      "audioWorkletNode": "function"
+    },
+    "canvas": {
+      "width": 1142,
+      "height": 83
+    },
+    "sourceTrackCount": 7,
+    "sources": [
+      {
+        "id": "7a79fca4-8b35-4752-baee-1fa5532e9aa4",
+        "clipCount": 4,
+        "clips": [
+          {
+            "id": "c1adcee1-c12f-4c35-b527-c9d54e62a1bc",
+            "kind": "instrument"
+          },
+          {
+            "id": "c08b28cb-3666-4a10-b9a0-7348ff6a639e",
+            "kind": "instrument"
+          },
+          {
+            "id": "caae5dee-b515-4244-a7be-1a516bcd46c1",
+            "kind": "instrument"
+          }
+        ],
+        "assets": [
+          {
+            "id": "258bcdb0-b14a-4a17-a5db-f852537c9ea6",
+            "available": true,
+            "frames": 168000,
+            "sampleRate": 48000
+          },
+          {
+            "id": "f95363ed-7823-4a90-8454-0c1b5c4857a6",
+            "available": true,
+            "frames": 192000,
+            "sampleRate": 48000
+          }
+        ]
+      },
+      {
+        "id": "a0891418-45a0-4b0e-9cfc-56a9e638b5c4",
+        "clipCount": 4,
+        "clips": [
+          {
+            "id": "a378ba15-d0a8-43fd-8373-e6b7d25dc9c0",
+            "kind": "instrument"
+          },
+          {
+            "id": "ae9a3d5c-cd2c-4f69-bde9-9588990e1744",
+            "kind": "instrument"
+          },
+          {
+            "id": "cce83e85-f295-4e5b-8c85-448b5a16cae7",
+            "kind": "instrument"
+          }
+        ],
+        "assets": [
+          {
+            "id": "258bcdb0-b14a-4a17-a5db-f852537c9ea6",
+            "available": true,
+            "frames": 168000,
+            "sampleRate": 48000
+          }
+        ]
+      },
+      {
+        "id": "db0adfcf-6d0f-4f98-b547-17830db51a7e",
+        "clipCount": 1,
+        "clips": [
+          {
+            "id": "241bec74-f3fc-4e90-9e9c-291e8d2e6301",
+            "asset": "c2bfb358-f258-41ff-90bd-b5972ef57985"
+          }
+        ],
+        "assets": [
+          {
+            "id": "c2bfb358-f258-41ff-90bd-b5972ef57985",
+            "available": true,
+            "frames": 101279,
+            "sampleRate": 48000
+          }
+        ]
+      },
+      {
+        "id": "49bd50ac-5118-435b-b699-f5ad52bb9255",
+        "clipCount": 1,
+        "clips": [
+          {
+            "id": "a7fb5427-254b-42d3-a8b3-ab1519db0994",
+            "asset": "66a2b694-09dc-49d9-8e4f-ca1ad6e30135"
+          }
+        ],
+        "assets": [
+          {
+            "id": "66a2b694-09dc-49d9-8e4f-ca1ad6e30135",
+            "available": true,
+            "frames": 57505,
+            "sampleRate": 48000
+          }
+        ]
+      },
+      {
+        "id": "84c4f083-d2fc-48ea-865b-90d1749e4585",
+        "clipCount": 2,
+        "clips": [
+          {
+            "id": "031ca498-d6e9-4be0-a529-d91eb4a3ed77",
+            "kind": "audio",
+            "asset": "82e8a09f-17bd-4020-ad54-adfe870a824b"
+          }
+        ],
+        "assets": [
+          {
+            "id": "82e8a09f-17bd-4020-ad54-adfe870a824b",
+            "available": true,
+            "frames": 96000,
+            "sampleRate": 48000
+          }
+        ]
+      },
+      {
+        "id": "d67068f2-3f30-4bd2-b5d7-ea953ef5af4f",
+        "clipCount": 2,
+        "clips": [
+          {
+            "id": "04c24b4b-9155-4562-991e-2082dc9f76bc",
+            "kind": "audio",
+            "asset": "bb0345d7-5b07-438e-8edd-cca088684fac"
+          }
+        ],
+        "assets": [
+          {
+            "id": "bb0345d7-5b07-438e-8edd-cca088684fac",
+            "available": true,
+            "frames": 192000,
+            "sampleRate": 48000
+          }
+        ]
+      },
+      {
+        "id": "2c3e59a2-8837-4221-bca4-2472d2e551b7",
+        "clipCount": 2,
+        "clips": [
+          {
+            "id": "88e1fa4d-9cec-4a03-847d-4d750baa22de",
+            "kind": "audio",
+            "asset": "258bcdb0-b14a-4a17-a5db-f852537c9ea6"
+          }
+        ],
+        "assets": [
+          {
+            "id": "258bcdb0-b14a-4a17-a5db-f852537c9ea6",
+            "available": true,
+            "frames": 168000,
+            "sampleRate": 48000
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "head": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+  "payloads": 103,
+  "results": [
+    {
+      "lineEndings": "git-LF",
+      "pathOrdering": "posix",
+      "version": "23978a0aa97cd76b3076"
+    },
+    {
+      "lineEndings": "git-LF",
+      "pathOrdering": "win32",
+      "version": "23978a0aa97cd76b3076"
+    },
+    {
+      "lineEndings": "original-Windows-mixed",
+      "pathOrdering": "posix",
+      "version": "6830c97b46b0eed74675"
+    },
+    {
+      "lineEndings": "original-Windows-mixed",
+      "pathOrdering": "win32",
+      "version": "6830c97b46b0eed74675"
+    }
+  ],
+  "sameOrderOnBothPlatforms": true
+}

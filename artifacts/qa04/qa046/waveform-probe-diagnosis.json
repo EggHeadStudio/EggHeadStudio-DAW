@@ -1,0 +1,18 @@
+{
+  "candidate": "e0f186ea84326ba602a2",
+  "initialProbe": "final6/intelligent-production/evidence.json",
+  "observedMasterVolume": 1,
+  "limitation": "The original focus/key probe did not persist a Master-volume change. A queued committed sidechain render completed during playback, which proves background work but not the requested gain edit.",
+  "additionalFrozenFixture": "inspect-playing-waveform.mjs",
+  "requiredAssertions": [
+    "visible control",
+    "pointer commit to model",
+    "matching revision and duringPlayback",
+    "actual keeper PCM",
+    "float WAV equality"
+  ],
+  "status": "Resolved with visible pointer plus exact arrow-key commit, matching revision, actual PCM and float WAV on final8 archive.",
+  "initialCandidate": "45f2dd7cbd5b90737aef",
+  "supplementarySource": "final8-playing/master-float-review.json",
+  "verifiedElapsedMs": 2495.3999999910593
+}

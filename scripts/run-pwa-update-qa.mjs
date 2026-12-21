@@ -72,7 +72,10 @@ try{
   ['mic','Loop microphone capture','Loop Studio take'],['countin','Loop count-in','Loop Studio take'],
   ['instrument','Loop instrument capture','Loop Studio take'],['studio','Recording Studio capture','active recording'],
   ['finalizing','recording finalization','active recording'],['recovery','buffered recovery','Loop Studio take'],
-  ['archive','active archive','.EHS export']
+  ['archive','active archive','.EHS export'],
+  ['refit','prepared Smart refit','audio preparation'],['analysis','pending timing analysis','timing analysis'],
+  ['warp','pending rhythmic correction','audio preparation'],['input-processing','pending input processing','audio preparation'],
+  ['derived-save','derived input asset saving','active recording']
  ]){
   await second.evaluate(action=>globalThis.__pwaClosure.enter(action),action);
   await blocked(label,expected);

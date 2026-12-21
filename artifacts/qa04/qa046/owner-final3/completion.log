@@ -1,0 +1,15 @@
+{"package":"QA-04 workspace UI acceptance","phase":"qa046/owner-final3/completion","origin":"http://127.0.0.1:56809","buildId":"bf9135ba4e713aecd85f","fixtureRevision":"04e84750f0169aaeec1622057d9d43dcc4c451208c4eb8e9f8e556c44d2ede3b","sourceRevision":"39e98033e07451c38af17c2dd6dc4ef498ff088b","edgePath":"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"}
+{"passed":"deletion-320"}
+{"passed":"deletion-360"}
+{"passed":"deletion-390"}
+{"passed":"deletion-430"}
+{"passed":"deletion-844"}
+{"passed":"deletion-1280"}
+{"passed":"empty-track"}
+{"passed":"menu-interactions"}
+{"passed":"playback-delete"}
+{"passed":"reload-ehs"}
+{"passed":"all-track-effects"}
+{"passed":"performance-instruments"}
+{"passed":"performance"}
+{"passed":"accessibility"}

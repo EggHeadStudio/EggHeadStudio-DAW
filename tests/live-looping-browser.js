@@ -18,7 +18,8 @@ export async function createLoopStudioBeforeAuditProject({frequency=523.25}={}){
  const file=new File([toWav(buffer)],'QA03 audit tone.wav',{type:'audio/wav'}),transfer=new DataTransfer();transfer.items.add(file);
  const input=document.querySelector('#importFiles');input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}));
  await wait(()=>[...document.querySelectorAll('.loop-layer [data-loop-sample] option')].some(option=>option.textContent==='QA03 audit tone.wav'),'Imported sample available');
- for(const row of document.querySelectorAll('.loop-layer')){
+ for(const trackId of [...document.querySelectorAll('.loop-layer')].map(row=>row.dataset.loopTrack)){
+  const row=document.querySelector(`[data-loop-track="${trackId}"]`);
   const choice=row.querySelector('[data-loop-sample]');if(!choice)continue;
   choice.value=[...choice.options].find(option=>option.textContent==='QA03 audit tone.wav').value;
   row.querySelector('[data-loop-assign]').click();

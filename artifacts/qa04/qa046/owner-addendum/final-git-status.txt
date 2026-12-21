@@ -1,0 +1,68 @@
+ M DESIGN_SYSTEM.md
+ M EHS_FORMAT_SPEC.md
+ M IDEA.md
+ M LOOP_STUDIO_GUIDE.md
+ M LOOP_STUDIO_SPEC.md
+ M PROJECT_STATUS.md
+ M PWA_ARCHITECTURE.md
+ M QA-04_REPORT.md
+ M QA-05_DEVICE_ACCEPTANCE.md
+ M README.md
+ M UI_UX_AUDIT_BACKLOG.md
+ M docs/INTELLIGENT_AUDIO_SYNC.md
+ M docs/MASTER_WAVEFORM.md
+ M docs/RECORDING_PROFILES.md
+ M docs/SMART_LOOP.md
+ M scripts/run-built-connected-qa.mjs
+ M scripts/run-pwa-update-qa.mjs
+ M scripts/run-ui-qa.mjs
+ M src/app.js
+ M src/arrangement.js
+ M src/audio-timing-job.js
+ M src/audio-timing-worker.js
+ M src/audio.js
+ M src/export-dsp.js
+ M src/loop-layer-actions.js
+ M src/loop-studio-view.js
+ M src/loop-studio.js
+ M src/loop-tiles.js
+ M src/portable-project.js
+ M src/production.css
+ M src/project-state.js
+ M src/recording-capture.js
+ M src/recording-input.js
+ M src/recording-processor.js
+ M src/recording-session.js
+ M src/recording-studio.js
+ M src/sample-editor.js
+ M src/smart-loop.js
+ M src/studio.css
+ M src/track-duplicate.js
+ M src/workspace.css
+ M tests/functional-closure-browser.js
+ M tests/functional-closure-host.js
+ M tests/live-looping-browser.js
+ M tests/loop-studio-browser.js
+ M tests/mobile-production-browser.js
+ M tests/pwa-closure-browser.js
+ M tests/ui-performance-host.js
+ M tests/ui-studio-transform-host.js
+?? artifacts/qa04/qa046/
+?? docs/QA046_LOCAL_REVIEW.md
+?? docs/QA046_REPORT.md
+?? scripts/inspect-qa046-master.mjs
+?? scripts/measure-qa046-acoustics.mjs
+?? scripts/measure-qa046-sync.mjs
+?? scripts/run-qa046-final.mjs
+?? src/acoustic-cleanup.js
+?? src/audio-jobs.js
+?? src/loop-duplicate.js
+?? src/loop-refit-view.js
+?? src/recording-processing-job.js
+?? src/recording-processing-worker.js
+?? src/recording-processing.js
+?? src/rhythmic-sync.js
+?? src/timing-correction-view.js
+?? tests/owner-addendum.test.js
+?? tests/qa046.test.js
+?? tests/ui-qa046-host.js

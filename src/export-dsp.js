@@ -134,7 +134,7 @@ function pcmSample(sample,bits,dither,random){
  return Math.max(-negativeScale,Math.min(positiveMax,Math.round(scaled)));
 }
 
-export async function encodeWavAsync(channels,sampleRate,{bitDepth=24,dither=true,onProgress,shouldCancel=()=>false,random=Math.random}={}){
+export async function encodeWavAsync(channels,sampleRate,{bitDepth=24,dither=true,onProgress,shouldCancel=()=>false,random=Math.random,signal}={}){
  const frames=validateChannels(channels,sampleRate);
  if(![16,24,32].includes(bitDepth))throw new RangeError('WAV bit depth must be 16, 24, or 32.');
  if(bitDepth===32)dither=false;
@@ -149,7 +149,7 @@ export async function encodeWavAsync(channels,sampleRate,{bitDepth=24,dither=tru
  writeString(view,36,'data');view.setUint32(40,dataBytes,true);
  const chunkFrames=16384;
  for(let start=0;start<frames;start+=chunkFrames){
-  if(shouldCancel())throw new DOMException('Export cancelled.','AbortError');
+  if(shouldCancel()||signal?.aborted)throw new DOMException('Export cancelled.','AbortError');
   const end=Math.min(frames,start+chunkFrames);
   for(let frame=start;frame<end;frame++)for(let channel=0;channel<channels.length;channel++){
    const sample=Number.isFinite(channels[channel][frame])?channels[channel][frame]:0,offset=44+(frame*channels.length+channel)*bytesPerSample;

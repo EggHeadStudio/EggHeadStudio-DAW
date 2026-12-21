@@ -1,0 +1,27 @@
+{
+  "investigated": [
+    {
+      "url": "https://www.ableton.com/en/manual/audio-clips-tempo-and-warping/",
+      "usedFor": "Material-specific transient and warp workflow principles; no interface or artwork copied."
+    },
+    {
+      "url": "https://www.surina.net/soundtouch/README.html",
+      "usedFor": "Independent tempo/pitch and overlap-add investigation; no SoundTouch dependency integrated."
+    },
+    {
+      "url": "https://loopypro.com/manual/",
+      "usedFor": "User-ended recording and distinct length/count-in quantization principles."
+    },
+    {
+      "url": "https://www.ableton.com/en/note/manual/",
+      "usedFor": "Contextual musical quantization and velocity editing principles."
+    }
+  ],
+  "unavailable": [
+    {
+      "url": "https://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_processing/aec3/README.md",
+      "result": "Specific README not accessible through the research tool; no AEC3 bundle or unverified production-quality claim."
+    }
+  ],
+  "identity": "Original EggHeadStudio Comic-Tech Lite tokens, controls and unchanged official artwork; no proprietary copied layout."
+}

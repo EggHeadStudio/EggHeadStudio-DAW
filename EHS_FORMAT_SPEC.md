@@ -215,3 +215,14 @@ and derived IDs are collected, packaged and remapped on import. Undo transaction
 analysis Workers, temporary admissions and input-device preferences are session/
 browser state, not portable engine clocks. Old projects without these fields retain
 their previous behavior. Do not remove a shared audio asset with one clip instance.
+
+## QA-04.6 optional production metadata
+
+The container remains version 1. Audio clips may carry version-1 audioProcessing kinds smart-loop, recording-input or rhythmic-sync with originalAssetId, processedAssetId and exact targetFrames. Optional input plans describe constant gain; sourceRegion preserves original Audio Sample frame bounds; sync records experimental rhythmic analysis/processing. Project derivedAudio references retain Sample Studio originals and derivatives. All referenced PCM is packaged and remapped on asset conflict.
+
+Instrument clips may store instrumentCaptures containing immutable original Smart note events, take ID, measured frames/sample rate/BPM/family and chosen bars. Editable playback remains in authoritative patterns. Import validates finite bounded metadata before project replacement. Project sampleOrganization maps packaged asset IDs to safe user-folder paths; import remaps IDs and merges folders without overwriting existing local organization. Factory IDs/flags remain protected: conflicting/unverifiable imported bytes receive a user-asset ID. Shared PCM is not duplicated merely because a track/layer/take is duplicated.
+
+
+### QA-04.6 optional Loop capture defaults
+
+`project.loopStudio` may include `captureMode` (`fixed`, `user`, `smart`), `captureBars` (1/2/3/4/6/8/12/16), and `smartFamily` (`binary`, `ternary`). They initialize new layers into the existing concrete layer capture fields. Missing fields preserve legacy Fixed / 1 bar / binary behavior; changing a default does not rewrite existing layers. Free (`user`) applies to microphone capture; an instrument initialized under Free explicitly uses Fixed. Invalid optional defaults are rejected before project replacement. The portable container remains version 1. Runtime `RecordingCapture` first-frame observations are diagnostic results, not a second project recording model.

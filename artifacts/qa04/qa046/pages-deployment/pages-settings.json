@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-21T14:16:03.543162+00:00",
+  "url": "https://api.github.com/repos/EggHeadStudio/EggHeadStudio-DAW/pages",
+  "status": 404,
+  "data": {
+    "message": "Not Found",
+    "documentation_url": "https://docs.github.com/rest/pages/pages#get-a-apiname-pages-site",
+    "status": "404"
+  }
+}

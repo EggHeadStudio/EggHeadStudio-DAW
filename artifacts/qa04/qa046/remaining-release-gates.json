@@ -1,0 +1,141 @@
+{
+  "decision": "B - QA-04 SUBSTANTIAL PARTIAL COMPLETION",
+  "candidate": "e0f186ea84326ba602a2",
+  "ordinaryEngineering": [
+    {
+      "id": "R01",
+      "status": "partial",
+      "requirement": "Shared history and object management",
+      "remaining": "Independent Loop layer/take duplication and scoped Undo are implemented and exercised for audio/Sampler/Drum. Complete remaining full-track/menu, owner/input/stale/restore combinations.",
+      "evidence": "final-command-ledger.json",
+      "priorEvidence": "../qa045/final/intelligence/evidence.json"
+    },
+    {
+      "id": "R02",
+      "status": "partial",
+      "requirement": "State and lifecycle transitions",
+      "remaining": "Complete preset/reload/EHS and held-voice, permission/count-in/finalizing/recovery/project replacement matrix for every distinct integration; 21 control and 29 object families are not all certified.",
+      "evidence": "final-command-ledger.json",
+      "priorEvidence": "../qa045/final/lifecycle/evidence.json"
+    },
+    {
+      "id": "R03",
+      "status": "partial",
+      "requirement": "Musical input combinations",
+      "remaining": "Finish long press, compatible/incompatible cross-track, lost-capture, long-pattern and resize/multitouch contexts. Eight-size actual interaction and pinch cases are scoped evidence.",
+      "evidence": "final-command-ledger.json",
+      "priorEvidence": "../qa045/final-resume/arrangement-gestures/evidence.json"
+    },
+    {
+      "id": "R04",
+      "status": "partial",
+      "requirement": "Parameter/context/mastering/sidechain acceptance",
+      "remaining": "Exercise every device parameter with input/fine/cancel/preset variants in track/sample/master/mastering and sidechain contexts. Existing signal and response fixtures remain bounded.",
+      "evidence": "final-command-ledger.json",
+      "priorEvidence": "../qa045/final-continuation/engineering/evidence.json"
+    },
+    {
+      "id": "R05",
+      "status": "partial",
+      "requirement": "Continuity and recording isolation combinations",
+      "remaining": "Finish family-specific Clear/Take Delete/Finish/Redo/common-cycle and monitoring/backing/interruption/retry/take-edit/EHS/export combinations, native discard dialogs and Arrangement content rescheduling.",
+      "evidence": "final-command-ledger.json",
+      "priorEvidence": "../qa045/final/transform/evidence.json"
+    },
+    {
+      "id": "R06",
+      "status": "closed in tested Edge synthetic-input same-project scope",
+      "requirement": "One continuous all-studio production journey",
+      "remaining": "Physical/human acceptance remains separate; no blanket remaining interaction-matrix certification.",
+      "evidence": "final8/intelligent-production/evidence.json",
+      "priorEvidence": "../qa045/final-resume/journeys/evidence.json"
+    },
+    {
+      "id": "R07",
+      "status": "closed in tested Edge actual host-stopped synthetic-input scope",
+      "requirement": "Fresh recording after actual host stops",
+      "remaining": "Physical devices and other browser processing combinations remain separate. Includes new input/timing Workers and Smart editable instrument capture.",
+      "evidence": "final8/qa03-offline.json",
+      "priorEvidence": "../qa045/final/qa03-offline.json"
+    },
+    {
+      "id": "R08",
+      "status": "partial",
+      "requirement": "All retained production resources",
+      "remaining": "Forced-GC/remount cases passed; complete owner/retainer counts for every audio node/stream/worklet/Worker/PCM/URL/timer/cache/render job through repeated sample assignment, deletion, processing and project replacement. Finish long-task/input/waveform timing.",
+      "evidence": "final-command-ledger.json",
+      "priorEvidence": "../qa045/final-continuation/engineering/evidence.json"
+    },
+    {
+      "id": "R09",
+      "status": "closed in tested two-client Edge and real unresponsive-client scope",
+      "requirement": "Actual unresponsive-client update timeout/retry",
+      "remaining": "OS installation and physical/mobile browser lifecycle remain separate. New processing-task blockers are included.",
+      "evidence": "final8/qa03-pwa-update.json",
+      "priorEvidence": "../qa045/final-pwa/qa03-pwa-update.json"
+    }
+  ],
+  "packageScopeRemaining": {
+    "A": "Reverse source order; full 6/12/16-bar real capture, near/exact/tie/max/held/sustain/cancel/emergency/BPM/pause matrices. Single-Replace refit is implemented; joint multi-overdub refit is unsupported.",
+    "B": "General melodic/vocal/polyphonic warp, editable anchors, expressive/swing/first-loop matching, full four-workspace apply/cancel/stale/history/EHS combinations and human music-quality assessment.",
+    "C": "Complete calibrated percussion/vocal/noise/failure/export input matrix, physical microphone quality and fully independent browser AEC switch. Shared device/gain/normalization and Sample PCM capture are implemented.",
+    "D": "Robust reference-bus AEC, drift/room/nonlinear/double-talk and desired-performance protection; stereo and physical music acceptance. Existing isolated research failed quality and remains disconnected.",
+    "E": "Complete playing add/remove/gain/pan/EQ/compressor/master/mute/solo/sidechain/zoom/navigation latency and PCM matrix; peak Worker and representative long/mobile workloads. Bounded actual background render and float equivalence have scoped acceptance.",
+    "F": "Shared Loop/Sample measured/manual latency and output-route invalidation; actual onset/miss/duplicate/jitter/long-drift across all playback paths; simultaneous 4/8/16 capture/processing/EQ/scroll stress and full retained-resource attribution.",
+    "G": "Remaining complete 21-control/29-object operation/protected/busy/held/recovery/processing/stale/restore combinations. New independent Loop duplicates, original-aware refit and scoped history are implemented. Immediate Loop remount can briefly restore prior microphone status text before its 60 ms UI poll; remove transient during state closure.",
+    "H": "Full interaction/context variants, assistive technology and human desktop/mobile ergonomic review; screenshot/DOM/touch acceptance is scoped rather than universal.",
+    "I": "Remaining R01-R05/R08 integration cells. R06 same-project journey and R07/R09 fresh offline/update extensions have only their explicitly executed scopes; physical installation/device release remains separate.",
+    "J": "Full required remaining feature/integration certification and physical/human release acceptance; no deployment or automatic QA-05. Current frozen-source serial results are recorded per gate."
+  },
+  "separateReleaseGates": [
+    {
+      "id": "E01",
+      "classification": "browser capability",
+      "requirement": "Supported WebKit/Safari full audio acceptance",
+      "freshEvidence": "final8/browser-engines.json"
+    },
+    {
+      "id": "P01",
+      "classification": "physical and human",
+      "requirement": "iPhone/Android/Windows PWA real mic/headphones/speakers, routing, offline/update safety and low/mid-tier performance",
+      "guide": "../../../QA-05_DEVICE_ACCEPTANCE.md"
+    },
+    {
+      "id": "P02",
+      "classification": "human accessibility",
+      "requirement": "Practical keyboard/focus, screen reader, hearing/visual usability, reduced motion and physical touch"
+    }
+  ],
+  "nextStep": "Complete shared latency, Smart/state/ownership combinations and combined loaded-project/resource acceptance. Continue material-specific DSP separately; retain failed local AEC outside production. See docs/QA046_REPORT.md. QA-05 is not started.",
+  "commandScope": "Choose a new EHS_QA046_RUN label and preserve source/fixture freeze. Specific passing fixtures do not certify every remaining interaction.",
+  "priorGateSource": "../qa045/remaining-release-gates.json",
+  "finalAcceptance": "final8/commands.json",
+  "experimentalDsp": [
+    {
+      "feature": "Intelligent Audio Sync",
+      "status": "experimental rhythmic-only implementation",
+      "evidence": "final8/sync/results.json",
+      "remaining": "General melodic/vocal/polyphonic warp, editable anchors, expressive/swing/first-loop matching and broad music/human quality."
+    },
+    {
+      "feature": "local Speaker AEC",
+      "status": "quality rejected; disconnected from production",
+      "evidence": "final8/acoustics/results.json",
+      "remaining": "Reference-bus capture, robust double-talk/room/drift/nonlinear desired preservation and physical certification. Browser AEC remains experimental."
+    }
+  ],
+  "newScope": [
+    {
+      "package": "C",
+      "remaining": "Physical quality, complete input/recovery/material combinations; full independent browser AEC switch remains profile-driven."
+    },
+    {
+      "package": "A",
+      "remaining": "Reverse order, actual 6/12/16 maximum/boundary/tie/held/sustain and full cancel/emergency/pause/BPM/overdub combinations; multi-overdub refit unsupported."
+    },
+    {
+      "package": "E/F",
+      "remaining": "Full playing edit/PCM matrix, long-project and simultaneous 4/8/16 capture/processing/EQ/scroll workloads, peak Worker, shared Loop/Sample measured/manual latency and output-route invalidation."
+    }
+  ]
+}

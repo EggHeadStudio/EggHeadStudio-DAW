@@ -1,0 +1,26 @@
+[
+  {
+    "name": "app.js",
+    "publicEqualsHeadAfterLfNormalization": true,
+    "publicEqualsCurrentAfterLfNormalization": false,
+    "publicLfSha256": "2d3e8cc4177e405423c0391228de768024ee7a0cf460066fe004a84fcbf4bf1f",
+    "headLfSha256": "2d3e8cc4177e405423c0391228de768024ee7a0cf460066fe004a84fcbf4bf1f",
+    "currentLfSha256": "68f2201bda5189088998f16d4f7a5311897f007f2065d591dc5691cba144613e"
+  },
+  {
+    "name": "audio.js",
+    "publicEqualsHeadAfterLfNormalization": true,
+    "publicEqualsCurrentAfterLfNormalization": false,
+    "publicLfSha256": "6c8502e6cccd57b96c3c020ed7f87cc74ca750172b21fc0eb8b0b4f3e26bc5ad",
+    "headLfSha256": "6c8502e6cccd57b96c3c020ed7f87cc74ca750172b21fc0eb8b0b4f3e26bc5ad",
+    "currentLfSha256": "10c02e97886f5dd2f48e1fa907d647c8c501867e550955760e2046114aa812a0"
+  },
+  {
+    "name": "loop-studio-view.js",
+    "publicEqualsHeadAfterLfNormalization": true,
+    "publicEqualsCurrentAfterLfNormalization": false,
+    "publicLfSha256": "02bf2c90bd5e685b7a02ee1caadd9a316c7e0c38b67d43296bc7ad63b81aa66a",
+    "headLfSha256": "02bf2c90bd5e685b7a02ee1caadd9a316c7e0c38b67d43296bc7ad63b81aa66a",
+    "currentLfSha256": "da257183dc9d9d934496be38459ca6bb18473997e957c8d522ee972558045b69"
+  }
+]

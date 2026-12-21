@@ -10,7 +10,7 @@ export async function measureWorkspaceUi(page){
   for(const count of [4,8,16]){
    await page.evaluate(({original,count})=>{
     const project=structuredClone(original),seed=project.tracks;
-    project.tracks=Array.from({length:count},(_,i)=>{const track=structuredClone(seed[i%seed.length]);track.id=`perf-${i}`;track.name=`Measured layer ${i+1}`;for(const effect of track.fx?.effects||[])if(effect.params?.sidechain)effect.params.sidechain.enabled=false;return track});
+    project.tracks=Array.from({length:count},(_,i)=>{const track=structuredClone(seed[i%seed.length]);track.id=`perf-${i}`;track.name=`Measured layer ${i+1}`;for(const effect of track.fx?.effects||[])if(effect.params?.sidechain?.sourceTrackId){const source=seed.findIndex(item=>item.id===effect.params.sidechain.sourceTrackId);if(source>=0)effect.params.sidechain.sourceTrackId=`perf-${(Math.floor(i/seed.length)*seed.length+source)%count}`}return track});
     project.loopStudio.layers=project.tracks.map((track,i)=>({...structuredClone(original.loopStudio.layers[i%original.loopStudio.layers.length]),trackId:track.id}));delete project.loopStudio.backing;
     localStorage.setItem('pulse-project',JSON.stringify(project));
    },{original,count});

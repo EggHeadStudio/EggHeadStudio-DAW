@@ -1,0 +1,1591 @@
+{
+  "at": "2026-12-21T14:27:45.454914+00:00",
+  "head": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+  "method": "Fresh unmodified HEAD archive with command-local core.autocrlf=false and Git LF bytes built by its historical script, then cache-busted public HTTP comparison of every generated file. No user browser or Service Worker participates.",
+  "build": "23978a0aa97cd76b3076",
+  "files": [
+    {
+      "path": ".nojekyll",
+      "status": 200,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publicSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-0\"",
+        "Age": "294",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "HIT",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/assets/factory-samples/bass/saw-bass-c2.wav",
+      "status": 200,
+      "expectedSha256": "cac7c9cc12712963d40bbcec87b8b3904110c077b263483bc408c15554f03fe1",
+      "publicSha256": "cac7c9cc12712963d40bbcec87b8b3904110c077b263483bc408c15554f03fe1",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-204f8\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/assets/factory-samples/bass/sub-bass-c2.wav",
+      "status": 200,
+      "expectedSha256": "43f72ae07d8e49ae549cb789cc96a3b708ca2b2129c9b7ab6763622400903089",
+      "publicSha256": "43f72ae07d8e49ae549cb789cc96a3b708ca2b2129c9b7ab6763622400903089",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-204f8\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/assets/factory-samples/drums/clap.wav",
+      "status": 200,
+      "expectedSha256": "a6c75f96a611057a779eec0e3f5154d3320b8acf4e63542084c4dd1327e96c8b",
+      "publicSha256": "a6c75f96a611057a779eec0e3f5154d3320b8acf4e63542084c4dd1327e96c8b",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-89fc\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/assets/factory-samples/drums/closed-hat.wav",
+      "status": 200,
+      "expectedSha256": "ed16dbf4d006351e0e08b9d2ed4327e2b54fd7da7b0ecb7ac5a924e0c6883f95",
+      "publicSha256": "ed16dbf4d006351e0e08b9d2ed4327e2b54fd7da7b0ecb7ac5a924e0c6883f95",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-2cf6\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/assets/factory-samples/drums/kick.wav",
+      "status": 200,
+      "expectedSha256": "fba934165694f704e53f4a9d49024afd7579a55e8ed3805e3caf0ecac3424e83",
+      "publicSha256": "fba934165694f704e53f4a9d49024afd7579a55e8ed3805e3caf0ecac3424e83",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-e01e\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/assets/factory-samples/drums/open-hat.wav",
+      "status": 200,
+      "expectedSha256": "fa8bcbc1ffb444d6db78ef882d71df11c103c23d9d3ce4465b65e2bdcdd031d2",
+      "publicSha256": "fa8bcbc1ffb444d6db78ef882d71df11c103c23d9d3ce4465b65e2bdcdd031d2",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-f158\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/assets/factory-samples/drums/snare.wav",
+      "status": 200,
+      "expectedSha256": "4a686d874333ef8d1d7d9cce1134802f3c608fef6660997b2a5818d03c28557f",
+      "publicSha256": "4a686d874333ef8d1d7d9cce1134802f3c608fef6660997b2a5818d03c28557f",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-89fc\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/assets/factory-samples/synth/pluck-c4.wav",
+      "status": 200,
+      "expectedSha256": "4ef225dff4112e277617e883ee620f072a00617716ec84e0d2e81d9c0876f84b",
+      "publicSha256": "4ef225dff4112e277617e883ee620f072a00617716ec84e0d2e81d9c0876f84b",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-19d9c\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/assets/factory-samples/synth/soft-saw-c4.wav",
+      "status": 200,
+      "expectedSha256": "dddf30861f2e2a47320b2438253b19d54171baba32b5b5e489bda30aec607b87",
+      "publicSha256": "dddf30861f2e2a47320b2438253b19d54171baba32b5b5e489bda30aec607b87",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-204f8\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/app.js",
+      "status": 200,
+      "expectedSha256": "2d3e8cc4177e405423c0391228de768024ee7a0cf460066fe004a84fcbf4bf1f",
+      "publicSha256": "2d3e8cc4177e405423c0391228de768024ee7a0cf460066fe004a84fcbf4bf1f",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-44e64\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/archive-worker.js",
+      "status": 200,
+      "expectedSha256": "60dc149910c5e5b5fa57aaa02ef70f0183ba860c5e7e8727e2eac7367846d481",
+      "publicSha256": "60dc149910c5e5b5fa57aaa02ef70f0183ba860c5e7e8727e2eac7367846d481",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-32e\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/archive-zip.js",
+      "status": 200,
+      "expectedSha256": "0fbf1311493ca6ddb75af13a3249deab08f63bf74fecbbec2ec431029fa91ae7",
+      "publicSha256": "0fbf1311493ca6ddb75af13a3249deab08f63bf74fecbbec2ec431029fa91ae7",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-5b0\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/arrangement-workspace.js",
+      "status": 200,
+      "expectedSha256": "5d2ecd63da19569857e610c7472d89cff9176bde462b820e6b01f480b3dbbfab",
+      "publicSha256": "5d2ecd63da19569857e610c7472d89cff9176bde462b820e6b01f480b3dbbfab",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-ac66\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/arrangement.css",
+      "status": 200,
+      "expectedSha256": "193471814c86e7fa2bd6fb563dfbe41faaa20311d324a4d1133bab5270978abf",
+      "publicSha256": "193471814c86e7fa2bd6fb563dfbe41faaa20311d324a4d1133bab5270978abf",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-2ee7\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/arrangement.js",
+      "status": 200,
+      "expectedSha256": "fa45ba137beeba2ef8fbd2e8e707eb0a63cbeeaa4795ed11f12658f287eaf209",
+      "publicSha256": "fa45ba137beeba2ef8fbd2e8e707eb0a63cbeeaa4795ed11f12658f287eaf209",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-2c59\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/audio-timing-analysis.js",
+      "status": 200,
+      "expectedSha256": "04210acd27056b52d973c4d67603f43a1c556c538ca72985ab20bee6534a02ac",
+      "publicSha256": "04210acd27056b52d973c4d67603f43a1c556c538ca72985ab20bee6534a02ac",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-7d2\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/audio-timing-job.js",
+      "status": 200,
+      "expectedSha256": "7a088d78d2f247917129e234bfbedcfaae5e9dcd2a10dc6bb6f914d1f17070e5",
+      "publicSha256": "7a088d78d2f247917129e234bfbedcfaae5e9dcd2a10dc6bb6f914d1f17070e5",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-61a\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/audio-timing-worker.js",
+      "status": 200,
+      "expectedSha256": "a4908421f9e8d7c17848f20d12e14dd5b7da63c0d5bff5d696d3bd172e520734",
+      "publicSha256": "a4908421f9e8d7c17848f20d12e14dd5b7da63c0d5bff5d696d3bd172e520734",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-eb\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/audio.js",
+      "status": 200,
+      "expectedSha256": "6c8502e6cccd57b96c3c020ed7f87cc74ca750172b21fc0eb8b0b4f3e26bc5ad",
+      "publicSha256": "6c8502e6cccd57b96c3c020ed7f87cc74ca750172b21fc0eb8b0b4f3e26bc5ad",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-d64f\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/build-identity.js",
+      "status": 200,
+      "expectedSha256": "9d04910a7a23a0cf99d0deb1cf97431ca60a04c344669f148a5c07e598ae7c79",
+      "publicSha256": "9d04910a7a23a0cf99d0deb1cf97431ca60a04c344669f148a5c07e598ae7c79",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-33f\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/confirm-action.js",
+      "status": 200,
+      "expectedSha256": "2993324d2a9e73ccebc968ef274897671f4dfe9e194c8cb54db4513b4f6f5912",
+      "publicSha256": "2993324d2a9e73ccebc968ef274897671f4dfe9e194c8cb54db4513b4f6f5912",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-491\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/design-tokens.css",
+      "status": 200,
+      "expectedSha256": "0c87ef751743d3a1b616626e81d3e24a40bac8de2081682d577134e9eda9eac5",
+      "publicSha256": "0c87ef751743d3a1b616626e81d3e24a40bac8de2081682d577134e9eda9eac5",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-485\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/device-ui.js",
+      "status": 200,
+      "expectedSha256": "478dc5cf2adb5bcdb6e968f3622812a765fe7feeace29c86452c242ae70138ce",
+      "publicSha256": "478dc5cf2adb5bcdb6e968f3622812a765fe7feeace29c86452c242ae70138ce",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-18c4\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/drum-pads.js",
+      "status": 200,
+      "expectedSha256": "36475c0ea312c20f2774011ecefc6c5feba43f2b32dedd56799519e659d2275f",
+      "publicSha256": "36475c0ea312c20f2774011ecefc6c5feba43f2b32dedd56799519e659d2275f",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-1474\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/drum-rack-ui.js",
+      "status": 200,
+      "expectedSha256": "d2548aaf09250d378c4fa060c57b174af6967666cb5e96ff834b90128a53388d",
+      "publicSha256": "d2548aaf09250d378c4fa060c57b174af6967666cb5e96ff834b90128a53388d",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-3746\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/edit-transaction.js",
+      "status": 200,
+      "expectedSha256": "c333467af9869f09a472eefd52f67b15232a0a252c65a01ca78530243769340b",
+      "publicSha256": "c333467af9869f09a472eefd52f67b15232a0a252c65a01ca78530243769340b",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-c48\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/editor-session.js",
+      "status": 200,
+      "expectedSha256": "bc7241d02ea9005836e3d0221d1ebc47086de19fb5560d0f69263de685a5fda6",
+      "publicSha256": "bc7241d02ea9005836e3d0221d1ebc47086de19fb5560d0f69263de685a5fda6",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-283\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/eq-analyzer.js",
+      "status": 200,
+      "expectedSha256": "d330ae5ba68d0914c661101a91ed784921a648daef8343a9493718f9b5c44af5",
+      "publicSha256": "d330ae5ba68d0914c661101a91ed784921a648daef8343a9493718f9b5c44af5",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-446\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/eq-model.js",
+      "status": 200,
+      "expectedSha256": "3cb7b7817d1c6c58796dea9b57f6e9d62bfa4fd4e90dc2a9d293850e8a006449",
+      "publicSha256": "3cb7b7817d1c6c58796dea9b57f6e9d62bfa4fd4e90dc2a9d293850e8a006449",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-f59\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/eq-visualizer.js",
+      "status": 200,
+      "expectedSha256": "c8aaff5a14b8800270c824eba107c8888cbf4877070725a89e0fd4c95bd08d46",
+      "publicSha256": "c8aaff5a14b8800270c824eba107c8888cbf4877070725a89e0fd4c95bd08d46",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-3da3\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/eq-workspace.js",
+      "status": 200,
+      "expectedSha256": "de4605101ef7617b3bd093bc32f0cc3b27248706b0d4d7e486e8b42c840be153",
+      "publicSha256": "de4605101ef7617b3bd093bc32f0cc3b27248706b0d4d7e486e8b42c840be153",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-fe2\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/export-dsp.js",
+      "status": 200,
+      "expectedSha256": "850ffd062ac9df09e1e7d60eddfeb9fb1566fb104a8f9109852a438ac20fed88",
+      "publicSha256": "850ffd062ac9df09e1e7d60eddfeb9fb1566fb104a8f9109852a438ac20fed88",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-3659\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/export-worker.js",
+      "status": 200,
+      "expectedSha256": "465ad71568326b7c357d385b62496632fec4e5fe39c95a91d75ecb7a129ae1cb",
+      "publicSha256": "465ad71568326b7c357d385b62496632fec4e5fe39c95a91d75ecb7a129ae1cb",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-61a\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/export.js",
+      "status": 200,
+      "expectedSha256": "8f1d71f71fc29644d4522a7aaf3cd31bf552c4638b66a9420ae9d48fe9f54e09",
+      "publicSha256": "8f1d71f71fc29644d4522a7aaf3cd31bf552c4638b66a9420ae9d48fe9f54e09",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-b7c\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/factory-library.js",
+      "status": 200,
+      "expectedSha256": "666a2abc52b9cd594ab55acefef68afb0f78e741bdad99e37346e7404124f24c",
+      "publicSha256": "666a2abc52b9cd594ab55acefef68afb0f78e741bdad99e37346e7404124f24c",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-63a\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/instrument-clips.js",
+      "status": 200,
+      "expectedSha256": "6ef7435abbfdb5302fc70079eedbf0203c0167cf6858f838de80b7dbafeed849",
+      "publicSha256": "6ef7435abbfdb5302fc70079eedbf0203c0167cf6858f838de80b7dbafeed849",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-1ba8\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/instrument-playback.js",
+      "status": 200,
+      "expectedSha256": "beca721dc2601b2bc05dc63f6595a94e96d8fb419c49b919152be530b6be2974",
+      "publicSha256": "beca721dc2601b2bc05dc63f6595a94e96d8fb419c49b919152be530b6be2974",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-1216\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/instrument-source.js",
+      "status": 200,
+      "expectedSha256": "d645b8b30a05cd0636d43aa0c2b52db58b7604e458731757e900677f73f63751",
+      "publicSha256": "d645b8b30a05cd0636d43aa0c2b52db58b7604e458731757e900677f73f63751",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-bfa\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/loop-backing.js",
+      "status": 200,
+      "expectedSha256": "7c145561c9973734eaaceceff8b88fb9d639e86100659adb3de37d63d02f1d25",
+      "publicSha256": "7c145561c9973734eaaceceff8b88fb9d639e86100659adb3de37d63d02f1d25",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-7cd\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/loop-layer-actions.js",
+      "status": 200,
+      "expectedSha256": "c78b3ec3c51ad377921a9ed003fdfedc759191908d2229716bc7fb67a0e4441b",
+      "publicSha256": "c78b3ec3c51ad377921a9ed003fdfedc759191908d2229716bc7fb67a0e4441b",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-1075\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/loop-studio-view.js",
+      "status": 200,
+      "expectedSha256": "02bf2c90bd5e685b7a02ee1caadd9a316c7e0c38b67d43296bc7ad63b81aa66a",
+      "publicSha256": "02bf2c90bd5e685b7a02ee1caadd9a316c7e0c38b67d43296bc7ad63b81aa66a",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-40ea\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/loop-studio.js",
+      "status": 200,
+      "expectedSha256": "4b7df284a528c46b86df30719d6e961548f4994cbbdd51d290800a301ab6483c",
+      "publicSha256": "4b7df284a528c46b86df30719d6e961548f4994cbbdd51d290800a301ab6483c",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-512d\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/loop-tempo.js",
+      "status": 200,
+      "expectedSha256": "e8074860ea118166a1356f1da8a2f2e0f52749e09f475ed2f3f6f578261f9283",
+      "publicSha256": "e8074860ea118166a1356f1da8a2f2e0f52749e09f475ed2f3f6f578261f9283",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-5e8\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/loop-tiles.js",
+      "status": 200,
+      "expectedSha256": "6acbcfb4f96f1ccd451103248ecb4647daa28bcc0fee280523ce2a74fcec3c8f",
+      "publicSha256": "6acbcfb4f96f1ccd451103248ecb4647daa28bcc0fee280523ce2a74fcec3c8f",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-7ce\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/master-waveform.js",
+      "status": 200,
+      "expectedSha256": "1bad881744a4af289557e78eabb3e107fe63bcc0bb7ca1d451449fa17656dba4",
+      "publicSha256": "1bad881744a4af289557e78eabb3e107fe63bcc0bb7ca1d451449fa17656dba4",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-1268\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/mastering-analysis-worker.js",
+      "status": 200,
+      "expectedSha256": "b2bc764c2106cde2f051133f246d9c9c28ddb73695f45818d7702a15a5e9e092",
+      "publicSha256": "b2bc764c2106cde2f051133f246d9c9c28ddb73695f45818d7702a15a5e9e092",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-201\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/mastering-dsp.js",
+      "status": 200,
+      "expectedSha256": "44c8233da387ad93eae0315fc874d6c697c1c1fd51170f8a9de1c3c7dd716fdd",
+      "publicSha256": "44c8233da387ad93eae0315fc874d6c697c1c1fd51170f8a9de1c3c7dd716fdd",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-4cbc\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/mastering-processor.js",
+      "status": 200,
+      "expectedSha256": "4f21573a059d040bc3fbb67d06287eb1411e5f50dd77d8d505386f57f11d0088",
+      "publicSha256": "4f21573a059d040bc3fbb67d06287eb1411e5f50dd77d8d505386f57f11d0088",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-af6\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/mastering.js",
+      "status": 200,
+      "expectedSha256": "9401e5a7e56684c6583b7689d21e29b4a5a737fa5800e441ff783efed56bb594",
+      "publicSha256": "9401e5a7e56684c6583b7689d21e29b4a5a737fa5800e441ff783efed56bb594",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-4da2\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/meter-ui.js",
+      "status": 200,
+      "expectedSha256": "bd58f64bc8d81400bcc96cb639b3447379e2d767b9653e9279f38a9dcd6baa02",
+      "publicSha256": "bd58f64bc8d81400bcc96cb639b3447379e2d767b9653e9279f38a9dcd6baa02",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-6c5\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/mobile-focus.js",
+      "status": 200,
+      "expectedSha256": "e6be73ad2beee3cf10dedc8f8d37e429c8b75344047595993d13993e661138bd",
+      "publicSha256": "e6be73ad2beee3cf10dedc8f8d37e429c8b75344047595993d13993e661138bd",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-3c0a\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/mobile-performance.js",
+      "status": 200,
+      "expectedSha256": "99c6293f5c490cd8fedcf41687395acd2a96f5008792406cdda01f3bafb7dfff",
+      "publicSha256": "99c6293f5c490cd8fedcf41687395acd2a96f5008792406cdda01f3bafb7dfff",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-3ac2\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/mobile-workspace.js",
+      "status": 200,
+      "expectedSha256": "f554870a109e1a9f396a2f24034a00f67c4358b485848124cadac0ba940163ff",
+      "publicSha256": "f554870a109e1a9f396a2f24034a00f67c4358b485848124cadac0ba940163ff",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-26da\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/mobile.css",
+      "status": 200,
+      "expectedSha256": "fc10859a02fbc7277963b88f80bad53c322884122907e7b6c401bfd7ae2ad9c3",
+      "publicSha256": "fc10859a02fbc7277963b88f80bad53c322884122907e7b6c401bfd7ae2ad9c3",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-31f9\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/music.js",
+      "status": 200,
+      "expectedSha256": "048349863c549149add353307a8a8160316e2eb10fb22c039f88bbbd07145522",
+      "publicSha256": "048349863c549149add353307a8a8160316e2eb10fb22c039f88bbbd07145522",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-c47\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/offline-scheduler.js",
+      "status": 200,
+      "expectedSha256": "343d65813767ef5fe66ed0d796960c7f3f7a6f7a09e9f56bb3e33e81efe37cc5",
+      "publicSha256": "343d65813767ef5fe66ed0d796960c7f3f7a6f7a09e9f56bb3e33e81efe37cc5",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-739\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/ordered-audio-bus.js",
+      "status": 200,
+      "expectedSha256": "58b6491a86b91df004f5daf03a0df9f7e27ea30bb7400e340146b44daf10a008",
+      "publicSha256": "58b6491a86b91df004f5daf03a0df9f7e27ea30bb7400e340146b44daf10a008",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-437\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/output-click.js",
+      "status": 200,
+      "expectedSha256": "23403aaef173c84e47429db538b9ceee851123b54206ee997118e2ac6c5aff94",
+      "publicSha256": "23403aaef173c84e47429db538b9ceee851123b54206ee997118e2ac6c5aff94",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-642\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/pattern-editor.js",
+      "status": 200,
+      "expectedSha256": "61b406987f2026c32e64012f433da2c346d9e31f1265854a6ec6c4cbe8af1bd2",
+      "publicSha256": "61b406987f2026c32e64012f433da2c346d9e31f1265854a6ec6c4cbe8af1bd2",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-4b1\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/performance-input-events.js",
+      "status": 200,
+      "expectedSha256": "42113018a7388c2455fcbd988b91510cee3b911eac18a5dce5ca3485eadff09f",
+      "publicSha256": "42113018a7388c2455fcbd988b91510cee3b911eac18a5dce5ca3485eadff09f",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-3f9\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/piano-layout.js",
+      "status": 200,
+      "expectedSha256": "dac89ed9b055270c9e1b559081ddb520572d8109f69538aabd42f630a9f07d61",
+      "publicSha256": "dac89ed9b055270c9e1b559081ddb520572d8109f69538aabd42f630a9f07d61",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-868\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/piano-model.js",
+      "status": 200,
+      "expectedSha256": "39ee579fa0485cde3102d5f459464e50b9f062dabcf8025374dc8590f36462af",
+      "publicSha256": "39ee579fa0485cde3102d5f459464e50b9f062dabcf8025374dc8590f36462af",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-147e\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/portable-project.js",
+      "status": 200,
+      "expectedSha256": "aa5d34d9f1e428b049a54d0345ec5d07eb580a886e3ecb8f161ae9092e8455b8",
+      "publicSha256": "aa5d34d9f1e428b049a54d0345ec5d07eb580a886e3ecb8f161ae9092e8455b8",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-9358\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/preset-library.js",
+      "status": 200,
+      "expectedSha256": "1486335ef59a9a7ff267b2909fe47652fb263939c094247c03f4b5c39f72abc3",
+      "publicSha256": "1486335ef59a9a7ff267b2909fe47652fb263939c094247c03f4b5c39f72abc3",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-15b4\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/production.css",
+      "status": 200,
+      "expectedSha256": "abac52795c8c8b58941f54da2b4216dc9ab055fc64d86f0e36bb552c97a33c7f",
+      "publicSha256": "abac52795c8c8b58941f54da2b4216dc9ab055fc64d86f0e36bb552c97a33c7f",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-5dc7\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/project-state.js",
+      "status": 200,
+      "expectedSha256": "2f1be626c548ff9bed2b7f2b85819ab934e93d33cd1f9551f4733a61bad34cd9",
+      "publicSha256": "2f1be626c548ff9bed2b7f2b85819ab934e93d33cd1f9551f4733a61bad34cd9",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-2752\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/project-storage.js",
+      "status": 200,
+      "expectedSha256": "661712bf74f3f8130a24d6d7e7407da2509a524aa18d3a24298f0f7b573f43c7",
+      "publicSha256": "661712bf74f3f8130a24d6d7e7407da2509a524aa18d3a24298f0f7b573f43c7",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-b7\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/pwa-updates.js",
+      "status": 200,
+      "expectedSha256": "490511d5af6911ad9d913b244df5945076bec4531c1591eb083b206b7277b50d",
+      "publicSha256": "490511d5af6911ad9d913b244df5945076bec4531c1591eb083b206b7277b50d",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-2568\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/recording-capture.js",
+      "status": 200,
+      "expectedSha256": "bc1f700ebd030532298ab04102876b5d2ec111494305752fd6987a6ad1f29f44",
+      "publicSha256": "bc1f700ebd030532298ab04102876b5d2ec111494305752fd6987a6ad1f29f44",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-1ae8\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/recording-input.js",
+      "status": 200,
+      "expectedSha256": "d0601ec7fdc698346283c20a94d591388109e48178a67bb1b680d524875979b7",
+      "publicSha256": "d0601ec7fdc698346283c20a94d591388109e48178a67bb1b680d524875979b7",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-149f\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/recording-model.js",
+      "status": 200,
+      "expectedSha256": "10fe1ed1a54139d68fe3b84d09f12b0fb759ce2a029a6ed6e39068298b2624a6",
+      "publicSha256": "10fe1ed1a54139d68fe3b84d09f12b0fb759ce2a029a6ed6e39068298b2624a6",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-2c5c\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/recording-processor.js",
+      "status": 200,
+      "expectedSha256": "b2bd517d364c4839c08f8a9e19a6bc35fa7a22d7cdec52dddcda625349dde16e",
+      "publicSha256": "b2bd517d364c4839c08f8a9e19a6bc35fa7a22d7cdec52dddcda625349dde16e",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-591\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/recording-session.js",
+      "status": 200,
+      "expectedSha256": "3998cee1855a81bac7cf0ffc533bdf624d0b1b041e8138dc9626f57f038dd591",
+      "publicSha256": "3998cee1855a81bac7cf0ffc533bdf624d0b1b041e8138dc9626f57f038dd591",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-859\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/recording-studio.js",
+      "status": 200,
+      "expectedSha256": "2a95689b978f0131262c8348329db1d5ae31cd83321115a8bf3e3cfd351c9e2a",
+      "publicSha256": "2a95689b978f0131262c8348329db1d5ae31cd83321115a8bf3e3cfd351c9e2a",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-7af9\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/release-metadata.js",
+      "status": 200,
+      "expectedSha256": "0ae2196aa7550dd954369dcdace5cf776f20480731229f4734d9079b7a4c88b5",
+      "publicSha256": "0ae2196aa7550dd954369dcdace5cf776f20480731229f4734d9079b7a4c88b5",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-1dff\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/sample-dsp.js",
+      "status": 200,
+      "expectedSha256": "8617b8ba09255aa019848bda99ac83087830ce08ac61ef5879a0bac6d9f1f19c",
+      "publicSha256": "8617b8ba09255aa019848bda99ac83087830ce08ac61ef5879a0bac6d9f1f19c",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-106e\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/sample-editor.js",
+      "status": 200,
+      "expectedSha256": "2843cadec3637830eed5627ab4cf79d6d3906a950c3d79741bf79dc05eec15e7",
+      "publicSha256": "2843cadec3637830eed5627ab4cf79d6d3906a950c3d79741bf79dc05eec15e7",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-cc8c\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/sample-library.js",
+      "status": 200,
+      "expectedSha256": "a3592c75be36091dff2ba1b68d66e99a0c2cb84f3c708769e354929086280734",
+      "publicSha256": "a3592c75be36091dff2ba1b68d66e99a0c2cb84f3c708769e354929086280734",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-2329\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/sample-lifecycle.js",
+      "status": 200,
+      "expectedSha256": "5875b70b9b55c855878cbeb752e92af87afba6650897997ed67fb5142e707b42",
+      "publicSha256": "5875b70b9b55c855878cbeb752e92af87afba6650897997ed67fb5142e707b42",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-158\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/sample-preview.js",
+      "status": 200,
+      "expectedSha256": "4cce903d28cabf8cdc2f63834b17cf353e7c92630969a60b9594e24e34b0d211",
+      "publicSha256": "4cce903d28cabf8cdc2f63834b17cf353e7c92630969a60b9594e24e34b0d211",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-c7f\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/sampler-ui.js",
+      "status": 200,
+      "expectedSha256": "fc113757a594d17569e588a6ab86409ba980027dc386b229331c30e23f4296a3",
+      "publicSha256": "fc113757a594d17569e588a6ab86409ba980027dc386b229331c30e23f4296a3",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-772d\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/sampler.css",
+      "status": 200,
+      "expectedSha256": "d9b4dc8762a27a6133e7d453aca96037242effa7ffa2ef55e9ea70bcb6781543",
+      "publicSha256": "d9b4dc8762a27a6133e7d453aca96037242effa7ffa2ef55e9ea70bcb6781543",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-72f7\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/sidechain-processor.js",
+      "status": 200,
+      "expectedSha256": "633da90a396dee100aec5f7fcbe39f0f040f05185912c126b6550f4fa9de1949",
+      "publicSha256": "633da90a396dee100aec5f7fcbe39f0f040f05185912c126b6550f4fa9de1949",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-aac\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/smart-loop.js",
+      "status": 200,
+      "expectedSha256": "200c6a36a34d5390b1d3de22ee98b757fe0dd718f80511fe62bc4d5f6e6d6a35",
+      "publicSha256": "200c6a36a34d5390b1d3de22ee98b757fe0dd718f80511fe62bc4d5f6e6d6a35",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-a5f\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/studio-workflows.js",
+      "status": 200,
+      "expectedSha256": "6bba9ca56d9432955b04d5e8ae26d6fec0b90468834012ac02819145c5139657",
+      "publicSha256": "6bba9ca56d9432955b04d5e8ae26d6fec0b90468834012ac02819145c5139657",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-526d\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/studio.css",
+      "status": 200,
+      "expectedSha256": "1248c2f764e6fa1e18a39eb9bccfe630807ecebe2367b0bdf00ec4bd8b918445",
+      "publicSha256": "1248c2f764e6fa1e18a39eb9bccfe630807ecebe2367b0bdf00ec4bd8b918445",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-52c4\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/style.css",
+      "status": 200,
+      "expectedSha256": "b32f98c442e7db5e653b553ad2dfee6c538b7da5b3c9e0f37b46e3bac37f3929",
+      "publicSha256": "b32f98c442e7db5e653b553ad2dfee6c538b7da5b3c9e0f37b46e3bac37f3929",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-4311\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/timeline.js",
+      "status": 200,
+      "expectedSha256": "8be4aed2b6e8b0b9589918c3e0d7b6412b3023fe5acc45fbbd675cc546859d4c",
+      "publicSha256": "8be4aed2b6e8b0b9589918c3e0d7b6412b3023fe5acc45fbbd675cc546859d4c",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-11c9\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/track-actions.js",
+      "status": 200,
+      "expectedSha256": "decdc0227b37218fde80dcaa9a9b3bcc2fca47d9b536419629ec894be5441500",
+      "publicSha256": "decdc0227b37218fde80dcaa9a9b3bcc2fca47d9b536419629ec894be5441500",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-107a\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/track-duplicate.js",
+      "status": 200,
+      "expectedSha256": "ecfcfc6fd2763da3c1fa9e28310a24728c2140656f3594366bc7ed790dc40982",
+      "publicSha256": "ecfcfc6fd2763da3c1fa9e28310a24728c2140656f3594366bc7ed790dc40982",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-7c4\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/track-ui.js",
+      "status": 200,
+      "expectedSha256": "2e120d814d1c9b2a47dbf130bb36c26201b8337f1167a064342b4e8256c45ce0",
+      "publicSha256": "2e120d814d1c9b2a47dbf130bb36c26201b8337f1167a064342b4e8256c45ce0",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-e47\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/transport-shortcuts.js",
+      "status": 200,
+      "expectedSha256": "899cc3e445279190e382f7e5d04bf26c23369be6d3bab97dd0d4762ddfb43365",
+      "publicSha256": "899cc3e445279190e382f7e5d04bf26c23369be6d3bab97dd0d4762ddfb43365",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-344\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/ui-controls.js",
+      "status": 200,
+      "expectedSha256": "3131cbef67b0b10a20d4d24ef04e2281299b707d894247928595e8ea24fa3846",
+      "publicSha256": "3131cbef67b0b10a20d4d24ef04e2281299b707d894247928595e8ea24fa3846",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-259e\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/waveform.js",
+      "status": 200,
+      "expectedSha256": "f21258633e30c23dd5c028733192164b88d88b48866715dd75e924948b7b1f32",
+      "publicSha256": "f21258633e30c23dd5c028733192164b88d88b48866715dd75e924948b7b1f32",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-876\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/workspace-layout.js",
+      "status": 200,
+      "expectedSha256": "4ad7e57c7dd57bef62e7bd4293d88861e7fb46799a7662757a4b4c04e349a949",
+      "publicSha256": "4ad7e57c7dd57bef62e7bd4293d88861e7fb46799a7662757a4b4c04e349a949",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-2175\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/workspace-ui.js",
+      "status": 200,
+      "expectedSha256": "048db6a91d940ad22dd80d801a59d4abc78c78055cdd3f2fed3b8e438277c8fc",
+      "publicSha256": "048db6a91d940ad22dd80d801a59d4abc78c78055cdd3f2fed3b8e438277c8fc",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-4290\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/src/workspace.css",
+      "status": 200,
+      "expectedSha256": "42673259e027c53e164f368961bdfbf156f6bdfbefa6a59cb7e92b7c94ec0c11",
+      "publicSha256": "42673259e027c53e164f368961bdfbf156f6bdfbefa6a59cb7e92b7c94ec0c11",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-c59f\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/vendor/fflate/fflate.js",
+      "status": 200,
+      "expectedSha256": "8cc1f687e0159e977addb6b85e274dbd11e622cf151f4fcb7b85d49622ea43e7",
+      "publicSha256": "8cc1f687e0159e977addb6b85e274dbd11e622cf151f4fcb7b85d49622ea43e7",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-15c6e\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/vendor/fflate/LICENSE.txt",
+      "status": 200,
+      "expectedSha256": "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243",
+      "publicSha256": "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-42d\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/vendor/lamejs/lamejs.js",
+      "status": 200,
+      "expectedSha256": "1c5f944911ccf2f6e29ab36c2e568363210ab16f50c0d76077060f40ecf91d28",
+      "publicSha256": "1c5f944911ccf2f6e29ab36c2e568363210ab16f50c0d76077060f40ecf91d28",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-3f5b4\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/vendor/lamejs/LGPL-3.0.txt",
+      "status": 200,
+      "expectedSha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+      "publicSha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-1de4\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/vendor/lamejs/README.md",
+      "status": 200,
+      "expectedSha256": "6a3d1350ade620d659af1ccc9d81cd8fe9e71276ac88e66cf0bbd5cb6ee0dba6",
+      "publicSha256": "6a3d1350ade620d659af1ccc9d81cd8fe9e71276ac88e66cf0bbd5cb6ee0dba6",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-1f0\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "assets/23978a0aa97cd76b3076/vendor/lamejs/UPSTREAM-LICENSE-NOTICE.txt",
+      "status": 200,
+      "expectedSha256": "cd144ca132e3842b01f5ed2d6f3a32141e24a1cc15e115aa5f19a2294ce0a379",
+      "publicSha256": "cd144ca132e3842b01f5ed2d6f3a32141e24a1cc15e115aa5f19a2294ce0a379",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-1a8\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "icons/apple-touch-icon.png",
+      "status": 200,
+      "expectedSha256": "73be0d4b8dfa8f6371ab819bd4c384fa772d4882f4aed7060cdc6ecd5c8ac4e9",
+      "publicSha256": "73be0d4b8dfa8f6371ab819bd4c384fa772d4882f4aed7060cdc6ecd5c8ac4e9",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-ab09\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "icons/icon-1024.png",
+      "status": 200,
+      "expectedSha256": "e428a74ebf4031e1d1df096f746b8174ed9d44335ab900389234496c9ba64997",
+      "publicSha256": "e428a74ebf4031e1d1df096f746b8174ed9d44335ab900389234496c9ba64997",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-1216ff\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "icons/icon-192.png",
+      "status": 200,
+      "expectedSha256": "9b8e72ed65c185f3eb54810c6f4dbfea20570b1ddcf55a3bc15dd53112d53e97",
+      "publicSha256": "9b8e72ed65c185f3eb54810c6f4dbfea20570b1ddcf55a3bc15dd53112d53e97",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-bfc5\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "icons/icon-512.png",
+      "status": 200,
+      "expectedSha256": "336ac472744a30d7ada8fc0c2e51aad0981e114e033a7bb7aa95c1b51da62225",
+      "publicSha256": "336ac472744a30d7ada8fc0c2e51aad0981e114e033a7bb7aa95c1b51da62225",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-4b655\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "icons/icon-maskable-512.png",
+      "status": 200,
+      "expectedSha256": "3b03e466d15dfde1057f303922139fde019e2ab00cb713d9c420b6033a573a91",
+      "publicSha256": "3b03e466d15dfde1057f303922139fde019e2ab00cb713d9c420b6033a573a91",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-21671\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "expectedSha256": "030563cf5ba9580c598ec63748a57953a64f3e6b687dd297bdb0069fd0cd9f1c",
+      "publicSha256": "030563cf5ba9580c598ec63748a57953a64f3e6b687dd297bdb0069fd0cd9f1c",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-611\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "manifest.webmanifest",
+      "status": 200,
+      "expectedSha256": "9071a9865e0cb17d6536f354d5dcb92a33d61ed17640a4df29d67748548ab7ef",
+      "publicSha256": "9071a9865e0cb17d6536f354d5dcb92a33d61ed17640a4df29d67748548ab7ef",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-324\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "service-worker.js",
+      "status": 200,
+      "expectedSha256": "4b3859ade97fc5b8b8b3f1c6c59e5a1c450ab14c0fea2fbff58e5fa3c1381651",
+      "publicSha256": "4b3859ade97fc5b8b8b3f1c6c59e5a1c450ab14c0fea2fbff58e5fa3c1381651",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-2c94\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "MISS",
+        "Server": "GitHub.com"
+      }
+    },
+    {
+      "path": "version.json",
+      "status": 200,
+      "expectedSha256": "492b988340abf342dd7c7fd9a7ade8e75e1e32e98710e8cd3828640ebbd6d7c2",
+      "publicSha256": "492b988340abf342dd7c7fd9a7ade8e75e1e32e98710e8cd3828640ebbd6d7c2",
+      "byteIdentical": true,
+      "headers": {
+        "ETag": "\"6b28e76c-23\"",
+        "Age": "0",
+        "Cache-Control": "max-age=600",
+        "X-Cache": "HIT",
+        "Server": "GitHub.com"
+      }
+    }
+  ],
+  "allByteIdentical": true
+}

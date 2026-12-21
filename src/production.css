@@ -106,6 +106,17 @@ input[type=checkbox]{accent-color:#64cfc2}
 .track-action-dialog::backdrop{background:#0009}
 .track-action-dialog h2{font-size:16px;margin:0 0 12px;overflow-wrap:anywhere}
 .track-action-dialog>button{display:block;width:100%;text-align:left;min-height:44px;margin:4px 0}
+.audio-processing-dialog{width:min(720px,calc(100vw - 24px))}
+.audio-processing-dialog>label{display:block;margin:10px 0}
+.audio-processing-dialog .parameter-slider{display:grid;grid-template-columns:minmax(0,1fr) 72px 64px;gap:8px;align-items:center;width:100%;margin-top:8px}
+.audio-processing-dialog .parameter-slider>input[type=range]{grid-column:1/-1;width:100%}
+.audio-processing-dialog .parameter-slider>output{text-align:left}
+.audio-processing-dialog .parameter-slider>.parameter-number{width:72px;min-width:0}
+.audio-processing-dialog .parameter-slider>button{width:64px;min-height:44px}
+.audio-processing-dialog canvas{display:block;width:100%;max-width:100%;height:auto;margin:12px 0;border:1px solid var(--border);background:var(--surface)}
+.audio-processing-dialog .shared-edit-history{flex-wrap:wrap}
+.audio-processing-dialog .shared-edit-history button{min-height:44px}
+.audio-processing-dialog>output{display:block;margin-top:12px;overflow-wrap:anywhere;color:var(--muted)}
 .track-action-dialog>.danger{color:#ffb1ba;border-color:#a46972}
 .arrangement-view-menu>.disclosure-body{display:flex;flex-flow:row wrap;gap:6px}
 .arrangement-view-menu{position:relative}
@@ -116,7 +127,9 @@ input[type=checkbox]{accent-color:#64cfc2}
 .sample-capture-options .record-controls{padding-top:8px}
 .drum-secondary-tools>div{display:flex;flex-flow:row wrap;gap:6px;padding:8px}
 .loop-safety-dock{position:fixed;right:12px;bottom:16px;z-index:45;max-width:min(440px,calc(100vw - 24px));padding:10px;border:1px solid #e695a3;border-radius:6px;background:#202630;box-shadow:0 4px 20px #0008}
-.loop-safety-dock[hidden],.mobile-focus-active .loop-safety-dock{display:none}
+.loop-safety-dock[hidden]{display:none}
+.mobile-focus-active .loop-safety-dock:not([hidden]){display:block;z-index:160;bottom:calc(12px + env(safe-area-inset-bottom))}
+.mobile-focus-active .mobile-performance-mode{padding-bottom:150px!important}
 .loop-safety-dock strong{display:block;font-size:12px;margin-bottom:6px}
 .loop-safety-dock>div{display:flex;flex-wrap:wrap;gap:6px}
 .loop-safety-dock button{min-height:44px}
@@ -146,6 +159,8 @@ input[type=checkbox]{accent-color:#64cfc2}
  .workflow-nav{position:sticky;top:var(--app-header-height,100px);z-index:12;padding:4px;margin-inline:-2px}
  .workflow-nav button{font-size:11px;min-height:44px}
  .sample-preview-dock{top:calc(var(--app-header-height,100px) + 54px);padding:6px;z-index:11}
+ /* Two stacked sticky rows obscured waveform tools in short mobile landscapes. */
+ .sample-studio .workflow-nav,.sample-studio .sample-preview-dock{position:static}
  .sample-preview-dock .sample-playback{gap:4px}
  .sample-preview-dock .sample-playback button{padding:6px;font-size:11px;flex:1 1 28%}
  .sample-studio .sample-wave{height:180px}

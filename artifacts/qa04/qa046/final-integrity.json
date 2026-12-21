@@ -1,0 +1,13 @@
+{
+  "candidate": "e0f186ea84326ba602a2",
+  "frozenSourceAndFixturesUnchanged": true,
+  "currentDistributionMatchesDeterministicManifest": true,
+  "officialIconsUnchanged": true,
+  "newDocumentationLinksPass": true,
+  "artifactManifestSha256": "06d4494a7d954d76601097c59653e16aa94a20b4c7a57888f7b03709d0c9970b",
+  "artifacts": 654,
+  "artifactBytes": 43865437,
+  "gitPublicationPerformed": false,
+  "deploymentPerformed": false,
+  "qa05Started": false
+}

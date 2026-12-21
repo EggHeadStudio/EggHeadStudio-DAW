@@ -1,0 +1,145 @@
+{
+  "buildA": "e0f186ea84326ba602a2",
+  "buildB": "2ab8785c5cfba9d2fc8f",
+  "fixtureRevision": "7e179386a2af04ae7440c4c9d342d439f35cdee4d373e3ed446f3d69cbe5a568",
+  "twoClients": true,
+  "failedInstallationRetainedA": true,
+  "laterRetainedA": true,
+  "checks": [
+    {
+      "label": "unsaved project",
+      "message": "Update paused: Save or export the project before updating; there are unsaved changes. Resolve the blocker, then Retry update. Your current version is still running."
+    },
+    {
+      "label": "active playback",
+      "message": "Update paused: Stop audio playback before updating. Resolve the blocker, then Retry update. Your current version is still running."
+    },
+    {
+      "label": "Loop microphone capture",
+      "message": "Update paused: Finish or cancel the active Loop Studio take first. Stop audio playback before updating. Resolve the blocker, then Retry update. Your current version is still running."
+    },
+    {
+      "label": "Loop count-in",
+      "message": "Update paused: Finish or cancel the active Loop Studio take first. Stop audio playback before updating. Resolve the blocker, then Retry update. Your current version is still running."
+    },
+    {
+      "label": "Loop instrument capture",
+      "message": "Update paused: Finish or cancel the active Loop Studio take first. Stop audio playback before updating. Resolve the blocker, then Retry update. Your current version is still running."
+    },
+    {
+      "label": "Recording Studio capture",
+      "message": "Update paused: Finish or cancel the active recording first. Save or export the project before updating; there are unsaved changes. Stop audio playback before updating. Resolve the blocker, then Retry update. Your current version is still running."
+    },
+    {
+      "label": "recording finalization",
+      "message": "Update paused: Finish or cancel the active recording first. Save or export the project before updating; there are unsaved changes. Resolve the blocker, then Retry update. Your current version is still running."
+    },
+    {
+      "label": "buffered recovery",
+      "message": "Update paused: Finish or cancel the active Loop Studio take first. Stop audio playback before updating. Resolve the blocker, then Retry update. Your current version is still running."
+    },
+    {
+      "label": "active archive",
+      "message": "Update paused: Wait for the .EHS export to finish. Resolve the blocker, then Retry update. Your current version is still running."
+    },
+    {
+      "label": "prepared Smart refit",
+      "message": "Update paused: Finish or cancel audio preparation or derived saving before updating. Save or export the project before updating; there are unsaved changes. Resolve the blocker, then Retry update. Your current version is still running."
+    },
+    {
+      "label": "pending timing analysis",
+      "message": "Update paused: Finish or cancel timing analysis before updating. Resolve the blocker, then Retry update. Your current version is still running."
+    },
+    {
+      "label": "pending rhythmic correction",
+      "message": "Update paused: Finish or cancel audio preparation or derived saving before updating. Finish or cancel timing analysis before updating. Resolve the blocker, then Retry update. Your current version is still running."
+    },
+    {
+      "label": "pending input processing",
+      "message": "Update paused: Finish or cancel audio preparation or derived saving before updating. Finish or cancel the active recording first. Save or export the project before updating; there are unsaved changes. Resolve the blocker, then Retry update. Your current version is still running."
+    },
+    {
+      "label": "derived input asset saving",
+      "message": "Update paused: Finish or cancel the active recording first. Save or export the project before updating; there are unsaved changes. Resolve the blocker, then Retry update. Your current version is still running."
+    },
+    {
+      "label": "real JS-paused same-scope client",
+      "debuggerPausedObserved": true,
+      "message": "Update paused: Another open tab could not confirm update safety. Close it or reload it online. Resolve the blocker, then Retry update. Your current version is still running.",
+      "elapsedMs": 4904,
+      "activationBlocked": true,
+      "retryVisible": true
+    }
+  ],
+  "oldAssetsRetained": true,
+  "approvedActivation": true,
+  "identicalProjectAudioTakes": true,
+  "safeCacheCleanup": true,
+  "identity": {
+    "projectId": "329cbafb-aec8-47cc-8b3a-910ab5a3fd4b",
+    "trackIds": [
+      "f82196f7-8016-46ed-957d-7cdb93e02865",
+      "18f0a261-ad20-490f-bc29-7591a39d5b7f",
+      "50b2a181-71e7-47b3-8b79-fc5c7271515b",
+      "f7e72a01-7b6c-4b60-833f-efa02ff3c4b1",
+      "2a39007e-8c60-4240-b033-874a4c54f0b3",
+      "7ce237d4-9210-4625-a441-cf9b123a4adf",
+      "af09958e-8104-47a2-bca5-1bd668d70c57"
+    ],
+    "loopStudio": {
+      "version": 1,
+      "layers": [
+        {
+          "trackId": "f82196f7-8016-46ed-957d-7cdb93e02865",
+          "bars": 1,
+          "phaseBars": 0,
+          "sourceType": "microphone"
+        },
+        {
+          "trackId": "18f0a261-ad20-490f-bc29-7591a39d5b7f",
+          "bars": 1,
+          "phaseBars": 0,
+          "sourceType": "audioSample"
+        },
+        {
+          "trackId": "2a39007e-8c60-4240-b033-874a4c54f0b3",
+          "bars": 1,
+          "phaseBars": 0,
+          "sourceType": "audioSample"
+        }
+      ]
+    },
+    "takes": [
+      {
+        "id": "cf77d084-4a82-4667-afa5-5e62342766c3",
+        "asset": "081c4707-1ff2-4e7d-aed6-7f4682a2c5ab",
+        "frames": 12544,
+        "sha256": "66dea0a048b260c63d0984dd3dc15f2f7ea31d2ca2f456630ffe856714816c14"
+      },
+      {
+        "id": "974316b5-10c7-489c-8ca4-2238baaa2ab5",
+        "asset": "47df4fb7-7d5f-48cd-9b27-2b5719043a98",
+        "frames": 12288,
+        "sha256": "4cafaa74d665c1c22f517b04f0429dc204732c7149b3c707eeb4fa78c854586a"
+      },
+      {
+        "id": "d2d99624-7f1c-42e1-90d2-a52e495a7a5f",
+        "asset": "f31cdeb5-a4b1-4afc-a2b2-5836cd4e612b",
+        "frames": 14368,
+        "sha256": "9631c6551f700b37e7f857d85440718fe0a0c4e44754dbe187314e8cea766423"
+      },
+      {
+        "id": "faee6838-9021-47e0-9bcc-2aa1f03b3e91",
+        "asset": "1a030105-3a88-4173-8fa4-f6448a9246c3",
+        "frames": 14367,
+        "sha256": "95121829825facc94502fd2f9a11e04db360483ad99612f9ee8b3a9fedbfdd1d"
+      },
+      {
+        "id": "4762ef01-26c6-4733-9dc3-562f65083d4a",
+        "asset": "53f46e53-732a-4d7a-bb72-a37bd2d1d041",
+        "frames": 14367,
+        "sha256": "95121829825facc94502fd2f9a11e04db360483ad99612f9ee8b3a9fedbfdd1d"
+      }
+    ]
+  }
+}

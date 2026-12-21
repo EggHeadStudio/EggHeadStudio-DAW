@@ -56,7 +56,7 @@ export async function runUiAudit(page,{phase,root,identity}){
   const otherRow=()=>page.locator(`[data-loop-track="${other.trackId}"]`);await otherRow().locator('[data-loop-inspect]').click();await otherRow().locator('[data-loop-bars]').selectOption('4');
   if(await otherRow().locator('[data-loop-inspector-close]').isVisible())await otherRow().locator('[data-loop-inspector-close]').click();
   await page.locator('[data-loop-play]').click();await page.waitForTimeout(300);
-  evidence.cycleBefore=await page.evaluate(()=>__studioEngine.transportLoop);check(Math.abs(evidence.cycleBefore.end-evidence.cycleBefore.start-24)<.0001,'Expected actual 12-bar transport cycle');
+  evidence.cycleBefore=await page.evaluate(()=>({transportLoop:__studioEngine.transportLoop,label:document.querySelector('[data-loop-cycle]').textContent}));check(evidence.cycleBefore.transportLoop===null&&evidence.cycleBefore.label==='Cycle 12 bars','Expected continuous shared transport with a 12-bar musical cycle');
   // Sample-exact PCM captured across confirmation, edit, Undo and reorder.
   await page.evaluate(async id=>{
    const engine=__studioEngine,context=engine.ctx,base=`/assets/${document.querySelector('meta[name="ehs-build"]').content}/src/`;
@@ -73,7 +73,7 @@ export async function runUiAudit(page,{phase,root,identity}){
   await page.waitForTimeout(700); // A synchronous confirm would starve the 150 ms scheduler horizon.
   await page.locator('[data-loop-confirm-accept]').click();await page.locator('.loop-layer-confirm').waitFor({state:'detached'});
   check(!(await read()).loopStudio.layers.some(layer=>layer.trackId===other.trackId),'Remove did not complete');
-  evidence.cycleAfterRemoval=await page.evaluate(()=>__studioEngine.transportLoop);check(Math.abs(evidence.cycleAfterRemoval.end-evidence.cycleAfterRemoval.start-6)<.0001,'Expected actual 3-bar transport cycle');
+  evidence.cycleAfterRemoval=await page.evaluate(()=>({transportLoop:__studioEngine.transportLoop,label:document.querySelector('[data-loop-cycle]').textContent}));check(evidence.cycleAfterRemoval.transportLoop===null&&evidence.cycleAfterRemoval.label==='Cycle 3 bars','Expected continuous shared transport with a 3-bar musical cycle');
   await page.waitForTimeout(300);await page.locator('[data-loop-history-undo]').click();await page.waitForTimeout(300);
   await row().locator('[data-loop-layer-menu]').click();await page.locator('[data-loop-layer-action="earlier"]').click();await page.waitForTimeout(350);
   await page.evaluate(()=>__continuityCapture.node.port.postMessage({type:'stop',stopFrame:Math.ceil((__studioEngine.ctx.currentTime+.03)*__studioEngine.ctx.sampleRate)}));

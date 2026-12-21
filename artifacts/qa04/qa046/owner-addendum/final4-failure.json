@@ -1,0 +1,164 @@
+{
+  "label": "final4",
+  "errors": [],
+  "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "httpErrors": [],
+  "takes": [
+    {
+      "id": "fa8e9413-d59f-4935-b1b1-184d1c33db52",
+      "name": "Microphone 5",
+      "color": "#77bdb2",
+      "volume": 0.85,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "clips": [
+        {
+          "id": "454e05a6-303b-43fb-b2f4-a8c6481ccc9a",
+          "asset": "c813743c-5fc3-4134-bb64-dd44431467fa",
+          "bar": 0,
+          "start": 0,
+          "end": 2,
+          "rate": 1,
+          "gain": 1,
+          "fadeIn": 0,
+          "fadeOut": 0,
+          "mute": false,
+          "recording": {
+            "takeId": "454e05a6-303b-43fb-b2f4-a8c6481ccc9a",
+            "groupId": "fa8e9413-d59f-4935-b1b1-184d1c33db52-loop-454e05a6-303b-43fb-b2f4-a8c6481ccc9a",
+            "name": "Microphone 5 Take 1",
+            "positionSeconds": 0,
+            "startFrame": 192000,
+            "sampleRate": 48000,
+            "frames": 109440,
+            "offsetMs": 0,
+            "inputLatency": 0,
+            "outputLatency": 0
+          },
+          "kind": "audio",
+          "startFrame": 0,
+          "endFrame": 96000,
+          "sourceSampleRate": 48000,
+          "loop": true,
+          "loopStudio": true,
+          "loopBars": 1,
+          "phaseBars": 0,
+          "audioProcessing": {
+            "version": 1,
+            "kind": "smart-loop",
+            "originalAssetId": "640b8084-c116-44bc-b169-b4fedc7f4aa4",
+            "processedAssetId": "c813743c-5fc3-4134-bb64-dd44431467fa",
+            "bars": 1,
+            "actualBars": 1.14,
+            "targetFrames": 96000,
+            "trimFrames": 13440,
+            "padFrames": 0,
+            "family": "binary",
+            "policy": "trim-or-silence-pad",
+            "fadeMs": 5
+          }
+        }
+      ],
+      "pattern": {
+        "notes": []
+      },
+      "fx": {
+        "filterType": "lowpass",
+        "cutoff": 20000,
+        "resonance": 0.7,
+        "delay": 0,
+        "delayTime": 0.25,
+        "feedback": 0.25
+      }
+    },
+    {
+      "id": "6b0cef02-97ab-44dc-823a-3425bedc4056",
+      "name": "Microphone 6",
+      "color": "#77bdb2",
+      "volume": 0.85,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "clips": [
+        {
+          "id": "5ec4efd1-bee8-4ee7-87f5-230ec697f2a6",
+          "asset": "00c547cc-fd1c-49be-8d9c-2b001c7c71a3",
+          "bar": 0,
+          "start": 0,
+          "end": 4,
+          "rate": 1,
+          "gain": 1,
+          "fadeIn": 0,
+          "fadeOut": 0,
+          "mute": false,
+          "recording": {
+            "takeId": "5ec4efd1-bee8-4ee7-87f5-230ec697f2a6",
+            "groupId": "6b0cef02-97ab-44dc-823a-3425bedc4056-loop-5ec4efd1-bee8-4ee7-87f5-230ec697f2a6",
+            "name": "Microphone 6 Take 1",
+            "positionSeconds": 0,
+            "startFrame": 480000,
+            "sampleRate": 48000,
+            "frames": 205056,
+            "offsetMs": 0,
+            "inputLatency": 0,
+            "outputLatency": 0
+          },
+          "kind": "audio",
+          "startFrame": 0,
+          "endFrame": 192000,
+          "sourceSampleRate": 48000,
+          "loop": true,
+          "loopStudio": true,
+          "loopBars": 2,
+          "phaseBars": 0,
+          "audioProcessing": {
+            "version": 1,
+            "kind": "smart-loop",
+            "originalAssetId": "9b125e12-c93b-4b88-8f9f-f46ce5e07195",
+            "processedAssetId": "00c547cc-fd1c-49be-8d9c-2b001c7c71a3",
+            "bars": 2,
+            "actualBars": 2.136,
+            "targetFrames": 192000,
+            "trimFrames": 13056,
+            "padFrames": 0,
+            "family": "binary",
+            "policy": "trim-or-silence-pad",
+            "fadeMs": 5
+          }
+        }
+      ],
+      "pattern": {
+        "notes": []
+      },
+      "fx": {
+        "filterType": "lowpass",
+        "cutoff": 20000,
+        "resonance": 0.7,
+        "delay": 0,
+        "delayTime": 0.25,
+        "feedback": 0.25
+      }
+    }
+  ],
+  "loaded": {
+    "html": "9fb59020bec8f7f5e6d7",
+    "runtimeAssets": [
+      "http://127.0.0.1:60883/assets/9fb59020bec8f7f5e6d7/src/app.js"
+    ],
+    "registrations": [
+      {
+        "scope": "http://127.0.0.1:60883/",
+        "active": "http://127.0.0.1:60883/service-worker.js",
+        "version": {
+          "version": "9fb59020bec8f7f5e6d7"
+        }
+      }
+    ]
+  },
+  "instrumentDefaults": [],
+  "failure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-loop-track=\"4d4d1f5b-4cfc-42ba-949b-ae2a03fda17c\"]').locator('[data-loop-perform]')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-loop-perform=\"\">Open piano</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    56 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\owner-addendum\\owner-browser.mjs:38:47"
+}

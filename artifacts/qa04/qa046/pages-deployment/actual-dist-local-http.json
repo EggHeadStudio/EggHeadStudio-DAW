@@ -1,0 +1,20 @@
+{
+  "version": "980e9dfdb7c6b08a8142",
+  "commit": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+  "url": "http://127.0.0.1:64322/review/",
+  "passed": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-12-21T14:35:35.601Z",
+      "publicVersion": "980e9dfdb7c6b08a8142",
+      "htmlVersion": "980e9dfdb7c6b08a8142",
+      "publicCommit": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+      "rootHtmlVersion": "980e9dfdb7c6b08a8142",
+      "passed": true
+    }
+  ],
+  "elapsedMs": 331,
+  "requests": 124,
+  "scope": "Positive local HTTP test of the actual 123-file prepared candidate, including the directory shell. This is not a public deployment."
+}

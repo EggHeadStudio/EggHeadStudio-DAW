@@ -1,0 +1,57 @@
+{
+  "fixtureSha256": "eb090e9e20149dc84f9676ff50a9f812654b0b7026a33035703be715fed5bd6b",
+  "checks": [
+    {
+      "floatExportThroughUi": true,
+      "masterReadyDesktopMobile": true,
+      "sameAuthoredProjectTracks": 7
+    }
+  ],
+  "errors": [],
+  "identity": {
+    "buildId": "2465c5180a9e77656085",
+    "testFixtureRevision": "172b1103e1351512ff5bc8e55e5a038e6c068c7f89ea2953b2ac963867c4dce7",
+    "sourceRevision": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/2465c5180a9e77656085/src/"
+  },
+  "inputArchive": {
+    "path": "artifacts\\qa04\\qa046\\owner-final5\\intelligent-production\\production.ehs",
+    "sha256": "7df576eb81b4152d6d434066574d21c4fca2da793eeb3720440a79ac8f64b50d"
+  },
+  "liveWaveform": {
+    "committedMasterVolume": 0.8,
+    "editAt": 5361.600000008941,
+    "readyAt": 8322.90000000596,
+    "elapsedMs": 2961.2999999970198,
+    "renderMilliseconds": 2312.5999999940395,
+    "duringPlayback": true,
+    "revisionMasterSettings": {
+      "eq": 0,
+      "threshold": -12,
+      "makeup": 0,
+      "volume": 0.8
+    },
+    "playing": true,
+    "continuity": {
+      "frames": 252032,
+      "sampleRate": 48000,
+      "lagFrames": 168000,
+      "count": 60032,
+      "maximumError": 0,
+      "rmsError": 0,
+      "rms": 0.045256601113292536,
+      "immediateStops": 0,
+      "scope": "Actual Audio Sample track input PCM during committed Master gain edit and background render"
+    }
+  },
+  "floatWav": {
+    "frames": 366031,
+    "sampleRate": 44100,
+    "channels": 2,
+    "maximumError": 0,
+    "rmsError": 0,
+    "envelopeMaximumError": 0,
+    "bins": 997
+  }
+}

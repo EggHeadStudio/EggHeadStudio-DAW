@@ -1,7 +1,7 @@
 /** One contextual inspector at a time; original controls stay in their owning layer. */
 export function mountLoopTiles(root,{selectedId,onSelect,blocked,notify}){
  const toolbar=document.createElement('div');toolbar.className='loop-toolbar-disclosures';const grid=root.querySelector('.loop-card-grid');grid.before(toolbar);
- for(const selector of ['.loop-add','.loop-click-settings','.loop-backing'])toolbar.append(root.querySelector(selector));
+ for(const selector of ['.loop-add-quick','.loop-add','.loop-global-input','.loop-click-settings','.loop-backing'])toolbar.append(root.querySelector(selector));
  const rows=[...root.querySelectorAll('[data-loop-track]')];
  let selected=rows.find(row=>row.dataset.loopTrack===selectedId)||rows[0];
  const mark=()=>{for(const row of rows){const active=row===selected;row.dataset.selected=String(active);row.querySelector('[data-loop-inspect]').setAttribute('aria-pressed',String(active))}};
@@ -15,7 +15,8 @@ export function mountLoopTiles(root,{selectedId,onSelect,blocked,notify}){
   };
   row.querySelector('[data-loop-inspector-close]').onclick=()=>{close();trigger.focus({preventScroll:true})};
   details.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();close();trigger.focus({preventScroll:true})}});
-  row.querySelectorAll('[data-loop-record],[data-loop-mic-record]').forEach(button=>button.addEventListener('click',close));
+  // Keep the piano/pad launcher reachable after arming instrument capture.
+  row.querySelectorAll('[data-loop-mic-record]').forEach(button=>button.addEventListener('click',close));
  }
  mark();
 }

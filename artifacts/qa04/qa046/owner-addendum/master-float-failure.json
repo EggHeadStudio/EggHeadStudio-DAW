@@ -1,0 +1,23 @@
+{
+  "fixtureSha256": "59050854c41973318bd36a97bc3d758ce905c2c11545673f39fdfc559682152e",
+  "checks": [],
+  "errors": [],
+  "identity": {
+    "buildId": "4547ff636ee8c646ce2c",
+    "testFixtureRevision": "7e179386a2af04ae7440c4c9d342d439f35cdee4d373e3ed446f3d69cbe5a568",
+    "sourceRevision": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/4547ff636ee8c646ce2c/src/"
+  },
+  "beforeFailurePixels": {
+    "width": 1142,
+    "height": 83,
+    "nontransparentPixels": 6239
+  },
+  "failedPixels": {
+    "width": 1142,
+    "height": 83,
+    "nontransparentPixels": 6239
+  },
+  "failure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#masterWaveformRetry')\u001b[22m\n\u001b[2m    - locator resolved to <button hidden=\"\" type=\"button\" id=\"masterWaveformRetry\" class=\"master-waveform-retry\">Retry waveform</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    57 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\n    at C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\owner-addendum\\master-review.mjs:55:71"
+}

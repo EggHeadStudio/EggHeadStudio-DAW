@@ -26,6 +26,7 @@ export async function readClosureAudio({render=true}={}){
 export async function createFourSourceClosure({composeOnly=false}={}){
  await import('/tests/live-looping-browser.js').then(module=>module.createLoopStudioBeforeAuditProject());
  const {toWav,AudioEngine}=await moduleOf('audio.js'),{LoopInstrumentCapture}=await moduleOf('loop-studio.js');
+ const {RecordingCapture}=await moduleOf('recording-capture.js'),captureBegin=RecordingCapture.prototype.begin;let lastMicrophoneCapture;RecordingCapture.prototype.begin=function(...args){lastMicrophoneCapture=this;return captureBegin.apply(this,args)};
  let activeCapture;const start=LoopInstrumentCapture.prototype.start;
  LoopInstrumentCapture.prototype.start=function(...args){activeCapture=this;return start.apply(this,args)};
  const layers=project().loopStudio.layers,sourceRows=layers.filter(layer=>layer.sourceType!=='microphone');
@@ -67,10 +68,12 @@ export async function createFourSourceClosure({composeOnly=false}={}){
  // Quantized Free capture must leave earlier takes playing and commit exact bars.
  micRow().querySelector('[data-loop-layer-sync]').click();micRow().querySelector('[data-loop-capture-mode]').value='user';set('[data-loop-count-in]','0');
  const beforeSync=micTakes().length;micRow().querySelector('[data-loop-mic-record]').click();await wait(()=>micRow().querySelector('[data-loop-state]').textContent==='Recording','Auto Sync recording');await globalThis.__ehsCaptureScreenshot?.('loop-recording');check(micRow().querySelector('[data-loop-state]').textContent==='Recording','Viewport resize interrupted Loop capture');await sleep(220);micRow().querySelector('[data-loop-mic-finish]').click();await wait(()=>micTakes().length===beforeSync+1,'Auto Sync committed');
+ const captureTiming=lastMicrophoneCapture.finishedResult.captureTiming;check(captureTiming.firstFrame===captureTiming.requestedStartFrame,`Capture started late: ${JSON.stringify(captureTiming)}`);
  const synced=micTakes().at(-1);check(!synced.freeDurationSeconds&&synced.recording.frames%(synced.recording.sampleRate*2)===0,`Auto Sync did not preserve exact bar frames: ${JSON.stringify({synced,layer:project().loopStudio.layers.find(layer=>layer.trackId===mic.trackId),bpm:project().bpm})}`);
  check(micRow().querySelector('[data-loop-layer-sync]').checked,'Saved Auto Sync state was not reflected after remount');
  $('[data-loop-stop]').click();
- const facts={freeDuration:free.freeDurationSeconds,autoSyncFrames:synced.recording.frames,liveMix,overdubPreserved:true,replaceUndo:true,sourceFrequencies:[110,180,660,523.25]};
+ RecordingCapture.prototype.begin=captureBegin;
+ const facts={freeDuration:free.freeDurationSeconds,autoSyncFrames:synced.recording.frames,captureTiming,liveMix,overdubPreserved:true,replaceUndo:true,sourceFrequencies:[110,180,660,523.25]};
  return composeOnly?facts:{...facts,...await finishFourSourceTransfer()};
 }
 
@@ -204,7 +207,7 @@ function startMetronomePcmObservation(){
 }
 
 export async function runTransportClosure(){
- await createFourSourceClosure();$('[data-view="loop"]').click();
+ const captureFacts=await createFourSourceClosure();$('[data-view="loop"]').click();
  const {AudioEngine}=await moduleOf('audio.js');let engine;const init=AudioEngine.prototype.init,register=AudioEngine.prototype.registerSource,events=[];
  AudioEngine.prototype.init=async function(...args){engine=this;return init.apply(this,args)};
  AudioEngine.prototype.registerSource=function(source,nodes,trackId){if(source.loopEventKey)events.push({key:source.loopEventKey,trackId,when:Number(source.loopEventKey.split(':').at(-1))/this.ctx.sampleRate});return register.call(this,source,nodes,trackId)};
@@ -226,7 +229,7 @@ export async function runTransportClosure(){
   }
  }
  const free=project().tracks.flatMap(track=>track.clips).find(clip=>clip.loopStudio&&clip.freeDurationSeconds),freeEvents=events.filter(event=>event.key.includes(`:${free.id}:`)).map(event=>event.when-origin).filter(at=>at>=0&&at<12);
- const differences=freeEvents.slice(1).map((at,i)=>Math.abs((at-freeEvents[i])-free.freeDurationSeconds));check(differences.length>4&&differences.every(error=>error<toleranceSeconds),'Free loop repeats drifted');
+ const differences=freeEvents.slice(1).map((at,i)=>Math.abs((at-freeEvents[i])-free.freeDurationSeconds));check(differences.length>4&&differences.every(error=>error<toleranceSeconds),`Free loop repeats drifted: ${JSON.stringify({freeEvents,differences,period:free.freeDurationSeconds,phase:free.freePhaseSeconds})}`);
  const freeTrack=project().tracks.find(track=>track.clips.some(clip=>clip.id===free.id));
  await wait(()=>rowFor(freeTrack.id).querySelector('[data-loop-phase]').textContent.startsWith(`Free ${free.freeDurationSeconds.toFixed(2)} s`),'captured-period phase display');
  const freePhaseLabel=rowFor(freeTrack.id).querySelector('[data-loop-phase]').textContent;
@@ -237,7 +240,7 @@ export async function runTransportClosure(){
  $('[data-loop-stop]').click();await sleep(100);check(!engine.playing&&engine.position()===0&&engine.sources.length===0,`Stop left voices or position: ${engine.playing}/${engine.position()}/${engine.sources.length}`);
  $('[data-loop-play]').click();await wait(()=>engine.playing,'restart');await sleep(200);check(engine.position()<.5,'Restart did not begin at zero');$('#toStart').click();await sleep(100);check(engine.position()<.4,'To Start did not seek');$('[data-loop-stop]').click();$('[data-loop-stop]').click();
  check(engine.sources.length===0,'Second Stop leaked voices');
- return{browserToleranceSeconds:toleranceSeconds,deterministicToleranceSeconds:.0001,twelveBarTiming:timing,freePeriod:free.freeDurationSeconds,freePhaseLabel,freeEvents:freeEvents.length,maximumFreeIntervalError:Math.max(...differences),masterRmsPeak:Math.max(...pcm),pauseResume:true,bpmPreservedBeats:true,suspensionRecovery:true,stopRestart:true,toStart:true,voiceCleanup:true};
+ return{autoSyncFrames:captureFacts.autoSyncFrames,captureTiming:captureFacts.captureTiming,browserToleranceSeconds:toleranceSeconds,deterministicToleranceSeconds:.0001,twelveBarTiming:timing,freePeriod:free.freeDurationSeconds,freePhaseLabel,freeEvents:freeEvents.length,maximumFreeIntervalError:Math.max(...differences),masterRmsPeak:Math.max(...pcm),pauseResume:true,bpmPreservedBeats:true,suspensionRecovery:true,stopRestart:true,toStart:true,voiceCleanup:true};
 }
 
 export async function runLoopBackingClosure(){

@@ -8,7 +8,7 @@ export async function runMobileNavigationPickerAcceptance(page){
   return result;
 }
 
-export async function runMobileProductionAcceptance(page,{cleanOrigin,onStage=()=>{},onArchive=()=>{}}={}){
+export async function runMobileProductionAcceptance(page,{cleanOrigin,onStage=()=>{},onArchive=()=>{},onSampleSaved=async()=>{},onBeforeMastering=async()=>{}}={}){
   const check=(condition,message)=>{if(!condition)throw new Error(message)},steps=[],errors=[],failures=[],uiFindings=[];
   const onError=error=>errors.push(error.message);page.on('pageerror',onError);
   const stage=(number,detail)=>{steps.push({number,detail});onStage({number,detail})};
@@ -93,6 +93,7 @@ export async function runMobileProductionAcceptance(page,{cleanOrigin,onStage=()
     await field('#sampleName','mobile-production-processed.wav');await page.locator('#saveSample').click();
     await page.waitForFunction(()=>document.querySelector('#sampleSaveState')?.textContent.includes('Saved sample ready'));
     stage(6,'Processed sample saved as new asset');
+    await onSampleSaved({page,navigate,read,field});
     await page.locator('#makeRack').click();stage(7,'Created Rack from saved processed sample');
     await navigate('arrange');
     if(await page.locator('#addFiles').isHidden())await page.locator('#toggleBrowser').click();
@@ -171,6 +172,7 @@ export async function runMobileProductionAcceptance(page,{cleanOrigin,onStage=()
     await numeric('.mobile-expanded-editor [data-vol="2"]',.7);await numeric('.mobile-expanded-editor [data-pan="2"]',-.15);
     await page.locator('.mobile-expanded-editor [data-fx="2"]').click();await page.locator('#addTrackEffect').selectOption('eq');
     stage(18,'Take mixed through selected-track mobile Mixer and EQ device');
+    await onBeforeMastering({page,navigate,read,field});
     await navigate('master');
     const pickerAfterMasterNavigation=await page.locator('.mobile-workspace-picker').evaluate(dialog=>dialog.open);check(!pickerAfterMasterNavigation,'Selecting Mastering did not dismiss the workspace picker.');
     await page.locator('#masterMode').selectOption('advanced');

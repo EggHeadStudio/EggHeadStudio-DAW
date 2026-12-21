@@ -143,7 +143,7 @@ separate from synthetic desktop browser acceptance.
 
 ## QA-04.5: Smart microphone workflow
 
-Open a microphone layer inspector. Choose Capture: Smart Loop and the compatible
+In the current interface, choose Smart in the visible Capture mode control and the compatible
 length family. Record, play your phrase, then press Finish. Smart chooses a nearby
 length, keeps your original and prepares a separate trimmed/silence-padded float
 WAV. Existing layers continue; the new part waits for its own musical boundary.
@@ -151,5 +151,18 @@ Preview original/Smart or toggle Original timing in the inspector. Use the share
 Undo edit for bypass and the layer Undo take for the committed capture. The Length
 control is not a reprocessing tool for an already fitted derivative.
 Analyze timing is experimental information only: it never changes the performance.
-See docs/SMART_LOOP.md for limits and pending acceptance; Smart instruments remain
-on their existing Fixed recording path.
+This paragraph describes the earlier microphone-only delivery. QA-04.6 adds Smart
+instrument capture; see the current workflow below and docs/SMART_LOOP.md.
+
+## QA-04.6 Smart performance
+
+Choose Smart in the visible Capture mode - new layers selector, then add a microphone, Sampler or Drum Rack. Each layer has its own visible capture override. Record, open piano/pads for instruments, then Finish when the phrase is complete. Families are 1/2/4/8/16 or 1/3/6/12. The inferred length remains visible; overdub keeps an existing period and Replace chooses a new one. Original events/audio are retained. Refit / change loop length previews and reprocesses a single saved Replace take from its original, with Cancel and shared Undo/Redo. Duplicate take and Duplicate layer are independent edits and share immutable sample bytes. Experimental Intelligent Audio Sync applies rhythmic correction only when suitable; it is separate from boundary fitting. See docs/SMART_LOOP.md and docs/QA046_REPORT.md for limits and acceptance.
+
+
+## Owner addendum: immediate capture controls
+
+Free / Fixed / Smart defaults apply to newly added layers and never rewrite saved layers. Fixed shows bars. Smart shows compatible lengths and is user-ended with Finish. Free microphone capture keeps its independent duration when Boundary Auto Sync is off; instruments added under the Free default use Fixed (select Smart on their tile for user-ended musical fitting).
+
+Open Microphone profile in the main Loop toolbar to choose Studio / Raw, Smart microphone level/quality processing, or experimental Speaker AEC. This is separate from Smart Loop length fitting. Boundary Auto Sync aligns boundaries; Intelligent Audio Sync is experimental internal rhythmic correction. Recording, Finish and recovery use the existing capture handlers and safety dock. Copy the completed layers to Arrangement; its permanent Master row prepares the real complete output waveform automatically, without Play or a manual render.
+
+Capture starts with a short scheduling lead (at least 50 ms). Musical capture waits for the next safe bar; if a boundary is too close, it uses the following bar. Count-in and the visible Armed/Recording states follow that actual planned start. This is scheduling headroom, not a hardware latency calibration.

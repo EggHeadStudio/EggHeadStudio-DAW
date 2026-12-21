@@ -1,0 +1,551 @@
+{
+  "build": "2465c5180a9e77656085",
+  "head": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+  "commandCount": 30,
+  "zeroExitCommands": 29,
+  "nonzeroCommands": [
+    {
+      "name": "engines",
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-cross-engine-qa.mjs",
+      "started": "2026-12-21T14:08:09.747Z",
+      "finished": "2026-12-21T14:08:32.637Z",
+      "exitCode": 1,
+      "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\owner-final5\\engines.log",
+      "build": "2465c5180a9e77656085"
+    }
+  ],
+  "sourceFixtureFreezeUnchanged": true,
+  "distributionMatchesDeterministicManifest": true,
+  "officialIconsUnchanged": {
+    "icons/apple-touch-icon.png": true,
+    "icons/icon-1024.png": true,
+    "icons/icon-192.png": true,
+    "icons/icon-512.png": true,
+    "icons/icon-maskable-512.png": true,
+    "icons/icon-preview.png": true
+  },
+  "stagedIndexEmpty": true,
+  "ownerViewports": [
+    {
+      "width": 320,
+      "height": 740,
+      "modeVisible": true,
+      "layerModeReachable": true,
+      "touchCapture": {
+        "recordAndFinish": true,
+        "bars": 1,
+        "previousLayerState": "Playing",
+        "engine": {
+          "playing": true,
+          "context": "running",
+          "seconds": 35.461333333333336
+        }
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "modeVisible": true,
+      "layerModeReachable": true,
+      "touchCapture": {
+        "recordAndFinish": true,
+        "bars": 1,
+        "previousLayerState": "Playing",
+        "engine": {
+          "playing": true,
+          "context": "running",
+          "seconds": 41.58133333333333
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "modeVisible": true,
+      "layerModeReachable": true,
+      "touchCapture": {
+        "recordAndFinish": true,
+        "bars": 1,
+        "previousLayerState": "Playing",
+        "engine": {
+          "playing": true,
+          "context": "running",
+          "seconds": 47.57066666666667
+        }
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "modeVisible": true,
+      "layerModeReachable": true,
+      "touchCapture": {
+        "recordAndFinish": true,
+        "bars": 1,
+        "previousLayerState": "Playing",
+        "engine": {
+          "playing": true,
+          "context": "running",
+          "seconds": 53.52
+        }
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "modeVisible": true,
+      "layerModeReachable": true,
+      "touchCapture": {
+        "recordAndFinish": true,
+        "bars": 1,
+        "previousLayerState": "Playing",
+        "engine": {
+          "playing": true,
+          "context": "running",
+          "seconds": 59.472
+        }
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "modeVisible": true,
+      "layerModeReachable": true,
+      "touchCapture": {
+        "recordAndFinish": true,
+        "bars": 1,
+        "previousLayerState": "Playing",
+        "engine": {
+          "playing": true,
+          "context": "running",
+          "seconds": 63.49066666666667
+        }
+      }
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "modeVisible": true,
+      "layerModeReachable": true,
+      "touchCapture": {
+        "recordAndFinish": true,
+        "bars": 1,
+        "previousLayerState": "Playing",
+        "engine": {
+          "playing": true,
+          "context": "running",
+          "seconds": 69.512
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "modeVisible": true,
+      "layerModeReachable": true,
+      "touchCapture": {
+        "recordAndFinish": true,
+        "bars": 1,
+        "previousLayerState": "Playing",
+        "engine": {
+          "playing": true,
+          "context": "running",
+          "seconds": 75.752
+        }
+      }
+    }
+  ],
+  "master": {
+    "fixtureSha256": "bc0ee2b205875090b0da4607b01cd050b3ea416e379b9b8a7c32e473dec235d1",
+    "checks": [
+      {
+        "floatExportThroughUi": true,
+        "masterReadyDesktopMobile": true,
+        "sameAuthoredProjectTracks": 7
+      }
+    ],
+    "errors": [],
+    "identity": {
+      "buildId": "2465c5180a9e77656085",
+      "testFixtureRevision": "172b1103e1351512ff5bc8e55e5a038e6c068c7f89ea2953b2ac963867c4dce7",
+      "sourceRevision": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+      "testFixture": "/tests/loop-studio-browser.js",
+      "productionAssetPrefix": "/assets/2465c5180a9e77656085/src/"
+    },
+    "httpErrors": [],
+    "beforeFailurePixels": {
+      "width": 1142,
+      "height": 83,
+      "nontransparentPixels": 6239
+    },
+    "failedPixels": {
+      "width": 1142,
+      "height": 83,
+      "nontransparentPixels": 6239
+    },
+    "recovery": {
+      "retryMilliseconds": 2804,
+      "pixels": {
+        "width": 1142,
+        "height": 83,
+        "nontransparentPixels": 6002
+      },
+      "diagnosticBuild": "2465c5180a9e77656085"
+    },
+    "floatWav": {
+      "frames": 366031,
+      "sampleRate": 44100,
+      "channels": 2,
+      "maximumError": 0,
+      "rmsError": 0,
+      "envelopeMaximumError": 0,
+      "bins": 997
+    }
+  },
+  "documentationLinksPass": true,
+  "historicalEvidence": "final8 remains the e0f build; owner-final is a controlled seven-gate stop on 3cb; owner-final2 stopped at the short-frame transport failure on b1; owner-final3 completed all functional gates and failed the final CSS EOF whitespace check; failed/intermediate probes remain retained; owner-final4 stopped at a detached-row Drum fixture, corrected by reacquiring the committed row; a separate 425 Hz interruption anomaly remains unconfirmed and retained, with stronger available-input comparisons in the final fixture",
+  "publication": "No commit, push, deployment, forced worker activation or QA-05",
+  "exactTwoMicrophoneWorkflow": {
+    "label": "final-two-mic",
+    "errors": [],
+    "console": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "httpErrors": [],
+    "takes": [
+      {
+        "id": "3d8bf049-332c-4371-8a7c-2acdc75a99f7",
+        "name": "Microphone 5",
+        "color": "#77bdb2",
+        "volume": 0.85,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "clips": [
+          {
+            "id": "150811e1-3313-460e-b75d-0ae314b83762",
+            "asset": "48516b6c-2753-4775-9f6c-550cace3a42b",
+            "bar": 0,
+            "start": 0,
+            "end": 2,
+            "rate": 1,
+            "gain": 1,
+            "fadeIn": 0,
+            "fadeOut": 0,
+            "mute": false,
+            "recording": {
+              "takeId": "150811e1-3313-460e-b75d-0ae314b83762",
+              "groupId": "3d8bf049-332c-4371-8a7c-2acdc75a99f7-loop-150811e1-3313-460e-b75d-0ae314b83762",
+              "name": "Microphone 5 Take 1",
+              "positionSeconds": 0,
+              "startFrame": 192000,
+              "sampleRate": 48000,
+              "frames": 109952,
+              "offsetMs": 0,
+              "inputLatency": 0,
+              "outputLatency": 0
+            },
+            "kind": "audio",
+            "startFrame": 0,
+            "endFrame": 96000,
+            "sourceSampleRate": 48000,
+            "loop": true,
+            "loopStudio": true,
+            "loopBars": 1,
+            "phaseBars": 0,
+            "audioProcessing": {
+              "version": 1,
+              "kind": "smart-loop",
+              "originalAssetId": "88c8b2df-914b-4fd2-a039-47aa3a43254b",
+              "processedAssetId": "48516b6c-2753-4775-9f6c-550cace3a42b",
+              "bars": 1,
+              "actualBars": 1.1453333333333333,
+              "targetFrames": 96000,
+              "trimFrames": 13952,
+              "padFrames": 0,
+              "family": "binary",
+              "policy": "trim-or-silence-pad",
+              "fadeMs": 5
+            }
+          }
+        ],
+        "pattern": {
+          "notes": []
+        },
+        "fx": {
+          "filterType": "lowpass",
+          "cutoff": 20000,
+          "resonance": 0.7,
+          "delay": 0,
+          "delayTime": 0.25,
+          "feedback": 0.25
+        }
+      },
+      {
+        "id": "d229921d-1f2b-44bf-bef4-7a9c87e67901",
+        "name": "Microphone 6",
+        "color": "#77bdb2",
+        "volume": 0.85,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "clips": [
+          {
+            "id": "075fe3f8-9208-4d1f-9176-ac494e541ba8",
+            "asset": "4aa2292e-ee28-4bc3-972a-998e7e75e257",
+            "bar": 0,
+            "start": 0,
+            "end": 4,
+            "rate": 1,
+            "gain": 1,
+            "fadeIn": 0,
+            "fadeOut": 0,
+            "mute": false,
+            "recording": {
+              "takeId": "075fe3f8-9208-4d1f-9176-ac494e541ba8",
+              "groupId": "d229921d-1f2b-44bf-bef4-7a9c87e67901-loop-075fe3f8-9208-4d1f-9176-ac494e541ba8",
+              "name": "Microphone 6 Take 1",
+              "positionSeconds": 0,
+              "startFrame": 480000,
+              "sampleRate": 48000,
+              "frames": 205440,
+              "offsetMs": 0,
+              "inputLatency": 0,
+              "outputLatency": 0
+            },
+            "kind": "audio",
+            "startFrame": 0,
+            "endFrame": 192000,
+            "sourceSampleRate": 48000,
+            "loop": true,
+            "loopStudio": true,
+            "loopBars": 2,
+            "phaseBars": 0,
+            "audioProcessing": {
+              "version": 1,
+              "kind": "smart-loop",
+              "originalAssetId": "e60ebae5-aebf-4427-a912-687208a6c095",
+              "processedAssetId": "4aa2292e-ee28-4bc3-972a-998e7e75e257",
+              "bars": 2,
+              "actualBars": 2.14,
+              "targetFrames": 192000,
+              "trimFrames": 13440,
+              "padFrames": 0,
+              "family": "binary",
+              "policy": "trim-or-silence-pad",
+              "fadeMs": 5
+            }
+          }
+        ],
+        "pattern": {
+          "notes": []
+        },
+        "fx": {
+          "filterType": "lowpass",
+          "cutoff": 20000,
+          "resonance": 0.7,
+          "delay": 0,
+          "delayTime": 0.25,
+          "feedback": 0.25
+        }
+      }
+    ],
+    "loaded": {
+      "html": "2465c5180a9e77656085",
+      "runtimeAssets": [
+        "http://127.0.0.1:53651/assets/2465c5180a9e77656085/src/app.js"
+      ],
+      "registrations": [
+        {
+          "scope": "http://127.0.0.1:53651/",
+          "active": "http://127.0.0.1:53651/service-worker.js",
+          "version": {
+            "version": "2465c5180a9e77656085"
+          }
+        }
+      ]
+    },
+    "viewports": [
+      {
+        "width": 320,
+        "height": 740,
+        "modeVisible": true,
+        "layerModeReachable": true
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "modeVisible": true,
+        "layerModeReachable": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "modeVisible": true,
+        "layerModeReachable": true
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "modeVisible": true,
+        "layerModeReachable": true
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "modeVisible": true,
+        "layerModeReachable": true
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "modeVisible": true,
+        "layerModeReachable": true
+      },
+      {
+        "width": 1280,
+        "height": 900,
+        "modeVisible": true,
+        "layerModeReachable": true
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "modeVisible": true,
+        "layerModeReachable": true
+      }
+    ],
+    "beforePlay": {
+      "status": "Final output · 8.3 s",
+      "title": "Complete rendered stereo output. The previous render stays visible while updating.",
+      "width": 924,
+      "height": 83,
+      "pixels": 3071
+    },
+    "playing": {
+      "status": "Final output · 8.3 s",
+      "title": "Complete rendered stereo output. The previous render stays visible while updating.",
+      "width": 924,
+      "height": 83,
+      "pixels": 3071
+    },
+    "stopped": {
+      "status": "Final output · 8.3 s",
+      "title": "Complete rendered stereo output. The previous render stays visible while updating.",
+      "width": 924,
+      "height": 83,
+      "pixels": 3087
+    }
+  },
+  "playingMaster": {
+    "fixtureSha256": "eb090e9e20149dc84f9676ff50a9f812654b0b7026a33035703be715fed5bd6b",
+    "checks": [
+      {
+        "floatExportThroughUi": true,
+        "masterReadyDesktopMobile": true,
+        "sameAuthoredProjectTracks": 7
+      }
+    ],
+    "errors": [],
+    "identity": {
+      "buildId": "2465c5180a9e77656085",
+      "testFixtureRevision": "172b1103e1351512ff5bc8e55e5a038e6c068c7f89ea2953b2ac963867c4dce7",
+      "sourceRevision": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+      "testFixture": "/tests/loop-studio-browser.js",
+      "productionAssetPrefix": "/assets/2465c5180a9e77656085/src/"
+    },
+    "inputArchive": {
+      "path": "artifacts\\qa04\\qa046\\owner-final5\\intelligent-production\\production.ehs",
+      "sha256": "7df576eb81b4152d6d434066574d21c4fca2da793eeb3720440a79ac8f64b50d"
+    },
+    "liveWaveform": {
+      "committedMasterVolume": 0.8,
+      "editAt": 5361.600000008941,
+      "readyAt": 8322.90000000596,
+      "elapsedMs": 2961.2999999970198,
+      "renderMilliseconds": 2312.5999999940395,
+      "duringPlayback": true,
+      "revisionMasterSettings": {
+        "eq": 0,
+        "threshold": -12,
+        "makeup": 0,
+        "volume": 0.8
+      },
+      "playing": true,
+      "continuity": {
+        "frames": 252032,
+        "sampleRate": 48000,
+        "lagFrames": 168000,
+        "count": 60032,
+        "maximumError": 0,
+        "rmsError": 0,
+        "rms": 0.045256601113292536,
+        "immediateStops": 0,
+        "scope": "Actual Audio Sample track input PCM during committed Master gain edit and background render"
+      }
+    },
+    "floatWav": {
+      "frames": 366031,
+      "sampleRate": 44100,
+      "channels": 2,
+      "maximumError": 0,
+      "rmsError": 0,
+      "envelopeMaximumError": 0,
+      "bins": 997
+    }
+  },
+  "visualCurrentImages": 55,
+  "galleryCases": 51,
+  "auxiliaryCommands": [
+    {
+      "name": "exact-two-mic",
+      "command": "npm.cmd exec --yes --package=playwright -- node artifacts/qa04/qa046/owner-addendum/owner-browser.mjs",
+      "env": {
+        "OWNER_LABEL": "final-two-mic"
+      },
+      "started": "2026-12-21T14:10:21.802Z",
+      "finished": "2026-12-21T14:11:06.540Z",
+      "exitCode": 0
+    },
+    {
+      "name": "master-fault",
+      "command": "npm.cmd exec --yes --package=playwright -- node artifacts/qa04/qa046/owner-addendum/master-review.mjs",
+      "env": {
+        "EHS_OWNER_REVIEW_DIR": "artifacts/qa04/qa046/owner-addendum/master-final-accepted"
+      },
+      "started": "2026-12-21T14:11:06.544Z",
+      "finished": "2026-12-21T14:11:33.390Z",
+      "exitCode": 0
+    },
+    {
+      "name": "playing-master",
+      "command": "npm.cmd exec --yes --package=playwright -- node artifacts/qa04/qa046/inspect-playing-waveform.mjs",
+      "env": {
+        "EHS_QA_ARTIFACT_DIR": "artifacts/qa04/qa046/owner-playing",
+        "EHS_QA_MAIN_RUN": "owner-final5"
+      },
+      "started": "2026-12-21T14:11:33.394Z",
+      "finished": "2026-12-21T14:12:00.960Z",
+      "exitCode": 0
+    },
+    {
+      "name": "gallery-build",
+      "command": "python artifacts/qa04/qa046/owner-addendum/build-gallery.py",
+      "env": {},
+      "started": "2026-12-21T14:12:00.964Z",
+      "finished": "2026-12-21T14:12:01.366Z",
+      "exitCode": 0
+    },
+    {
+      "name": "gallery-check",
+      "command": "npm.cmd exec --yes --package=playwright -- node artifacts/qa04/qa046/owner-addendum/master-review.mjs --gallery-only",
+      "env": {
+        "EHS_OWNER_REVIEW_DIR": "artifacts/qa04/qa046/owner-addendum/"
+      },
+      "started": "2026-12-21T14:12:01.370Z",
+      "finished": "2026-12-21T14:12:14.239Z",
+      "exitCode": 0
+    }
+  ]
+}

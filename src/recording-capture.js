@@ -26,7 +26,7 @@ export class RecordingCapture{
       this.node.port.onmessage=({data})=>{
         if(data.type==='pcm'){this.chunks.push(data.data);this.frames+=data.data.length}
         if(data.type==='finished'){
-          const wasStopping=!!this.resolveStop;this.state='complete';this.release();this.finishedResult={chunks:this.chunks,frames:this.frames,sampleRate:this.context.sampleRate,limited:data.limited};
+          const wasStopping=!!this.resolveStop;this.state='complete';this.release();this.finishedResult={chunks:this.chunks,frames:this.frames,sampleRate:this.context.sampleRate,limited:data.limited,captureTiming:{requestedStartFrame:data.startFrame,firstFrame:data.firstFrame}};
           this.resolveStop?.(this.finishedResult);this.waiters?.splice(0).forEach(resolve=>resolve(this.finishedResult));
           if(data.limited)this.onLimit();else if(!wasStopping)this.onFinished(this.finishedResult);
         }

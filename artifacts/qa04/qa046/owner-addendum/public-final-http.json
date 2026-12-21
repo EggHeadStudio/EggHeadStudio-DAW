@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-12-21T14:14:09.362594+00:00",
+  "url": "https://eggheadstudio.github.io/EggHeadStudio-DAW/version.json",
+  "status": 200,
+  "version": {
+    "version": "23978a0aa97cd76b3076"
+  },
+  "sha256": "492b988340abf342dd7c7fd9a7ade8e75e1e32e98710e8cd3828640ebbd6d7c2",
+  "headers": {
+    "Date": "Mon, 21 Dec 2026 14:14:09 GMT",
+    "ETag": "\"6b28e76c-23\"",
+    "Last-Modified": "Mon, 21 Dec 2026 08:46:36 GMT",
+    "Cache-Control": "max-age=600"
+  }
+}

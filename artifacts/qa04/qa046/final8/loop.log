@@ -1,0 +1,33 @@
+✔ Arrangement backing selects and repeats only ordinary clips without mutating tracks (6.0994ms)
+✔ tempo suggestion requires consistent transients and never forces a pure tone (15.4531ms)
+✔ selected transfer preserves Free PCM phase and leaves other layers untouched (1.3583ms)
+✔ deleting a track removes its Loop and backing references safely (1.3316ms)
+✔ quantized microphone finish waits for its future audio boundary before recovery (3.7529ms)
+✔ a suspended clock shortens pending quantized finish to bounded PCM recovery (0.9238ms)
+✔ emergency stop shortens an existing quantized boundary without a second completion (0.9402ms)
+✔ cancelling pending quantized finish resolves as cancelled and releases its listener (1.3699ms)
+✔ independent 3 and 4 bar layers realign at a bounded 12 bar cycle (1.8153ms)
+✔ audio clock mapping and quantization use stable beat values (0.7436ms)
+✔ per-layer phase and progress follow the shared transport clock (0.8028ms)
+✔ microphone PCM stop can be scheduled at an exact quantized frame boundary (1.2133ms)
+✔ audible count-in clicks are scheduled on the shared audio clock and can be cancelled (1.0946ms)
+✔ capture pairs overlapping same-pitch notes by pointer identity and preserves editable notes (1.268ms)
+✔ cancelled starts do not create phantom notes and held notes truncate at loop boundary (0.4681ms)
+✔ committed instrument take identities survive project reload and remove only their Loop notes (2.729ms)
+✔ persisted microphone Loop take can be removed without deleting its shared source identity (0.2343ms)
+✔ all-layer Arrangement transfer preserves shared assets and makes independent bounded copies (0.8315ms)
+✔ layer length is persisted on project track reference (0.4172ms)
+✔ audio sample layers keep exact source frames and repeat on independent musical phases (0.6102ms)
+✔ Free Loop audio keeps an independent captured period while musical layers continue (0.5269ms)
+✔ instrument overdub off replaces prior Loop notes and undo restores them (0.4827ms)
+✔ Loop Studio metadata survives project JSON round trip and rejects orphan track references (0.5732ms)
+✔ portable EHS archive restores Loop Studio layer definitions and editable clips (110.2903ms)
+✔ audio Loop assets remain shared references and portable frame-exact loop data survives EHS round trip (108.7082ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 967.3316

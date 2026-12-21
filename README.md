@@ -1,6 +1,22 @@
 # EggHeadStudio DAW — Browser DAW (prototype v0.1)
 
-## Current development checkpoint — QA-04.5
+## Current continuation - Pages deployment identity
+
+Canonical local build **`980e9dfdb7c6b08a8142`**, unpublished. The apparent QA-04.5 mismatch (`23978...` public / `6830...` Windows) was reproduced as a newline-dependent fingerprint of the same commit; all 113 historical public files match the independent LF build. Text bytes and path ordering are now canonical. Proposed CI compares native Windows/Linux outputs, verifies the downloaded Pages artifact, and requires bounded public version/HTML/provenance/asset verification after deployment. See [deployment investigation, tests and limitations](./docs/PAGES_DEPLOYMENT.md). No commit, push or deployment; QA-04 decision B remains.
+
+## Prior QA-04.6 acceptance - build `2465...` (historical)
+
+**B - QA-04 SUBSTANTIAL PARTIAL COMPLETION.** Candidate `2465c5180a9e77656085` has completed the scoped frozen-source final regression. The clean starting HEAD was `39e98033e07451c38af17c2dd6dc4ef498ff088b`; this batch remains uncommitted.
+
+Final checks: **514/514 Node**, **25/25 focused Loop**, **eight built audio methods**, 29 zero-exit gates plus the separately capability-limited WebKit audio gate. Same-song EHS restoration and Master float-WAV/envelope differences are 0. No general all-state, all-load or physical-device certification is claimed.
+
+New work includes Smart microphone/Sampler/Drum capture with originals and refit, reversible shared input gain/Smart Level, Sample Studio float PCM capture, real experimental rhythmic correction, bounded Master refresh during playback, independent Loop duplicates and safer capture/history/portable ownership. Local acoustic research failed important quality cases and is disconnected from production; browser Speaker AEC remains experimental.
+
+The owner addendum adds visible Free / Fixed / Smart capture defaults and overrides, named microphone profiles, waveform diagnostics/Retry, safe microphone arming and source-assignment ownership. The published `23978a0aa9` build remains the saved QA-04.5 baseline; these local changes are unpublished. The current [30-gate ledger](./artifacts/qa04/qa046/owner-final5/commands.json) supersedes the earlier final8 runtime evidence.
+
+[Current report](./docs/QA046_REPORT.md) - [Visual review](./artifacts/qa04/qa046/owner-addendum/visual-review.html) - [Remaining gates](./artifacts/qa04/qa046/remaining-release-gates.json) - [Local/Git commands](./docs/QA046_LOCAL_REVIEW.md). The final command ledger identifies exact passed/failed/unexecuted gates. General warping/AEC, shared Loop/Sample latency and complete interaction/resource matrices remain open; physical/human release acceptance is separate. QA-04 is not closed. No commit, push, deployment or QA-05 execution. Earlier checkpoints below are historical.
+
+## Prior QA-04.5 checkpoint (historical)
 
 **B — QA-04 SUBSTANTIAL PARTIAL COMPLETION**, local build
 `6830c97b46b0eed74675`. Audio scheduler continuity, shared editing history,

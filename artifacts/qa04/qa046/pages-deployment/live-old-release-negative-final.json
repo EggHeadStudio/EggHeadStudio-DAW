@@ -1,0 +1,23 @@
+{
+  "version": "980e9dfdb7c6b08a8142",
+  "commit": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+  "url": "https://eggheadstudio.github.io/EggHeadStudio-DAW/",
+  "passed": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-12-21T14:37:16.212Z",
+      "publicVersion": "23978a0aa97cd76b3076",
+      "passed": false,
+      "error": "version.json: public bytes differ from CI artifact"
+    },
+    {
+      "attempt": 2,
+      "at": "2026-12-21T14:37:18.950Z",
+      "publicVersion": "23978a0aa97cd76b3076",
+      "passed": false,
+      "error": "version.json: public bytes differ from CI artifact"
+    }
+  ],
+  "elapsedMs": 2764
+}

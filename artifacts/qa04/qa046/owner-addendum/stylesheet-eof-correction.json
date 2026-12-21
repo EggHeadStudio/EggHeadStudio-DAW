@@ -1,0 +1,9 @@
+{
+  "beforeBuild": "bf9135ba4e713aecd85f",
+  "file": "src/production.css",
+  "beforeSha256": "a43d3d111a1a5e44b14db6cff7d4df360b01e1ce8938533a647ecc7f553ff6ea",
+  "afterSha256": "c5891553d4ac05bb700504900f4b229d1b077cf6655d136c7a32ddc2e89e83c5",
+  "removedBytes": 1,
+  "sameAfterTrimEnd": true,
+  "reason": "git diff --check reported one new blank line at EOF; no CSS declaration changes"
+}

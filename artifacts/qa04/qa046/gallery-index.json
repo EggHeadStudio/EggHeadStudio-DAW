@@ -1,0 +1,165 @@
+{
+  "candidate": "e0f186ea84326ba602a2",
+  "cases": [
+    {
+      "label": "arrangement-desktop",
+      "before": "before/arrangement-desktop.png",
+      "after": "final8/ui/arrangement-desktop.png"
+    },
+    {
+      "label": "arrangement-mobile",
+      "before": "before/arrangement-mobile.png",
+      "after": "final8/ui/arrangement-mobile.png"
+    },
+    {
+      "label": "drum-sequencer-desktop",
+      "before": "before/drum-sequencer-desktop.png",
+      "after": "final8/ui/drum-sequencer-desktop.png"
+    },
+    {
+      "label": "drum-sequencer-mobile",
+      "before": "before/drum-sequencer-mobile.png",
+      "after": "final8/ui/drum-sequencer-mobile.png"
+    },
+    {
+      "label": "export-desktop",
+      "before": "before/export-desktop.png",
+      "after": "final8/ui/export-desktop.png"
+    },
+    {
+      "label": "export-mobile",
+      "before": "before/export-mobile.png",
+      "after": "final8/ui/export-mobile.png"
+    },
+    {
+      "label": "export-range-desktop",
+      "before": "before/export-range-desktop.png",
+      "after": "final8/ui/export-range-desktop.png"
+    },
+    {
+      "label": "export-range-mobile",
+      "before": "before/export-range-mobile.png",
+      "after": "final8/ui/export-range-mobile.png"
+    },
+    {
+      "label": "keys-performance-desktop",
+      "before": "before/keys-performance-desktop.png",
+      "after": "final8/ui/keys-performance-desktop.png"
+    },
+    {
+      "label": "keys-performance-landscape",
+      "before": "before/keys-performance-landscape.png",
+      "after": "final8/ui/keys-performance-landscape.png"
+    },
+    {
+      "label": "keys-performance-mobile",
+      "before": "before/keys-performance-mobile.png",
+      "after": "final8/ui/keys-performance-mobile.png"
+    },
+    {
+      "label": "loop-desktop",
+      "before": "before/loop-desktop.png",
+      "after": "final8/ui/loop-desktop.png"
+    },
+    {
+      "label": "loop-mobile",
+      "before": "before/loop-mobile.png",
+      "after": "final8/ui/loop-mobile.png"
+    },
+    {
+      "label": "master-desktop",
+      "before": "before/master-desktop.png",
+      "after": "final8/ui/master-desktop.png"
+    },
+    {
+      "label": "master-mobile",
+      "before": "before/master-mobile.png",
+      "after": "final8/ui/master-mobile.png"
+    },
+    {
+      "label": "project-desktop",
+      "before": "before/project-desktop.png",
+      "after": "final8/ui/project-desktop.png"
+    },
+    {
+      "label": "project-mobile",
+      "before": "before/project-mobile.png",
+      "after": "final8/ui/project-mobile.png"
+    },
+    {
+      "label": "rack-inspector-desktop",
+      "before": "before/rack-inspector-desktop.png",
+      "after": "final8/ui/rack-inspector-desktop.png"
+    },
+    {
+      "label": "rack-inspector-mobile",
+      "before": "before/rack-inspector-mobile.png",
+      "after": "final8/ui/rack-inspector-mobile.png"
+    },
+    {
+      "label": "rack-performance-desktop",
+      "before": "before/rack-performance-desktop.png",
+      "after": "final8/ui/rack-performance-desktop.png"
+    },
+    {
+      "label": "rack-performance-landscape",
+      "before": "before/rack-performance-landscape.png",
+      "after": "final8/ui/rack-performance-landscape.png"
+    },
+    {
+      "label": "rack-performance-mobile",
+      "before": "before/rack-performance-mobile.png",
+      "after": "final8/ui/rack-performance-mobile.png"
+    },
+    {
+      "label": "recording-desktop",
+      "before": "before/recording-desktop.png",
+      "after": "final8/ui/recording-desktop.png"
+    },
+    {
+      "label": "recording-mobile",
+      "before": "before/recording-mobile.png",
+      "after": "final8/ui/recording-mobile.png"
+    },
+    {
+      "label": "sample-desktop",
+      "before": "before/sample-desktop.png",
+      "after": "final8/ui/sample-desktop.png"
+    },
+    {
+      "label": "sample-mobile",
+      "before": "before/sample-mobile.png",
+      "after": "final8/ui/sample-mobile.png"
+    },
+    {
+      "label": "sampler-piano-desktop",
+      "before": "before/sampler-piano-desktop.png",
+      "after": "final8/ui/sampler-piano-desktop.png"
+    },
+    {
+      "label": "sampler-piano-mobile",
+      "before": "before/sampler-piano-mobile.png",
+      "after": "final8/ui/sampler-piano-mobile.png"
+    },
+    {
+      "label": "New rhythmic correction - mobile",
+      "before": "before/loop-mobile.png",
+      "after": "final8/intelligent-production/timing-mobile.png"
+    },
+    {
+      "label": "New original-based refit - desktop",
+      "before": "before/loop-desktop.png",
+      "after": "final8/intelligent-production/refit-desktop.png"
+    },
+    {
+      "label": "Ready Master waveform - desktop (authored QA046 song)",
+      "before": "before/arrangement-desktop.png",
+      "after": "final8/master-ready-desktop.png"
+    },
+    {
+      "label": "Ready Master waveform - mobile (authored QA046 song)",
+      "before": "before/arrangement-mobile.png",
+      "after": "final8/master-ready-mobile.png"
+    }
+  ]
+}

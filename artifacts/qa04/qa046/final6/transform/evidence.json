@@ -1,0 +1,77 @@
+{
+  "identity": {
+    "buildId": "45f2dd7cbd5b90737aef",
+    "testFixtureRevision": "7e179386a2af04ae7440c4c9d342d439f35cdee4d373e3ed446f3d69cbe5a568",
+    "sourceRevision": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/45f2dd7cbd5b90737aef/src/",
+    "uiFixtureRevision": "8a8a0d0495271ab7bc79e58660f482fc8bd6c59c23761efb99d869936bcccd0e",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "continuity": [],
+  "click": {},
+  "inventory": [],
+  "failures": [
+    "TypeError: Cannot read properties of null (reading 'end')\n    at runUiAudit (file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/tests/ui-studio-transform-host.js:59:114)\n    at async file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/scripts/run-ui-qa.mjs:46:715"
+  ],
+  "allSourceMembership": {
+    "stops": [],
+    "events": [
+      "de378bbc-b7cd-4bb7-9f47-c4065f47eded:74ad00a9-5d89-4078-8621-e3f7592235cd:86389d0d-9989-4f0b-b03d-d650029028db:1211376",
+      "de378bbc-b7cd-4bb7-9f47-c4065f47eded:74ad00a9-5d89-4078-8621-e3f7592235cd:60aae670-95ed-4181-8ddb-219d9fd4f5f8:1205376",
+      "5b510a41-236e-4c9b-8257-c590d0a24cad:688b5ad5-320f-482b-bdb9-fd3a4b1fb85b:6dbc863f-2b41-48d5-bf4a-f68262bc15af:1205376",
+      "1db6381a-41d4-4d78-8809-c7d0c128721d:3ecf9346-2957-4b7e-ba86-98a18f91ed05:1205376",
+      "c5a3586b-5d78-4123-a980-de35ce0661d1:827fd60c-55e3-45c2-ad01-e38175d33824:1205376",
+      "c5a3586b-5d78-4123-a980-de35ce0661d1:21609aeb-b891-45da-a8be-99f9d5ea25cc:1205376",
+      "c5a3586b-5d78-4123-a980-de35ce0661d1:54ad2e54-786e-4e3b-870d-f98d33309b3b:1227552",
+      "c5a3586b-5d78-4123-a980-de35ce0661d1:54ad2e54-786e-4e3b-870d-f98d33309b3b:1261472",
+      "c5a3586b-5d78-4123-a980-de35ce0661d1:54ad2e54-786e-4e3b-870d-f98d33309b3b:1295392",
+      "de378bbc-b7cd-4bb7-9f47-c4065f47eded:74ad00a9-5d89-4078-8621-e3f7592235cd:60aae670-95ed-4181-8ddb-219d9fd4f5f8:1301376",
+      "5b510a41-236e-4c9b-8257-c590d0a24cad:688b5ad5-320f-482b-bdb9-fd3a4b1fb85b:6dbc863f-2b41-48d5-bf4a-f68262bc15af:1301376",
+      "1db6381a-41d4-4d78-8809-c7d0c128721d:3ecf9346-2957-4b7e-ba86-98a18f91ed05:1301376",
+      "c5a3586b-5d78-4123-a980-de35ce0661d1:827fd60c-55e3-45c2-ad01-e38175d33824:1301376",
+      "c5a3586b-5d78-4123-a980-de35ce0661d1:21609aeb-b891-45da-a8be-99f9d5ea25cc:1301376",
+      "de378bbc-b7cd-4bb7-9f47-c4065f47eded:74ad00a9-5d89-4078-8621-e3f7592235cd:86389d0d-9989-4f0b-b03d-d650029028db:1307376",
+      "c5a3586b-5d78-4123-a980-de35ce0661d1:54ad2e54-786e-4e3b-870d-f98d33309b3b:1329312",
+      "c5a3586b-5d78-4123-a980-de35ce0661d1:54ad2e54-786e-4e3b-870d-f98d33309b3b:1363232",
+      "c5a3586b-5d78-4123-a980-de35ce0661d1:54ad2e54-786e-4e3b-870d-f98d33309b3b:1397152",
+      "de378bbc-b7cd-4bb7-9f47-c4065f47eded:74ad00a9-5d89-4078-8621-e3f7592235cd:60aae670-95ed-4181-8ddb-219d9fd4f5f8:1397376",
+      "5b510a41-236e-4c9b-8257-c590d0a24cad:688b5ad5-320f-482b-bdb9-fd3a4b1fb85b:6dbc863f-2b41-48d5-bf4a-f68262bc15af:1397376",
+      "1db6381a-41d4-4d78-8809-c7d0c128721d:3ecf9346-2957-4b7e-ba86-98a18f91ed05:1397376",
+      "c5a3586b-5d78-4123-a980-de35ce0661d1:827fd60c-55e3-45c2-ad01-e38175d33824:1397376",
+      "c5a3586b-5d78-4123-a980-de35ce0661d1:21609aeb-b891-45da-a8be-99f9d5ea25cc:1397376",
+      "de378bbc-b7cd-4bb7-9f47-c4065f47eded:74ad00a9-5d89-4078-8621-e3f7592235cd:86389d0d-9989-4f0b-b03d-d650029028db:1403376",
+      "c5a3586b-5d78-4123-a980-de35ce0661d1:54ad2e54-786e-4e3b-870d-f98d33309b3b:1431072"
+    ],
+    "peaks": [
+      {
+        "id": "de378bbc-b7cd-4bb7-9f47-c4065f47eded",
+        "maxWindowRms": 0.0915527272135398
+      },
+      {
+        "id": "5b510a41-236e-4c9b-8257-c590d0a24cad",
+        "maxWindowRms": 0.09083036030172516
+      },
+      {
+        "id": "1db6381a-41d4-4d78-8809-c7d0c128721d",
+        "maxWindowRms": 0.12756847773630242
+      },
+      {
+        "id": "c5a3586b-5d78-4123-a980-de35ce0661d1",
+        "maxWindowRms": 0.2444311881951295
+      }
+    ],
+    "samples": 904
+  },
+  "cycleBefore": null
+}

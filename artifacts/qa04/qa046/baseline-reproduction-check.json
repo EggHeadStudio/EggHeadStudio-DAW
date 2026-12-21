@@ -1,0 +1,173 @@
+{
+  "head": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+  "fixtureSha256": "5ea4d854fd2aaaca1138246bd001dd3645a7e9d796f16624dcf170e8cb408f0e",
+  "method": "Archived clean baseline HEAD and the same current representative benchmark fixture; effects and remapped sidechain remain enabled. Not physical latency or combined capture stress.",
+  "priorAttempts": [
+    {
+      "head": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+      "fixtureSha256": "d8a4fb0dd9bd354aaf7b7c54da5f8c85701a08b52d9459139cf4ead9ef2b9d5f",
+      "method": "Archived clean baseline HEAD and the same current representative benchmark fixture; effects and remapped sidechain remain enabled. Not physical latency or combined capture stress.",
+      "priorAttempts": [
+        {
+          "head": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+          "fixtureSha256": "b4a59b04df2af1883d2536281af7a4f1343177a1427efa323af79bd1fc960125",
+          "method": "Archived clean baseline HEAD and the same current representative benchmark fixture; effects and remapped sidechain remain enabled. Not physical latency or combined capture stress.",
+          "priorAttempts": [
+            {
+              "head": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+              "fixtureSha256": "4a7e9b755e8eda4fef25410e6c43e5b2aa368b60229db99265dd62c52c5e9705",
+              "method": "Archived clean baseline HEAD and the same current representative benchmark fixture; effects and remapped sidechain remain enabled. Not physical latency or combined capture stress.",
+              "build": {
+                "version": "25e59207cb22f00ca70c",
+                "assets": 103,
+                "output": "C:\\Users\\mfi0alta\\AppData\\Local\\Temp\\ehs-qa046-baseline-6gjkQk\\dist"
+              },
+              "error": "Error: Archived baseline identity changed\n    at file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/artifacts/qa04/qa046/benchmark-baseline.mjs:15:227"
+            }
+          ],
+          "restoredWorkingCopyLineEndings": [],
+          "error": "Error: Archived baseline bytes do not match recorded working copy: src/audio-timing-analysis.js\n    at file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/artifacts/qa04/qa046/benchmark-baseline.mjs:16:492"
+        }
+      ],
+      "restoredWorkingCopyLineEndings": [
+        {
+          "name": "src/audio-timing-analysis.js",
+          "method": "Exact recorded baseline SHA256 matched against CRLF conversion, unchanged current file or retained original 6830 distribution asset; mixed historical line endings preserved."
+        },
+        {
+          "name": "src/audio-timing-job.js",
+          "method": "Exact recorded baseline SHA256 matched against CRLF conversion, unchanged current file or retained original 6830 distribution asset; mixed historical line endings preserved."
+        },
+        {
+          "name": "src/audio-timing-worker.js",
+          "method": "Exact recorded baseline SHA256 matched against CRLF conversion, unchanged current file or retained original 6830 distribution asset; mixed historical line endings preserved."
+        },
+        {
+          "name": "src/confirm-action.js",
+          "method": "Exact recorded baseline SHA256 matched against CRLF conversion, unchanged current file or retained original 6830 distribution asset; mixed historical line endings preserved."
+        },
+        {
+          "name": "src/editor-session.js",
+          "method": "Exact recorded baseline SHA256 matched against CRLF conversion, unchanged current file or retained original 6830 distribution asset; mixed historical line endings preserved."
+        },
+        {
+          "name": "src/loop-backing.js",
+          "method": "Exact recorded baseline SHA256 matched against CRLF conversion, unchanged current file or retained original 6830 distribution asset; mixed historical line endings preserved."
+        },
+        {
+          "name": "src/loop-tempo.js",
+          "method": "Exact recorded baseline SHA256 matched against CRLF conversion, unchanged current file or retained original 6830 distribution asset; mixed historical line endings preserved."
+        },
+        {
+          "name": "src/performance-input-events.js",
+          "method": "Exact recorded baseline SHA256 matched against CRLF conversion, unchanged current file or retained original 6830 distribution asset; mixed historical line endings preserved."
+        },
+        {
+          "name": "src/piano-layout.js",
+          "method": "Exact recorded baseline SHA256 matched against CRLF conversion, unchanged current file or retained original 6830 distribution asset; mixed historical line endings preserved."
+        },
+        {
+          "name": "src/style.css",
+          "method": "Exact recorded baseline SHA256 matched against CRLF conversion, unchanged current file or retained original 6830 distribution asset; mixed historical line endings preserved."
+        },
+        {
+          "name": "vendor/fflate/LICENSE.txt",
+          "method": "Exact recorded baseline SHA256 matched against CRLF conversion, unchanged current file or retained original 6830 distribution asset; mixed historical line endings preserved."
+        },
+        {
+          "name": "vendor/fflate/fflate.js",
+          "method": "Exact recorded baseline SHA256 matched against CRLF conversion, unchanged current file or retained original 6830 distribution asset; mixed historical line endings preserved."
+        },
+        {
+          "name": "vendor/lamejs/LGPL-3.0.txt",
+          "method": "Exact recorded baseline SHA256 matched against CRLF conversion, unchanged current file or retained original 6830 distribution asset; mixed historical line endings preserved."
+        },
+        {
+          "name": "vendor/lamejs/UPSTREAM-LICENSE-NOTICE.txt",
+          "method": "Exact recorded baseline SHA256 matched against CRLF conversion, unchanged current file or retained original 6830 distribution asset; mixed historical line endings preserved."
+        },
+        {
+          "name": "vendor/lamejs/lamejs.js",
+          "method": "Exact recorded baseline SHA256 matched against CRLF conversion, unchanged current file or retained original 6830 distribution asset; mixed historical line endings preserved."
+        }
+      ],
+      "build": {
+        "version": "6830c97b46b0eed74675",
+        "assets": 103,
+        "output": "C:\\Users\\mfi0alta\\AppData\\Local\\Temp\\ehs-qa046-baseline-FKFB2A\\dist"
+      },
+      "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa046/baseline-completion-benchmark",
+      "exitCode": 0
+    }
+  ],
+  "lineEndingsPlanSha256": "b497a8c85f8f027fe6f6e679f76909507f38bdd2b5f2c1e4ce34d2fa8e5f7175",
+  "restoredWorkingCopyLineEndings": [
+    {
+      "name": "src/audio-timing-analysis.js",
+      "method": "Exact recorded baseline SHA256 matched; archived Git bytes plus retained newline bit map reconstruct historical mixed line endings. Build-only verification forbids current/dist fallback."
+    },
+    {
+      "name": "src/audio-timing-job.js",
+      "method": "Exact recorded baseline SHA256 matched; archived Git bytes plus retained newline bit map reconstruct historical mixed line endings. Build-only verification forbids current/dist fallback."
+    },
+    {
+      "name": "src/audio-timing-worker.js",
+      "method": "Exact recorded baseline SHA256 matched; archived Git bytes plus retained newline bit map reconstruct historical mixed line endings. Build-only verification forbids current/dist fallback."
+    },
+    {
+      "name": "src/confirm-action.js",
+      "method": "Exact recorded baseline SHA256 matched; archived Git bytes plus retained newline bit map reconstruct historical mixed line endings. Build-only verification forbids current/dist fallback."
+    },
+    {
+      "name": "src/editor-session.js",
+      "method": "Exact recorded baseline SHA256 matched; archived Git bytes plus retained newline bit map reconstruct historical mixed line endings. Build-only verification forbids current/dist fallback."
+    },
+    {
+      "name": "src/loop-backing.js",
+      "method": "Exact recorded baseline SHA256 matched; archived Git bytes plus retained newline bit map reconstruct historical mixed line endings. Build-only verification forbids current/dist fallback."
+    },
+    {
+      "name": "src/loop-tempo.js",
+      "method": "Exact recorded baseline SHA256 matched; archived Git bytes plus retained newline bit map reconstruct historical mixed line endings. Build-only verification forbids current/dist fallback."
+    },
+    {
+      "name": "src/performance-input-events.js",
+      "method": "Exact recorded baseline SHA256 matched; archived Git bytes plus retained newline bit map reconstruct historical mixed line endings. Build-only verification forbids current/dist fallback."
+    },
+    {
+      "name": "src/piano-layout.js",
+      "method": "Exact recorded baseline SHA256 matched; archived Git bytes plus retained newline bit map reconstruct historical mixed line endings. Build-only verification forbids current/dist fallback."
+    },
+    {
+      "name": "src/style.css",
+      "method": "Exact recorded baseline SHA256 matched; archived Git bytes plus retained newline bit map reconstruct historical mixed line endings. Build-only verification forbids current/dist fallback."
+    },
+    {
+      "name": "vendor/fflate/LICENSE.txt",
+      "method": "Exact recorded baseline SHA256 matched; archived Git bytes plus retained newline bit map reconstruct historical mixed line endings. Build-only verification forbids current/dist fallback."
+    },
+    {
+      "name": "vendor/fflate/fflate.js",
+      "method": "Exact recorded baseline SHA256 matched; archived Git bytes plus retained newline bit map reconstruct historical mixed line endings. Build-only verification forbids current/dist fallback."
+    },
+    {
+      "name": "vendor/lamejs/LGPL-3.0.txt",
+      "method": "Exact recorded baseline SHA256 matched; archived Git bytes plus retained newline bit map reconstruct historical mixed line endings. Build-only verification forbids current/dist fallback."
+    },
+    {
+      "name": "vendor/lamejs/UPSTREAM-LICENSE-NOTICE.txt",
+      "method": "Exact recorded baseline SHA256 matched; archived Git bytes plus retained newline bit map reconstruct historical mixed line endings. Build-only verification forbids current/dist fallback."
+    },
+    {
+      "name": "vendor/lamejs/lamejs.js",
+      "method": "Exact recorded baseline SHA256 matched; archived Git bytes plus retained newline bit map reconstruct historical mixed line endings. Build-only verification forbids current/dist fallback."
+    }
+  ],
+  "build": {
+    "version": "6830c97b46b0eed74675",
+    "assets": 103,
+    "output": "C:\\Users\\mfi0alta\\AppData\\Local\\Temp\\ehs-qa046-baseline-f4wP4D\\dist"
+  },
+  "reproducedFromGitAndNewlineMapOnly": true,
+  "exitCode": 0
+}

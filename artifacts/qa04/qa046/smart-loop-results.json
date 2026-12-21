@@ -1,0 +1,400 @@
+{
+  "candidate": "e0f186ea84326ba602a2",
+  "sameProject": "b7339d31-136f-4d54-8926-9b639bf21dbe",
+  "fourSources": [
+    {
+      "source": "microphone",
+      "requestedBars": 1.13,
+      "clip": {
+        "id": "1874f274-83e5-444d-88d5-81954195b72e",
+        "asset": "82e8a09f-17bd-4020-ad54-adfe870a824b",
+        "bar": 0,
+        "start": 0,
+        "end": 2,
+        "rate": 1,
+        "gain": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "mute": false,
+        "recording": {
+          "takeId": "1874f274-83e5-444d-88d5-81954195b72e",
+          "groupId": "84c4f083-d2fc-48ea-865b-90d1749e4585-loop-1874f274-83e5-444d-88d5-81954195b72e",
+          "name": "Microphone 3 Take 1",
+          "positionSeconds": 0,
+          "startFrame": 1072128,
+          "sampleRate": 48000,
+          "frames": 110592,
+          "offsetMs": 0,
+          "inputLatency": 0,
+          "outputLatency": 0
+        },
+        "kind": "audio",
+        "startFrame": 0,
+        "endFrame": 96000,
+        "sourceSampleRate": 48000,
+        "loop": true,
+        "loopStudio": true,
+        "loopBars": 1,
+        "phaseBars": 0,
+        "audioProcessing": {
+          "version": 1,
+          "kind": "smart-loop",
+          "originalAssetId": "fc4c89dc-9e2b-4fc9-9ce3-bf6bbb1afca2",
+          "processedAssetId": "82e8a09f-17bd-4020-ad54-adfe870a824b",
+          "bars": 1,
+          "actualBars": 1.152,
+          "targetFrames": 96000,
+          "trimFrames": 14592,
+          "padFrames": 0,
+          "family": "binary",
+          "policy": "trim-or-silence-pad",
+          "fadeMs": 5,
+          "input": {
+            "version": 1,
+            "kind": "recording-input",
+            "gainDb": 12,
+            "normalize": false,
+            "ceilingDb": -1,
+            "maxBoostDb": 24,
+            "appliedGainDb": 12,
+            "gain": 3.9810717055349722,
+            "input": {
+              "peak": 0.039039693772792816,
+              "rms": 0.004636015062310367,
+              "crest": 8.420959217793678,
+              "blockRmsVariation": 2.666124095486325,
+              "clipped": false,
+              "silent": false,
+              "stationaryNoise": false,
+              "truePeak": 0.039052179293292334
+            },
+            "outputPeak": 0.15541982027161533,
+            "outputTruePeak": 0.15546952602400485,
+            "outputRms": 0.018456308390997753,
+            "reason": "Manual constant gain"
+          }
+        }
+      }
+    },
+    {
+      "source": "microphone",
+      "requestedBars": 2.08,
+      "clip": {
+        "id": "8599d822-b872-4313-9d60-b9fb09a1e474",
+        "asset": "bb0345d7-5b07-438e-8edd-cca088684fac",
+        "bar": 0,
+        "start": 0,
+        "end": 4,
+        "rate": 1,
+        "gain": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "mute": false,
+        "recording": {
+          "takeId": "8599d822-b872-4313-9d60-b9fb09a1e474",
+          "groupId": "d67068f2-3f30-4bd2-b5d7-ea953ef5af4f-loop-8599d822-b872-4313-9d60-b9fb09a1e474",
+          "name": "Microphone 4 Take 1",
+          "positionSeconds": 0,
+          "startFrame": 1456128,
+          "sampleRate": 48000,
+          "frames": 201856,
+          "offsetMs": 0,
+          "inputLatency": 0,
+          "outputLatency": 0
+        },
+        "kind": "audio",
+        "startFrame": 0,
+        "endFrame": 192000,
+        "sourceSampleRate": 48000,
+        "loop": true,
+        "loopStudio": true,
+        "loopBars": 2,
+        "phaseBars": 0,
+        "audioProcessing": {
+          "version": 1,
+          "kind": "smart-loop",
+          "originalAssetId": "6459f5a8-a715-43ef-8b77-4de01a367b5e",
+          "processedAssetId": "bb0345d7-5b07-438e-8edd-cca088684fac",
+          "bars": 2,
+          "actualBars": 2.1026666666666665,
+          "targetFrames": 192000,
+          "trimFrames": 9856,
+          "padFrames": 0,
+          "family": "binary",
+          "policy": "trim-or-silence-pad",
+          "fadeMs": 5,
+          "input": {
+            "version": 1,
+            "kind": "recording-input",
+            "gainDb": 12,
+            "normalize": false,
+            "ceilingDb": -1,
+            "maxBoostDb": 24,
+            "appliedGainDb": 12,
+            "gain": 3.9810717055349722,
+            "input": {
+              "peak": 0.039039693772792816,
+              "rms": 0.004341051064549657,
+              "crest": 8.993143179448596,
+              "blockRmsVariation": 2.668805682721944,
+              "clipped": false,
+              "silent": false,
+              "stationaryNoise": false,
+              "truePeak": 0.039052179293292334
+            },
+            "outputPeak": 0.15541982027161533,
+            "outputTruePeak": 0.15546952602400485,
+            "outputRms": 0.01728203556536111,
+            "reason": "Manual constant gain"
+          }
+        }
+      }
+    },
+    {
+      "source": "sampler",
+      "requestedBars": 3.15,
+      "clip": {
+        "id": "75d233f2-449d-4411-8c51-0b096caf964d",
+        "kind": "instrument",
+        "patternId": "e4497a94-8b73-42d8-9334-27694ef2ec7b",
+        "bar": 0,
+        "durationBeats": 16,
+        "offsetBeats": 0,
+        "loop": true,
+        "gain": 1,
+        "loopStudio": true,
+        "loopBars": 4,
+        "instrumentCaptures": [
+          {
+            "takeId": "5e135e56-702d-46f6-ad16-8c3414d3958e",
+            "version": 1,
+            "mode": "smart",
+            "bars": 4,
+            "frames": 302592,
+            "sampleRate": 48000,
+            "bpm": 120,
+            "family": "binary",
+            "originalNotes": [
+              {
+                "beat": 0.6293333333333351,
+                "velocity": 0.85,
+                "midi": 72,
+                "started": 38.650666666666666,
+                "durationBeats": 0.2986666666666622,
+                "id": "1959432b-33a0-419d-bf28-6ac0bf0536c1"
+              }
+            ]
+          }
+        ]
+      },
+      "notes": [
+        {
+          "id": "5e055d09-b7ab-412e-baf7-93937d755544",
+          "takeId": "5e135e56-702d-46f6-ad16-8c3414d3958e",
+          "beat": 0.6293333333333351,
+          "midi": 72,
+          "durationBeats": 0.2986666666666622,
+          "velocity": 0.85
+        }
+      ]
+    },
+    {
+      "source": "drumRack",
+      "requestedBars": 1.04,
+      "clip": {
+        "id": "3d4d71ba-aac2-49df-993a-6952e2168e05",
+        "kind": "instrument",
+        "patternId": "4004dde7-f413-4fef-a905-a197087f3c19",
+        "bar": 0,
+        "durationBeats": 4,
+        "offsetBeats": 0,
+        "loop": true,
+        "gain": 1,
+        "loopStudio": true,
+        "loopBars": 1,
+        "instrumentCaptures": [
+          {
+            "takeId": "e93d11c6-87aa-408e-a4e1-46d98c2196c9",
+            "version": 1,
+            "mode": "smart",
+            "bars": 1,
+            "frames": 101504,
+            "sampleRate": 48000,
+            "bpm": 120,
+            "family": "binary",
+            "originalNotes": [
+              {
+                "beat": 0.3680000000000092,
+                "velocity": 1,
+                "padId": "391c2a44-95a1-4d5f-8d28-76093a3580e0",
+                "started": 48.52,
+                "durationBeats": 0.30399999999998784,
+                "id": "1528ebe7-a0de-47ea-8eb7-d89eddef7938"
+              }
+            ]
+          }
+        ]
+      },
+      "notes": [
+        {
+          "id": "fe83d7a7-5bab-4a7d-a94d-3eaa6b3715b0",
+          "takeId": "e93d11c6-87aa-408e-a4e1-46d98c2196c9",
+          "padId": "391c2a44-95a1-4d5f-8d28-76093a3580e0",
+          "beat": 0.3680000000000092,
+          "midi": 36,
+          "durationBeats": 0.30399999999998784,
+          "velocity": 1
+        }
+      ]
+    }
+  ],
+  "keeper": {
+    "frames": 1160192,
+    "sampleRate": 48000,
+    "periodFrames": 96000,
+    "maximumError": 5.2434254854683005e-11,
+    "rmsError": 1.0634181051782093e-13,
+    "rms": 0.017857266237315116,
+    "immediateStops": 0,
+    "scope": "Actual first microphone track input PCM while common cycle grows 1 to 2 to 4 bars"
+  },
+  "alternative": {
+    "version": 1,
+    "kind": "smart-loop",
+    "originalAssetId": "ac874649-e108-44a7-b4b1-1aac97fb272e",
+    "processedAssetId": "2f81c0ce-6c67-435d-bc21-86b17d7dfb43",
+    "bars": 3,
+    "actualBars": 3.1293333333333333,
+    "targetFrames": 288000,
+    "trimFrames": 12416,
+    "padFrames": 0,
+    "family": "ternary",
+    "policy": "trim-or-silence-pad",
+    "fadeMs": 5,
+    "input": {
+      "version": 1,
+      "kind": "recording-input",
+      "gainDb": 12,
+      "normalize": false,
+      "ceilingDb": -1,
+      "maxBoostDb": 24,
+      "appliedGainDb": 12,
+      "gain": 3.9810717055349722,
+      "input": {
+        "peak": 0.039039693772792816,
+        "rms": 0.004536076630271975,
+        "crest": 8.60648903333277,
+        "blockRmsVariation": 2.7525467371156984,
+        "clipped": false,
+        "silent": false,
+        "stationaryNoise": false,
+        "truePeak": 0.039052179293292334
+      },
+      "outputPeak": 0.15541982027161533,
+      "outputTruePeak": 0.15546952602400485,
+      "outputRms": 0.018058446326914182,
+      "reason": "Manual constant gain"
+    },
+    "sync": {
+      "algorithm": "rhythmic-transient-segmentation-v1",
+      "material": "rhythmic only",
+      "eligible": false,
+      "anchors": [
+        {
+          "sourceFrame": 6864,
+          "targetFrame": 0,
+          "errorBeforeMs": 143,
+          "errorAfterMs": 0
+        },
+        {
+          "sourceFrame": 30864,
+          "targetFrame": 24000,
+          "errorBeforeMs": 143,
+          "errorAfterMs": 0
+        },
+        {
+          "sourceFrame": 54864,
+          "targetFrame": 48000,
+          "errorBeforeMs": 143,
+          "errorAfterMs": 0
+        },
+        {
+          "sourceFrame": 78864,
+          "targetFrame": 72000,
+          "errorBeforeMs": 143,
+          "errorAfterMs": 0
+        },
+        {
+          "sourceFrame": 102864,
+          "targetFrame": 96000,
+          "errorBeforeMs": 143,
+          "errorAfterMs": 0
+        },
+        {
+          "sourceFrame": 126864,
+          "targetFrame": 120000,
+          "errorBeforeMs": 143,
+          "errorAfterMs": 0
+        },
+        {
+          "sourceFrame": 150864,
+          "targetFrame": 144000,
+          "errorBeforeMs": 143,
+          "errorAfterMs": 0
+        },
+        {
+          "sourceFrame": 174864,
+          "targetFrame": 168000,
+          "errorBeforeMs": 143,
+          "errorAfterMs": 0
+        },
+        {
+          "sourceFrame": 198864,
+          "targetFrame": 192000,
+          "errorBeforeMs": 143,
+          "errorAfterMs": 0
+        },
+        {
+          "sourceFrame": 222864,
+          "targetFrame": 216000,
+          "errorBeforeMs": 143,
+          "errorAfterMs": 0
+        },
+        {
+          "sourceFrame": 246864,
+          "targetFrame": 240000,
+          "errorBeforeMs": 143,
+          "errorAfterMs": 0
+        },
+        {
+          "sourceFrame": 270864,
+          "targetFrame": 264000,
+          "errorBeforeMs": 143,
+          "errorAfterMs": 0
+        }
+      ],
+      "confidence": 0,
+      "crest": 8.77084232703236,
+      "strength": 100,
+      "gridBeats": 1,
+      "applied": false,
+      "targetFrames": 288000,
+      "message": "Ambiguous or sustained material: original internal timing retained."
+    }
+  },
+  "uiChecks": [
+    "The saved sample was organized in a user folder before creating both instruments.",
+    "Sample Studio captured actual AudioWorklet PCM, retained its original, applied shared +12 dB gain, compared A/B and saved.",
+    "Recording Studio saved a +12 dB derivative and switched original / processed through the actual take controls.",
+    "120 BPM: two real microphone PCM captures and two UI instrument performances inferred 1 / 2 / 4 / 1 bars.",
+    "Actual shorter Smart overdub retained four bars, Replace inferred one, and take Undo / Redo recovered the original events.",
+    "Visible Loop Stop saved a very short Smart instrument take; Undo recovered the original four-bar part.",
+    "Alternative three-bar microphone Replace ran automatic rhythmic preparation and Undo recovered the original two-bar layer.",
+    "Audio refit previews original-derived PCM, cancels cleanly, and applies with Undo / Redo.",
+    "Audio, Sampler and Drum Rack take/layer duplicates have scoped Undo.",
+    "Selected transfer and Undo, then all five source layers copied into the same original Arrangement; Loop originals retained.",
+    "The same authored Drum Rack now drives the Sampler compressor through the actual external sidechain controls.",
+    "Actual Master waveform regenerated from committed render while playback continued."
+  ],
+  "source": "final8/intelligent-production/evidence.json"
+}

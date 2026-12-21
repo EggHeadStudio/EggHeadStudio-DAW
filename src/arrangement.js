@@ -1,7 +1,7 @@
 import {clipDurationSeconds} from './audio.js';
 import {assertClipDestination,clonePattern,instrumentType,isInstrumentClip,makePatternIndependent,patternForClip,resizeInstrumentClip,sliceInstrumentClip} from './instrument-clips.js';
 
-const copyClip=clip=>clip.recording?{...clip,recording:{...clip.recording}}:{...clip};
+const copyClip=clip=>({...clip,...(clip.recording?{recording:{...clip.recording}}:{}),...(clip.audioProcessing?{audioProcessing:structuredClone(clip.audioProcessing)}:{}),...(clip.instrumentCaptures?{instrumentCaptures:structuredClone(clip.instrumentCaptures)}:{})});
 const copyClips=tracks=>tracks.map(track=>({id:track.id,clips:(track.clips||[]).map(copyClip),...(track.patterns?{patterns:track.patterns.map(pattern=>clonePattern(pattern))}:{})}));
 const historySnapshot=(tracks,project,structural=false)=>{
   const snapshot=copyClips(tracks);

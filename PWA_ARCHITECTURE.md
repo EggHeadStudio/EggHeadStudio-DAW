@@ -179,3 +179,11 @@ a real second same-scope client against an actual waiting build, observes the
 debugger pause, verifies no unsafe activation, then resumes it and retries.
 Lifecycle freezing alone allowed SW messages and did not establish the intended
 fault; that failed trial remains recorded. Read qa045 evidence for the final outcome.
+
+## QA-04.6 processing ownership
+
+recording-processing-worker.js and the expanded audio-timing-worker.js are versioned offline shell modules. audioPreparationJobs covers actual input processing, open unsaved Refit and Intelligent Audio Sync work; timingAnalysisJobs covers actual timing Workers. Safe activation also retains existing recording/finalizing/recovery guards. Modal cancellation terminates owned work and releases preview sources; closing an unsaved candidate is required before activation. The extended standalone update fixture pauses real Worker requests/derived-storage writes and uses real UI actions rather than inserting fake blocker flags. Consult final-candidate evidence for which cases actually passed. Physical installation remains separate.
+
+## Pages deployment identity continuation (2026-12-21)
+
+Canonical local runtime `980e9dfdb7c6b08a8142` remains unpublished. The public QA-04.5/Windows identifier discrepancy was traced to newline bytes, with all 113 public historical outputs matching the independent LF build. The corrected build and proposed cross-platform/artifact/public verification gates are documented in [docs/PAGES_DEPLOYMENT.md](docs/PAGES_DEPLOYMENT.md). Runtime audio/source and user-data/PWA activation safeguards remain unchanged; previous full acceptance keeps its original build label, new checks are scoped separately, and QA-04 remains B. No commit, push, deployment or QA-05.

@@ -913,7 +913,7 @@ sustain/pitch/modulation, optional browser plugin architecture and an optional
 local desktop bridge for compatible external VSTs. Native VST binaries do not run
 directly inside the static browser application. No mandatory external MIDI/backend.
 
-## Current QA-04.5 checkpoint — 2026-12-21
+## Prior QA-04.5 checkpoint (historical)
 
 Runtime `6830c97b46b0eed74675`; **B — QA-04 SUBSTANTIAL PARTIAL COMPLETION**.
 See [current delivery](./docs/QA045_REPORT.md) and
@@ -923,3 +923,13 @@ Smart instruments, accepted warp/AEC and full engineering matrices remain open.
 Older checkpoint labels above are historical. The agreed post-v1 roadmap and
 permanent original EggHeadStudio design identity remain unchanged. QA-05 has not
 started. No commit, push or deployment.
+
+## Current QA-04.6 checkpoint - 2026-12-21
+
+Candidate `e0f186ea84326ba602a2` completed the scoped frozen-source final regression. **B - substantial partial completion**; see docs/QA046_REPORT.md and the QA046 delta ledger. Smart editable instruments/refit, shared reversible input processing, rhythmic-only correction and independent Loop duplication now extend the sample-first production path. Experimental DSP does not replace ordinary engineering acceptance. The local acoustic prototype failed desired-signal protection and is disconnected; robust Speaker Recording remains an explicit product objective. Complete latency/interaction/resource matrices and physical/human acceptance remain open.
+
+The permanent original Comic-Tech Lite identity, shared tokens/components, unchanged official logo/icons, existing sample-first philosophy and agreed post-v1 roadmap remain mandatory. No backend/account or second transport clock is introduced. No commit, push, deployment or automatic QA-05.
+
+### QA-04.6 owner addendum - permanent discoverability
+
+Loop Studio presents Free / Fixed / Smart as visible new-layer capture defaults and exposes actual per-layer overrides. Smart Loop length fitting, Boundary Auto Sync, experimental Intelligent Audio Sync and microphone input profiles are distinct controls. Keep the primary Record/Finish path direct on desktop/mobile and preserve circular performance tiles. Master output uses the actual export renderer and visible waveform pixels; errors retain actionable recovery and diagnostics. Verify the loaded build before assigning a hosted regression to current local source. No automatic deployment or storage reset.

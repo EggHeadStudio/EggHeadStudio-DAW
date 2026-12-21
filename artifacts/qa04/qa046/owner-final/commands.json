@@ -1,0 +1,65 @@
+[
+  {
+    "name": "node",
+    "command": "npm.cmd test",
+    "started": "2026-12-21T12:06:31.971Z",
+    "finished": "2026-12-21T12:06:57.479Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\owner-final\\node.log",
+    "build": "3cb5c6d33340046b34a4"
+  },
+  {
+    "name": "loop",
+    "command": "node --test tests/loop-studio.test.js",
+    "started": "2026-12-21T12:06:57.514Z",
+    "finished": "2026-12-21T12:06:59.773Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\owner-final\\loop.log",
+    "build": "3cb5c6d33340046b34a4"
+  },
+  {
+    "name": "build",
+    "command": "npm.cmd run build",
+    "started": "2026-12-21T12:06:59.853Z",
+    "finished": "2026-12-21T12:07:04.278Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\owner-final\\build.log",
+    "build": "3cb5c6d33340046b34a4"
+  },
+  {
+    "name": "deterministic",
+    "command": "node scripts/verify-ui-build.mjs",
+    "started": "2026-12-21T12:07:04.354Z",
+    "finished": "2026-12-21T12:07:18.319Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\owner-final\\deterministic.log",
+    "build": "3cb5c6d33340046b34a4"
+  },
+  {
+    "name": "sync",
+    "command": "node scripts/measure-qa046-sync.mjs",
+    "started": "2026-12-21T12:07:18.348Z",
+    "finished": "2026-12-21T12:07:21.380Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\owner-final\\sync.log",
+    "build": "3cb5c6d33340046b34a4"
+  },
+  {
+    "name": "acoustics",
+    "command": "node scripts/measure-qa046-acoustics.mjs",
+    "started": "2026-12-21T12:07:21.408Z",
+    "finished": "2026-12-21T12:07:24.750Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\owner-final\\acoustics.log",
+    "build": "3cb5c6d33340046b34a4"
+  },
+  {
+    "name": "production",
+    "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa046/owner-final/intelligent-production",
+    "started": "2026-12-21T12:07:24.790Z",
+    "finished": "2026-12-21T12:09:43.267Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\owner-final\\production.log",
+    "build": "3cb5c6d33340046b34a4"
+  }
+]

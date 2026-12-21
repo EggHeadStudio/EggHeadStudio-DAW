@@ -1,0 +1,27 @@
+{
+  "fixtureSha256": "0c82d289b199df6ad3093ec77fb11591359a975b32ae4d78681d423b836c5191",
+  "checks": [
+    {
+      "floatExportThroughUi": true,
+      "masterReadyDesktopMobile": true,
+      "sameAuthoredProjectTracks": 7
+    }
+  ],
+  "errors": [],
+  "identity": {
+    "buildId": "ce19fa91c9907dbe31fd",
+    "testFixtureRevision": "c2cefce833e85f987652b4cc3868dd21354f03f063b0543015a1e6cbd58be5cd",
+    "sourceRevision": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/ce19fa91c9907dbe31fd/src/"
+  },
+  "floatWav": {
+    "frames": 366031,
+    "sampleRate": 44100,
+    "channels": 2,
+    "maximumError": 0,
+    "rmsError": 0,
+    "envelopeMaximumError": 0,
+    "bins": 997
+  }
+}

@@ -1,0 +1,2 @@
+import {planInputProcessing} from './recording-processing.js';
+self.onmessage=({data})=>{try{const plan=planInputProcessing(data.channels,data.sampleRate,data.settings),channels=data.apply?data.channels.map(channel=>Float32Array.from(channel,value=>value*plan.gain)):null;self.postMessage({plan,channels},channels?.map(channel=>channel.buffer)||[])}catch(error){self.postMessage({error:error.message})}};

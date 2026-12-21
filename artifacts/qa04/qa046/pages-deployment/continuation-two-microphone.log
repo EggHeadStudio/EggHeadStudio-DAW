@@ -1,0 +1,4 @@
+Browser started: pages-current
+Saved microphone 1
+Saved microphone 2
+{"loaded":{"html":"980e9dfdb7c6b08a8142","runtimeAssets":["http://127.0.0.1:65359/assets/980e9dfdb7c6b08a8142/src/app.js"],"registrations":[{"scope":"http://127.0.0.1:65359/","active":"http://127.0.0.1:65359/service-worker.js","version":{"version":"980e9dfdb7c6b08a8142"}}]},"wave":{"status":"Final output · 8.3 s","title":"Complete rendered stereo output. The previous render stays visible while updating.","width":924,"height":83,"pixels":1850},"errors":[],"console":["Failed to load resource: the server responded with a status of 404 (Not Found)","Failed to load resource: the server responded with a status of 404 (Not Found)"],"httpErrors":[]}

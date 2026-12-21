@@ -1,0 +1,18 @@
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {cleanAcousticReference} from '../src/acoustic-cleanup.js';
+import {encodeWavAsync} from '../src/export-dsp.js';
+const directory=process.env.EHS_QA_ARTIFACT_DIR?`${process.env.EHS_QA_ARTIFACT_DIR}/acoustics`:'artifacts/qa04/qa046/acoustics',rate=48000,frames=rate*3,targets=JSON.parse(await readFile('artifacts/qa04/qa046/dsp-quality-targets.json','utf8')).aec;
+await mkdir(directory,{recursive:true});
+const definitions=[{name:'linear'},{name:'filtered',filtered:true},{name:'reverberant',filtered:true,reverb:true},{name:'double-talk',doubleTalk:true},{name:'changing-delay',changing:true},{name:'correlated-desired',correlated:true}];
+await writeFile(`${directory}/fixture-definitions-before-execution.json`,JSON.stringify({created:new Date().toISOString(),targets,rate,frames,seed:77,delayFrames:1680,trainingSeconds:.6,taps:256,definitions},null,2));
+const results=[];
+for(const spec of definitions){
+ let seed=77;const reference=Float32Array.from({length:frames},(_,i)=>{seed=(1664525*seed+1013904223)>>>0;return .16*(seed/4294967296*2-1)+.08*Math.sin(2*Math.PI*330*i/rate)}),desired=Float32Array.from({length:frames},(_,i)=>i<(spec.doubleTalk||spec.correlated?0:rate*.8)?0:spec.correlated?reference[i-1680]||0:.07*Math.sin(2*Math.PI*220*i/rate)+.025*Math.sin(2*Math.PI*440*i/rate));
+ const echo=Float32Array.from({length:frames},(_,i)=>{const at=i-1680-(spec.changing&&i>rate*1.5?240:0);return .55*(reference[at]||0)+(spec.filtered?.18*(reference[at-37]||0):0)+(spec.reverb?.15*(reference[at-480]||0):0)}),mixture=Float32Array.from(echo,(value,i)=>value+desired[i]),hash=createHash('sha256').update(mixture).digest('hex'),heapBefore=process.memoryUsage().heapUsed,started=performance.now(),result=cleanAcousticReference(mixture,[reference],rate),processingMilliseconds=performance.now()-started,heapDelta=process.memoryUsage().heapUsed-heapBefore,cleaned=result.channels[0];let residual=0,echoEnergy=0,wanted=0,dot=0;
+ for(let i=rate;i<frames;i++){residual+=(cleaned[i]-desired[i])**2;echoEnergy+=echo[i]**2;wanted+=desired[i]**2;dot+=cleaned[i]*desired[i]}
+ const erleDb=10*Math.log10(echoEnergy/Math.max(1e-30,residual)),desiredGainDb=20*Math.log10(Math.max(1e-12,Math.abs(dot/Math.max(1e-30,wanted)))),desiredSnrDb=10*Math.log10(wanted/Math.max(1e-30,residual));
+ const {channels,...metadata}=result;results.push({name:spec.name,processingMilliseconds,heapDelta,...metadata,erleDb,desiredGainDb,desiredSnrDb,originalHash:hash,originalUnchanged:hash===createHash('sha256').update(mixture).digest('hex'),meetsDeclaredTargets:erleDb>=targets.erleSteadyDbMinimum&&Math.abs(desiredGainDb)<=targets.desiredAttenuationDbMaximum&&desiredSnrDb>=targets.desiredSignalSnrDbMinimum});
+ if(['linear','changing-delay'].includes(spec.name))for(const [name,channel]of Object.entries({reference,desired,mixture,processed:cleaned}))await writeFile(`${directory}/${spec.name}-${name}.wav`,new Uint8Array(await encodeWavAsync([channel],rate,{bitDepth:32,dither:false})));
+}
+const evidence={targets,results,productionEnabled:false,qualityPassed:results.every(r=>r.meetsDeclaredTargets),investigationCompleted:true,decision:results.every(r=>r.meetsDeclaredTargets)?'Synthetic targets met; physical/music acceptance still open':'Incomplete acoustic quality; keep research processor disconnected from production',scope:'Post-capture research only; no real microphone/speaker or reference-capture integration acceptance.'};await writeFile(`${directory}/results.json`,JSON.stringify(evidence,null,2));console.log(JSON.stringify(evidence));if(!results.slice(0,2).every(r=>r.meetsDeclaredTargets&&r.originalUnchanged))process.exitCode=1;

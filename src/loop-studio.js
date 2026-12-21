@@ -2,8 +2,14 @@ import {performanceInputEvents} from './performance-input-events.js';
 import {createInstrumentClip,instrumentType,isInstrumentClip,makePatternIndependent,patternForClip} from './instrument-clips.js';
 import {renderProfessionalLoopStudio} from './loop-studio-view.js';
 import {attachLoopBacking} from './loop-backing.js';
+import {inferSmartLoop,fitSmartNotes} from './smart-loop.js';
 
 export const LOOP_LENGTHS=Object.freeze([1,2,3,4,6,8,12,16]);
+export function finishSmartCapturesBeforeStop(captures,finish){
+ const ids=[...captures.values()].filter(capture=>capture.mode==='smart'&&capture.startTime!==null).map(capture=>capture.track.id);
+ for(const id of ids)finish(id);
+ return ids.length;
+}
 const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 export function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
 export function commonLoopBars(lengths,{maximum=64}={}){
@@ -11,6 +17,14 @@ export function commonLoopBars(lengths,{maximum=64}={}){
  const bars=lengths.reduce((value,n)=>value/gcd(value,n)*n,1);
  if(bars>maximum)throw new RangeError(`Combined loop cycle (${bars} bars) exceeds the ${maximum}-bar scheduling bound.`);
  return bars;
+}
+/** Leave the capture port a real scheduling window before a musical boundary. */
+export function planLoopCaptureStart({audioTime,position,bpm,countInBars=0,quantized=false,leadSeconds=.05}){
+ if(![audioTime,position,bpm,countInBars,leadSeconds].every(Number.isFinite)||audioTime<0||position<0||bpm<40||bpm>240||!Number.isInteger(countInBars)||countInBars<0||countInBars>2||leadSeconds<.01||leadSeconds>.5)throw new RangeError('Invalid Loop capture start window.');
+ const currentBeat=position*bpm/60,leadBeats=leadSeconds*bpm/60;
+ const startBeat=quantized?(Math.floor((currentBeat+leadBeats)/4)+1+countInBars)*4:currentBeat+leadBeats+countInBars*4;
+ const delay=(startBeat-currentBeat)*60/bpm;
+ return{startBeat,startTime:audioTime+delay,startPosition:position+delay,delay};
 }
 export function quantizeBeat(beat,grid=0.25){if(!Number.isFinite(beat)||beat<0||!Number.isFinite(grid)||grid<=0)throw new RangeError('Beat and quantization grid must be positive.');return Math.round(beat/grid)*grid}
 export function beatAtAudioTime(audioTime,startTime,bpm){if(![audioTime,startTime,bpm].every(Number.isFinite)||bpm<=0)throw new RangeError('Invalid audio clock mapping.');return Math.max(0,(audioTime-startTime)*bpm/60)}
@@ -21,14 +35,15 @@ export function loopLayerPhase(positionSeconds,bpm,bars,phaseBars=0){
 }
 export function createLoopPlaybackProject(project,{continuous=false}={}){
  const layers=project.loopStudio?.layers||[],bars=layers.length?commonLoopBars(layers.map(layer=>layer.bars)):4;
- const hasFreeAudio=project.tracks.some(track=>(track.clips||[]).some(clip=>clip.loopStudio&&Number.isFinite(clip.freeDurationSeconds)&&clip.freeDurationSeconds>0));
- const hasBacking=project.loopStudio?.backing&&project.loopStudio.backing.mode!=='off';
- return{...project,loopStudioPlayback:true,loop:continuous&&(hasFreeAudio||hasBacking)?false:true,loopStart:0,loopEnd:bars,tracks:attachLoopBacking(project,project.tracks.map(track=>{
+ return{...project,loopStudioPlayback:true,loop:!continuous,loopStart:0,loopEnd:bars,tracks:attachLoopBacking(project,project.tracks.map(track=>{
   const layer=layers.find(item=>item.trackId===track.id);if(!layer)return{...track,clips:[]};
   const phase=layer.phaseBars||0;
   return{...track,clips:(track.clips||[]).filter(clip=>clip.loopStudio).map(source=>{
    const clip={...source,phaseBars:phase};
-   if(isInstrumentClip(clip)){clip.bar=phase;clip.durationBeats=continuous&&(hasFreeAudio||hasBacking)?Infinity:Math.max(1/960,(bars-phase)*4);clip.offsetBeats=0}
+   // Persisted admission may be many elapsed cycles into an earlier live session.
+   // A recurring Free phase must still start correctly after transport reset.
+   if(Number.isFinite(clip.freeDurationSeconds)&&clip.freeDurationSeconds>0)clip.freePhaseSeconds=Math.max(0,Number(clip.freePhaseSeconds)||0)%clip.freeDurationSeconds;
+   if(isInstrumentClip(clip)){clip.bar=phase;clip.durationBeats=continuous?Infinity:Math.max(1/960,(bars-phase)*4);clip.offsetBeats=0}
    return clip;
   })};
  }))};
@@ -48,10 +63,10 @@ export function scheduleLoopMetronome(context,startTime,bpm,{countInBars=0,takeB
 
 /** Captures the already-playing Sampler/Drum Rack voices as editable instrument notes. */
 export class LoopInstrumentCapture{
- constructor({project,track,bars,bpm,idFactory,onChange=()=>{},events=performanceInputEvents,overdub=true}){
+ constructor({project,track,bars,bpm,idFactory,onChange=()=>{},events=performanceInputEvents,overdub=true,mode='fixed',family='binary'}){
   if(!project||!track||!['sampler','drumRack'].includes(instrumentType(track)))throw new TypeError('Select a Sampler or Drum Rack track.');
   if(!LOOP_LENGTHS.includes(bars)||!Number.isFinite(bpm)||bpm<40||bpm>240)throw new RangeError('Unsupported loop length or tempo.');
-  this.project=project;this.track=track;this.bars=bars;this.bpm=bpm;this.idFactory=idFactory;this.onChange=onChange;this.overdub=Boolean(overdub);this.startTime=null;this.active=new Map();this.notes=[];this.take=null;this.unsubscribe=events.subscribe(event=>this.handle(event));
+  this.project=project;this.track=track;this.bars=bars;this.bpm=bpm;this.idFactory=idFactory;this.onChange=onChange;this.overdub=Boolean(overdub);this.mode=mode==='smart'?'smart':'fixed';this.family=family;this.startTime=null;this.active=new Map();this.notes=[];this.take=null;this.unsubscribe=events.subscribe(event=>this.handle(event));
  }
  start(audioTime){if(!Number.isFinite(audioTime)||audioTime<0)throw new RangeError('Capture start must use AudioContext time.');this.startTime=audioTime;this.onChange('recording')}
  handle(event){
@@ -59,20 +74,23 @@ export class LoopInstrumentCapture{
   const key=event.pointerId;if(key===undefined)return;
   if(event.type==='noteOn'){
    if(event.audioTime<this.startTime)return;
-   const beat=beatAtAudioTime(event.audioTime,this.startTime,this.bpm),length=this.bars*4;
+   const beat=beatAtAudioTime(event.audioTime,this.startTime,this.bpm),length=(this.mode==='smart'?16:this.bars)*4;
    if(beat>=length)return;
-   this.active.set(key,{beat:quantizeBeat(beat),velocity:Math.max(0,Math.min(1,event.velocity??1)),midi:event.midi,padId:event.padId,started:event.audioTime});
+   this.active.set(key,{beat:this.mode==='smart'?beat:quantizeBeat(beat),velocity:Math.max(0,Math.min(1,event.velocity??1)),midi:event.midi,padId:event.padId,started:event.audioTime});
   }else if(event.type==='noteOff'||event.type==='cancel'){
    const started=this.active.get(key);if(!started)return;this.active.delete(key);
    if(event.type==='cancel')return;
-   const end=beatAtAudioTime(event.audioTime,this.startTime,this.bpm),duration=Math.max(1/96,quantizeBeat(Math.max(1/96,end-started.beat)));
-   this.notes.push({...started,durationBeats:Math.min(duration,this.bars*4-started.beat),id:this.idFactory()});
+   const end=beatAtAudioTime(event.audioTime,this.startTime,this.bpm),duration=this.mode==='smart'?Math.max(1/960,end-started.beat):Math.max(1/96,quantizeBeat(Math.max(1/96,end-started.beat)));
+   this.notes.push({...started,durationBeats:Math.min(duration,(this.mode==='smart'?16:this.bars)*4-started.beat),id:this.idFactory()});
   }
  }
- finish(audioTime){
+ finish(audioTime,sampleRate=48000){
   if(this.startTime===null)throw new Error('No loop take is recording.');
-  const endBeat=Math.min(this.bars*4,beatAtAudioTime(audioTime,this.startTime,this.bpm));
-  for(const [key,note]of this.active){this.notes.push({...note,durationBeats:Math.max(1/96,Math.min(this.bars*4-note.beat,endBeat-note.beat)),id:this.idFactory()});this.active.delete(key)}
+  if(audioTime<=this.startTime){this.cancel();return null}
+  const endBeat=Math.min((this.mode==='smart'?16:this.bars)*4,beatAtAudioTime(audioTime,this.startTime,this.bpm)),frames=Math.max(1,Math.round((audioTime-this.startTime)*sampleRate));
+  for(const [key,note]of this.active){this.notes.push({...note,durationBeats:Math.max(1/960,Math.min((this.mode==='smart'?16:this.bars)*4-note.beat,endBeat-note.beat)),id:this.idFactory()});this.active.delete(key)}
+  const originalNotes=structuredClone(this.notes);
+  if(this.mode==='smart'){const inferred=inferSmartLoop({frames,sampleRate,bpm:this.bpm,family:this.family});this.inferred=inferred;if(!(this.overdub&&this.track.clips.some(clip=>clip.loopStudio)))this.bars=inferred.bars;this.notes=fitSmartNotes(this.notes,this.bars,this.idFactory)}
   this.startTime=null;
   const before=this.track.patterns?.map(pattern=>({...pattern,notes:pattern.notes.map(note=>({...note}))}))||[],clipsBefore=structuredClone(this.track.clips||[]);
   if(!this.overdub){const replaced=this.track.clips.filter(item=>item.loopStudio&&item.kind==='instrument');this.track.clips=this.track.clips.filter(item=>!replaced.includes(item));const stillUsed=new Set(this.track.clips.filter(isInstrumentClip).map(item=>item.patternId));for(const item of replaced)if(!stillUsed.has(item.patternId))this.track.patterns=this.track.patterns.filter(pattern=>pattern.id!==item.patternId)}
@@ -80,11 +98,28 @@ export class LoopInstrumentCapture{
   let pattern;
   if(clip){pattern=patternForClip(this.track,clip)}else{clip=createInstrumentClip(this.track,0,this.idFactory,{name:`${this.track.name} ${this.bars}-bar loop`,lengthBeats:this.bars*4});clip.loopStudio=true;clip.loopBars=this.bars;pattern=patternForClip(this.track,clip)}
   const takeId=this.idFactory(),committed=this.notes.map(note=>({id:note.id,takeId,...(note.padId?{padId:note.padId}:{}),beat:note.beat,midi:note.midi??this.track.drumRack.pads.find(pad=>pad.id===note.padId)?.note??36,durationBeats:note.durationBeats,velocity:note.velocity}));
+  if(this.mode==='smart'){clip.instrumentCaptures||=[];clip.instrumentCaptures.push({takeId,version:1,mode:'smart',bars:this.bars,frames,sampleRate,bpm:this.bpm,family:this.family,originalNotes});clip.durationBeats=this.bars*4;clip.loopBars=this.bars}
   pattern.notes.push(...committed);this.take={takeId,clipId:clip.id,patternId:pattern.id,notes:committed,before,clipsBefore};this.notes=[];this.onChange('ready');return this.take;
  }
  undo(){if(!this.take)return false;const {clipsBefore,patternId,before}=this.take;this.track.patterns=before;this.track.clips=clipsBefore||this.track.clips.filter(item=>item.patternId!==patternId);this.take=null;this.onChange('ready');return true}
  cancel(){this.active.clear();this.notes=[];this.startTime=null;this.onChange('ready')}
  dispose(){try{this.cancel()}finally{this.unsubscribe()}}
+}
+
+export function refitSmartInstrument(track,clip,bars,idFactory){
+ const captures=clip.instrumentCaptures;
+ if(captures?.length!==1)throw new Error('Refit supports a single Replace take. Overdub keeps its existing length; originals remain in saved capture data.');
+ const capture=captures[0],pattern=patternForClip(track,clip);if(!pattern)throw new Error('The saved pattern is missing.');
+ if(pattern.notes.some(note=>note.takeId!==capture.takeId))throw new Error('Refit would change another take. Use a separate layer.');
+ const notes=fitSmartNotes(capture.originalNotes,bars,idFactory).map(note=>({...note,takeId:capture.takeId,midi:note.midi??track.drumRack?.pads.find(pad=>pad.id===note.padId)?.note??36}));
+ makePatternIndependent(track,clip,idFactory);const target=patternForClip(track,clip);target.notes=notes;
+ target.lengthBeats=bars*4;clip.loopBars=bars;clip.durationBeats=bars*4;delete clip.freeDurationSeconds;delete clip.freePhaseSeconds;capture.bars=bars;return clip;
+}
+export function restoreSmartEventTiming(track,clip,idFactory){
+ const captures=clip.instrumentCaptures;if(captures?.length!==1)throw new Error('Choose a single Smart Replace take to restore original timing.');
+ const capture=captures[0],pattern=patternForClip(track,clip);if(!pattern||pattern.notes.some(note=>note.takeId!==capture.takeId))throw new Error('Other takes share this pattern.');
+ const length=capture.frames/capture.sampleRate*capture.bpm/60;if(!Number.isFinite(length)||length<=0||length>64)throw new Error('Invalid original event duration.');
+ makePatternIndependent(track,clip,idFactory);const target=patternForClip(track,clip);target.notes=capture.originalNotes.map(note=>({...note,id:idFactory(),takeId:capture.takeId,midi:note.midi??track.drumRack?.pads.find(pad=>pad.id===note.padId)?.note??36}));target.lengthBeats=length;clip.durationBeats=length;clip.freeDurationSeconds=capture.frames/capture.sampleRate;clip.freePhaseSeconds=0;return clip;
 }
 
 export function setLoopLayerLength(project,track,bars){
@@ -122,6 +157,7 @@ export function removeLoopTake(track,takeId,idFactory=()=>crypto.randomUUID()){
   }
   const before=pattern.notes.length;pattern.notes=pattern.notes.filter(note=>note.takeId!==takeId);removed+=before-pattern.notes.length;
  }
+ for(const clip of track.clips||[])if(clip.loopStudio&&clip.instrumentCaptures?.some(capture=>capture.takeId===takeId)){const count=clip.instrumentCaptures.length;clip.instrumentCaptures=clip.instrumentCaptures.filter(capture=>capture.takeId!==takeId);if(!removed)removed+=count-clip.instrumentCaptures.length}
  return removed;
 }
 

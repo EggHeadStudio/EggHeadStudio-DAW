@@ -1,6 +1,25 @@
 # EggHeadStudio DAW — Project Status
 
-## Current checkpoint — QA-04.5 — 2026-12-21
+## Pages deployment identity continuation (2026-12-21)
+
+Canonical local runtime `980e9dfdb7c6b08a8142` remains unpublished. The public QA-04.5/Windows identifier discrepancy was traced to newline bytes, with all 113 public historical outputs matching the independent LF build. The corrected build and proposed cross-platform/artifact/public verification gates are documented in [docs/PAGES_DEPLOYMENT.md](docs/PAGES_DEPLOYMENT.md). Runtime audio/source and user-data/PWA activation safeguards remain unchanged; previous full acceptance keeps its original build label, new checks are scoped separately, and QA-04 remains B. No commit, push, deployment or QA-05.
+
+## Completed QA-04.6 owner-audio candidate (historical)
+
+Completed owner-audio build: `2465c5180a9e77656085`; HEAD remains `39e98033e07451c38af17c2dd6dc4ef498ff088b`. Public build `23978a0aa97cd76b3076` reproduces canonical HEAD bytes; the earlier Windows `6830...` baseline used the same saved source with different line-ending bytes. The uncommitted QA-04.6 implementation is local.
+
+Visible Loop capture defaults/overrides, microphone-profile discovery, new-layer Record focus, immediate playback-state initialization, real Master pixels and Retry/diagnostic recovery are implemented. Regression also found/fixed insufficient capture-port lead near a bar boundary; exact-frame acceptance gained actual-first-frame equality. Read the Owner-Reported Regression section of [QA046 report](docs/QA046_REPORT.md) and its `owner-final5` ledger for final executed scope. QA-04 remains B with its documented physical and engineering gates open. No automatic publication or QA-05.
+
+
+## Historical final8 checkpoint - QA-04.6 - 2026-12-21
+
+**B - substantial partial completion**, candidate `e0f186ea84326ba602a2` with scoped final regression completed, starting runtime `6830c97b46b0eed74675` from clean HEAD `39e98033e07451c38af17c2dd6dc4ef498ff088b`.
+
+Current authority: [QA046 report](./docs/QA046_REPORT.md), [execution ledger](./artifacts/qa04/qa046/execution-ledger.json), [final commands](./artifacts/qa04/qa046/final-command-ledger.json) and [remaining gates](./artifacts/qa04/qa046/remaining-release-gates.json). Smart instruments/refit, shared reversible input processing, Sample PCM capture, actual rhythmic-only correction, Loop duplication and bounded playing Master refresh are implemented. The integrated UI-authored song now covers organization through Smart/sidechain/export/clean EHS restore in a tested Edge scope.
+
+Local AEC research is not production-enabled. Complete musical/material/interaction/resource combinations, shared latency and physical/human acceptance remain open. No automatic QA-05, commit, push or deployment. Older checkpoints below are historical and do not reopen QA-04.5 R07/R09 accepted subcases.
+
+## Prior QA-04.5 checkpoint (historical)
 
 **B — QA-04 SUBSTANTIAL PARTIAL COMPLETION.** Runtime build
 `6830c97b46b0eed74675`, from clean HEAD

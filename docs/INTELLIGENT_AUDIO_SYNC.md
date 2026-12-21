@@ -1,23 +1,13 @@
-# Intelligent Audio Sync analysis - QA-04.5
+# Intelligent Audio Sync - QA-04.6
 
-The new experimental Analyze timing action on audio Loop layers does not change
-PCM or tempo. A local module Worker computes channel-max RMS positive flux in
-5 ms windows, local-peak candidates with an 80 ms refractory interval, then maps
-candidates to the known project beat grid. Four or more candidates and >=85%
-within 60 ms identify proximity only. Half/double beat ambiguity is always explicit.
-Steady tones, silence or weak evidence do not receive forced timing correction.
+Boundary Auto Sync, Smart duration fitting and internal rhythmic correction are distinct operations. Existing analysis-only actions remain available. The new Intelligent Audio Sync dialog performs actual local PCM correction in Loop Studio, Sample Studio, Recording Studio and Arrangement audio editing. It defaults off and is experimental.
 
-The Worker receives owned channel copies, never transfers live AudioBuffer data,
-limits material to 120 seconds and has a 30-second watchdog. Cancel/remount/project
-replacement terminates it, removes task ownership and leaves original PCM intact.
-PWA activation blocks while analysis is active. No external service/CDN is used.
+Enable correction, choose strength and beat/half-beat/quarter-beat grid, Prepare / preview, compare Original, then Apply or Cancel. Source waveform and source/target markers are drawn from real audio and analysis. Manual dragging of individual anchors, vocal mode, melodic mode and universal polyphonic warping are not implemented or advertised.
 
-Existing Sample Studio stretch uses a 1024-sample Hann overlap-add window,
-a quarter-window synthesis hop and bounded waveform correlation search shared
-across stereo channels. Shorter than 32 frames falls back to resampling. It is
-synchronous, with factor bounds 0.25 to 4, and has no transient/warp-anchor or
-long-vocal quality guarantee. It remains unchanged; no new
-production warp path or quality claim is introduced. Pitch, transients, vocals,
-polyphonic quality, stereo coherence and long/mobile performance need a validated
-channel-coherent stretch/warp implementation and listening/PCM acceptance.
-The UI intentionally offers analysis rather than a nonfunctional Sync switch.
+The processor refines the existing 5 ms RMS-flux onset analysis. At least four onsets, 85% grid proximity, crest >=3 and monotonic anchor intervals with local ratios 0.5-2 are required. Project BPM is authoritative; tempo ambiguity is not resolved by changing it. The rhythmic transient-segmentation algorithm copies retained segments at unity sample rate with identical channel mapping. It trims decay tails or pads silence and fades segment ends. It does not use playbackRate as a substitute for pitch preservation. Zero strength preserves internal PCM timing; unsupported material is copied unchanged.
+
+The module Worker receives owned channel copies, never detaches live AudioBuffer storage, has a 120-second input bound and a 30-second watchdog. Modal/Worker jobs block PWA activation. Cancel, project/source ownership and revision guards prevent obsolete results from committing. Apply stores a separate float WAV and original/derived metadata. Sample Studio source replacement participates in editor Undo; immutable source versions are bounded. Clip application uses the existing structural history. Live Loop changes join at a shared-clock boundary.
+
+Synthetic targets were declared before execution in artifacts/qa04/qa046/dsp-quality-targets.json. The measurement script covers 44.1/48 kHz, 80/120/180 BPM, 80/440/1000/8000 Hz transient bursts and sustained/vocal-like/polyphonic/noise/silence rejection. It reports actual PCM onset, pitch, energy, stereo coherence, frame length, peaks, latency and source hashes. See the candidate report for executed results. This does not substitute for music listening, long tails, swing interpretation or real vocal quality assessment.
+
+The earlier Sample Studio overlap-add stretch remains a separate existing process. It was investigated and retained rather than relabelled as a general warp engine. Official workflow sources: Ableton Live 12 audio-clip/warping manual (https://www.ableton.com/en/manual/audio-clips-tempo-and-warping/) and SoundTouch's algorithm documentation (https://www.surina.net/soundtouch/README.html). No new DSP dependency, copied interface or external audio service was introduced.

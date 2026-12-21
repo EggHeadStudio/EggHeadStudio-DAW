@@ -1,0 +1,9 @@
+{
+  "candidate": "e0f186ea84326ba602a2",
+  "targets": "dsp-quality-targets.json",
+  "sync": "final8/sync/results.json",
+  "syncPassed": true,
+  "acoustics": "final8/acoustics/results.json",
+  "acousticQualityPassed": false,
+  "localAcousticProductionEnabled": false
+}

@@ -1,24 +1,15 @@
-# Arrangement Master waveform - QA-04.5
+# Actual Master output waveform - QA-04.6
 
-The baseline four-source browser fixture produced a real 18.3-second stereo
-waveform. The owner's complete missing-waveform report was not reproduced in
-that fixture. A confirmed code path discarded peaks on any relevant change,
-then refused rendering during playback, leaving an empty row until Stop.
+The overview uses the full committed offline render, including stateful effects, sidechain and mastering. It is not a fabricated live meter or an invalid isolated-section render. Existing float WAV equivalence thresholds are unchanged.
 
-The full AudioEngine offline render still supplies the waveform, including the
-existing track/Master effects, sidechain, mastering, output gain and final limiter.
-No range is passed: export selection does not crop this full-song display. Loop
-clips, metronome and input monitoring are excluded by the existing renderer.
+Invalidation retains previous real peaks, dims them and labels Updating or Deferred. Generation/project/revision guards prevent obsolete results from replacing current peaks. Empty projects show an explicit empty state. A failed render exposes Retry waveform. Zoom/scroll redraw cached peaks without re-rendering audio.
 
-Identical pending requests now coalesce; changed requests retire obsolete work.
-The previous actual peaks remain dimmed with Updating after playback / recording.
-Rendering is debounced 500 ms and deferred during live playback/capture/recovery.
-A project-object change immediately clears previous-project peaks. Generation and
-revision guards prevent obsolete completion from publishing into a new revision.
-A bounded 65536-bin, 120 bins/second stereo envelope is drawn only in the viewport.
-Export range, playhead and timeline share the existing musical coordinate mapping.
+A bounded full-render policy now permits background refresh during playback for projects with <=16 tracks and <=30 seconds estimated duration. Requests coalesce over 500 ms with at least two seconds between starts. Recording, finalization and buffered recovery defer the work. Larger playing projects remain truthfully deferred until Stop. Isolated track waveform work is skipped while playing. These are preparation limits, not reductions in audio quality or effect bypasses.
 
-Heavy full-song rendering during playback remains deliberately deferred; this
-is not an incremental stateful-DSP rerender implementation. Isolated track renders
-still follow the Master render. `ehs-master-waveform-ready` exposes the completed
-revision and exact peak data as a DOM event for dependent observers/acceptance.
+The ready event reports actual render milliseconds and whether playback was active. Peak extraction is still on the main thread; a dedicated peak Worker and general long-song mobile performance certification remain open. Read QA046_REPORT.md for actual update latency, continuity and float-render evidence on the final candidate.
+
+## Owner-reported regression diagnostics
+
+The owner addendum separately verifies loaded/public/local build identities and real visible waveform pixels. A failed overview render retains up to four diagnostic records in sessionStorage (metadata and stack, no raw audio samples). Diagnostics downloads the report; Retry uses the existing authoritative renderer. Recovery actions share a viewport-positioned group, so horizontal timeline width does not place Retry offscreen or beneath the right mixer. Previous real peaks remain visible/dimmed through failure and recovery. No storage/project clearing or forced worker activation is part of troubleshooting. See QA046_REPORT.md, Owner-Reported Regression, for actual fault-injection, float-WAV and historical-build boundaries.
+
+The owner regression also found a separate near-boundary microphone arm race: the capture start message could arrive one render quantum late. Loop capture now chooses a safely future start and records requested/actual first-frame diagnostics. Its exact-frame tests remain unchanged and gained an additional first-frame equality check. This defect did not reproduce the historical Master-unavailable exception and must not be presented as that exception's proven cause.

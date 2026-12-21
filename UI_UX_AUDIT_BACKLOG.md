@@ -1,6 +1,12 @@
 # EggHeadStudio DAW - QA-04 UI/UX Audit Backlog
 
-## Current backlog — QA-04.5 — 2026-12-21
+## Current backlog - QA-04.6 - 2026-12-21
+
+[QA046 report](./docs/QA046_REPORT.md) and [delta remaining gates](./artifacts/qa04/qa046/remaining-release-gates.json) supersede earlier checkpoint status. **B - substantial partial completion.** New Smart/refit/timing/input controls use shared identity and state. Confirmed Folder, instrument-launcher, performance safety-dock, refit-history and stale Sample-processing defects were corrected. Final frozen-source regression completed: 510 Node, 25 focused Loop, eight built audio methods and the current named UI/offline/PWA gates passed; Windows WebKit audio remains capability-limited. The mobile Sample sticky-row obstruction was corrected and its full interaction matrix rerun.
+
+Keep the existing 21-control/29-object inventories authoritative: scoped duplicate/refit and connected-song passes do not certify every protected/held/busy/recovery/processing/stale/restore combination. Remaining core work includes shared latency, full input/preset/context/state combinations and combined loaded-project/resource attribution. Rhythmic-only DSP stays experimental; failed local acoustic research stays outside production. Physical/human acceptance remains separate. Earlier checkpoint sections below are historical.
+
+## Prior QA-04.5 backlog (historical)
 
 Current authority: [QA-04.5 report](./docs/QA045_REPORT.md) and
 [remaining-gate ledger](./artifacts/qa04/qa045/remaining-release-gates.json).
@@ -227,3 +233,12 @@ representative performance after the UI work. Use the existing
 convert emulation into a physical Pass. Then REL-01 - v1.0 - the agreed v1.x
 instrument/effect/automation/MIDI/plugin roadmap. No full QA-04 redesign was
 performed during QA-03 closure.
+
+
+## QA-04.6 owner addendum - completed focused corrections
+
+- Primary Free / Fixed / Smart new-layer defaults and per-layer overrides are visible in Loop Studio; the applicable family/Fixed length is contextual.
+- Microphone profile is named separately in the main toolbar; boundary alignment, loop fitting and experimental internal rhythmic correction use distinct labels.
+- New layers focus/bring their original Record action into view. Mobile circles/status share a compact row, with Record/Finish before optional settings.
+- Noncapturing row state initializes from the actual playback/material state on remount, closing the prior 60 ms Ready/Playing transient.
+- Master error recovery groups Retry and Diagnostics in the visible timeline viewport. Actual pointer/touch/screenshot evidence belongs to the owner addendum report; this focused closure does not certify every remaining interaction inventory cell.

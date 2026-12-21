@@ -1,0 +1,24 @@
+{
+  "label": "public",
+  "errors": [],
+  "console": [
+    "Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "takes": [],
+  "loaded": {
+    "html": "23978a0aa97cd76b3076",
+    "runtimeAssets": [
+      "https://eggheadstudio.github.io/EggHeadStudio-DAW/assets/23978a0aa97cd76b3076/src/app.js"
+    ],
+    "registrations": [
+      {
+        "scope": "https://eggheadstudio.github.io/EggHeadStudio-DAW/",
+        "active": "https://eggheadstudio.github.io/EggHeadStudio-DAW/service-worker.js",
+        "version": {
+          "version": "23978a0aa97cd76b3076"
+        }
+      }
+    ]
+  },
+  "failure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#newProject')\u001b[22m\n\u001b[2m    - locator resolved to <button id=\"newProject\" aria-label=\"New Project\" title=\"Create an Empty Project\">New Project</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\owner-addendum\\owner-browser.mjs:14:36"
+}

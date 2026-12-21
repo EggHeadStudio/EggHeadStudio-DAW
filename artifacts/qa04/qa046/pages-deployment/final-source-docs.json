@@ -1,0 +1,15 @@
+{
+  ".gitattributes": "c8274f79c489383ff7a25b451b85fcfdb6330652e9f7b03d1ea27d6f43257052",
+  ".github/workflows/pages.yml": "7bacc48ef1cdbcf695b763a7eeaf359e3ed45379a8abd832c8bc8c8cf5d3a808",
+  "scripts/build-static.mjs": "0f5f9900159f9b5f90db20c80e8984748843702b79bdeb139520e740a1b9ff16",
+  "scripts/pages-release.mjs": "e9b0968a012bc5cc328d803785b131838e489b312d9e46ba69d413ca22b138cb",
+  "scripts/verify-pages.mjs": "88202bbe4d313c52a3d37a86375f3dc1771e9f9f29b64953dbd2f0ef5030c709",
+  "tests/pages-deployment.test.js": "91a95b8ff59e33f132c08403d381aa522c5c307d6e3902bcd2c926056c210d0d",
+  "docs/PAGES_DEPLOYMENT.md": "7c07fabce83279b6dfa0db8ce140152a785e68c618aef4ac824219ef111a29e3",
+  "docs/QA046_REPORT.md": "5bdb0b0594529c81f4188067a092cfe2832a895969afc34561fe18e0095496e2",
+  "docs/QA046_LOCAL_REVIEW.md": "36ec42a061ee6d056c1ee7cc8bf1596d278a8d1210d0846b0a6f8069415a8762",
+  "README.md": "ff7e10cb9e15862e99d167554d5c918666f0e445c36931ee5e21589774b7d666",
+  "PROJECT_STATUS.md": "47528f371416154418456796dfe15bb513c33601e9ced0149dcfb5d54bf09ae9",
+  "QA-04_REPORT.md": "9e61e00ac2b24726c519ffa08f2b41b7ea8eea9510af42f923adda61070d3134",
+  "PWA_ARCHITECTURE.md": "a8cd915e27ff15d5e837baa0e2d8f11ccaa6744533620eead58d64d6b01f9c16"
+}

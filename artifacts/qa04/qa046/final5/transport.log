@@ -1,0 +1,7 @@
+{"package":"QA-03 transport acceptance","origin":"http://127.0.0.1:57360","cleanOrigin":"http://127.0.0.1:57362","buildId":"c62390e92d30ae2b256b","fixtureRevision":"577d5395ba050265f4e7e679a4457c256cb27d2968bfb3cf83f8f520aaf0ffd5","sourceRevision":"39e98033e07451c38af17c2dd6dc4ef498ff088b","edgePath":"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"}
+{"failureScreenshot":"C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\final5\\qa03-transport-failure.png","mobileDialogOpenTrace":[]}
+page.evaluate: Error: Free loop repeats drifted
+    at check (http://127.0.0.1:57360/tests/functional-closure-browser.js:7:55)
+    at Module.runTransportClosure (http://127.0.0.1:57360/tests/functional-closure-browser.js:229:107)
+    at async <anonymous>:388:23
+    at C:\Users\mfi0alta\Desktop\SoftwareDevelopment\EggHeadStudio_DAW\scripts\run-built-connected-qa.mjs:167:27

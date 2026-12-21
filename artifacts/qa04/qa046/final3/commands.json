@@ -1,0 +1,92 @@
+[
+  {
+    "name": "node",
+    "command": "npm.cmd test",
+    "started": "2026-12-21T10:10:56.927Z",
+    "finished": "2026-12-21T10:11:15.346Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\final3\\node.log",
+    "build": "4e99b3557eb7b7409759"
+  },
+  {
+    "name": "loop",
+    "command": "node --test tests/loop-studio.test.js",
+    "started": "2026-12-21T10:11:15.382Z",
+    "finished": "2026-12-21T10:11:16.993Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\final3\\loop.log",
+    "build": "4e99b3557eb7b7409759"
+  },
+  {
+    "name": "build",
+    "command": "npm.cmd run build",
+    "started": "2026-12-21T10:11:17.053Z",
+    "finished": "2026-12-21T10:11:20.437Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\final3\\build.log",
+    "build": "ce19fa91c9907dbe31fd"
+  },
+  {
+    "name": "deterministic",
+    "command": "node scripts/verify-ui-build.mjs",
+    "started": "2026-12-21T10:11:20.467Z",
+    "finished": "2026-12-21T10:11:31.211Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\final3\\deterministic.log",
+    "build": "ce19fa91c9907dbe31fd"
+  },
+  {
+    "name": "sync",
+    "command": "node scripts/measure-qa046-sync.mjs",
+    "started": "2026-12-21T10:11:31.247Z",
+    "finished": "2026-12-21T10:11:34.647Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\final3\\sync.log",
+    "build": "ce19fa91c9907dbe31fd"
+  },
+  {
+    "name": "acoustics",
+    "command": "node scripts/measure-qa046-acoustics.mjs",
+    "started": "2026-12-21T10:11:34.693Z",
+    "finished": "2026-12-21T10:11:38.453Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\final3\\acoustics.log",
+    "build": "ce19fa91c9907dbe31fd"
+  },
+  {
+    "name": "production",
+    "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa046/final3/intelligent-production",
+    "started": "2026-12-21T10:11:38.486Z",
+    "finished": "2026-12-21T10:13:51.295Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\final3\\production.log",
+    "build": "ce19fa91c9907dbe31fd"
+  },
+  {
+    "name": "master-float",
+    "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/inspect-qa046-master.mjs",
+    "started": "2026-12-21T10:13:51.351Z",
+    "finished": "2026-12-21T10:14:15.761Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\final3\\master-float.log",
+    "build": "ce19fa91c9907dbe31fd"
+  },
+  {
+    "name": "built",
+    "command": "node scripts/run-built-qa.mjs runAudioSampleLoopAcceptance runLoopInstrumentCaptureSmoke runLoopDrumCaptureSmoke runLoopMicrophoneStorageRecoveryAcceptance runRecordingStudioFaultRecoveryAcceptance runLoopTransportPauseResumeAcceptance runLoopCaptureInterruptionAcceptance runRecordingStudioInterruptionAcceptance",
+    "started": "2026-12-21T10:14:15.804Z",
+    "finished": "2026-12-21T10:15:59.595Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\final3\\built.log",
+    "build": "ce19fa91c9907dbe31fd"
+  },
+  {
+    "name": "closure",
+    "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs closure",
+    "started": "2026-12-21T10:15:59.631Z",
+    "finished": "2026-12-21T10:17:08.922Z",
+    "exitCode": 1,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\final3\\closure.log",
+    "build": "ce19fa91c9907dbe31fd"
+  }
+]

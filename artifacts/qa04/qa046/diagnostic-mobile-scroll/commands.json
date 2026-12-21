@@ -1,0 +1,11 @@
+[
+  {
+    "name": "journeys",
+    "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-ui-qa.mjs qa046/diagnostic-mobile-scroll/journeys",
+    "started": "2026-12-21T11:11:01.818Z",
+    "finished": "2026-12-21T11:13:03.513Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\diagnostic-mobile-scroll\\journeys.log",
+    "build": "e0f186ea84326ba602a2"
+  }
+]

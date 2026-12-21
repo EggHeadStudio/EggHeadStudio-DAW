@@ -1,0 +1,830 @@
+{
+  "at": "2026-12-21T12:48:06.128Z",
+  "build": "23978a0aa97cd76b3076",
+  "files": [
+    {
+      "path": "assets/factory-samples/bass/saw-bass-c2.wav",
+      "status": 200,
+      "publicSha256": "cac7c9cc12712963d40bbcec87b8b3904110c077b263483bc408c15554f03fe1",
+      "headSha256": "cac7c9cc12712963d40bbcec87b8b3904110c077b263483bc408c15554f03fe1",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "assets/factory-samples/bass/sub-bass-c2.wav",
+      "status": 200,
+      "publicSha256": "43f72ae07d8e49ae549cb789cc96a3b708ca2b2129c9b7ab6763622400903089",
+      "headSha256": "43f72ae07d8e49ae549cb789cc96a3b708ca2b2129c9b7ab6763622400903089",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "assets/factory-samples/drums/clap.wav",
+      "status": 200,
+      "publicSha256": "a6c75f96a611057a779eec0e3f5154d3320b8acf4e63542084c4dd1327e96c8b",
+      "headSha256": "a6c75f96a611057a779eec0e3f5154d3320b8acf4e63542084c4dd1327e96c8b",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "assets/factory-samples/drums/closed-hat.wav",
+      "status": 200,
+      "publicSha256": "ed16dbf4d006351e0e08b9d2ed4327e2b54fd7da7b0ecb7ac5a924e0c6883f95",
+      "headSha256": "ed16dbf4d006351e0e08b9d2ed4327e2b54fd7da7b0ecb7ac5a924e0c6883f95",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "assets/factory-samples/drums/kick.wav",
+      "status": 200,
+      "publicSha256": "fba934165694f704e53f4a9d49024afd7579a55e8ed3805e3caf0ecac3424e83",
+      "headSha256": "fba934165694f704e53f4a9d49024afd7579a55e8ed3805e3caf0ecac3424e83",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "assets/factory-samples/drums/open-hat.wav",
+      "status": 200,
+      "publicSha256": "fa8bcbc1ffb444d6db78ef882d71df11c103c23d9d3ce4465b65e2bdcdd031d2",
+      "headSha256": "fa8bcbc1ffb444d6db78ef882d71df11c103c23d9d3ce4465b65e2bdcdd031d2",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "assets/factory-samples/drums/snare.wav",
+      "status": 200,
+      "publicSha256": "4a686d874333ef8d1d7d9cce1134802f3c608fef6660997b2a5818d03c28557f",
+      "headSha256": "4a686d874333ef8d1d7d9cce1134802f3c608fef6660997b2a5818d03c28557f",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "assets/factory-samples/synth/pluck-c4.wav",
+      "status": 200,
+      "publicSha256": "4ef225dff4112e277617e883ee620f072a00617716ec84e0d2e81d9c0876f84b",
+      "headSha256": "4ef225dff4112e277617e883ee620f072a00617716ec84e0d2e81d9c0876f84b",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "assets/factory-samples/synth/soft-saw-c4.wav",
+      "status": 200,
+      "publicSha256": "dddf30861f2e2a47320b2438253b19d54171baba32b5b5e489bda30aec607b87",
+      "headSha256": "dddf30861f2e2a47320b2438253b19d54171baba32b5b5e489bda30aec607b87",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/app.js",
+      "status": 200,
+      "publicSha256": "2d3e8cc4177e405423c0391228de768024ee7a0cf460066fe004a84fcbf4bf1f",
+      "headSha256": "2d3e8cc4177e405423c0391228de768024ee7a0cf460066fe004a84fcbf4bf1f",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/archive-worker.js",
+      "status": 200,
+      "publicSha256": "60dc149910c5e5b5fa57aaa02ef70f0183ba860c5e7e8727e2eac7367846d481",
+      "headSha256": "60dc149910c5e5b5fa57aaa02ef70f0183ba860c5e7e8727e2eac7367846d481",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/archive-zip.js",
+      "status": 200,
+      "publicSha256": "0fbf1311493ca6ddb75af13a3249deab08f63bf74fecbbec2ec431029fa91ae7",
+      "headSha256": "0fbf1311493ca6ddb75af13a3249deab08f63bf74fecbbec2ec431029fa91ae7",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/arrangement-workspace.js",
+      "status": 200,
+      "publicSha256": "5d2ecd63da19569857e610c7472d89cff9176bde462b820e6b01f480b3dbbfab",
+      "headSha256": "5d2ecd63da19569857e610c7472d89cff9176bde462b820e6b01f480b3dbbfab",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/arrangement.css",
+      "status": 200,
+      "publicSha256": "193471814c86e7fa2bd6fb563dfbe41faaa20311d324a4d1133bab5270978abf",
+      "headSha256": "193471814c86e7fa2bd6fb563dfbe41faaa20311d324a4d1133bab5270978abf",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/arrangement.js",
+      "status": 200,
+      "publicSha256": "fa45ba137beeba2ef8fbd2e8e707eb0a63cbeeaa4795ed11f12658f287eaf209",
+      "headSha256": "fa45ba137beeba2ef8fbd2e8e707eb0a63cbeeaa4795ed11f12658f287eaf209",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/audio-timing-analysis.js",
+      "status": 200,
+      "publicSha256": "04210acd27056b52d973c4d67603f43a1c556c538ca72985ab20bee6534a02ac",
+      "headSha256": "04210acd27056b52d973c4d67603f43a1c556c538ca72985ab20bee6534a02ac",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/audio-timing-job.js",
+      "status": 200,
+      "publicSha256": "7a088d78d2f247917129e234bfbedcfaae5e9dcd2a10dc6bb6f914d1f17070e5",
+      "headSha256": "7a088d78d2f247917129e234bfbedcfaae5e9dcd2a10dc6bb6f914d1f17070e5",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/audio-timing-worker.js",
+      "status": 200,
+      "publicSha256": "a4908421f9e8d7c17848f20d12e14dd5b7da63c0d5bff5d696d3bd172e520734",
+      "headSha256": "a4908421f9e8d7c17848f20d12e14dd5b7da63c0d5bff5d696d3bd172e520734",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/audio.js",
+      "status": 200,
+      "publicSha256": "6c8502e6cccd57b96c3c020ed7f87cc74ca750172b21fc0eb8b0b4f3e26bc5ad",
+      "headSha256": "6c8502e6cccd57b96c3c020ed7f87cc74ca750172b21fc0eb8b0b4f3e26bc5ad",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/build-identity.js",
+      "status": 200,
+      "publicSha256": "9d04910a7a23a0cf99d0deb1cf97431ca60a04c344669f148a5c07e598ae7c79",
+      "headSha256": "9d04910a7a23a0cf99d0deb1cf97431ca60a04c344669f148a5c07e598ae7c79",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/confirm-action.js",
+      "status": 200,
+      "publicSha256": "2993324d2a9e73ccebc968ef274897671f4dfe9e194c8cb54db4513b4f6f5912",
+      "headSha256": "2993324d2a9e73ccebc968ef274897671f4dfe9e194c8cb54db4513b4f6f5912",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/design-tokens.css",
+      "status": 200,
+      "publicSha256": "0c87ef751743d3a1b616626e81d3e24a40bac8de2081682d577134e9eda9eac5",
+      "headSha256": "0c87ef751743d3a1b616626e81d3e24a40bac8de2081682d577134e9eda9eac5",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/device-ui.js",
+      "status": 200,
+      "publicSha256": "478dc5cf2adb5bcdb6e968f3622812a765fe7feeace29c86452c242ae70138ce",
+      "headSha256": "478dc5cf2adb5bcdb6e968f3622812a765fe7feeace29c86452c242ae70138ce",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/drum-pads.js",
+      "status": 200,
+      "publicSha256": "36475c0ea312c20f2774011ecefc6c5feba43f2b32dedd56799519e659d2275f",
+      "headSha256": "36475c0ea312c20f2774011ecefc6c5feba43f2b32dedd56799519e659d2275f",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/drum-rack-ui.js",
+      "status": 200,
+      "publicSha256": "d2548aaf09250d378c4fa060c57b174af6967666cb5e96ff834b90128a53388d",
+      "headSha256": "d2548aaf09250d378c4fa060c57b174af6967666cb5e96ff834b90128a53388d",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/edit-transaction.js",
+      "status": 200,
+      "publicSha256": "c333467af9869f09a472eefd52f67b15232a0a252c65a01ca78530243769340b",
+      "headSha256": "c333467af9869f09a472eefd52f67b15232a0a252c65a01ca78530243769340b",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/editor-session.js",
+      "status": 200,
+      "publicSha256": "bc7241d02ea9005836e3d0221d1ebc47086de19fb5560d0f69263de685a5fda6",
+      "headSha256": "bc7241d02ea9005836e3d0221d1ebc47086de19fb5560d0f69263de685a5fda6",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/eq-analyzer.js",
+      "status": 200,
+      "publicSha256": "d330ae5ba68d0914c661101a91ed784921a648daef8343a9493718f9b5c44af5",
+      "headSha256": "d330ae5ba68d0914c661101a91ed784921a648daef8343a9493718f9b5c44af5",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/eq-model.js",
+      "status": 200,
+      "publicSha256": "3cb7b7817d1c6c58796dea9b57f6e9d62bfa4fd4e90dc2a9d293850e8a006449",
+      "headSha256": "3cb7b7817d1c6c58796dea9b57f6e9d62bfa4fd4e90dc2a9d293850e8a006449",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/eq-visualizer.js",
+      "status": 200,
+      "publicSha256": "c8aaff5a14b8800270c824eba107c8888cbf4877070725a89e0fd4c95bd08d46",
+      "headSha256": "c8aaff5a14b8800270c824eba107c8888cbf4877070725a89e0fd4c95bd08d46",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/eq-workspace.js",
+      "status": 200,
+      "publicSha256": "de4605101ef7617b3bd093bc32f0cc3b27248706b0d4d7e486e8b42c840be153",
+      "headSha256": "de4605101ef7617b3bd093bc32f0cc3b27248706b0d4d7e486e8b42c840be153",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/export-dsp.js",
+      "status": 200,
+      "publicSha256": "850ffd062ac9df09e1e7d60eddfeb9fb1566fb104a8f9109852a438ac20fed88",
+      "headSha256": "850ffd062ac9df09e1e7d60eddfeb9fb1566fb104a8f9109852a438ac20fed88",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/export-worker.js",
+      "status": 200,
+      "publicSha256": "465ad71568326b7c357d385b62496632fec4e5fe39c95a91d75ecb7a129ae1cb",
+      "headSha256": "465ad71568326b7c357d385b62496632fec4e5fe39c95a91d75ecb7a129ae1cb",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/export.js",
+      "status": 200,
+      "publicSha256": "8f1d71f71fc29644d4522a7aaf3cd31bf552c4638b66a9420ae9d48fe9f54e09",
+      "headSha256": "8f1d71f71fc29644d4522a7aaf3cd31bf552c4638b66a9420ae9d48fe9f54e09",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/factory-library.js",
+      "status": 200,
+      "publicSha256": "666a2abc52b9cd594ab55acefef68afb0f78e741bdad99e37346e7404124f24c",
+      "headSha256": "666a2abc52b9cd594ab55acefef68afb0f78e741bdad99e37346e7404124f24c",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/instrument-clips.js",
+      "status": 200,
+      "publicSha256": "6ef7435abbfdb5302fc70079eedbf0203c0167cf6858f838de80b7dbafeed849",
+      "headSha256": "6ef7435abbfdb5302fc70079eedbf0203c0167cf6858f838de80b7dbafeed849",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/instrument-playback.js",
+      "status": 200,
+      "publicSha256": "beca721dc2601b2bc05dc63f6595a94e96d8fb419c49b919152be530b6be2974",
+      "headSha256": "beca721dc2601b2bc05dc63f6595a94e96d8fb419c49b919152be530b6be2974",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/instrument-source.js",
+      "status": 200,
+      "publicSha256": "d645b8b30a05cd0636d43aa0c2b52db58b7604e458731757e900677f73f63751",
+      "headSha256": "d645b8b30a05cd0636d43aa0c2b52db58b7604e458731757e900677f73f63751",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/loop-backing.js",
+      "status": 200,
+      "publicSha256": "7c145561c9973734eaaceceff8b88fb9d639e86100659adb3de37d63d02f1d25",
+      "headSha256": "7c145561c9973734eaaceceff8b88fb9d639e86100659adb3de37d63d02f1d25",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/loop-layer-actions.js",
+      "status": 200,
+      "publicSha256": "c78b3ec3c51ad377921a9ed003fdfedc759191908d2229716bc7fb67a0e4441b",
+      "headSha256": "c78b3ec3c51ad377921a9ed003fdfedc759191908d2229716bc7fb67a0e4441b",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/loop-studio-view.js",
+      "status": 200,
+      "publicSha256": "02bf2c90bd5e685b7a02ee1caadd9a316c7e0c38b67d43296bc7ad63b81aa66a",
+      "headSha256": "02bf2c90bd5e685b7a02ee1caadd9a316c7e0c38b67d43296bc7ad63b81aa66a",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/loop-studio.js",
+      "status": 200,
+      "publicSha256": "4b7df284a528c46b86df30719d6e961548f4994cbbdd51d290800a301ab6483c",
+      "headSha256": "4b7df284a528c46b86df30719d6e961548f4994cbbdd51d290800a301ab6483c",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/loop-tempo.js",
+      "status": 200,
+      "publicSha256": "e8074860ea118166a1356f1da8a2f2e0f52749e09f475ed2f3f6f578261f9283",
+      "headSha256": "e8074860ea118166a1356f1da8a2f2e0f52749e09f475ed2f3f6f578261f9283",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/loop-tiles.js",
+      "status": 200,
+      "publicSha256": "6acbcfb4f96f1ccd451103248ecb4647daa28bcc0fee280523ce2a74fcec3c8f",
+      "headSha256": "6acbcfb4f96f1ccd451103248ecb4647daa28bcc0fee280523ce2a74fcec3c8f",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/master-waveform.js",
+      "status": 200,
+      "publicSha256": "1bad881744a4af289557e78eabb3e107fe63bcc0bb7ca1d451449fa17656dba4",
+      "headSha256": "1bad881744a4af289557e78eabb3e107fe63bcc0bb7ca1d451449fa17656dba4",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/mastering-analysis-worker.js",
+      "status": 200,
+      "publicSha256": "b2bc764c2106cde2f051133f246d9c9c28ddb73695f45818d7702a15a5e9e092",
+      "headSha256": "b2bc764c2106cde2f051133f246d9c9c28ddb73695f45818d7702a15a5e9e092",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/mastering-dsp.js",
+      "status": 200,
+      "publicSha256": "44c8233da387ad93eae0315fc874d6c697c1c1fd51170f8a9de1c3c7dd716fdd",
+      "headSha256": "44c8233da387ad93eae0315fc874d6c697c1c1fd51170f8a9de1c3c7dd716fdd",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/mastering-processor.js",
+      "status": 200,
+      "publicSha256": "4f21573a059d040bc3fbb67d06287eb1411e5f50dd77d8d505386f57f11d0088",
+      "headSha256": "4f21573a059d040bc3fbb67d06287eb1411e5f50dd77d8d505386f57f11d0088",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/mastering.js",
+      "status": 200,
+      "publicSha256": "9401e5a7e56684c6583b7689d21e29b4a5a737fa5800e441ff783efed56bb594",
+      "headSha256": "9401e5a7e56684c6583b7689d21e29b4a5a737fa5800e441ff783efed56bb594",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/meter-ui.js",
+      "status": 200,
+      "publicSha256": "bd58f64bc8d81400bcc96cb639b3447379e2d767b9653e9279f38a9dcd6baa02",
+      "headSha256": "bd58f64bc8d81400bcc96cb639b3447379e2d767b9653e9279f38a9dcd6baa02",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/mobile-focus.js",
+      "status": 200,
+      "publicSha256": "e6be73ad2beee3cf10dedc8f8d37e429c8b75344047595993d13993e661138bd",
+      "headSha256": "e6be73ad2beee3cf10dedc8f8d37e429c8b75344047595993d13993e661138bd",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/mobile-performance.js",
+      "status": 200,
+      "publicSha256": "99c6293f5c490cd8fedcf41687395acd2a96f5008792406cdda01f3bafb7dfff",
+      "headSha256": "99c6293f5c490cd8fedcf41687395acd2a96f5008792406cdda01f3bafb7dfff",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/mobile-workspace.js",
+      "status": 200,
+      "publicSha256": "f554870a109e1a9f396a2f24034a00f67c4358b485848124cadac0ba940163ff",
+      "headSha256": "f554870a109e1a9f396a2f24034a00f67c4358b485848124cadac0ba940163ff",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/mobile.css",
+      "status": 200,
+      "publicSha256": "fc10859a02fbc7277963b88f80bad53c322884122907e7b6c401bfd7ae2ad9c3",
+      "headSha256": "fc10859a02fbc7277963b88f80bad53c322884122907e7b6c401bfd7ae2ad9c3",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/music.js",
+      "status": 200,
+      "publicSha256": "048349863c549149add353307a8a8160316e2eb10fb22c039f88bbbd07145522",
+      "headSha256": "048349863c549149add353307a8a8160316e2eb10fb22c039f88bbbd07145522",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/offline-scheduler.js",
+      "status": 200,
+      "publicSha256": "343d65813767ef5fe66ed0d796960c7f3f7a6f7a09e9f56bb3e33e81efe37cc5",
+      "headSha256": "343d65813767ef5fe66ed0d796960c7f3f7a6f7a09e9f56bb3e33e81efe37cc5",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/ordered-audio-bus.js",
+      "status": 200,
+      "publicSha256": "58b6491a86b91df004f5daf03a0df9f7e27ea30bb7400e340146b44daf10a008",
+      "headSha256": "58b6491a86b91df004f5daf03a0df9f7e27ea30bb7400e340146b44daf10a008",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/output-click.js",
+      "status": 200,
+      "publicSha256": "23403aaef173c84e47429db538b9ceee851123b54206ee997118e2ac6c5aff94",
+      "headSha256": "23403aaef173c84e47429db538b9ceee851123b54206ee997118e2ac6c5aff94",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/pattern-editor.js",
+      "status": 200,
+      "publicSha256": "61b406987f2026c32e64012f433da2c346d9e31f1265854a6ec6c4cbe8af1bd2",
+      "headSha256": "61b406987f2026c32e64012f433da2c346d9e31f1265854a6ec6c4cbe8af1bd2",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/performance-input-events.js",
+      "status": 200,
+      "publicSha256": "42113018a7388c2455fcbd988b91510cee3b911eac18a5dce5ca3485eadff09f",
+      "headSha256": "42113018a7388c2455fcbd988b91510cee3b911eac18a5dce5ca3485eadff09f",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/piano-layout.js",
+      "status": 200,
+      "publicSha256": "dac89ed9b055270c9e1b559081ddb520572d8109f69538aabd42f630a9f07d61",
+      "headSha256": "dac89ed9b055270c9e1b559081ddb520572d8109f69538aabd42f630a9f07d61",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/piano-model.js",
+      "status": 200,
+      "publicSha256": "39ee579fa0485cde3102d5f459464e50b9f062dabcf8025374dc8590f36462af",
+      "headSha256": "39ee579fa0485cde3102d5f459464e50b9f062dabcf8025374dc8590f36462af",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/portable-project.js",
+      "status": 200,
+      "publicSha256": "aa5d34d9f1e428b049a54d0345ec5d07eb580a886e3ecb8f161ae9092e8455b8",
+      "headSha256": "aa5d34d9f1e428b049a54d0345ec5d07eb580a886e3ecb8f161ae9092e8455b8",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/preset-library.js",
+      "status": 200,
+      "publicSha256": "1486335ef59a9a7ff267b2909fe47652fb263939c094247c03f4b5c39f72abc3",
+      "headSha256": "1486335ef59a9a7ff267b2909fe47652fb263939c094247c03f4b5c39f72abc3",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/production.css",
+      "status": 200,
+      "publicSha256": "abac52795c8c8b58941f54da2b4216dc9ab055fc64d86f0e36bb552c97a33c7f",
+      "headSha256": "abac52795c8c8b58941f54da2b4216dc9ab055fc64d86f0e36bb552c97a33c7f",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/project-state.js",
+      "status": 200,
+      "publicSha256": "2f1be626c548ff9bed2b7f2b85819ab934e93d33cd1f9551f4733a61bad34cd9",
+      "headSha256": "2f1be626c548ff9bed2b7f2b85819ab934e93d33cd1f9551f4733a61bad34cd9",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/project-storage.js",
+      "status": 200,
+      "publicSha256": "661712bf74f3f8130a24d6d7e7407da2509a524aa18d3a24298f0f7b573f43c7",
+      "headSha256": "661712bf74f3f8130a24d6d7e7407da2509a524aa18d3a24298f0f7b573f43c7",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/pwa-updates.js",
+      "status": 200,
+      "publicSha256": "490511d5af6911ad9d913b244df5945076bec4531c1591eb083b206b7277b50d",
+      "headSha256": "490511d5af6911ad9d913b244df5945076bec4531c1591eb083b206b7277b50d",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/recording-capture.js",
+      "status": 200,
+      "publicSha256": "bc1f700ebd030532298ab04102876b5d2ec111494305752fd6987a6ad1f29f44",
+      "headSha256": "bc1f700ebd030532298ab04102876b5d2ec111494305752fd6987a6ad1f29f44",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/recording-input.js",
+      "status": 200,
+      "publicSha256": "d0601ec7fdc698346283c20a94d591388109e48178a67bb1b680d524875979b7",
+      "headSha256": "d0601ec7fdc698346283c20a94d591388109e48178a67bb1b680d524875979b7",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/recording-model.js",
+      "status": 200,
+      "publicSha256": "10fe1ed1a54139d68fe3b84d09f12b0fb759ce2a029a6ed6e39068298b2624a6",
+      "headSha256": "10fe1ed1a54139d68fe3b84d09f12b0fb759ce2a029a6ed6e39068298b2624a6",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/recording-processor.js",
+      "status": 200,
+      "publicSha256": "b2bd517d364c4839c08f8a9e19a6bc35fa7a22d7cdec52dddcda625349dde16e",
+      "headSha256": "b2bd517d364c4839c08f8a9e19a6bc35fa7a22d7cdec52dddcda625349dde16e",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/recording-session.js",
+      "status": 200,
+      "publicSha256": "3998cee1855a81bac7cf0ffc533bdf624d0b1b041e8138dc9626f57f038dd591",
+      "headSha256": "3998cee1855a81bac7cf0ffc533bdf624d0b1b041e8138dc9626f57f038dd591",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/recording-studio.js",
+      "status": 200,
+      "publicSha256": "2a95689b978f0131262c8348329db1d5ae31cd83321115a8bf3e3cfd351c9e2a",
+      "headSha256": "2a95689b978f0131262c8348329db1d5ae31cd83321115a8bf3e3cfd351c9e2a",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/release-metadata.js",
+      "status": 200,
+      "publicSha256": "0ae2196aa7550dd954369dcdace5cf776f20480731229f4734d9079b7a4c88b5",
+      "headSha256": "0ae2196aa7550dd954369dcdace5cf776f20480731229f4734d9079b7a4c88b5",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/sample-dsp.js",
+      "status": 200,
+      "publicSha256": "8617b8ba09255aa019848bda99ac83087830ce08ac61ef5879a0bac6d9f1f19c",
+      "headSha256": "8617b8ba09255aa019848bda99ac83087830ce08ac61ef5879a0bac6d9f1f19c",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/sample-editor.js",
+      "status": 200,
+      "publicSha256": "2843cadec3637830eed5627ab4cf79d6d3906a950c3d79741bf79dc05eec15e7",
+      "headSha256": "2843cadec3637830eed5627ab4cf79d6d3906a950c3d79741bf79dc05eec15e7",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/sample-library.js",
+      "status": 200,
+      "publicSha256": "a3592c75be36091dff2ba1b68d66e99a0c2cb84f3c708769e354929086280734",
+      "headSha256": "a3592c75be36091dff2ba1b68d66e99a0c2cb84f3c708769e354929086280734",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/sample-lifecycle.js",
+      "status": 200,
+      "publicSha256": "5875b70b9b55c855878cbeb752e92af87afba6650897997ed67fb5142e707b42",
+      "headSha256": "5875b70b9b55c855878cbeb752e92af87afba6650897997ed67fb5142e707b42",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/sample-preview.js",
+      "status": 200,
+      "publicSha256": "4cce903d28cabf8cdc2f63834b17cf353e7c92630969a60b9594e24e34b0d211",
+      "headSha256": "4cce903d28cabf8cdc2f63834b17cf353e7c92630969a60b9594e24e34b0d211",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/sampler-ui.js",
+      "status": 200,
+      "publicSha256": "fc113757a594d17569e588a6ab86409ba980027dc386b229331c30e23f4296a3",
+      "headSha256": "fc113757a594d17569e588a6ab86409ba980027dc386b229331c30e23f4296a3",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/sampler.css",
+      "status": 200,
+      "publicSha256": "d9b4dc8762a27a6133e7d453aca96037242effa7ffa2ef55e9ea70bcb6781543",
+      "headSha256": "d9b4dc8762a27a6133e7d453aca96037242effa7ffa2ef55e9ea70bcb6781543",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/sidechain-processor.js",
+      "status": 200,
+      "publicSha256": "633da90a396dee100aec5f7fcbe39f0f040f05185912c126b6550f4fa9de1949",
+      "headSha256": "633da90a396dee100aec5f7fcbe39f0f040f05185912c126b6550f4fa9de1949",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/smart-loop.js",
+      "status": 200,
+      "publicSha256": "200c6a36a34d5390b1d3de22ee98b757fe0dd718f80511fe62bc4d5f6e6d6a35",
+      "headSha256": "200c6a36a34d5390b1d3de22ee98b757fe0dd718f80511fe62bc4d5f6e6d6a35",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/studio-workflows.js",
+      "status": 200,
+      "publicSha256": "6bba9ca56d9432955b04d5e8ae26d6fec0b90468834012ac02819145c5139657",
+      "headSha256": "6bba9ca56d9432955b04d5e8ae26d6fec0b90468834012ac02819145c5139657",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/studio.css",
+      "status": 200,
+      "publicSha256": "1248c2f764e6fa1e18a39eb9bccfe630807ecebe2367b0bdf00ec4bd8b918445",
+      "headSha256": "1248c2f764e6fa1e18a39eb9bccfe630807ecebe2367b0bdf00ec4bd8b918445",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/style.css",
+      "status": 200,
+      "publicSha256": "b32f98c442e7db5e653b553ad2dfee6c538b7da5b3c9e0f37b46e3bac37f3929",
+      "headSha256": "b32f98c442e7db5e653b553ad2dfee6c538b7da5b3c9e0f37b46e3bac37f3929",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/timeline.js",
+      "status": 200,
+      "publicSha256": "8be4aed2b6e8b0b9589918c3e0d7b6412b3023fe5acc45fbbd675cc546859d4c",
+      "headSha256": "8be4aed2b6e8b0b9589918c3e0d7b6412b3023fe5acc45fbbd675cc546859d4c",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/track-actions.js",
+      "status": 200,
+      "publicSha256": "decdc0227b37218fde80dcaa9a9b3bcc2fca47d9b536419629ec894be5441500",
+      "headSha256": "decdc0227b37218fde80dcaa9a9b3bcc2fca47d9b536419629ec894be5441500",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/track-duplicate.js",
+      "status": 200,
+      "publicSha256": "ecfcfc6fd2763da3c1fa9e28310a24728c2140656f3594366bc7ed790dc40982",
+      "headSha256": "ecfcfc6fd2763da3c1fa9e28310a24728c2140656f3594366bc7ed790dc40982",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/track-ui.js",
+      "status": 200,
+      "publicSha256": "2e120d814d1c9b2a47dbf130bb36c26201b8337f1167a064342b4e8256c45ce0",
+      "headSha256": "2e120d814d1c9b2a47dbf130bb36c26201b8337f1167a064342b4e8256c45ce0",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/transport-shortcuts.js",
+      "status": 200,
+      "publicSha256": "899cc3e445279190e382f7e5d04bf26c23369be6d3bab97dd0d4762ddfb43365",
+      "headSha256": "899cc3e445279190e382f7e5d04bf26c23369be6d3bab97dd0d4762ddfb43365",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/ui-controls.js",
+      "status": 200,
+      "publicSha256": "3131cbef67b0b10a20d4d24ef04e2281299b707d894247928595e8ea24fa3846",
+      "headSha256": "3131cbef67b0b10a20d4d24ef04e2281299b707d894247928595e8ea24fa3846",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/waveform.js",
+      "status": 200,
+      "publicSha256": "f21258633e30c23dd5c028733192164b88d88b48866715dd75e924948b7b1f32",
+      "headSha256": "f21258633e30c23dd5c028733192164b88d88b48866715dd75e924948b7b1f32",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/workspace-layout.js",
+      "status": 200,
+      "publicSha256": "4ad7e57c7dd57bef62e7bd4293d88861e7fb46799a7662757a4b4c04e349a949",
+      "headSha256": "4ad7e57c7dd57bef62e7bd4293d88861e7fb46799a7662757a4b4c04e349a949",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/workspace-ui.js",
+      "status": 200,
+      "publicSha256": "048db6a91d940ad22dd80d801a59d4abc78c78055cdd3f2fed3b8e438277c8fc",
+      "headSha256": "048db6a91d940ad22dd80d801a59d4abc78c78055cdd3f2fed3b8e438277c8fc",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "src/workspace.css",
+      "status": 200,
+      "publicSha256": "42673259e027c53e164f368961bdfbf156f6bdfbefa6a59cb7e92b7c94ec0c11",
+      "headSha256": "42673259e027c53e164f368961bdfbf156f6bdfbefa6a59cb7e92b7c94ec0c11",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "vendor/fflate/LICENSE.txt",
+      "status": 200,
+      "publicSha256": "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243",
+      "headSha256": "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "vendor/fflate/fflate.js",
+      "status": 200,
+      "publicSha256": "8cc1f687e0159e977addb6b85e274dbd11e622cf151f4fcb7b85d49622ea43e7",
+      "headSha256": "8cc1f687e0159e977addb6b85e274dbd11e622cf151f4fcb7b85d49622ea43e7",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "vendor/lamejs/LGPL-3.0.txt",
+      "status": 200,
+      "publicSha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+      "headSha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "vendor/lamejs/README.md",
+      "status": 200,
+      "publicSha256": "6a3d1350ade620d659af1ccc9d81cd8fe9e71276ac88e66cf0bbd5cb6ee0dba6",
+      "headSha256": "6a3d1350ade620d659af1ccc9d81cd8fe9e71276ac88e66cf0bbd5cb6ee0dba6",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "vendor/lamejs/UPSTREAM-LICENSE-NOTICE.txt",
+      "status": 200,
+      "publicSha256": "cd144ca132e3842b01f5ed2d6f3a32141e24a1cc15e115aa5f19a2294ce0a379",
+      "headSha256": "cd144ca132e3842b01f5ed2d6f3a32141e24a1cc15e115aa5f19a2294ce0a379",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    },
+    {
+      "path": "vendor/lamejs/lamejs.js",
+      "status": 200,
+      "publicSha256": "1c5f944911ccf2f6e29ab36c2e568363210ab16f50c0d76077060f40ecf91d28",
+      "headSha256": "1c5f944911ccf2f6e29ab36c2e568363210ab16f50c0d76077060f40ecf91d28",
+      "byteIdentical": true,
+      "equalAfterTextLfNormalization": true
+    }
+  ]
+}

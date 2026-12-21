@@ -1,0 +1,35 @@
+{"package":"QA-04 workspace UI acceptance","phase":"qa046/owner-final5/intelligent-production","origin":"http://127.0.0.1:62045","buildId":"2465c5180a9e77656085","fixtureRevision":"172b1103e1351512ff5bc8e55e5a038e6c068c7f89ea2953b2ac963867c4dce7","sourceRevision":"39e98033e07451c38af17c2dd6dc4ef498ff088b","edgePath":"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"}
+{"number":1,"detail":"Visible source loaded at 390x844"}
+{"number":2,"detail":"New Project via Project menu"}
+{"number":3,"detail":"Imported four-second stereo 1 kHz source via file picker"}
+{"number":4,"detail":"Both waveform handles, exact 0.25-3.75 s selection and zoom/fit"}
+{"number":5,"detail":"Gain/EQ changed during active preview without restarting source; A/B"}
+{"number":6,"detail":"Processed sample saved as new asset"}
+{"qa046":"The saved sample was organized in a user folder before creating both instruments."}
+{"number":7,"detail":"Created Rack from saved processed sample"}
+{"number":8,"detail":"Assigned original and processed assets to different stable pads"}
+{"number":9,"detail":"Four drum hits and pad preview through UI"}
+{"number":10,"detail":"Created Sampler from same saved processed sample"}
+{"number":11,"detail":"Touch-authored two-note melody and velocity editing"}
+{"number":12,"detail":"Independent Rack and Sampler clips arranged at beat zero"}
+{"number":13,"detail":"Selected beats 0-4 across both instrument tracks"}
+{"number":14,"detail":"Duplicated two-track section to beats 4-8"}
+{"number":15,"detail":"Recording track created, armed, one-bar count-in and backing selected"}
+{"number":16,"detail":"Synthetic 523.25 Hz microphone captured over backing, live meter, Stop & Save"}
+{"number":17,"detail":"Previewed, trimmed, faded, gained, moved and activated saved take; second count-in cancelled without losing take"}
+{"number":18,"detail":"Take mixed through selected-track mobile Mixer and EQ device"}
+{"qa046":"Sample Studio captured actual AudioWorklet PCM, retained its original, applied shared +12 dB gain, compared A/B and saved."}
+{"qa046":"Recording Studio saved a +12 dB derivative and switched original / processed through the actual take controls."}
+{"qa046":"120 BPM: two real microphone PCM captures and two UI instrument performances inferred 1 / 2 / 4 / 1 bars."}
+{"qa046":"Actual shorter Smart overdub retained four bars, Replace inferred one, and take Undo / Redo recovered the original events."}
+{"qa046":"Visible Loop Stop saved a very short Smart instrument take; Undo recovered the original four-bar part."}
+{"qa046":"Alternative three-bar microphone Replace ran automatic rhythmic preparation and Undo recovered the original two-bar layer."}
+{"qa046":"Audio refit previews original-derived PCM, cancels cleanly, and applies with Undo / Redo."}
+{"qa046":"Audio, Sampler and Drum Rack take/layer duplicates have scoped Undo."}
+{"qa046":"Selected transfer and Undo, then all five source layers copied into the same original Arrangement; Loop originals retained."}
+{"qa046":"The same authored Drum Rack now drives the Sampler compressor through the actual external sidechain controls."}
+{"qa046":"Actual Master waveform regenerated from committed render while playback continued."}
+{"number":19,"detail":"Mobile master modules, touch EQ, actual FFT 996.09375 Hz, live A/B and final analysis: -20.9 LUFS, -14.0 dBTP (4× estimate)"}
+{"number":20,"detail":"Downloaded and independently decoded mastered WAV/MP3; recorded-take contribution measured"}
+{"number":21,"detail":"Downloaded same-project .EHS: 5812417 bytes"}
+{"number":22,"detail":"Empty-origin assets, clip/pattern/take/effect/master settings, source PCM hashes and numerical render verified"}

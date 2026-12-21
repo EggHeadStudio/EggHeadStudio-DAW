@@ -1,0 +1,242 @@
+{
+  "build": "b1b0e94a9a1409242cf3",
+  "fixtureRevision": "7e179386a2af04ae7440c4c9d342d439f35cdee4d373e3ed446f3d69cbe5a568",
+  "result": {
+    "freeDuration": 0.7306666666666667,
+    "autoSyncFrames": 96000,
+    "liveMix": {
+      "frequencies": [
+        110,
+        180,
+        660,
+        523.25
+      ],
+      "maximum": [
+        0.10242834191704879,
+        0.1148374184734183,
+        0.11499422477914803,
+        0.21219998453866223
+      ],
+      "solo": [
+        0.07970198788422272,
+        0.07970198788422272
+      ],
+      "quiet": [
+        0.028133513771200123,
+        0.028133513771200123
+      ],
+      "panLeft": [
+        0.11272942221923951,
+        0
+      ],
+      "panRight": [
+        0,
+        0.11245515804970561
+      ],
+      "muted": [
+        0,
+        1.6198004333089126e-11
+      ],
+      "allFourSourcesAudible": true,
+      "gainPanMuteSolo": true
+    },
+    "overdubPreserved": true,
+    "replaceUndo": true,
+    "sourceFrequencies": [
+      110,
+      180,
+      660,
+      523.25
+    ],
+    "projectId": "6f89b4ce-01a0-472d-8c5d-f46153b4b2be",
+    "tracks": 4,
+    "notes": [
+      {
+        "id": "5b47c1f7-8f40-4260-8b17-8fd5d3ba9d0b",
+        "notes": 6
+      },
+      {
+        "id": "d06c9134-2b61-4088-9033-5dcd7e404dc8",
+        "notes": 2
+      },
+      {
+        "id": "9dc4dd44-0ef2-47b9-84b9-a1e97760a748",
+        "notes": 0
+      },
+      {
+        "id": "b1c8ced2-aee7-4234-a7b1-e4f04eb686dc",
+        "notes": 0
+      }
+    ],
+    "isolatedPeak": 0,
+    "transferredClips": 7,
+    "atomicUndoRedo": true,
+    "selectedTransfer": true,
+    "existingMaterialPreserved": true
+  },
+  "uiIsolationBefore": {
+    "waveform": {
+      "peak": 0,
+      "frames": 366031,
+      "explicitEmpty": true,
+      "actualSharedRenderer": true
+    },
+    "arrangementPeak": 7.433393361659834e-28,
+    "backingPeak": 3.0750204708189915e-36,
+    "outputs": [
+      {
+        "format": "wav",
+        "rms": 5.544097048971258e-8,
+        "peak": 2.1100419189679087e-7,
+        "seconds": 8.300020833333333
+      },
+      {
+        "format": "mp3",
+        "rms": 0,
+        "peak": 0,
+        "seconds": 8.333041666666666
+      }
+    ],
+    "thresholds": {
+      "renderPeak": 1e-8,
+      "livePeak": 0.000001,
+      "exportRms": 0.000001,
+      "exportPeak": 0.00001
+    }
+  },
+  "uiIsolationAfter": {
+    "waveform": {
+      "peak": 0,
+      "frames": 366031,
+      "explicitEmpty": true,
+      "actualSharedRenderer": true
+    },
+    "arrangementPeak": 0,
+    "backingPeak": 0,
+    "outputs": [
+      {
+        "format": "wav",
+        "rms": 5.549200693917407e-8,
+        "peak": 2.1089039137223153e-7,
+        "seconds": 8.300020833333333
+      },
+      {
+        "format": "mp3",
+        "rms": 0,
+        "peak": 0,
+        "seconds": 8.333041666666666
+      }
+    ],
+    "thresholds": {
+      "renderPeak": 1e-8,
+      "livePeak": 0.000001,
+      "exportRms": 0.000001,
+      "exportPeak": 0.00001
+    }
+  },
+  "rangeIsolationBefore": {
+    "masterRange": true,
+    "outputs": [
+      {
+        "format": "wav",
+        "rms": 5.5667325781581414e-8,
+        "peak": 2.1273211814332171e-7,
+        "seconds": 2.3
+      }
+    ]
+  },
+  "rangeIsolationAfter": {
+    "masterRange": true,
+    "outputs": [
+      {
+        "format": "wav",
+        "rms": 5.5386833289073334e-8,
+        "peak": 2.1258099991428026e-7,
+        "seconds": 2.3
+      }
+    ]
+  },
+  "isolationAfterReload": {
+    "frames": 366031,
+    "sampleRate": 44100,
+    "channels": 2,
+    "assets": 6,
+    "sourcePcmIdentical": true,
+    "maxError": 0,
+    "rmsError": 0,
+    "rms": 0,
+    "peak": 0,
+    "bitIdentical": true,
+    "maximumAllowedError": 0.0001,
+    "maximumAllowedRmsError": 0.000001
+  },
+  "reloadedPcm": {
+    "frames": 807030,
+    "sampleRate": 44100,
+    "channels": 2,
+    "assets": 6,
+    "sourcePcmIdentical": true,
+    "maxError": 0,
+    "rmsError": 0,
+    "rms": 0.08473932713806667,
+    "peak": 0.4438144266605377,
+    "bitIdentical": true,
+    "maximumAllowedError": 0.0001,
+    "maximumAllowedRmsError": 0.000001
+  },
+  "restoredPcm": {
+    "frames": 807030,
+    "sampleRate": 44100,
+    "channels": 2,
+    "assets": 6,
+    "sourcePcmIdentical": true,
+    "maxError": 0,
+    "rmsError": 0,
+    "rms": 0.08473932713806667,
+    "peak": 0.4438144266605377,
+    "bitIdentical": true,
+    "maximumAllowedError": 0.0001,
+    "maximumAllowedRmsError": 0.000001
+  },
+  "rawSources": [
+    {
+      "id": "95c3613d-3b7d-4748-83f2-319671ea4e9b",
+      "sha256": "074f614b9294dd49c024034bf0f55ccb3ec7a910c3cb77b8dcab05e341a26757",
+      "bytes": 96044
+    },
+    {
+      "id": "a22bc2a0-7fba-4c32-a257-15d6b7e0e29d",
+      "sha256": "d212f16ab9f6569f30e7bc0ab364486b030e9155dc9d094840ec30a1d11ebee6",
+      "bytes": 96044
+    },
+    {
+      "id": "fef62679-1f7a-4aad-8cd7-3a3d17ff61d6",
+      "sha256": "bdf72d2e198643b7e7cc3019e0eeba70fe010fc828464403783ac142720afc85",
+      "bytes": 96044
+    },
+    {
+      "id": "3d514b07-cbf8-45f5-a876-a5c4f0c441a4",
+      "sha256": "c88716982c16b877d65e0dcdf5a819d83fbbfbcb452b819b93f268d28827f06a",
+      "bytes": 384044
+    },
+    {
+      "id": "d908471d-9aa5-434c-a473-9d08c99e2861",
+      "sha256": "89938510e50021310cf8aed636fa14e3b85c22b3513ae600157612d605d7faf7",
+      "bytes": 140332
+    },
+    {
+      "id": "59878d7d-cf5a-4776-a82e-1c2edb2af434",
+      "sha256": "993e1da47a3472570e4d90d7e40e3bc4ad0d77614493e942b29a3264462d741b",
+      "bytes": 384044
+    }
+  ],
+  "sourceBytesIdentical": true,
+  "takeRemoval": {
+    "microphone": true,
+    "instrument": true,
+    "arrangementCopiesPreserved": true,
+    "unrelatedTracksPreserved": true
+  },
+  "archive": "Untitled_Project__.ehs",
+  "metadataIdentical": true
+}

@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-21T14:41:54.626508+00:00",
+  "currentLocalRuntime": "980e9dfdb7c6b08a8142",
+  "publicRuntime": "23978a0aa97cd76b3076",
+  "baseHead": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+  "dirtyUnpublishedWorktree": true,
+  "rootCause": "Raw text newline bytes changed the historical content fingerprint for the same QA-04.5 source; all 113 historical public files match the independent LF build.",
+  "finalNodeTests": 528,
+  "scopedSerialCommands": 6,
+  "fullPreparedParityFiles": 123,
+  "localHttpRequests": 124,
+  "newWorkflowRunOnGitHub": false,
+  "nativeLinuxParityRunLocally": false,
+  "historicalArtifactDownload": "401 - metadata audited, actual historical archive download unavailable",
+  "authenticatedPagesSettings": "Unauthenticated endpoint 404; not inferred to be misconfiguration",
+  "officialIconsUnchanged": {
+    "icons/apple-touch-icon.png": true,
+    "icons/icon-1024.png": true,
+    "icons/icon-192.png": true,
+    "icons/icon-512.png": true,
+    "icons/icon-maskable-512.png": true,
+    "icons/icon-preview.png": true
+  },
+  "stagedIndexEmpty": true,
+  "documentationLinksPass": true,
+  "publication": "No commit/push/workflow dispatch/deployment/settings mutation/user storage clearing/forced user worker activation/QA-05",
+  "previousAcceptance": "owner-final5 remains its original 2465 build; no prior full regression or screenshot set was relabelled"
+}

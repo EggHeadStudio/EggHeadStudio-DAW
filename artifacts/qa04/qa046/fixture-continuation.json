@@ -1,0 +1,14 @@
+{
+  "previousRun": "final6",
+  "continuationRun": "final7",
+  "runtimeChanged": false,
+  "changedFixture": [
+    "tests/ui-studio-transform-host.js"
+  ],
+  "beforeSha256": "3a8c672fe94cae4d1a23c2d88efe1a058b52f0495884fb849a973c34f26845cf",
+  "afterSha256": "50ddf77e65b6f60cb3bdda286cfb5fb57a3fc94a8733b29cfbfef1bdf5b4c3d1",
+  "reason": "Old transform fixture dereferenced transportLoop.end. Live Loop now uses an absolute continuous clock; assert null transportLoop and actual 12/3-bar musical cycle labels separately. Actual PCM continuity, no source stops, click intervals and original numerical thresholds remain unchanged.",
+  "failedEvidence": "final6/transform/evidence.json",
+  "rerunEvidence": "final7/transform/evidence.json",
+  "historicalSupersededBy": "Full final8 frozen-source run on e0f186ea84326ba602a2; this file records the earlier final6/final7 fixture correction only."
+}

@@ -1,0 +1,623 @@
+{
+  "files": [
+    {
+      "path": "acoustics/changing-delay-desired.wav",
+      "bytes": 576044,
+      "sha256": "d850c12f0e21b0ab4bc17b475d7af470fc3407a657431f0fce84816130f17ab9",
+      "canonical": "final8/acoustics/linear-desired.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "acoustics/changing-delay-mixture.wav",
+      "bytes": 576044,
+      "sha256": "d7282536d6e4dc61b87b52011ba4d1b1b38ce2e5994af8a9287de075dd4fc341",
+      "canonical": "final8/acoustics/changing-delay-mixture.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "acoustics/changing-delay-processed.wav",
+      "bytes": 576044,
+      "sha256": "c71f907d107c29dbbb4b20cdd4a3720cbcf996cb1d49715de83c9bd45263ed36",
+      "canonical": "final8/acoustics/changing-delay-processed.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "acoustics/changing-delay-reference.wav",
+      "bytes": 576044,
+      "sha256": "1a3a54d209adffc06bfee70c84a954b03c27e014a265ffd3a6462cca4623248c",
+      "canonical": "final8/acoustics/linear-reference.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "acoustics/linear-desired.wav",
+      "bytes": 576044,
+      "sha256": "d850c12f0e21b0ab4bc17b475d7af470fc3407a657431f0fce84816130f17ab9",
+      "canonical": "final8/acoustics/linear-desired.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "acoustics/linear-mixture.wav",
+      "bytes": 576044,
+      "sha256": "f441072854c62b60d3ced7f16f7df0c1e653dfc49bf5397686f954b7a96b0aef",
+      "canonical": "final8/acoustics/linear-mixture.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "acoustics/linear-processed.wav",
+      "bytes": 576044,
+      "sha256": "9a6334bce08e25fdd7ee5be4ce4563cdfce4b40d1d74957ef3588338910a4c4e",
+      "canonical": "final8/acoustics/linear-processed.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "acoustics/linear-reference.wav",
+      "bytes": 576044,
+      "sha256": "1a3a54d209adffc06bfee70c84a954b03c27e014a265ffd3a6462cca4623248c",
+      "canonical": "final8/acoustics/linear-reference.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "sync/corrected.wav",
+      "bytes": 1920044,
+      "sha256": "01d7bdb0aabfd1feee313f20c9d766c8088e09f7a6cf5935e8458f229728836d",
+      "canonical": "final8/sync/corrected.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "sync/original.wav",
+      "bytes": 1920044,
+      "sha256": "1b119bb13a1b4c65bf910e5b0b1af5311d846a566fac705c5d69130e7b53a3cf",
+      "canonical": "final8/sync/original.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "candidate1/acoustics/changing-delay-desired.wav",
+      "bytes": 576044,
+      "sha256": "d850c12f0e21b0ab4bc17b475d7af470fc3407a657431f0fce84816130f17ab9",
+      "canonical": "final8/acoustics/linear-desired.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "candidate1/acoustics/changing-delay-mixture.wav",
+      "bytes": 576044,
+      "sha256": "d7282536d6e4dc61b87b52011ba4d1b1b38ce2e5994af8a9287de075dd4fc341",
+      "canonical": "final8/acoustics/changing-delay-mixture.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "candidate1/acoustics/changing-delay-processed.wav",
+      "bytes": 576044,
+      "sha256": "c71f907d107c29dbbb4b20cdd4a3720cbcf996cb1d49715de83c9bd45263ed36",
+      "canonical": "final8/acoustics/changing-delay-processed.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "candidate1/acoustics/changing-delay-reference.wav",
+      "bytes": 576044,
+      "sha256": "1a3a54d209adffc06bfee70c84a954b03c27e014a265ffd3a6462cca4623248c",
+      "canonical": "final8/acoustics/linear-reference.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "candidate1/acoustics/linear-desired.wav",
+      "bytes": 576044,
+      "sha256": "d850c12f0e21b0ab4bc17b475d7af470fc3407a657431f0fce84816130f17ab9",
+      "canonical": "final8/acoustics/linear-desired.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "candidate1/acoustics/linear-mixture.wav",
+      "bytes": 576044,
+      "sha256": "f441072854c62b60d3ced7f16f7df0c1e653dfc49bf5397686f954b7a96b0aef",
+      "canonical": "final8/acoustics/linear-mixture.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "candidate1/acoustics/linear-processed.wav",
+      "bytes": 576044,
+      "sha256": "9a6334bce08e25fdd7ee5be4ce4563cdfce4b40d1d74957ef3588338910a4c4e",
+      "canonical": "final8/acoustics/linear-processed.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "candidate1/acoustics/linear-reference.wav",
+      "bytes": 576044,
+      "sha256": "1a3a54d209adffc06bfee70c84a954b03c27e014a265ffd3a6462cca4623248c",
+      "canonical": "final8/acoustics/linear-reference.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "candidate1/sync/corrected.wav",
+      "bytes": 1920044,
+      "sha256": "01d7bdb0aabfd1feee313f20c9d766c8088e09f7a6cf5935e8458f229728836d",
+      "canonical": "final8/sync/corrected.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "candidate1/sync/original.wav",
+      "bytes": 1920044,
+      "sha256": "1b119bb13a1b4c65bf910e5b0b1af5311d846a566fac705c5d69130e7b53a3cf",
+      "canonical": "final8/sync/original.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final/acoustics/changing-delay-desired.wav",
+      "bytes": 576044,
+      "sha256": "d850c12f0e21b0ab4bc17b475d7af470fc3407a657431f0fce84816130f17ab9",
+      "canonical": "final8/acoustics/linear-desired.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final/acoustics/changing-delay-mixture.wav",
+      "bytes": 576044,
+      "sha256": "d7282536d6e4dc61b87b52011ba4d1b1b38ce2e5994af8a9287de075dd4fc341",
+      "canonical": "final8/acoustics/changing-delay-mixture.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final/acoustics/changing-delay-processed.wav",
+      "bytes": 576044,
+      "sha256": "c71f907d107c29dbbb4b20cdd4a3720cbcf996cb1d49715de83c9bd45263ed36",
+      "canonical": "final8/acoustics/changing-delay-processed.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final/acoustics/changing-delay-reference.wav",
+      "bytes": 576044,
+      "sha256": "1a3a54d209adffc06bfee70c84a954b03c27e014a265ffd3a6462cca4623248c",
+      "canonical": "final8/acoustics/linear-reference.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final/acoustics/linear-desired.wav",
+      "bytes": 576044,
+      "sha256": "d850c12f0e21b0ab4bc17b475d7af470fc3407a657431f0fce84816130f17ab9",
+      "canonical": "final8/acoustics/linear-desired.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final/acoustics/linear-mixture.wav",
+      "bytes": 576044,
+      "sha256": "f441072854c62b60d3ced7f16f7df0c1e653dfc49bf5397686f954b7a96b0aef",
+      "canonical": "final8/acoustics/linear-mixture.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final/acoustics/linear-processed.wav",
+      "bytes": 576044,
+      "sha256": "9a6334bce08e25fdd7ee5be4ce4563cdfce4b40d1d74957ef3588338910a4c4e",
+      "canonical": "final8/acoustics/linear-processed.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final/acoustics/linear-reference.wav",
+      "bytes": 576044,
+      "sha256": "1a3a54d209adffc06bfee70c84a954b03c27e014a265ffd3a6462cca4623248c",
+      "canonical": "final8/acoustics/linear-reference.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final/sync/corrected.wav",
+      "bytes": 1920044,
+      "sha256": "01d7bdb0aabfd1feee313f20c9d766c8088e09f7a6cf5935e8458f229728836d",
+      "canonical": "final8/sync/corrected.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final/sync/original.wav",
+      "bytes": 1920044,
+      "sha256": "1b119bb13a1b4c65bf910e5b0b1af5311d846a566fac705c5d69130e7b53a3cf",
+      "canonical": "final8/sync/original.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final2/acoustics/changing-delay-desired.wav",
+      "bytes": 576044,
+      "sha256": "d850c12f0e21b0ab4bc17b475d7af470fc3407a657431f0fce84816130f17ab9",
+      "canonical": "final8/acoustics/linear-desired.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final2/acoustics/changing-delay-mixture.wav",
+      "bytes": 576044,
+      "sha256": "d7282536d6e4dc61b87b52011ba4d1b1b38ce2e5994af8a9287de075dd4fc341",
+      "canonical": "final8/acoustics/changing-delay-mixture.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final2/acoustics/changing-delay-processed.wav",
+      "bytes": 576044,
+      "sha256": "c71f907d107c29dbbb4b20cdd4a3720cbcf996cb1d49715de83c9bd45263ed36",
+      "canonical": "final8/acoustics/changing-delay-processed.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final2/acoustics/changing-delay-reference.wav",
+      "bytes": 576044,
+      "sha256": "1a3a54d209adffc06bfee70c84a954b03c27e014a265ffd3a6462cca4623248c",
+      "canonical": "final8/acoustics/linear-reference.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final2/acoustics/linear-desired.wav",
+      "bytes": 576044,
+      "sha256": "d850c12f0e21b0ab4bc17b475d7af470fc3407a657431f0fce84816130f17ab9",
+      "canonical": "final8/acoustics/linear-desired.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final2/acoustics/linear-mixture.wav",
+      "bytes": 576044,
+      "sha256": "f441072854c62b60d3ced7f16f7df0c1e653dfc49bf5397686f954b7a96b0aef",
+      "canonical": "final8/acoustics/linear-mixture.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final2/acoustics/linear-processed.wav",
+      "bytes": 576044,
+      "sha256": "9a6334bce08e25fdd7ee5be4ce4563cdfce4b40d1d74957ef3588338910a4c4e",
+      "canonical": "final8/acoustics/linear-processed.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final2/acoustics/linear-reference.wav",
+      "bytes": 576044,
+      "sha256": "1a3a54d209adffc06bfee70c84a954b03c27e014a265ffd3a6462cca4623248c",
+      "canonical": "final8/acoustics/linear-reference.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final2/sync/corrected.wav",
+      "bytes": 1920044,
+      "sha256": "01d7bdb0aabfd1feee313f20c9d766c8088e09f7a6cf5935e8458f229728836d",
+      "canonical": "final8/sync/corrected.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final2/sync/original.wav",
+      "bytes": 1920044,
+      "sha256": "1b119bb13a1b4c65bf910e5b0b1af5311d846a566fac705c5d69130e7b53a3cf",
+      "canonical": "final8/sync/original.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final3/acoustics/changing-delay-desired.wav",
+      "bytes": 576044,
+      "sha256": "d850c12f0e21b0ab4bc17b475d7af470fc3407a657431f0fce84816130f17ab9",
+      "canonical": "final8/acoustics/linear-desired.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final3/acoustics/changing-delay-mixture.wav",
+      "bytes": 576044,
+      "sha256": "d7282536d6e4dc61b87b52011ba4d1b1b38ce2e5994af8a9287de075dd4fc341",
+      "canonical": "final8/acoustics/changing-delay-mixture.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final3/acoustics/changing-delay-processed.wav",
+      "bytes": 576044,
+      "sha256": "c71f907d107c29dbbb4b20cdd4a3720cbcf996cb1d49715de83c9bd45263ed36",
+      "canonical": "final8/acoustics/changing-delay-processed.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final3/acoustics/changing-delay-reference.wav",
+      "bytes": 576044,
+      "sha256": "1a3a54d209adffc06bfee70c84a954b03c27e014a265ffd3a6462cca4623248c",
+      "canonical": "final8/acoustics/linear-reference.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final3/acoustics/linear-desired.wav",
+      "bytes": 576044,
+      "sha256": "d850c12f0e21b0ab4bc17b475d7af470fc3407a657431f0fce84816130f17ab9",
+      "canonical": "final8/acoustics/linear-desired.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final3/acoustics/linear-mixture.wav",
+      "bytes": 576044,
+      "sha256": "f441072854c62b60d3ced7f16f7df0c1e653dfc49bf5397686f954b7a96b0aef",
+      "canonical": "final8/acoustics/linear-mixture.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final3/acoustics/linear-processed.wav",
+      "bytes": 576044,
+      "sha256": "9a6334bce08e25fdd7ee5be4ce4563cdfce4b40d1d74957ef3588338910a4c4e",
+      "canonical": "final8/acoustics/linear-processed.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final3/acoustics/linear-reference.wav",
+      "bytes": 576044,
+      "sha256": "1a3a54d209adffc06bfee70c84a954b03c27e014a265ffd3a6462cca4623248c",
+      "canonical": "final8/acoustics/linear-reference.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final3/sync/corrected.wav",
+      "bytes": 1920044,
+      "sha256": "01d7bdb0aabfd1feee313f20c9d766c8088e09f7a6cf5935e8458f229728836d",
+      "canonical": "final8/sync/corrected.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final3/sync/original.wav",
+      "bytes": 1920044,
+      "sha256": "1b119bb13a1b4c65bf910e5b0b1af5311d846a566fac705c5d69130e7b53a3cf",
+      "canonical": "final8/sync/original.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final4/acoustics/changing-delay-desired.wav",
+      "bytes": 576044,
+      "sha256": "d850c12f0e21b0ab4bc17b475d7af470fc3407a657431f0fce84816130f17ab9",
+      "canonical": "final8/acoustics/linear-desired.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final4/acoustics/changing-delay-mixture.wav",
+      "bytes": 576044,
+      "sha256": "d7282536d6e4dc61b87b52011ba4d1b1b38ce2e5994af8a9287de075dd4fc341",
+      "canonical": "final8/acoustics/changing-delay-mixture.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final4/acoustics/changing-delay-processed.wav",
+      "bytes": 576044,
+      "sha256": "c71f907d107c29dbbb4b20cdd4a3720cbcf996cb1d49715de83c9bd45263ed36",
+      "canonical": "final8/acoustics/changing-delay-processed.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final4/acoustics/changing-delay-reference.wav",
+      "bytes": 576044,
+      "sha256": "1a3a54d209adffc06bfee70c84a954b03c27e014a265ffd3a6462cca4623248c",
+      "canonical": "final8/acoustics/linear-reference.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final4/acoustics/linear-desired.wav",
+      "bytes": 576044,
+      "sha256": "d850c12f0e21b0ab4bc17b475d7af470fc3407a657431f0fce84816130f17ab9",
+      "canonical": "final8/acoustics/linear-desired.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final4/acoustics/linear-mixture.wav",
+      "bytes": 576044,
+      "sha256": "f441072854c62b60d3ced7f16f7df0c1e653dfc49bf5397686f954b7a96b0aef",
+      "canonical": "final8/acoustics/linear-mixture.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final4/acoustics/linear-processed.wav",
+      "bytes": 576044,
+      "sha256": "9a6334bce08e25fdd7ee5be4ce4563cdfce4b40d1d74957ef3588338910a4c4e",
+      "canonical": "final8/acoustics/linear-processed.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final4/acoustics/linear-reference.wav",
+      "bytes": 576044,
+      "sha256": "1a3a54d209adffc06bfee70c84a954b03c27e014a265ffd3a6462cca4623248c",
+      "canonical": "final8/acoustics/linear-reference.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final4/sync/corrected.wav",
+      "bytes": 1920044,
+      "sha256": "01d7bdb0aabfd1feee313f20c9d766c8088e09f7a6cf5935e8458f229728836d",
+      "canonical": "final8/sync/corrected.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final4/sync/original.wav",
+      "bytes": 1920044,
+      "sha256": "1b119bb13a1b4c65bf910e5b0b1af5311d846a566fac705c5d69130e7b53a3cf",
+      "canonical": "final8/sync/original.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final5/acoustics/changing-delay-desired.wav",
+      "bytes": 576044,
+      "sha256": "d850c12f0e21b0ab4bc17b475d7af470fc3407a657431f0fce84816130f17ab9",
+      "canonical": "final8/acoustics/linear-desired.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final5/acoustics/changing-delay-mixture.wav",
+      "bytes": 576044,
+      "sha256": "d7282536d6e4dc61b87b52011ba4d1b1b38ce2e5994af8a9287de075dd4fc341",
+      "canonical": "final8/acoustics/changing-delay-mixture.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final5/acoustics/changing-delay-processed.wav",
+      "bytes": 576044,
+      "sha256": "c71f907d107c29dbbb4b20cdd4a3720cbcf996cb1d49715de83c9bd45263ed36",
+      "canonical": "final8/acoustics/changing-delay-processed.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final5/acoustics/changing-delay-reference.wav",
+      "bytes": 576044,
+      "sha256": "1a3a54d209adffc06bfee70c84a954b03c27e014a265ffd3a6462cca4623248c",
+      "canonical": "final8/acoustics/linear-reference.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final5/acoustics/linear-desired.wav",
+      "bytes": 576044,
+      "sha256": "d850c12f0e21b0ab4bc17b475d7af470fc3407a657431f0fce84816130f17ab9",
+      "canonical": "final8/acoustics/linear-desired.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final5/acoustics/linear-mixture.wav",
+      "bytes": 576044,
+      "sha256": "f441072854c62b60d3ced7f16f7df0c1e653dfc49bf5397686f954b7a96b0aef",
+      "canonical": "final8/acoustics/linear-mixture.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final5/acoustics/linear-processed.wav",
+      "bytes": 576044,
+      "sha256": "9a6334bce08e25fdd7ee5be4ce4563cdfce4b40d1d74957ef3588338910a4c4e",
+      "canonical": "final8/acoustics/linear-processed.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final5/acoustics/linear-reference.wav",
+      "bytes": 576044,
+      "sha256": "1a3a54d209adffc06bfee70c84a954b03c27e014a265ffd3a6462cca4623248c",
+      "canonical": "final8/acoustics/linear-reference.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final5/sync/corrected.wav",
+      "bytes": 1920044,
+      "sha256": "01d7bdb0aabfd1feee313f20c9d766c8088e09f7a6cf5935e8458f229728836d",
+      "canonical": "final8/sync/corrected.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "final5/sync/original.wav",
+      "bytes": 1920044,
+      "sha256": "1b119bb13a1b4c65bf910e5b0b1af5311d846a566fac705c5d69130e7b53a3cf",
+      "canonical": "final8/sync/original.wav",
+      "reason": "Byte-identical repeat of retained final-candidate fixture WAV"
+    },
+    {
+      "path": "development1/intelligence/smart-production.ehs",
+      "bytes": 4201378,
+      "sha256": "59e082829e190b97e8007ef28aac79df6e9f26be9abddbdd8816c658bd9f6d5e",
+      "canonical": "final8/intelligent-production/production.ehs",
+      "reason": "Superseded generated test-song archive; original run JSON/logs/screenshots retained, current archive retained. Not byte-identical."
+    },
+    {
+      "path": "final2/intelligent-production/production.ehs",
+      "bytes": 5376625,
+      "sha256": "9b6e4fa48dcb7c9996f7c3d0e5f76d737e511eecd9eac8c568df97bca56d836a",
+      "canonical": "final8/intelligent-production/production.ehs",
+      "reason": "Superseded generated test-song archive; original run JSON/logs/screenshots retained, current archive retained. Not byte-identical."
+    },
+    {
+      "path": "final3/intelligent-production/production.ehs",
+      "bytes": 5815517,
+      "sha256": "2292a8d165e291b21cecab7eabd178ef828653cf3ab6d7d46796986a64e04b6a",
+      "canonical": "final8/intelligent-production/production.ehs",
+      "reason": "Superseded generated test-song archive; original run JSON/logs/screenshots retained, current archive retained. Not byte-identical."
+    },
+    {
+      "path": "final5/intelligent-production/production.ehs",
+      "bytes": 5813731,
+      "sha256": "e1c185108fed5072326671a7acfadf09eec19033699350348abd15a7550a15fe",
+      "canonical": "final8/intelligent-production/production.ehs",
+      "reason": "Superseded generated test-song archive; original run JSON/logs/screenshots retained, current archive retained. Not byte-identical."
+    },
+    {
+      "path": "diagnostic-mobile-scroll/journeys/production.ehs",
+      "bytes": 1846049,
+      "sha256": "97b53d63979a0a5e1f62f84eeb749642f5ab1fa7b0c1afeac2a0de09c5d9ba59",
+      "canonical": "final8/intelligent-production/production.ehs",
+      "reason": "Superseded generated earlier-run project; logs/JSON/images retained. Not byte-identical to current complete song."
+    },
+    {
+      "path": "final6/acoustics/changing-delay-desired.wav",
+      "bytes": 576044,
+      "sha256": "d850c12f0e21b0ab4bc17b475d7af470fc3407a657431f0fce84816130f17ab9",
+      "canonical": "final8/acoustics/linear-desired.wav",
+      "reason": "Byte-identical repeat of retained final8 fixture WAV"
+    },
+    {
+      "path": "final6/acoustics/changing-delay-mixture.wav",
+      "bytes": 576044,
+      "sha256": "d7282536d6e4dc61b87b52011ba4d1b1b38ce2e5994af8a9287de075dd4fc341",
+      "canonical": "final8/acoustics/changing-delay-mixture.wav",
+      "reason": "Byte-identical repeat of retained final8 fixture WAV"
+    },
+    {
+      "path": "final6/acoustics/changing-delay-processed.wav",
+      "bytes": 576044,
+      "sha256": "c71f907d107c29dbbb4b20cdd4a3720cbcf996cb1d49715de83c9bd45263ed36",
+      "canonical": "final8/acoustics/changing-delay-processed.wav",
+      "reason": "Byte-identical repeat of retained final8 fixture WAV"
+    },
+    {
+      "path": "final6/acoustics/changing-delay-reference.wav",
+      "bytes": 576044,
+      "sha256": "1a3a54d209adffc06bfee70c84a954b03c27e014a265ffd3a6462cca4623248c",
+      "canonical": "final8/acoustics/linear-reference.wav",
+      "reason": "Byte-identical repeat of retained final8 fixture WAV"
+    },
+    {
+      "path": "final6/acoustics/linear-desired.wav",
+      "bytes": 576044,
+      "sha256": "d850c12f0e21b0ab4bc17b475d7af470fc3407a657431f0fce84816130f17ab9",
+      "canonical": "final8/acoustics/linear-desired.wav",
+      "reason": "Byte-identical repeat of retained final8 fixture WAV"
+    },
+    {
+      "path": "final6/acoustics/linear-mixture.wav",
+      "bytes": 576044,
+      "sha256": "f441072854c62b60d3ced7f16f7df0c1e653dfc49bf5397686f954b7a96b0aef",
+      "canonical": "final8/acoustics/linear-mixture.wav",
+      "reason": "Byte-identical repeat of retained final8 fixture WAV"
+    },
+    {
+      "path": "final6/acoustics/linear-processed.wav",
+      "bytes": 576044,
+      "sha256": "9a6334bce08e25fdd7ee5be4ce4563cdfce4b40d1d74957ef3588338910a4c4e",
+      "canonical": "final8/acoustics/linear-processed.wav",
+      "reason": "Byte-identical repeat of retained final8 fixture WAV"
+    },
+    {
+      "path": "final6/acoustics/linear-reference.wav",
+      "bytes": 576044,
+      "sha256": "1a3a54d209adffc06bfee70c84a954b03c27e014a265ffd3a6462cca4623248c",
+      "canonical": "final8/acoustics/linear-reference.wav",
+      "reason": "Byte-identical repeat of retained final8 fixture WAV"
+    },
+    {
+      "path": "final6/intelligence/smart-production.ehs",
+      "bytes": 4214778,
+      "sha256": "40491183f0020cb1a97b5dd560b8fcdd397dfa926d04425245bd499d7de05c2e",
+      "canonical": "final8/intelligent-production/production.ehs",
+      "reason": "Superseded generated earlier-run project; logs/JSON/images retained. Not byte-identical to current complete song."
+    },
+    {
+      "path": "final6/intelligent-production/production.ehs",
+      "bytes": 5824243,
+      "sha256": "a711b1e6157af882deb505f3a1eac6258afdbc4f4c1f62bf90bb059affe0fe4d",
+      "canonical": "final8/intelligent-production/production.ehs",
+      "reason": "Superseded generated earlier-run project; logs/JSON/images retained. Not byte-identical to current complete song."
+    },
+    {
+      "path": "final6/sync/corrected.wav",
+      "bytes": 1920044,
+      "sha256": "01d7bdb0aabfd1feee313f20c9d766c8088e09f7a6cf5935e8458f229728836d",
+      "canonical": "final8/sync/corrected.wav",
+      "reason": "Byte-identical repeat of retained final8 fixture WAV"
+    },
+    {
+      "path": "final6/sync/original.wav",
+      "bytes": 1920044,
+      "sha256": "1b119bb13a1b4c65bf910e5b0b1af5311d846a566fac705c5d69130e7b53a3cf",
+      "canonical": "final8/sync/original.wav",
+      "reason": "Byte-identical repeat of retained final8 fixture WAV"
+    },
+    {
+      "path": "final7/journeys/production.ehs",
+      "bytes": 1848087,
+      "sha256": "a1817663abd99350518c2e6ba9815cb8741fbe5484e29d063511d7508f4fe39b",
+      "canonical": "final8/intelligent-production/production.ehs",
+      "reason": "Superseded generated earlier-run project; logs/JSON/images retained. Not byte-identical to current complete song."
+    }
+  ],
+  "bytesRemoved": 102527928,
+  "scope": "Only generated QA046 intermediate binary files. No user source, recordings or failed-run logs/images removed.",
+  "status": "Listed generated intermediate binaries removed after final8 success; all referenced canonical current artifacts retained."
+}

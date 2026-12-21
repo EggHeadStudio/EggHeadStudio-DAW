@@ -1,0 +1,344 @@
+/* QA-04 production hierarchy. Musical geometry and parameter state remain in
+   their existing components; these rules govern the surrounding workspace. */
+.global-header{background:#1b222b;border-bottom-color:#36414d}
+.primary:hover{background:#b4f2e4;color:#10231f;border-color:#b4f2e4}
+.workspace .arrangement-loop>span{color:#e0e8f2}
+.workspace .track-select{color:var(--text)!important}
+.drum-trigger>small{color:#c7d4e3}
+.global-header .transport button{min-width:34px}
+#app>nav[aria-label=Workspaces]{padding-block:3px;gap:3px;background:#171d25}
+#app>nav[aria-label=Workspaces] button{min-height:34px;padding-inline:12px;color:var(--text-secondary)}
+#app>nav[aria-label=Workspaces] [aria-current=page]{color:var(--accent);background:#253a3e}
+.project-storage-help{line-height:1.5;color:var(--text-secondary);padding:4px 2px 8px;border-bottom:1px solid var(--border-subtle)}
+.studio{max-width:1480px;padding:16px 20px}
+.section-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.section-title h2{font-size:20px;margin:0;margin-right:auto;line-height:1.3}
+.section-title>p{flex-basis:100%;margin:0;line-height:1.45;font-size:12px}
+.section-title>button{margin:0}
+.workflow-stage{border:0;border-top:1px solid var(--border-subtle);background:transparent;padding:12px 0;margin:8px 0}
+.workflow-stage>h3{font-size:12px;margin-bottom:8px;letter-spacing:.03em}
+.workflow-nav{padding:4px;gap:4px;background:var(--surface);border:1px solid var(--border-subtle);overflow-x:auto;flex-wrap:nowrap}
+.workflow-nav button{white-space:nowrap;flex:none;min-height:34px}
+.workflow-nav button:hover{color:var(--accent)}
+.sample-preview-dock{position:sticky;top:0;z-index:10;background:var(--surface)!important;border:1px solid var(--border-subtle);padding:8px 12px}
+.sample-preview-dock>h3{display:none}
+.sample-preview-dock .sample-playback{margin:0;border:0;padding:0;background:transparent}
+.sample-studio .sample-processing,.sample-studio .sample-fx{margin-block:8px}
+.sample-studio .sample-wave{height:210px}
+.pattern-controls{gap:8px;padding:8px 10px;margin:8px 0;border:0;border-left:3px solid var(--track-sampler);background:var(--surface)}
+.pattern-controls label{font-size:11px}
+.pattern-controls>strong{flex-basis:100%;font-size:12px}
+.pattern-metadata{position:relative}
+.pattern-metadata>summary{font-size:11px;min-height:34px;padding:8px}
+.pattern-metadata>div{display:grid;gap:8px;padding:10px;background:var(--surface-raised);border:1px solid var(--border-subtle)}
+.pattern-metadata[open]>div{position:absolute;z-index:18;top:100%;left:0;min-width:220px;max-width:calc(100vw - 32px)}
+.pattern-metadata label{display:grid;gap:5px}
+.performance-pad-grid{grid-template-columns:repeat(var(--performance-columns,4),minmax(0,1fr))}
+.performance-small-bank{min-height:220px;max-height:48dvh;max-width:640px}
+.performance-small-bank .performance-pad{min-height:160px}
+.piano-editor{margin-top:8px}
+.piano-tool-group{padding:4px 0}
+.piano-toolbar{gap:6px;padding:6px;background:var(--surface);border:1px solid var(--border-subtle)}
+.instrument-source-tools,.instrument-tone-tools,.pad-inspector-disclosure{margin:10px 0}
+.instrument-source-tools>summary,.instrument-tone-tools>summary,.pad-inspector-disclosure>summary{font-size:12px}
+.instrument-source-tools .sample-source{margin:0;border-top:0}
+.sampler-fx{margin:0}
+.sequencer-workspace{margin-top:12px}
+.sequencer-workspace>h3{display:flex;gap:10px;align-items:baseline;margin:8px 0;font-size:14px}
+.sequencer-workspace .drum-tools{padding:6px;background:var(--surface);margin-bottom:6px}
+.drum-pad .drum-trigger{border-left:3px solid var(--track-drums)}
+.drum-trigger.pad-selected{box-shadow:inset 0 0 0 1px var(--track-drums)}
+.drum-pad:has(small){min-width:0}
+.drum-pad small{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.recording-studio .recording-controls{background:#202a35;border:1px solid #536775;box-shadow:0 3px 8px #0004}
+.recording-studio .recording-controls:has(#studioStop:not(:disabled)){border-left:4px solid #ed8f9e}
+.recording-studio .workflow-instruction{font-size:13px}
+.recording-studio .recording-options{gap:10px;padding-block:8px}
+.master-wave-panel,.master-monitor-panel,.export-card,.release-package-card{border-radius:5px!important;box-shadow:none}
+.export-scope{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-left:3px solid var(--blue);background:#1b2b3c;margin:0 0 12px}
+.export-scope>div{display:grid;gap:4px;flex:1;min-width:180px}
+.export-scope strong{font-size:13px}
+.export-scope span{font-size:12px;color:var(--text-secondary)}
+.export-scope button{min-height:36px}
+.export-studio .section-title>p{max-width:70ch}
+.loop-studio-pro{max-width:1600px;gap:10px}
+.loop-studio-pro .loop-studio-heading{padding:0 0 10px;background:transparent;border:0;border-bottom:1px solid var(--border-subtle)}
+.loop-studio-pro .loop-studio-heading h2{font-size:21px}
+.loop-studio-pro .loop-studio-heading p:not(.eyebrow){font-size:12px;margin:0}
+.loop-studio-pro .loop-transport{background:var(--surface);border-radius:5px;padding:10px;gap:6px}
+.loop-notification:empty{display:none}
+.loop-backing{margin:0;padding:0;border:0!important}
+.loop-studio-pro .loop-card{border-radius:6px;box-shadow:none;padding:12px;gap:8px}
+.loop-studio-pro .loop-card-header{grid-template-columns:minmax(0,1fr) 100px minmax(100px,.65fr);gap:10px;min-height:104px;padding:0 0 8px;background:transparent}
+.loop-studio-pro .loop-card-heading{min-width:0;gap:5px}
+.loop-studio-pro .loop-card-heading strong{font-size:14px;overflow-wrap:normal;word-break:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loop-studio-pro .loop-ring{width:100px;height:100px}
+.loop-studio-pro .loop-card-state{min-width:0;font-size:11px}
+.loop-card-state [data-loop-phase]{white-space:normal;text-align:right}
+.loop-studio-pro .loop-card-actions{gap:6px}
+.loop-studio-pro .loop-card-actions button{margin:0}
+.loop-transfer-choice{display:flex!important;align-items:center;gap:6px;font-size:11px;color:var(--text-secondary)}
+.loop-studio-pro .loop-card-settings{padding-top:0}
+.loop-card-settings summary{font-size:11px;background:transparent;border-color:var(--border-subtle)}
+.loop-primary-settings{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px}
+.loop-primary-settings label{display:flex;align-items:center;gap:6px}
+.loop-card[data-capturing=true]{border-color:#e695a3!important}
+.loop-card[data-capturing=true] .loop-card-actions{position:sticky;top:0;z-index:12;background:#202630;padding:8px;border:1px solid #986671}
+.loop-add,.loop-transfer-all{border-radius:5px!important;padding:10px!important;background:var(--surface)}
+.loop-studio-pro .loop-sync-note{margin:0;font-size:11px}
+button:disabled{cursor:default}
+/* Authoritative aria/native state supplies the same visual language across workspaces. */
+button[aria-pressed=false]{border-color:var(--border-subtle);background:#252d37;color:var(--text)}
+button[aria-pressed=true]{border-color:#64cfc2;background:#21483f;color:#e5fff9;box-shadow:inset 0 -2px #64cfc2}
+button[aria-pressed]::before{content:'';display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#89939c}
+button[aria-pressed=true]::before{background:#75e6d0}
+button:disabled{opacity:.5;box-shadow:none}
+input[type=checkbox]{accent-color:#64cfc2}
+.loop-layer-title{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.loop-layer-title button{flex:none;min-width:44px;min-height:44px;padding:0;font-size:24px}
+.loop-layer-title strong{min-width:0}
+.loop-add-choices{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-top:10px}
+.loop-add>summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.loop-history{display:flex;gap:6px}
+.loop-layer-dialog button{display:block;width:100%;min-height:44px;margin-top:8px}
+.track-menu-trigger{flex:none;min-width:32px;min-height:32px;padding:0;font-size:23px;line-height:1}
+.track-action-dialog{width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:16px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px}
+.track-action-dialog::backdrop{background:#0009}
+.track-action-dialog h2{font-size:16px;margin:0 0 12px;overflow-wrap:anywhere}
+.track-action-dialog>button{display:block;width:100%;text-align:left;min-height:44px;margin:4px 0}
+.audio-processing-dialog{width:min(720px,calc(100vw - 24px))}
+.audio-processing-dialog>label{display:block;margin:10px 0}
+.audio-processing-dialog .parameter-slider{display:grid;grid-template-columns:minmax(0,1fr) 72px 64px;gap:8px;align-items:center;width:100%;margin-top:8px}
+.audio-processing-dialog .parameter-slider>input[type=range]{grid-column:1/-1;width:100%}
+.audio-processing-dialog .parameter-slider>output{text-align:left}
+.audio-processing-dialog .parameter-slider>.parameter-number{width:72px;min-width:0}
+.audio-processing-dialog .parameter-slider>button{width:64px;min-height:44px}
+.audio-processing-dialog canvas{display:block;width:100%;max-width:100%;height:auto;margin:12px 0;border:1px solid var(--border);background:var(--surface)}
+.audio-processing-dialog .shared-edit-history{flex-wrap:wrap}
+.audio-processing-dialog .shared-edit-history button{min-height:44px}
+.audio-processing-dialog>output{display:block;margin-top:12px;overflow-wrap:anywhere;color:var(--muted)}
+.track-action-dialog>.danger{color:#ffb1ba;border-color:#a46972}
+.arrangement-view-menu>.disclosure-body{display:flex;flex-flow:row wrap;gap:6px}
+.arrangement-view-menu{position:relative}
+.arrangement-view-menu[open]>.disclosure-body{position:absolute;right:0;top:100%;z-index:25;width:min(330px,calc(100vw - 24px))}
+.piano-secondary-tools>div{display:flex;flex-wrap:wrap;gap:6px;padding:8px}
+.master-input-device{min-width:180px!important;flex:0 0 180px!important;align-content:start}
+.master-input-device>h3{margin:0 0 12px}
+.sample-capture-options .record-controls{padding-top:8px}
+.drum-secondary-tools>div{display:flex;flex-flow:row wrap;gap:6px;padding:8px}
+.loop-safety-dock{position:fixed;right:12px;bottom:16px;z-index:45;max-width:min(440px,calc(100vw - 24px));padding:10px;border:1px solid #e695a3;border-radius:6px;background:#202630;box-shadow:0 4px 20px #0008}
+.loop-safety-dock[hidden]{display:none}
+.mobile-focus-active .loop-safety-dock:not([hidden]){display:block;z-index:160;bottom:calc(12px + env(safe-area-inset-bottom))}
+.mobile-focus-active .mobile-performance-mode{padding-bottom:150px!important}
+.loop-safety-dock strong{display:block;font-size:12px;margin-bottom:6px}
+.loop-safety-dock>div{display:flex;flex-wrap:wrap;gap:6px}
+.loop-safety-dock button{min-height:44px}
+.loop-card:not([data-capturing=true]) :is([data-loop-mic-finish],[data-loop-mic-stop],[data-loop-mic-cancel],[data-loop-finish]){display:none}
+.loop-card:not([data-capturing=true]) .loop-input-level canvas{display:none}
+.loop-card .loop-input-level .loop-toggle{display:flex;align-items:center;gap:6px;min-width:0;min-height:44px;padding:5px;margin:0}
+@media(min-width:851px){
+ .studio .section-title>button:first-child{order:-1}
+ .sampler-studio .piano-scroll{max-height:52vh;min-height:260px}
+ .sample-studio{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 16px;align-items:start}
+ .sample-studio>.section-title,.sample-studio>.workflow-nav,.sample-studio>.sample-preview-dock,.sample-studio>[data-workflow-stage=capture],.sample-studio>.mobile-focus-trigger{grid-column:1/-1}
+ .sample-studio>[data-workflow-stage=edit]{grid-column:1;grid-row:span 2}
+ .sample-studio>[data-workflow-stage=process],.sample-studio>[data-workflow-stage=save]{grid-column:2}
+ .sample-studio .sample-edit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .loop-card-grid{grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}
+}
+@media(max-width:850px){
+ #app{--workspace-scroll-top:calc(var(--app-header-height,100px) + 10px)}
+ html{scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ #app :is(button,input,select,summary,[tabindex]){scroll-margin-block:var(--workspace-scroll-top) calc(76px + env(safe-area-inset-bottom))}
+ .studio{padding:12px 10px}
+ .section-title{gap:6px;margin-bottom:10px}
+ .section-title h2{font-size:18px;flex-basis:100%}
+ .section-title p{font-size:11px;line-height:1.45}
+ .section-title .performance-mode-launch,.section-title .mobile-focus-trigger{width:auto;flex:1}
+ .studio :is(button,summary){min-height:44px}
+ .workflow-nav{position:sticky;top:var(--app-header-height,100px);z-index:12;padding:4px;margin-inline:-2px}
+ .workflow-nav button{font-size:11px;min-height:44px}
+ .sample-preview-dock{top:calc(var(--app-header-height,100px) + 54px);padding:6px;z-index:11}
+ /* Two stacked sticky rows obscured waveform tools in short mobile landscapes. */
+ .sample-studio .workflow-nav,.sample-studio .sample-preview-dock{position:static}
+ .sample-preview-dock .sample-playback{gap:4px}
+ .sample-preview-dock .sample-playback button{padding:6px;font-size:11px;flex:1 1 28%}
+ .sample-studio .sample-wave{height:180px}
+ .pattern-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+ .pattern-controls label{flex:1 1 40%;min-width:0}
+ .pattern-controls label>input,.pattern-controls label>select{width:100%;max-width:100%}
+ .pattern-controls>button{padding:6px;font-size:11px}
+ .piano-toolbar{gap:4px}
+ .piano-tool-group{gap:4px;display:flex;flex-wrap:wrap}
+ .piano-tool-group label{font-size:11px}
+ .piano-editor .piano-scroll{max-height:42dvh;min-height:230px}
+ .sampler-studio>.hint:has(+.piano-editor){display:none}
+ .sequencer-workspace .drum-tools{gap:6px;margin:0;padding:6px}
+ .drum-tools>span{display:none}
+ .sequencer-workspace .drum-tools button{font-size:11px;padding:6px}
+ .pad-inspector-disclosure .selected-pad-editor{margin:0;padding:10px}
+ .recording-studio .recording-controls{top:var(--app-header-height,100px);z-index:16;gap:6px;padding:8px}
+ .recording-studio .recording-backing{margin-block:8px}
+ .recording-studio .recording-options{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+ .recording-studio .recording-options label{flex:1 1 42%;min-width:0;display:flex;align-items:center;gap:6px}
+ .recording-studio .recording-options label:first-child{flex-basis:100%}
+ .recording-studio .recording-options select{flex:1;min-width:0}
+ .recording-studio .recording-options input[type=number]{max-width:110px}
+ .recording-studio .recording-wave-panel{padding:8px;margin-block:8px}
+ .recording-wave-panel canvas{max-height:100px}
+ .mobile-focus-surface .recording-controls,.mobile-focus-surface .sample-preview-dock,.mobile-focus-surface .workflow-nav{top:0;position:static}
+ .loop-studio-pro .loop-studio-heading{gap:6px}
+ .loop-studio-pro .loop-studio-heading p:not(.eyebrow){display:none}
+ .loop-studio-pro .loop-transport{padding:8px}
+ .loop-studio-pro .loop-transport-main{gap:6px}
+ .loop-studio-pro .loop-card-header{grid-template-columns:minmax(0,1fr) 92px;min-height:96px}
+ .loop-studio-pro .loop-ring{width:92px;height:92px;grid-column:2;grid-row:1/3}
+ .loop-studio-pro .loop-card-state{grid-column:1;grid-row:2;justify-items:start;gap:2px}
+ .loop-card-state [data-loop-phase]{text-align:left}
+ .loop-studio-pro .loop-card{padding:10px;gap:8px}
+ .loop-studio-pro .loop-card-actions{gap:5px}
+ .loop-studio-pro .loop-card-actions button{font-size:12px;padding:6px 9px}
+ .loop-studio-pro .loop-card-actions .loop-gain{flex:1;min-width:110px}
+ .loop-card[data-capturing=true] .loop-card-actions{top:var(--app-header-height,100px)}
+ .loop-card-grid{gap:10px}
+ .loop-primary-settings label{font-size:12px}
+ .loop-transfer-all{gap:8px!important}
+ .loop-heading-status{display:none}
+ .mobile-focus-surface .loop-card[data-capturing=true] .loop-card-actions{top:0}
+ .workspace .track-label .track-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin-top:3px}
+ .workspace .track-label .track-actions button{min-height:32px;padding:4px}
+ .workspace:not([data-mobile-mixer-visible=true]) .right-mixer:not(.mobile-expanded-editor){display:none!important}
+ .workspace:not([data-mobile-mixer-visible=true]) .track-label .track-actions button[hidden]{display:block!important}
+ .pattern-metadata>summary{min-height:44px}
+ .pattern-controls label{flex:1 1 auto}
+ .pattern-controls .pattern-metadata{margin-left:auto}
+ .drum-rack-studio .drum-pad-grid{grid-template-columns:repeat(var(--pad-cols-mobile,2),minmax(0,1fr));max-width:100%}
+ .drum-pad-grid .drum-pad{width:auto;min-width:0}
+ .drum-pad-grid .drum-trigger{width:100%;min-height:68px}
+ .workspace .editor-tools{gap:5px;padding:6px}
+ .workspace .editor-tools>button{font-size:11px;padding:6px 8px;min-height:40px}
+ .workspace .browser{max-height:240px}
+ .browser .sample-list{max-height:none}
+ .library-sample-row{min-height:40px}
+ .library-sample-row button,.library-context>summary{min-width:36px;min-height:36px}
+ .export-scope{padding:8px;gap:8px}
+ .export-scope button{min-height:44px}
+ .pwa-update-notice{max-height:35dvh;overflow:auto;bottom:calc(var(--mobile-nav-height) + 8px)}
+}
+@media(max-height:500px) and (max-width:850px){
+ .global-header{flex-wrap:nowrap}
+ .global-header #projectName{max-width:135px}
+ .global-header .transport{order:initial;width:auto;flex:1;display:flex;justify-content:flex-end;flex-wrap:nowrap}
+ #app[data-workspace=arrange] .mobile-tempo{display:block}
+ #app[data-workspace=arrange] .mobile-tempo>summary{display:block}
+ #app[data-workspace=arrange] .mobile-tempo>.mobile-tempo-options{display:none}
+ #app[data-workspace=arrange] .mobile-tempo[open]>.mobile-tempo-options{display:flex;position:absolute;right:0;width:230px;padding:8px;background:var(--surface);border:1px solid var(--border)}
+ .mobile-focus-surface .performance-toolbar{gap:4px;padding:4px}
+ .mobile-focus-surface .performance-keyboard{min-height:120px;height:45dvh}
+ .mobile-focus-surface .performance-toolbar .hint{display:none}
+}
+
+@media(max-width:850px){
+ .workspace .editor-tools{display:flex;flex-wrap:wrap}
+ :is(.sampler-studio,.drum-rack-studio)>.section-title>p{display:none}
+ :is(.sampler-studio,.drum-rack-studio)>.section-title>:is(#backArrange,#rackBack){display:none}
+ :is(.sampler-studio,.drum-rack-studio) .section-title h2{font-size:16px}
+ :is(.sampler-studio,.drum-rack-studio) .pattern-controls{gap:4px;padding:6px;margin-block:6px;flex-wrap:nowrap}
+ :is(.sampler-studio,.drum-rack-studio) .pattern-controls>strong{display:none}
+ :is(.sampler-studio,.drum-rack-studio) .pattern-controls>label{flex:1;min-width:0}
+ :is(.sampler-studio,.drum-rack-studio) .pattern-metadata{flex:none}
+ :is(.sampler-studio,.drum-rack-studio) .pattern-metadata>summary{max-width:100px;font-size:11px}
+ :is(.sampler-studio,.drum-rack-studio) .pattern-metadata[open]>div{left:auto;right:0}
+ .piano-editor+.hint{font-size:11px}
+ .drum-rack-studio>.workflow-instruction{display:none}
+ .sequencer-workspace{margin-top:8px}
+ .drum-secondary-tools>summary{min-height:44px;font-size:11px;padding:8px}
+ .workspace:not([data-mobile-mixer-visible=true]) .track-label .track-actions :is([data-fx],[data-track-settings],[data-remove]){display:none!important}
+ .loop-safety-dock{bottom:calc(68px + env(safe-area-inset-bottom))}
+ #app[data-workspace=arrange] .mobile-tempo{display:block;position:relative}
+ #app[data-workspace=arrange] .mobile-tempo>summary{display:block;min-height:44px}
+ #app[data-workspace=arrange] .mobile-tempo>.mobile-tempo-options{display:none}
+ #app[data-workspace=arrange] .mobile-tempo[open]>.mobile-tempo-options{display:flex;position:absolute;right:0;top:100%;width:240px;padding:8px;background:var(--surface);border:1px solid var(--border);z-index:30}
+ .workspace .editor-tools>span{display:none}
+ .workspace .track-label{width:148px;min-width:148px}
+ .workspace .track-label .track-title-line{height:36px}
+ .workspace .track-label .track-menu-trigger{min-width:40px;min-height:36px}
+ .workspace .track-label .track-layout-controls{display:none}
+ .workspace .track-label [data-new-pattern]{display:none}
+ .workspace .track-label .track-actions{display:flex!important;gap:4px;margin:0}
+ .workspace .track-label .track-actions button{display:none!important}
+ .workspace .track-label .track-actions [data-mute],.workspace .track-label .track-actions [data-solo]{display:inline-flex!important;align-items:center;justify-content:center;min-height:40px;flex:1}
+ .workspace .track-minimized .track-title-line{height:30px}
+ .workspace .track-minimized .track-menu-trigger{min-height:28px}
+ .workspace .track-label .track-select{min-height:36px}
+ .arrangement-edit-menu[open]{flex-basis:auto;position:relative}
+ .arrangement-edit-menu[open]>.disclosure-body{position:absolute;left:0;top:100%;width:min(300px,calc(100vw - 20px));z-index:25;max-height:55dvh;overflow:auto}
+ .arrangement-view-menu summary,.arrangement-edit-menu summary{min-height:44px}
+ .piano-toolbar{align-items:center}
+ .piano-toolbar>.piano-tool-group{flex:1;gap:4px}
+ .piano-toolbar>.piano-tool-group label{display:flex;align-items:center;gap:3px;flex:1 1 30%}
+ .piano-toolbar>.piano-tool-group input{max-width:65px}
+ .piano-toolbar>.piano-tool-group select{max-width:110px}
+ .piano-secondary-tools{flex:1 1 100%}
+ .piano-secondary-tools>summary{padding:8px;min-height:44px}
+ .piano-editor>.hint{display:none}
+ .sample-studio>[data-workflow-stage=capture]:has(.sample-capture-options){margin:0;padding:0;border:0}
+ .loop-studio-pro .loop-card-state{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;grid-column:1/-1;grid-row:auto}
+ .loop-studio-pro .loop-card-header{grid-template-columns:minmax(0,1fr) 92px;min-height:0;gap:5px 8px;padding-bottom:4px}
+ .loop-studio-pro .loop-ring{grid-row:1}
+ .loop-studio-pro .loop-card-heading{gap:3px}
+ .loop-studio-pro .loop-card-type{display:none}
+ .loop-studio-pro .loop-card-state .loop-meter-label{display:flex;align-items:center;gap:4px;margin-left:auto}
+ .loop-studio-pro .loop-meter-label>output{display:none}
+ .loop-studio-pro .loop-card-state [data-loop-state]{font-size:11px}
+ .loop-studio-pro .loop-card{gap:5px;padding:8px}
+ .loop-studio-pro .loop-card-actions .loop-gain{min-width:90px;flex:1;display:flex;gap:5px;align-items:center}
+ .loop-studio-pro .loop-card-actions .loop-gain input{min-width:60px;width:100%}
+}
+
+/* Loop performance cards: real source rings remain central at every density. */
+.loop-studio-pro .loop-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start;gap:12px}
+.loop-studio-pro .loop-card-header{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:6px}
+.loop-studio-pro .loop-card-heading{width:100%}
+.loop-studio-pro .loop-ring{grid-column:1;grid-row:auto;width:156px;height:156px}
+.loop-studio-pro .loop-card-state{grid-column:1;grid-row:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
+.loop-studio-pro .loop-card-state [data-loop-phase]{text-align:center}
+.loop-studio-pro .loop-card-actions{justify-content:center}
+.loop-studio-pro .loop-card-actions .loop-gain{flex-basis:100%}
+.loop-studio-pro .loop-card-state .loop-meter-label{margin:0}
+.loop-card[data-capturing=true] .loop-record-button{background:#702f3d;border-color:#fb9ca7;color:#fff;opacity:1}
+.loop-card[data-capturing=true] .loop-ring-track{stroke:#f27d91}
+@media(max-width:599px){
+ .loop-studio-pro .loop-card-grid{grid-template-columns:minmax(0,1fr)}
+ .loop-studio-pro .loop-ring{width:144px;height:144px}
+}
+
+.loop-studio-pro .loop-transport{display:grid;grid-template-columns:1fr;gap:6px}
+.loop-studio-pro .loop-transport-main{order:0;gap:6px}
+.loop-studio-pro .loop-history{order:1}
+.loop-studio-pro .loop-transport-meter{order:2}
+.loop-studio-pro .loop-click-settings label{display:inline-flex;align-items:center;gap:6px;margin:6px}
+.loop-studio-pro label:has(>input[type=checkbox]){background:#252d37;border-color:var(--border-subtle);color:var(--text)}
+.loop-studio-pro label:has(>input[type=checkbox]:checked){background:#21483f;border-color:#64cfc2;color:#e5fff9}
+@media(max-width:599px){
+ .loop-studio-pro .loop-transport{grid-template-columns:1fr auto;padding:8px}
+ .loop-studio-pro .loop-transport-main{grid-column:1/-1}
+ .loop-studio-pro .loop-transport-main>label{margin:0;gap:3px;font-size:11px}
+ .loop-studio-pro .loop-transport-main input[data-loop-bpm]{width:60px}
+ .loop-studio-pro .loop-transport-meter{width:auto;min-width:0;font-size:10px}
+ .loop-studio-pro .loop-transport-meter meter{width:65px}
+ .loop-studio-pro .loop-history button{min-height:36px;font-size:11px;padding:5px 8px}
+ .loop-studio-pro .loop-card-header{grid-template-columns:minmax(0,1fr) 128px}
+ .loop-studio-pro .loop-ring{grid-column:2;grid-row:1;width:128px;height:128px}
+ .loop-studio-pro .loop-card-state{grid-column:1/-1}
+ .loop-studio-pro .loop-card-type{display:block;font-size:10px}
+}
+
+.loop-card[data-capturing=true][data-capture-state=waiting] .loop-record-button{background:#57451f;border-color:#e6c46e}
+.loop-card[data-capturing=true][data-capture-state=waiting] .loop-ring-track{stroke:#e6c46e}
+.loop-card[data-capturing=true][data-capture-state=finalizing] .loop-ring-track,.loop-card[data-capturing=true][data-capture-state=recovery] .loop-ring-track{stroke:#efac76}
+
+@media(min-width:600px){
+ .loop-studio-pro .loop-transport{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+ .loop-studio-pro .loop-transport-meter{min-width:120px;width:auto}
+}

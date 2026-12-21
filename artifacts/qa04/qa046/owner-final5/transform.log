@@ -1,0 +1,4 @@
+{"package":"QA-04 workspace UI acceptance","phase":"qa046/owner-final5/transform","origin":"http://127.0.0.1:59261","buildId":"2465c5180a9e77656085","fixtureRevision":"172b1103e1351512ff5bc8e55e5a038e6c068c7f89ea2953b2ac963867c4dce7","sourceRevision":"39e98033e07451c38af17c2dd6dc4ef498ff088b","edgePath":"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"}
+{"stage":"transform fixture prepared; free PCM cleared for finite common-cycle test"}
+{"stage":"live continuity measured","measurement":{"frames":111424,"sampleRate":48000,"minimum10msRms":0.1263603792116916,"maximum10msRms":0.12801470513100616,"stopCalls":0,"operations":["confirmation held 700 ms","remove 4-bar layer: common cycle 12 to 3 bars","Undo","reorder keeper"]}}
+{"stage":"continuous click and primary workspace inventory verified"}

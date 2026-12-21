@@ -159,3 +159,13 @@ EQ cancellation restores values while preserving effect/parameter/band identitie
 held by live editors. Direct EQ keyboard callbacks commit on key release; wheel
 bursts group with a bounded 180 ms completion timer, disposed with their owner.
 Recording and Mastering expose the same session Undo/Redo in their own workspace.
+
+## QA-04.6 shared processing interactions
+
+Smart, input-level and timing controls reuse the existing tokens, parameter controllers and native contextual dialogs. Processing dialogs share the audio-processing-dialog shell, responsive real waveform canvas, wrapped 44px actions and status output. They introduce no new identity, icon artwork or workspace-specific palette. Neutral surfaces, turquoise active states, red capture and amber waiting states retain text/pressed/checked semantics. Loop piano/pad recording keeps its launcher reachable; Finish, Emergency Stop and Cancel remain visible above performance focus through the one existing safety dock and its original handlers. Preserve the official logo and all application icons unchanged. Actual desktop/mobile comparison evidence belongs to the candidate report.
+
+On mobile, Sample workflow navigation and preview controls scroll with the editor. Stacking them as sticky rows obscured real waveform tools in short landscape viewports. Preserve access to the shared global transport and use actual pointer/touch checks to verify editing controls remain reachable.
+
+## Primary Loop capture discoverability
+
+Capture mode defaults and per-layer overrides belong on the primary Loop performance surface. Keep compatible Smart lengths and Fixed bar lengths visible in context, with the shared microphone profile named separately. Record/Finish precede optional settings on compact mobile cards. Keep circular loop visualizations. Defaults initialize the existing layer model; do not introduce independent UI recording state. A long timeline must not move actionable waveform Retry/Diagnostics behind the mixer or outside the visible viewport.

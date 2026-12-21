@@ -1,0 +1,11 @@
+{
+  "build": "980e9dfdb7c6b08a8142",
+  "changedAfterSerialFreeze": [
+    ".gitattributes",
+    ".github/workflows/pages.yml",
+    "scripts/pages-release.mjs",
+    "tests/pages-deployment.test.js"
+  ],
+  "runtimeOrBuilderChangedAfterSerialRun": false,
+  "reason": "Final verifier also checks the directory shell; CI explicitly requires existing Actions source; text attributes extended. Final Node and verifier/package/HTTP/YAML tests follow these changes; no previous run is relabelled."
+}

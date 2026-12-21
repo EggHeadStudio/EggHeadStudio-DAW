@@ -1,0 +1,96 @@
+{
+  "build": "2465c5180a9e77656085",
+  "openedOwnerImages": [
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-loop-320.png",
+      "sha256": "5f46af0e802b60ddd7f8c6a39e6127de2277d6594c4b3e7daaf5e69b64e223fd",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-loop-360.png",
+      "sha256": "882c39db682c1e5f12a961904c9450f5209ba285dcccf464e00eaf358a1f2860",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-loop-390.png",
+      "sha256": "a7c3a092fa99707f16950d3f6b8c01aebcf769d8e8d816c221355e757f3930cc",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-loop-430.png",
+      "sha256": "8ba549eb2b3c6a96fa28320954a4665fa4839ef9a0cb7cfb53d66e580acdc04e",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-loop-768.png",
+      "sha256": "bbecbafbe82a04c5661b17e9634e19bbc50af18c5f8c85194b02bba28c3d457d",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-loop-844.png",
+      "sha256": "3a0ab24775b60cb77b8629d8dcc0823d66e4d7c6ad059efe8a55b7bd6e0ee23c",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-loop-1280.png",
+      "sha256": "e22f9c138fea6539a44e7a5510d2774b8749dad748cdad6e5e3c2771fd06ea4d",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-loop-1920.png",
+      "sha256": "dbd177f12029f1a7ebc5406b71ab02dac2ffc909ae34df17afe1884c4a59fa34",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-recording-320.png",
+      "sha256": "203b19796681c73bed90f2664e09e341a8892216de5c1dab85c1718572753aaf",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-recording-360.png",
+      "sha256": "84001d8fe4d505d34ce8b14dd16475296c4a7a40563221ba42d4793426bbb7fc",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-recording-390.png",
+      "sha256": "8e713eab8c0591c421ab0c1c7c7affcf6ebb9c36ffa18ac81438944faea73426",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-recording-430.png",
+      "sha256": "63fd917cb7adcacfd64cd37a6d636fad4a69406f44b4564f0c093e98deac7d37",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-recording-768.png",
+      "sha256": "12516ba92523251301b6d2255fbb62448b0dec788fe0175307e0302212ce81b4",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-recording-844.png",
+      "sha256": "5a9e57238c8e695b31046f4acc84623b516d8b975f147b49ec92bc1f11bdcb01",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-recording-1280.png",
+      "sha256": "71b91ffd3441a33ff5427829b683f2998808861636b99d570859b1de3f766040",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-recording-1920.png",
+      "sha256": "1c8ae77c3826cc74c559d976700dde26868b83ef4739b542998de03becd28c3c",
+      "openedForVisualInspection": true
+    }
+  ],
+  "findings": [
+    "Global Smart default and named microphone profile are visible before layer creation.",
+    "Record is before contextual mode controls on narrow cards; capture settings are disabled during recording.",
+    "Finish/Emergency Stop/Cancel remain in the safety dock above mobile navigation in portrait and 844x390 landscape.",
+    "Short landscape viewports scroll to performance tiles; they do not show every card and toolbar simultaneously.",
+    "Shared palette, circle indicators, typography and device borders remain consistent."
+  ],
+  "limitations": [
+    "Physical touch ergonomics, musician listening and assistive technology remain unexecuted.",
+    "Full workspace and Master current screenshot review will be recorded after serial acceptance creates those images."
+  ]
+}

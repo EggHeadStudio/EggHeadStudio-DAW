@@ -1,0 +1,12 @@
+{
+  "previousCandidate": "45f2dd7cbd5b90737aef",
+  "candidate": "e0f186ea84326ba602a2",
+  "runtimeChange": "src/production.css: mobile Sample workflow navigation and preview dock now scroll normally; global transport remains available. Stacked sticky rows intercepted the actual waveform zoom button in 844x390 interaction matrix.",
+  "failedEvidence": "final7/journeys/evidence.json",
+  "failedScreenshot": "final7/journeys/runner-failure.png",
+  "status": "Targeted gesture matrix and complete final8 frozen-source regression completed; no unexpected execution failures, WebKit audio capability limit separately reported.",
+  "thresholdsChanged": false,
+  "fixtureChangeBeforeThis": "tests/ui-studio-transform-host.js now separately checks continuous transport and 12/3-bar common-cycle labels; no PCM/click thresholds changed.",
+  "targetedEvidence": "diagnostic-mobile-scroll/journeys/evidence.json",
+  "finalEvidence": "final8/commands.json"
+}

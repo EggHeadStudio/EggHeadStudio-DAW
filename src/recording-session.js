@@ -1,4 +1,5 @@
 import {activateRecordingTake,applyPunchToTrack,createRecordingTake} from './recording-model.js';
+import {prepareInputDerivative} from './recording-processing.js';
 
 const stage=(name,error)=>Object.assign(new Error(error?.message||String(error)),{stage:name,cause:error});
 
@@ -26,9 +27,11 @@ export async function commitRecordedTake(pending,{createBuffer,encodeWav,storeAs
   if(!pending.stored){
     try{await storeAsset(pending.assetId,new File([pending.wavBytes],`${pending.name}.wav`,{type:'audio/wav'}),buffer);pending.stored=true}catch(error){throw stage('store',error)}
   }
+  const processing=await prepareInputDerivative(pending,{createBuffer,encodeWav,storeAsset,idFactory});
   if(!pending.clip){
     const groupId=timing.punch?`${track.id}-punch-${pending.id}`:`${track.id}-at-${Math.round(timing.position*bpm/60*960)}`;
     const clip=createRecordingTake({id:pending.id,assetId:pending.assetId,groupId,name:pending.name,timing,frames:pending.frames,sampleRate:pending.sampleRate,bpm,inputLatency:0,outputLatency,compensation});
+    if(processing){clip.audioProcessing=processing;clip.asset=processing.processedAssetId}
     if(timing.punch)applyPunchToTrack(track,clip,timing.punch,bpm,idFactory);
     track.clips.push(clip);
     if(!timing.punch)activateRecordingTake(track,clip.id);

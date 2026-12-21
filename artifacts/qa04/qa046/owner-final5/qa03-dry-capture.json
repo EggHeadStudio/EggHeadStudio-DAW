@@ -1,0 +1,490 @@
+{
+  "build": "2465c5180a9e77656085",
+  "fixtureRevision": "172b1103e1351512ff5bc8e55e5a038e6c068c7f89ea2953b2ac963867c4dce7",
+  "result": {
+    "limits": {
+      "frequencyErrorHz": 8,
+      "leakageDb": -50,
+      "minimumMicAmplitude": 0.08,
+      "metronomeMinimumDb": -55,
+      "metronomeBinToleranceHz": 32
+    },
+    "loop": {
+      "frames": 96000,
+      "sampleRate": 48000,
+      "signal": 0.17999996570523683,
+      "frequency": 523.25,
+      "leakage": [
+        {
+          "hz": 660,
+          "amplitude": 1.6361613791523682e-9,
+          "relativeDb": -160.82892570473626
+        },
+        {
+          "hz": 770,
+          "amplitude": 4.4544496080045274e-10,
+          "relativeDb": -172.12956744233503
+        },
+        {
+          "hz": 880,
+          "amplitude": 2.0713943588779396e-10,
+          "relativeDb": -178.7801926636047
+        },
+        {
+          "hz": 1320,
+          "amplitude": 3.669917033355124e-11,
+          "relativeDb": -193.81232352378544
+        }
+      ],
+      "rms": 0.12727919514764527,
+      "peak": 0.18000000715255737
+    },
+    "free": {
+      "frames": 41760,
+      "sampleRate": 48000,
+      "signal": 0.1799999658187154,
+      "frequency": 523.25,
+      "leakage": [
+        {
+          "hz": 660,
+          "amplitude": 3.746178801213227e-8,
+          "relativeDb": -133.6336784135042
+        },
+        {
+          "hz": 770,
+          "amplitude": 7.192656035304055e-9,
+          "relativeDb": -147.9676626102968
+        },
+        {
+          "hz": 880,
+          "amplitude": 6.973016741858811e-10,
+          "relativeDb": -168.23703429414707
+        },
+        {
+          "hz": 1320,
+          "amplitude": 8.029055187224004e-11,
+          "relativeDb": -187.0121595921986
+        }
+      ],
+      "rms": 0.12726029712964582,
+      "peak": 0.18000000715255737
+    },
+    "recordingStudio": {
+      "frames": 77344,
+      "sampleRate": 48000,
+      "signal": 0.1799999656575198,
+      "frequency": 523.25,
+      "leakage": [
+        {
+          "hz": 660,
+          "amplitude": 5.369001966676882e-9,
+          "relativeDb": -150.5075771839463
+        },
+        {
+          "hz": 770,
+          "amplitude": 1.0735588570311285e-9,
+          "relativeDb": -164.488931259214
+        },
+        {
+          "hz": 880,
+          "amplitude": 3.8402154189716817e-10,
+          "relativeDb": -173.41833670415303
+        },
+        {
+          "hz": 1320,
+          "amplitude": 6.192868361324093e-11,
+          "relativeDb": -189.2676114742883
+        }
+      ],
+      "rms": 0.12727693150975058,
+      "peak": 0.18000000715255737
+    },
+    "loopMonitor": {
+      "off": 0,
+      "on": 0.1273461913025796,
+      "after": 0
+    },
+    "studioMonitor": {
+      "off": 0,
+      "on": 0.12743076682321222,
+      "after": 0
+    },
+    "isolationMatrix": [
+      {
+        "name": "mic-only",
+        "mode": "user",
+        "click": "off",
+        "countIn": 0,
+        "sync": false,
+        "monitor": false,
+        "loop": false,
+        "backing": false,
+        "overdub": false,
+        "frames": 69152,
+        "sampleRate": 48000,
+        "signal": 0.17999996566822613,
+        "frequency": 523.25,
+        "leakage": [
+          {
+            "hz": 660,
+            "amplitude": 7.841989505431824e-9,
+            "relativeDb": -147.21692331001694
+          },
+          {
+            "hz": 770,
+            "amplitude": 1.4862015643912287e-9,
+            "relativeDb": -161.66389416313595
+          },
+          {
+            "hz": 880,
+            "amplitude": 6.924345638110921e-10,
+            "relativeDb": -168.29787368252903
+          },
+          {
+            "hz": 1320,
+            "amplitude": 8.246692207877587e-11,
+            "relativeDb": -186.77985273240822
+          }
+        ],
+        "rms": 0.1272881803369359,
+        "peak": 0.18000000715255737
+      },
+      {
+        "name": "count-in-only",
+        "mode": "user",
+        "click": "count-in",
+        "countIn": 1,
+        "sync": false,
+        "monitor": false,
+        "loop": false,
+        "backing": false,
+        "overdub": false,
+        "frames": 66720,
+        "sampleRate": 48000,
+        "signal": 0.17999996570541435,
+        "frequency": 523.25,
+        "leakage": [
+          {
+            "hz": 660,
+            "amplitude": 9.740010199289561e-9,
+            "relativeDb": -145.33426021414252
+          },
+          {
+            "hz": 770,
+            "amplitude": 4.833889053343127e-10,
+            "relativeDb": -171.41951488062722
+          },
+          {
+            "hz": 880,
+            "amplitude": 4.703901116131846e-10,
+            "relativeDb": -171.65628477582817
+          },
+          {
+            "hz": 1320,
+            "amplitude": 5.293370435522639e-11,
+            "relativeDb": -190.63080269857198
+          }
+        ],
+        "rms": 0.1272918948857575,
+        "peak": 0.18000000715255737
+      },
+      {
+        "name": "continuous-click",
+        "mode": "user",
+        "click": "continuous",
+        "countIn": 0,
+        "sync": false,
+        "monitor": false,
+        "loop": true,
+        "backing": true,
+        "overdub": false,
+        "frames": 66976,
+        "sampleRate": 48000,
+        "signal": 0.17999996569246512,
+        "frequency": 523.25,
+        "leakage": [
+          {
+            "hz": 660,
+            "amplitude": 4.174773366984446e-9,
+            "relativeDb": -152.69279036221144
+          },
+          {
+            "hz": 770,
+            "amplitude": 1.1805140520399206e-9,
+            "relativeDb": -163.66402522669875
+          },
+          {
+            "hz": 880,
+            "amplitude": 6.826693365876666e-10,
+            "relativeDb": -168.42124052427886
+          },
+          {
+            "hz": 1320,
+            "amplitude": 8.964546700983897e-11,
+            "relativeDb": -186.05488176600278
+          }
+        ],
+        "rms": 0.12728669884933308,
+        "peak": 0.18000000715255737
+      },
+      {
+        "name": "recording-click",
+        "mode": "user",
+        "click": "take",
+        "countIn": 0,
+        "sync": false,
+        "monitor": false,
+        "loop": false,
+        "backing": false,
+        "overdub": false,
+        "frames": 72480,
+        "sampleRate": 48000,
+        "signal": 0.1799999656722148,
+        "frequency": 523.25,
+        "leakage": [
+          {
+            "hz": 660,
+            "amplitude": 4.0821660061445314e-9,
+            "relativeDb": -152.887635208746
+          },
+          {
+            "hz": 770,
+            "amplitude": 1.2723198502873892e-9,
+            "relativeDb": -163.01352238673698
+          },
+          {
+            "hz": 880,
+            "amplitude": 4.6304087963282055e-10,
+            "relativeDb": -171.79306175631297
+          },
+          {
+            "hz": 1320,
+            "amplitude": 5.835375733694537e-11,
+            "relativeDb": -189.78407194466538
+          }
+        ],
+        "rms": 0.12727701182346357,
+        "peak": 0.18000000715255737
+      },
+      {
+        "name": "loop-playback",
+        "mode": "fixed",
+        "click": "off",
+        "countIn": 0,
+        "sync": true,
+        "monitor": false,
+        "loop": true,
+        "backing": false,
+        "overdub": false,
+        "frames": 96000,
+        "sampleRate": 48000,
+        "signal": 0.1799999656450396,
+        "frequency": 523.25,
+        "leakage": [
+          {
+            "hz": 660,
+            "amplitude": 1.6880294507212513e-9,
+            "relativeDb": -160.55784805612885
+          },
+          {
+            "hz": 770,
+            "amplitude": 4.6008828861572104e-10,
+            "relativeDb": -171.84862487240096
+          },
+          {
+            "hz": 880,
+            "amplitude": 2.4887557356622345e-10,
+            "relativeDb": -177.18580296577127
+          },
+          {
+            "hz": 1320,
+            "amplitude": 6.124963099102432e-11,
+            "relativeDb": -189.3633789130219
+          }
+        ],
+        "rms": 0.12727919445253857,
+        "peak": 0.18000000715255737
+      },
+      {
+        "name": "arrangement-backing",
+        "mode": "fixed",
+        "click": "off",
+        "countIn": 0,
+        "sync": true,
+        "monitor": false,
+        "loop": false,
+        "backing": true,
+        "overdub": false,
+        "frames": 96000,
+        "sampleRate": 48000,
+        "signal": 0.17999996563956278,
+        "frequency": 523.25,
+        "leakage": [
+          {
+            "hz": 660,
+            "amplitude": 1.6003503067292343e-9,
+            "relativeDb": -161.02114729554376
+          },
+          {
+            "hz": 770,
+            "amplitude": 5.962202151346409e-10,
+            "relativeDb": -169.5973145057927
+          },
+          {
+            "hz": 880,
+            "amplitude": 2.2268458893017456e-10,
+            "relativeDb": -178.15164519664938
+          },
+          {
+            "hz": 1320,
+            "amplitude": 6.722472382220676e-11,
+            "relativeDb": -188.55486791006643
+          }
+        ],
+        "rms": 0.12727919557489645,
+        "peak": 0.18000000715255737
+      },
+      {
+        "name": "all-sources-monitor-off",
+        "mode": "fixed",
+        "click": "take",
+        "countIn": 1,
+        "sync": true,
+        "monitor": false,
+        "loop": true,
+        "backing": true,
+        "overdub": true,
+        "frames": 96000,
+        "sampleRate": 48000,
+        "signal": 0.1799999657014039,
+        "frequency": 523.25,
+        "leakage": [
+          {
+            "hz": 660,
+            "amplitude": 1.6265777038834333e-9,
+            "relativeDb": -160.8799521476692
+          },
+          {
+            "hz": 770,
+            "amplitude": 6.024088906109635e-10,
+            "relativeDb": -169.50762099207424
+          },
+          {
+            "hz": 880,
+            "amplitude": 1.7048596166167137e-10,
+            "relativeDb": -180.4716759738356
+          },
+          {
+            "hz": 1320,
+            "amplitude": 2.350368670809246e-11,
+            "relativeDb": -197.68272865568082
+          }
+        ],
+        "rms": 0.12727919512231292,
+        "peak": 0.18000000715255737
+      },
+      {
+        "name": "all-sources-monitor-on",
+        "mode": "user",
+        "click": "take",
+        "countIn": 0,
+        "sync": false,
+        "monitor": true,
+        "loop": true,
+        "backing": true,
+        "overdub": true,
+        "frames": 70944,
+        "sampleRate": 48000,
+        "signal": 0.17999996568672774,
+        "frequency": 523.25,
+        "leakage": [
+          {
+            "hz": 660,
+            "amplitude": 8.135192373325412e-9,
+            "relativeDb": -146.89809190270208
+          },
+          {
+            "hz": 770,
+            "amplitude": 1.2472418900951775e-9,
+            "relativeDb": -163.18643467188164
+          },
+          {
+            "hz": 880,
+            "amplitude": 2.304285907092378e-10,
+            "relativeDb": -177.85472117201184
+          },
+          {
+            "hz": 1320,
+            "amplitude": 4.262189413705754e-11,
+            "relativeDb": -192.5127935251119
+          }
+        ],
+        "rms": 0.12726976524846909,
+        "peak": 0.18000000715255737
+      },
+      {
+        "name": "free-synced-replace",
+        "mode": "user",
+        "click": "count-in",
+        "countIn": 1,
+        "sync": true,
+        "monitor": false,
+        "loop": true,
+        "backing": true,
+        "overdub": false,
+        "frames": 96000,
+        "sampleRate": 48000,
+        "signal": 0.17999996570255405,
+        "frequency": 523.25,
+        "leakage": [
+          {
+            "hz": 660,
+            "amplitude": 1.653153048345504e-9,
+            "relativeDb": -160.73918720168922
+          },
+          {
+            "hz": 770,
+            "amplitude": 4.5998410449106093e-10,
+            "relativeDb": -171.85059196346086
+          },
+          {
+            "hz": 880,
+            "amplitude": 1.6201925319973602e-10,
+            "relativeDb": -180.91411592636848
+          },
+          {
+            "hz": 1320,
+            "amplitude": 3.0860040062067046e-11,
+            "relativeDb": -195.31751873659584
+          }
+        ],
+        "rms": 0.12727919446092237,
+        "peak": 0.18000000715255737
+      }
+    ],
+    "metronomePcm": {
+      "loop": {
+        "880": {
+          "db": -47.506107330322266,
+          "frequencyHz": 878.90625
+        },
+        "1320": {
+          "db": -45.040706634521484,
+          "frequencyHz": 1324.21875
+        }
+      },
+      "recording": {
+        "880": {
+          "db": -47.506107330322266,
+          "frequencyHz": 878.90625
+        },
+        "1320": {
+          "db": -45.106197357177734,
+          "frequencyHz": 1324.21875
+        }
+      }
+    },
+    "streamsReleased": true,
+    "syntheticOnly": true
+  }
+}

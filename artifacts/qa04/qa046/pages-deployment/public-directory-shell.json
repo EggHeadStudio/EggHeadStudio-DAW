@@ -1,0 +1,20 @@
+[
+  {
+    "path": "./",
+    "status": 200,
+    "sha256": "030563cf5ba9580c598ec63748a57953a64f3e6b687dd297bdb0069fd0cd9f1c",
+    "body": null
+  },
+  {
+    "path": "index.html",
+    "status": 200,
+    "sha256": "030563cf5ba9580c598ec63748a57953a64f3e6b687dd297bdb0069fd0cd9f1c",
+    "body": null
+  },
+  {
+    "path": "version.json",
+    "status": 200,
+    "sha256": "492b988340abf342dd7c7fd9a7ade8e75e1e32e98710e8cd3828640ebbd6d7c2",
+    "body": "{\"version\":\"23978a0aa97cd76b3076\"}\n"
+  }
+]

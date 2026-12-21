@@ -1,0 +1,47 @@
+{
+  "fixtureSha256": "bc0ee2b205875090b0da4607b01cd050b3ea416e379b9b8a7c32e473dec235d1",
+  "checks": [
+    {
+      "floatExportThroughUi": true,
+      "masterReadyDesktopMobile": true,
+      "sameAuthoredProjectTracks": 7
+    }
+  ],
+  "errors": [],
+  "identity": {
+    "buildId": "bf9135ba4e713aecd85f",
+    "testFixtureRevision": "04e84750f0169aaeec1622057d9d43dcc4c451208c4eb8e9f8e556c44d2ede3b",
+    "sourceRevision": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/bf9135ba4e713aecd85f/src/"
+  },
+  "httpErrors": [],
+  "beforeFailurePixels": {
+    "width": 1142,
+    "height": 83,
+    "nontransparentPixels": 6239
+  },
+  "failedPixels": {
+    "width": 1142,
+    "height": 83,
+    "nontransparentPixels": 6239
+  },
+  "recovery": {
+    "retryMilliseconds": 2507,
+    "pixels": {
+      "width": 1142,
+      "height": 83,
+      "nontransparentPixels": 6002
+    },
+    "diagnosticBuild": "bf9135ba4e713aecd85f"
+  },
+  "floatWav": {
+    "frames": 366031,
+    "sampleRate": 44100,
+    "channels": 2,
+    "maximumError": 0,
+    "rmsError": 0,
+    "envelopeMaximumError": 0,
+    "bins": 997
+  }
+}

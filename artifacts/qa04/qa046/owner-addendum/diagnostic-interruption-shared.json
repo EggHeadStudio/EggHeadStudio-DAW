@@ -1,0 +1,186 @@
+{
+  "exitCode": 0,
+  "observations": [
+    {
+      "acceptanceServer": "http://127.0.0.1:61779",
+      "buildId": "2465c5180a9e77656085",
+      "testFixtureRevision": "172b1103e1351512ff5bc8e55e5a038e6c068c7f89ea2953b2ac963867c4dce7",
+      "sourceRevision": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+      "edgePath": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    },
+    {
+      "workspace": "Loop Studio",
+      "sourceClock": "shared production AudioContext",
+      "permissionDenial": true,
+      "orientationDidNotInterrupt": true,
+      "navigationBlockedDuringCapture": true,
+      "emergencyStopSavedPcm": true,
+      "unexpectedTrackEndRecovered": true,
+      "hiddenDocumentFinalized": true,
+      "audioContextSuspensionFinalized": true,
+      "uniqueTakeIds": true,
+      "streamTracksReleased": true,
+      "physicalMicrophoneNotTested": true,
+      "measurements": [
+        {
+          "frames": 17792,
+          "rms": 0.1272517006584057,
+          "frequencyHz": 439.7482014388489
+        },
+        {
+          "frames": 11520,
+          "rms": 0.12728128208916462,
+          "frequencyHz": 441.6666666666667
+        },
+        {
+          "frames": 13056,
+          "rms": 0.12734724579593004,
+          "frequencyHz": 441.1764705882353
+        },
+        {
+          "frames": 8192,
+          "rms": 0.1272159306792225,
+          "frequencyHz": 439.453125
+        }
+      ],
+      "inputReference": [
+        {
+          "frames": 17792,
+          "maximumError": 0,
+          "rmsError": 0,
+          "frequencyHz": 439.7482014388489
+        },
+        {
+          "frames": 11520,
+          "maximumError": 0,
+          "rmsError": 0,
+          "frequencyHz": 441.6666666666667
+        },
+        {
+          "frames": 13056,
+          "maximumError": 0,
+          "rmsError": 0,
+          "frequencyHz": 441.1764705882353
+        },
+        {
+          "frames": 8192,
+          "maximumError": 0,
+          "rmsError": 0,
+          "frequencyHz": 439.453125
+        }
+      ],
+      "errors": []
+    },
+    {
+      "workspace": "Recording Studio",
+      "permissionDenial": true,
+      "orientationDidNotInterrupt": true,
+      "navigationBlockedDuringCapture": true,
+      "navigationControlDisabled": true,
+      "navigationFeedbackExpected": false,
+      "stopSavedPcm": true,
+      "unexpectedTrackEndRecovered": true,
+      "hiddenDocumentFinalized": true,
+      "audioContextSuspensionFinalized": true,
+      "activeCancelPreservedPriorTakes": true,
+      "streamTracksReleased": true,
+      "workletHandlersReleased": true,
+      "physicalMicrophoneNotTested": true,
+      "measurements": [
+        {
+          "frames": 26144,
+          "rms": 0.11999166337815402,
+          "frequencyHz": 468.17625458996326,
+          "autocorrelationHz": 521.7391304347826,
+          "autocorrelationScore": 0.9938911141682822
+        },
+        {
+          "frames": 14880,
+          "rms": 0.12731825366580604,
+          "frequencyHz": 522.5806451612904,
+          "autocorrelationHz": 521.7391304347826,
+          "autocorrelationScore": 0.9998346810320153
+        },
+        {
+          "frames": 15264,
+          "rms": 0.12726229596788186,
+          "frequencyHz": 522.0125786163522,
+          "autocorrelationHz": 521.7391304347826,
+          "autocorrelationScore": 0.9998343872461597
+        },
+        {
+          "frames": 4096,
+          "rms": 0.12742624727041807,
+          "frequencyHz": 515.625,
+          "autocorrelationHz": 521.7391304347826,
+          "autocorrelationScore": 0.9998352479939702
+        }
+      ],
+      "errors": []
+    },
+    {
+      "workspace": "Loop Studio",
+      "sourceClock": "independent AudioContext diagnostic",
+      "permissionDenial": true,
+      "orientationDidNotInterrupt": true,
+      "navigationBlockedDuringCapture": true,
+      "emergencyStopSavedPcm": true,
+      "unexpectedTrackEndRecovered": true,
+      "hiddenDocumentFinalized": true,
+      "audioContextSuspensionFinalized": true,
+      "uniqueTakeIds": true,
+      "streamTracksReleased": true,
+      "physicalMicrophoneNotTested": true,
+      "measurements": [
+        {
+          "frames": 15872,
+          "rms": 0.12728005264843584,
+          "frequencyHz": 441.53225806451616
+        },
+        {
+          "frames": 10624,
+          "rms": 0.12725446890858252,
+          "frequencyHz": 442.7710843373494
+        },
+        {
+          "frames": 11136,
+          "rms": 0.12723868510705044,
+          "frequencyHz": 439.6551724137931
+        },
+        {
+          "frames": 8192,
+          "rms": 0.12735384330669525,
+          "frequencyHz": 439.453125
+        }
+      ],
+      "inputReference": [
+        {
+          "frames": 15872,
+          "maximumError": 0,
+          "rmsError": 0,
+          "frequencyHz": 441.53225806451616
+        },
+        {
+          "frames": 10624,
+          "maximumError": 0,
+          "rmsError": 0,
+          "frequencyHz": 442.7710843373494
+        },
+        {
+          "frames": 11136,
+          "maximumError": 0,
+          "rmsError": 0,
+          "frequencyHz": 439.6551724137931
+        },
+        {
+          "frames": 8192,
+          "maximumError": 0,
+          "rmsError": 0,
+          "frequencyHz": 439.453125
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "qualification": "Shared-source functional test and separate independent-source diagnostic both pass unchanged nominal limits and exact input-reference PCM comparison. Prior 425 Hz sample had no recorded input reference, so its original cause remains unconfirmed."
+}

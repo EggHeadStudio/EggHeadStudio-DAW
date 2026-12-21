@@ -1,0 +1,118 @@
+{
+  "sourceRevision": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+  "correspondingBuild": "980e9dfdb7c6b08a8142",
+  "gates": [
+    {
+      "method": "runQA02LibraryAcceptance",
+      "identity": {
+        "build": null,
+        "script": "./src/app.js"
+      },
+      "result": {
+        "imported": 3,
+        "duplicateCount": 1,
+        "userFolder": "Kit",
+        "zipFolder": "Kit/Starter",
+        "previewSources": 1,
+        "retainedProjectReference": true,
+        "retainedAudioBytes": 48044,
+        "workspaces": [
+          "arrange",
+          "sample",
+          "master",
+          "export",
+          "recording"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "method": "runQA02InstrumentAcceptance",
+      "identity": {
+        "build": null,
+        "script": "./src/app.js"
+      },
+      "result": {
+        "sampleSource": "db62c750-3d23-47f0-88de-dacf94cf69a5",
+        "processedSource": "65d96f3e-ccb7-408d-a0ad-23ac477e7f35",
+        "shortestNoteBeats": 0.0625,
+        "pianoVoices": 1,
+        "pianoEvents": [
+          {
+            "type": "noteOn",
+            "midi": 48
+          },
+          {
+            "type": "noteOff",
+            "midi": 48
+          }
+        ],
+        "drumPad": "de51e8ce-b4df-4b25-88d5-7383f48de6d3",
+        "drumVoices": 1,
+        "drumEvents": [
+          {
+            "type": "noteOn",
+            "padId": "de51e8ce-b4df-4b25-88d5-7383f48de6d3"
+          },
+          {
+            "type": "noteOff",
+            "padId": "de51e8ce-b4df-4b25-88d5-7383f48de6d3"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "method": "runEqAudioAcceptance",
+      "identity": {
+        "build": null,
+        "script": "./src/app.js"
+      },
+      "result": {
+        "boostDb": 6.000004328540491,
+        "cutDb": -9.000000248839095,
+        "highpassDb": -39.97248697879583,
+        "lowpassDb": -42.69990363045649,
+        "responseDb": 5.999270439147949,
+        "fixtures": [
+          {
+            "kind": "impulse",
+            "tapError": 0,
+            "stereoError": 3.3391028231158123e-38
+          },
+          {
+            "kind": "sweep",
+            "tapError": 0,
+            "stereoError": 0
+          },
+          {
+            "kind": "noise",
+            "tapError": 0,
+            "stereoError": 0
+          }
+        ],
+        "masteringBoostDb": 6.000865827397739,
+        "masterBypassError": 0,
+        "masterFixtures": [
+          {
+            "kind": "impulse",
+            "tapError": 0,
+            "stereoError": 1.862645149230957e-9
+          },
+          {
+            "kind": "sweep",
+            "tapError": 0,
+            "stereoError": 7.450580596923828e-9
+          },
+          {
+            "kind": "noise",
+            "tapError": 0,
+            "stereoError": 3.725290298461914e-9
+          }
+        ],
+        "masterResponseDb": 6.000141620635986
+      },
+      "passed": true
+    }
+  ]
+}

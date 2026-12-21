@@ -24,6 +24,7 @@ export class SampleEditor {
   constructor(buffer) {
     if(!buffer||!Number.isInteger(buffer.length)||!Number.isFinite(buffer.sampleRate))throw new TypeError('A decoded audio buffer is required.');
     this.buffer=buffer;
+    this.originalBuffer=buffer;
     this.regions=[{start:0,end:buffer.length,reverse:false}];
     this.selection={start:0,end:buffer.length};
     this.loop={start:0,end:buffer.length};
@@ -45,9 +46,15 @@ export class SampleEditor {
     this.redoStack=[];
   }
 
-  snapshot(){return {regions:cloneRegions(this.regions),selection:{...this.selection},loop:{...this.loop},gainDb:this.gainDb,fadeInFrames:this.fadeInFrames,fadeOutFrames:this.fadeOutFrames,processing:{...this.processing,effects:cloneEffects(this.processing.effects)}}}
+  snapshot(){return {buffer:this.buffer,regions:cloneRegions(this.regions),selection:{...this.selection},loop:{...this.loop},gainDb:this.gainDb,fadeInFrames:this.fadeInFrames,fadeOutFrames:this.fadeOutFrames,processing:{...this.processing,effects:cloneEffects(this.processing.effects)}}}
+  replaceSource(buffer){
+    this.checkpoint();this.timingOriginalBuffer||=this.buffer;const sameLength=buffer.length===this.buffer.length;this.buffer=buffer;this.offsets=null;
+    if(!sameLength){this.regions=[{start:0,end:buffer.length,reverse:false}];this.selection={start:0,end:buffer.length};this.loop={...this.selection};this.gainDb=0;this.fadeInFrames=this.fadeOutFrames=0;this.processing={speed:1,pitchSemitones:0,pitchCents:0,mode:'preserve',effects:[]}}
+    const revisions=new Set();for(let i=this.undoStack.length-1;i>=0;i--){revisions.add(this.undoStack[i].buffer);if(revisions.size>8){this.undoStack.splice(0,i+1);break}}
+  }
 
   restore(state){
+    if(state.buffer)this.buffer=state.buffer;
     this.regions=cloneRegions(state.regions);
     this.offsets=null;
     this.selection={...state.selection};
@@ -474,7 +481,7 @@ export function wireSampleStudio(root,{editor,engine,bpm=120,notify,onRecord,onS
         const {start,end}=selectionSeconds();
         if(end<=start)throw new RangeError('Select a non-empty region.');
         output=engine.ctx.createBuffer(editor.buffer.numberOfChannels,editor.selection.end-editor.selection.start,editor.buffer.sampleRate);
-        for(let channel=0;channel<output.numberOfChannels;channel++)output.copyToChannel(editor.buffer.getChannelData(channel).subarray(Math.round(start*editor.buffer.sampleRate),Math.round(end*editor.buffer.sampleRate)),channel);
+        for(let channel=0;channel<output.numberOfChannels;channel++)output.copyToChannel((editor.originalBuffer||editor.buffer).getChannelData(channel).subarray(Math.round(start*editor.buffer.sampleRate),Math.round(end*editor.buffer.sampleRate)),channel);
       }else output=renderSampleProcessing(engine.ctx,entire?editor.render(engine.ctx,{applyGain:false}):editor.renderSelection(engine.ctx,{applyGain:false}),editor.processing);
       if(disposed||token!==request)return;
       playBuffer(output,{loop:mode==='loop',original,start:entire?0:editor.selection.start,length:entire?editor.frameCount:editor.selection.end-editor.selection.start});

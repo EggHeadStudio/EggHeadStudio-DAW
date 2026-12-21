@@ -1,0 +1,174 @@
+{
+  "scope": "One desktop Edge benchmark per build, no CPU throttling; two animation frames after workspace switch; 120 animation frames per 4/8/16 playing-layer fixture. Effects/sidechain remain enabled. No statistical speedup claim, physical audio latency or simultaneous capture/processing stress certification.",
+  "baseline": {
+    "source": "baseline-completion-benchmark/evidence.json",
+    "build": "6830c97b46b0eed74675",
+    "method": "Desktop Edge, two animation frames after actual workspace click; no CPU throttling; memory is usedJSHeapSize without forced GC",
+    "workspaceSwitchMs": {
+      "count": 18,
+      "median": 29.899999991059303,
+      "p95": 43.1000000089407,
+      "maximum": 43.1000000089407
+    },
+    "longTasks": {
+      "count": 0,
+      "maximumMs": 0
+    },
+    "playingLayerFrames": [
+      {
+        "layers": 4,
+        "frameIntervalsMs": {
+          "p95": 16.800000000000182,
+          "maximum": 17
+        },
+        "usedJsHeapBytes": 24558942,
+        "cards": 4
+      },
+      {
+        "layers": 8,
+        "frameIntervalsMs": {
+          "p95": 16.90000000000009,
+          "maximum": 18.699999999999818
+        },
+        "usedJsHeapBytes": 21878140,
+        "cards": 8
+      },
+      {
+        "layers": 16,
+        "frameIntervalsMs": {
+          "p95": 16.90000000000009,
+          "maximum": 18
+        },
+        "usedJsHeapBytes": 22355676,
+        "cards": 16
+      }
+    ]
+  },
+  "candidate": {
+    "source": "final8/completion/evidence.json",
+    "build": "e0f186ea84326ba602a2",
+    "method": "Desktop Edge, two animation frames after actual workspace click; no CPU throttling; memory is usedJSHeapSize without forced GC",
+    "workspaceSwitchMs": {
+      "count": 18,
+      "median": 31.5,
+      "p95": 54.400000005960464,
+      "maximum": 54.400000005960464
+    },
+    "longTasks": {
+      "count": 0,
+      "maximumMs": 0
+    },
+    "playingLayerFrames": [
+      {
+        "layers": 4,
+        "frameIntervalsMs": {
+          "p95": 16.90000000000009,
+          "maximum": 17.700000000000273
+        },
+        "usedJsHeapBytes": 65168508,
+        "cards": 4
+      },
+      {
+        "layers": 8,
+        "frameIntervalsMs": {
+          "p95": 17,
+          "maximum": 17.700000000000045
+        },
+        "usedJsHeapBytes": 45915003,
+        "cards": 8
+      },
+      {
+        "layers": 16,
+        "frameIntervalsMs": {
+          "p95": 17,
+          "maximum": 17.5
+        },
+        "usedJsHeapBytes": 65297872,
+        "cards": 16
+      }
+    ]
+  },
+  "resourceRemounts": [
+    {
+      "batch": 0,
+      "heapUsedBytes": 9941080,
+      "backingStorageBytes": 3712947,
+      "domNodes": 7188,
+      "listeners": 1138,
+      "connectedDomNodes": 889,
+      "sessionMaps": [
+        1,
+        1,
+        0,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "batch": 1,
+      "heapUsedBytes": 10156212,
+      "backingStorageBytes": 3712947,
+      "domNodes": 7188,
+      "listeners": 1138,
+      "connectedDomNodes": 889,
+      "sessionMaps": [
+        1,
+        1,
+        0,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "batch": 2,
+      "heapUsedBytes": 10179800,
+      "backingStorageBytes": 3712947,
+      "domNodes": 7188,
+      "listeners": 1138,
+      "connectedDomNodes": 889,
+      "sessionMaps": [
+        1,
+        1,
+        0,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "batch": 3,
+      "heapUsedBytes": 10216136,
+      "backingStorageBytes": 3712947,
+      "domNodes": 7188,
+      "listeners": 1138,
+      "connectedDomNodes": 889,
+      "sessionMaps": [
+        1,
+        1,
+        0,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "batch": 4,
+      "heapUsedBytes": 10230788,
+      "backingStorageBytes": 3712947,
+      "domNodes": 7188,
+      "listeners": 1138,
+      "connectedDomNodes": 889,
+      "sessionMaps": [
+        1,
+        1,
+        0,
+        0,
+        3,
+        0
+      ]
+    }
+  ],
+  "resourceScope": "Forced GC after real device remount/navigation, retained DOM/listeners/maps and backing storage. Does not attribute every audio node/stream/Worker/PCM/URL owner."
+}

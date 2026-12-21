@@ -1,0 +1,25 @@
+# Keep deployment text stable across Windows and Linux checkouts.
+*.js text eol=lf
+*.mjs text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.map text eol=lf
+*.txt text eol=lf
+*.webmanifest text eol=lf
+*.svg text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.wav -text
+*.mp3 -text
+*.png -text
+*.wasm -text
+*.ehs -text
+*.zip -text
+
+# Raw execution logs and exact packaged-byte snapshots are immutable evidence.
+# Do not apply checkout newline conversion or textual diffs to these captures.
+artifacts/qa04/qa046/**/*.log binary
+artifacts/qa04/qa046/pages-deployment/current-dist/** binary
+artifacts/qa04/qa046/pages-deployment/package-roundtrip/** binary

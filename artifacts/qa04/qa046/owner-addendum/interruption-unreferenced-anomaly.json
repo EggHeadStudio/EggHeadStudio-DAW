@@ -1,0 +1,19 @@
+{
+  "recordedAt": "2026-12-21T13:48:54.135530+00:00",
+  "recordType": "Retrospective measurement summary from observed diagnostic terminal output; not original raw stdout",
+  "build": "2465c5180a9e77656085",
+  "command": "node scripts/run-built-qa.mjs runAudioSampleLoopAcceptance runLoopInstrumentCaptureSmoke runLoopDrumCaptureSmoke runLoopMicrophoneStorageRecoveryAcceptance runRecordingStudioFaultRecoveryAcceptance runLoopTransportPauseResumeAcceptance runLoopCaptureInterruptionAcceptance runRecordingStudioInterruptionAcceptance",
+  "result": "First six methods passed; Loop interruption nominal-tone check failed",
+  "failedObservation": {
+    "frames": 11520,
+    "nominalHz": 440,
+    "measuredHz": 425,
+    "toleranceHz": 6,
+    "rmsApproximate": 0.124506
+  },
+  "source": "Synthetic independent AudioContext MediaStream",
+  "actualInputReferenceCaptured": false,
+  "originalRawStdoutSaved": false,
+  "cause": "Unconfirmed; no retrospective corruption or source-clock diagnosis is asserted",
+  "followup": "diagnostic-interruption-shared.json records a passing stronger functional test and separate independent-clock diagnostic, both retaining exact input-reference PCM"
+}

@@ -84,3 +84,17 @@ hiljaisuus, alkuperaisen esikuuntelu, Undo ja EHS. Kuuntele katkot sekausten ja
 nakymaanvaihtojen aikana. Analysoi rytmi -toiminto ei viela korjaa rytmia.
 Tarkista Master-aaltomuodon paivitystila soiton aikana ja paivitys Stopin jalkeen.
 QA-05:tta ei aloiteta taman tarkistuslistan kirjoittamisella.
+
+## QA-04.6: physical/human additions - not executed
+
+The QA-04.5 statement that timing is analysis-only is historical. QA-04.6 adds experimental rhythmic segment correction, reversible post-capture digital gain/Smart Level and Smart editable instrument capture. This checklist update does not start QA-05.
+
+- Record calibrated real microphone material with Raw unity, manual digital gain and Smart Level in all three studios. Compare available original and processed PCM; distinguish software gain from hardware/browser preprocessing. Include quiet music, clipping, low/high notes, percussion, vocals, noise and anti-phase stereo input.
+- Perform the 120 BPM 1.13 / 2.08 / 3.15 / 1.04 bar example using microphone, microphone, Sampler and Drum Rack; repeat in another order and with alternative lengths. Listen to admission, repeated phase, seam-split held notes, overdub and Replace.
+- Compare actual rhythmic correction at zero/partial/full strength on percussion, long resonances, expressive timing and stereo music. Verify no unwanted pitch/attack/tail damage. Unsupported sustained/vocal/polyphonic material must not be presented as certified.
+- Test phone speaker and microphone together with browser Speaker AEC on/off, headphones, changing room position, double-talk and correlated music. Local NLMS research failed synthetic desired-signal protection and is NOT a selectable production processor. Do not certify backing removal from quieter output alone.
+- Measure actual input/output/round-trip and Bluetooth route changes, sample-rate changes, manual offsets and calibration invalidation. Loop/Sample shared compensation remains unfinished.
+- Test mobile thermal/memory pressure and actual 4/8/16 populated workloads with capture, Smart processing, EQ, scrolling and waveform updates. Confirm safety controls remain reachable during piano/pad focus in portrait/landscape.
+- Verify original/processed EHS assets and folders, offline reload/new capture/processing, OS installation, interrupted recovery and safe multi-client update on the physical browsers/devices. Automation/synthetic streams are separate evidence.
+
+The exact candidate and remaining engineering gates are in docs/QA046_REPORT.md and artifacts/qa04/qa046/remaining-release-gates.json.

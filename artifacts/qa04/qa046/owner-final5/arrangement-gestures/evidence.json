@@ -1,0 +1,259 @@
+{
+  "identity": {
+    "buildId": "2465c5180a9e77656085",
+    "testFixtureRevision": "172b1103e1351512ff5bc8e55e5a038e6c068c7f89ea2953b2ac963867c4dce7",
+    "sourceRevision": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/2465c5180a9e77656085/src/",
+    "uiFixtureRevision": "834058d83550b7aa071983e2ccacabd88e58dca324df0a2ab3305cf59024bdbc",
+    "engines": {
+      "edge": "159.0.4402.72",
+      "firefox": {
+        "available": true,
+        "version": "162.0"
+      },
+      "webkit": {
+        "available": true,
+        "version": "27.2"
+      }
+    }
+  },
+  "result": {
+    "visibleBrowser": true,
+    "mixedTracks": 3,
+    "moves": [
+      {
+        "pixelsPerBeat": 31.19921875,
+        "startBeat": 0,
+        "endBeat": 1
+      },
+      {
+        "pixelsPerBeat": 39,
+        "startBeat": 1,
+        "endBeat": 2
+      },
+      {
+        "pixelsPerBeat": 48.75,
+        "startBeat": 2,
+        "endBeat": 3
+      }
+    ],
+    "trimStartEnd": true,
+    "moveCancel": true,
+    "rangeCancel": true,
+    "seekCancel": true,
+    "scrolledSeekBeat": 3,
+    "loopEdges": true,
+    "loopCancel": true,
+    "scrollNoEdit": true,
+    "sectionEntries": 3,
+    "sectionMetadata": true,
+    "sectionUndoRedo": true,
+    "pasteAtBeat": 24,
+    "mixerParameters": true,
+    "mixerRerender": true,
+    "actualMeter": true,
+    "devicesBypassReorderRemove": true,
+    "sizes": [
+      {
+        "width": 320,
+        "height": 740
+      },
+      {
+        "width": 360,
+        "height": 800
+      },
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 430,
+        "height": 932
+      },
+      {
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "width": 1280,
+        "height": 900
+      },
+      {
+        "width": 844,
+        "height": 390
+      }
+    ],
+    "pageErrors": []
+  },
+  "pinch": [
+    {
+      "surface": "ruler",
+      "cancel": false,
+      "firstHit": "<div class=\"ruler\" id=\"ruler\" style=\"width:3120px\" aria-label=\"Beat-time ruler\"><span class=\"bar-tick\" style=\"left: 0px;\">1</span><span class=\"beat-tick\" style=\"left: 48.75px;\">1.2</span><span class=\"",
+      "before": {
+        "width": 3120,
+        "left": 68,
+        "beat": 48.75,
+        "scrollLeft": 80,
+        "scrollTop": 101
+      },
+      "after": {
+        "width": 3900,
+        "left": 35,
+        "beat": 60.9375,
+        "scrollLeft": 113,
+        "scrollTop": 101
+      },
+      "midBeatBefore": 2.6666666666666665,
+      "midBeatAfter": 2.674871794871795
+    },
+    {
+      "surface": "ruler",
+      "cancel": true,
+      "firstHit": "<div class=\"ruler\" id=\"ruler\" style=\"width: 3900px;\" aria-label=\"Beat-time ruler\"><span class=\"bar-tick\" style=\"left: 0px;\">1</span><span class=\"beat-tick\" style=\"left: 60.9375px;\">1.2</span><span cla",
+      "before": {
+        "width": 3900,
+        "left": 68,
+        "beat": 60.9375,
+        "scrollLeft": 80,
+        "scrollTop": 101
+      },
+      "after": {
+        "width": 3900,
+        "left": 68,
+        "beat": 60.9375,
+        "scrollLeft": 80,
+        "scrollTop": 101
+      },
+      "midBeatBefore": 2.1333333333333333,
+      "midBeatAfter": 2.1333333333333333
+    },
+    {
+      "surface": "clip",
+      "cancel": false,
+      "firstHit": "<div class=\"clip \" draggable=\"false\" data-clip=\"a0537fd0-82b4-45bd-ad45-7b57ca37c553\" data-track-index=\"0\" style=\"left: 0px; width: 609.375px; background: rgb(136, 168, 219);\"><canvas class=\"clip-wave",
+      "before": {
+        "width": 3900,
+        "left": 68,
+        "beat": 60.9375,
+        "scrollLeft": 80,
+        "scrollTop": 74
+      },
+      "after": {
+        "width": 4875,
+        "left": 35,
+        "beat": 76.1719,
+        "scrollLeft": 113,
+        "scrollTop": 74
+      },
+      "midBeatBefore": 2.1333333333333333,
+      "midBeatAfter": 2.139896733572354
+    },
+    {
+      "surface": "clip",
+      "cancel": true,
+      "firstHit": "<div class=\"clip\" draggable=\"false\" data-clip=\"a0537fd0-82b4-45bd-ad45-7b57ca37c553\" data-track-index=\"0\" style=\"left: 0px; width: 761.719px; background: rgb(136, 168, 219);\"><canvas class=\"clip-wavef",
+      "before": {
+        "width": 4875,
+        "left": 68,
+        "beat": 76.1719,
+        "scrollLeft": 80,
+        "scrollTop": 74
+      },
+      "after": {
+        "width": 4875,
+        "left": 68,
+        "beat": 76.1719,
+        "scrollLeft": 80,
+        "scrollTop": 74
+      },
+      "midBeatBefore": 1.7066661065300985,
+      "midBeatAfter": 1.7066661065300985
+    },
+    {
+      "surface": "brace",
+      "cancel": false,
+      "firstHit": "<button data-loop-edge=\"start\" aria-label=\"Loop start\">[</button>",
+      "before": {
+        "width": 4875,
+        "left": 68,
+        "beat": 76.1719,
+        "scrollLeft": 80,
+        "scrollTop": 74
+      },
+      "after": {
+        "width": 6093.75,
+        "left": 17,
+        "beat": 95.2148,
+        "scrollLeft": 131,
+        "scrollTop": 74
+      },
+      "midBeatBefore": 2.656409384563074,
+      "midBeatAfter": 2.6607601969441728
+    },
+    {
+      "surface": "brace",
+      "cancel": true,
+      "firstHit": "<button data-loop-edge=\"start\" aria-label=\"Loop start\">[</button>",
+      "before": {
+        "width": 6093.75,
+        "left": 68,
+        "beat": 95.2148,
+        "scrollLeft": 80,
+        "scrollTop": 74
+      },
+      "after": {
+        "width": 6093.75,
+        "left": 68,
+        "beat": 95.2148,
+        "scrollLeft": 80,
+        "scrollTop": 74
+      },
+      "midBeatBefore": 2.5250473140730225,
+      "midBeatAfter": 2.5250473140730225
+    },
+    {
+      "surface": "blank lane",
+      "cancel": false,
+      "firstHit": "<div class=\"lane\" data-lane=\"3\" style=\"width: 6093.75px; background-size: 23.8037px 100%;\"></div>",
+      "before": {
+        "width": 6093.75,
+        "left": 68,
+        "beat": 95.2148,
+        "scrollLeft": 80,
+        "scrollTop": 74
+      },
+      "after": {
+        "width": 7617.19,
+        "left": 35,
+        "beat": 119.019,
+        "scrollLeft": 113,
+        "scrollTop": 74
+      },
+      "midBeatBefore": 1.365333960686784,
+      "midBeatAfter": 1.3695292348280526
+    },
+    {
+      "surface": "blank lane",
+      "cancel": true,
+      "firstHit": "<div class=\"lane\" data-lane=\"3\" style=\"width: 7617.19px; background-size: 29.7546px 100%;\"></div>",
+      "before": {
+        "width": 7617.19,
+        "left": 68,
+        "beat": 119.019,
+        "scrollLeft": 80,
+        "scrollTop": 74
+      },
+      "after": {
+        "width": 7617.19,
+        "left": 68,
+        "beat": 119.019,
+        "scrollLeft": 80,
+        "scrollTop": 74
+      },
+      "midBeatBefore": 1.0922625799242138,
+      "midBeatAfter": 1.0922625799242138
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "fixtureSha256": "b490bdfc869d440cd60a2d466be372dd15d7b065dc65e165c43b9fa060985824",
+  "checks": [],
+  "errors": [],
+  "identity": {
+    "buildId": "e0f186ea84326ba602a2",
+    "testFixtureRevision": "7e179386a2af04ae7440c4c9d342d439f35cdee4d373e3ed446f3d69cbe5a568",
+    "sourceRevision": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+    "testFixture": "/tests/loop-studio-browser.js",
+    "productionAssetPrefix": "/assets/e0f186ea84326ba602a2/src/"
+  },
+  "failure": "Error: Visible Master fader did not commit target: 0.82\n    at check (file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/artifacts/qa04/qa046/inspect-playing-waveform.mjs:15:41)\n    at file:///C:/Users/mfi0alta/Desktop/SoftwareDevelopment/EggHeadStudio_DAW/artifacts/qa04/qa046/inspect-playing-waveform.mjs:51:116"
+}

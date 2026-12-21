@@ -1,0 +1,907 @@
+[
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/historical-identity-factorial.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/workflow-runs.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/run-jobs.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/run-artifacts.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/artifact-download-access.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/deployments.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/pages-settings.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/historical-public-full-comparison.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/final-checks.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/commands.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/source-fixture-freeze.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/final-verification-only-delta.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/final-node-tests.log",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/full-tree-parity.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/package-roundtrip.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/actual-dist-local-http.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/live-old-release-negative-final.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/pages-current-evidence.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/qa03-pwa-update.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/workflow-structure-final.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/PAGES_DEPLOYMENT.md",
+    "target": "../artifacts/qa04/qa046/pages-deployment/runtime-source-comparison.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "./PAGES_DEPLOYMENT.md",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/public-http.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/public-evidence.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/identity-review.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/public-runtime-audit.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/public-build-reproduction.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/final-two-mic-evidence.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/final-two-mic-master-before-play.png",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/final-two-mic-master-stopped.png",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/master-final-accepted/master-float-review.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/master-final-accepted/injected-diagnostics.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/master-final-accepted/master-ready-desktop.png",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/master-final-accepted/master-ready-mobile.png",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/master-final-accepted/master-injected-failure.png",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/master-final-accepted/master-retry-recovered.png",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/interruption-unreferenced-anomaly.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/diagnostic-interruption-shared.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-final5/commands.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-final5/source-fixture-freeze.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/auxiliary-commands.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/final5-evidence.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-playing/master-float-review.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/visual-inspection.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/visual-review.html",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/gallery-check.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/public-final-http.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "QA046_LOCAL_REVIEW.md",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_LOCAL_REVIEW.md",
+    "target": "./PAGES_DEPLOYMENT.md",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_LOCAL_REVIEW.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/visual-review.html",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_LOCAL_REVIEW.md",
+    "target": "./QA046_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/PAGES_DEPLOYMENT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./artifacts/qa04/qa046/owner-final5/commands.json",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/QA046_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./artifacts/qa04/qa046/owner-addendum/visual-review.html",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./artifacts/qa04/qa046/remaining-release-gates.json",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/QA046_LOCAL_REVIEW.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/QA045_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./artifacts/qa04/qa045/visual-review.html",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./artifacts/qa04/qa045/remaining-release-gates.json",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/QA045_LOCAL_REVIEW.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./QA-04_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./artifacts/qa04/qa044/visual-review.html",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./QA-05_DEVICE_ACCEPTANCE.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./DESIGN_SYSTEM.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./QA-04_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/README.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./QA-04_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./QA-03_CRITICAL_ACCEPTANCE_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./QA-02_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./LOOP_STUDIO_SPEC.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/MASTER_EXPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./MOBILE_PHYSICAL_DEVICE_TEST_CHECKLIST.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./icons/icon-preview.png",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./QA-01_2_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./BATCH_005B_5E_1_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./PWA_ARCHITECTURE.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./SAMPLE_LIBRARY.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./MOBILE_ARRANGEMENT_GESTURES.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./BATCH_005B_5F_4_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./BATCH_005B_5F_5_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./MOBILE_PHYSICAL_DEVICE_TEST_CHECKLIST.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./QA-01_1_EXTENDED_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./BATCH_005B_5D_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./BATCH_005B_5_MOBILE_UX_AUDIT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./BATCH_005B_5_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./BATCH_005B_5B_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./BATCH_005B_5C_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./BATCH_005B_5D_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./BATCH_005B_5C_ACCEPTANCE_MATRIX.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./BATCH_005B_5E_PWA_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./BATCH_005B_5E_1_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./PWA_ARCHITECTURE.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./MOBILE_PERFORMANCE_MODES.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./BATCH_005B_5F_MOBILE_UX_AUDIT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./BATCH_005B_5F_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./BATCH_005B_5F_2_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./BATCH_005B_5F_3_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005b/BATCH_005B_1_UX_AUDIT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005b/BATCH_005B_1_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005b/BATCH_005B_2_DESIGN_SYSTEM.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005b/BATCH_005B_2_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005b/BATCH_005B_3_WORKFLOW_AUDIT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005b/BATCH_005B_3_UX_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005b/BATCH_005B_4_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005b/BATCH_005B_4_EQ_ARCHITECTURE.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005b/BATCH_005B_4B_EFFECT_AUDIT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005b/BATCH_005B_4B_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005a/BATCH_005A_6_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-004/BATCH_004_FINAL_ACCEPTANCE.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005a/BATCH_005A_7C_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005a/BATCH_005A_7C_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005a/BATCH_005A_7C_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005a/BATCH_005A_7C_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-003/BATCH_003_FINAL_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-004/BATCH_004_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-004/BATCH_004_FINAL_ACCEPTANCE.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005a/BATCH_005A_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005a/BATCH_005A_6C_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "README.md",
+    "target": "./docs/archive/batch-005a/BATCH_005A_5_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "docs/PAGES_DEPLOYMENT.md",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "docs/QA046_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "./docs/QA046_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "./artifacts/qa04/qa046/execution-ledger.json",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "./artifacts/qa04/qa046/final-command-ledger.json",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "./artifacts/qa04/qa046/remaining-release-gates.json",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "./docs/QA045_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "./artifacts/qa04/qa045/execution-ledger.json",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "./artifacts/qa04/qa045/remaining-release-gates.json",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "./QA-04_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "./DESIGN_SYSTEM.md",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "./QA-05_DEVICE_ACCEPTANCE.md",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "./QA-04_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "./DESIGN_SYSTEM.md",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "./QA-04_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "./UI_UX_AUDIT_BACKLOG.md",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "./QA-03_CRITICAL_ACCEPTANCE_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "./QA-01_3_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "PROJECT_STATUS.md",
+    "target": "./UI_UX_AUDIT_BACKLOG.md",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "docs/PAGES_DEPLOYMENT.md",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "./docs/QA046_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "./artifacts/qa04/qa046/final-command-ledger.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "./artifacts/qa04/qa046/execution-ledger.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "./artifacts/qa04/qa046/remaining-release-gates.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "./artifacts/qa04/qa046/visual-review.html",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "./docs/QA046_LOCAL_REVIEW.md",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "./docs/QA045_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "./artifacts/qa04/qa045/final-command-ledger.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "./artifacts/qa04/qa045/remaining-release-gates.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "./artifacts/qa04/qa045/visual-review.html",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "./docs/QA045_LOCAL_REVIEW.md",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/official-workflow-references.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/execution-ledger.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/control-family-owner-matrix.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/object-lifecycle-matrix.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/gesture-acceptance-matrix.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/device-parameter-matrix.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/production-journey-results.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/recording-isolation-results.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/live-continuity-results.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/performance-resource-results.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/visual-review.html",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/visual-inspection.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/visual-findings.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/reviewed/commands.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/final-regression-results.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/final-build-manifest.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/browser-availability.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "artifacts/qa04/qa044/remaining-release-gates.json",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "QA-05_DEVICE_ACCEPTANCE.md",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "./artifacts/qa04/qa043/visual-review.html",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "./UI_UX_AUDIT_BACKLOG.md",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "./artifacts/qa04/before/",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "./artifacts/qa04/after/",
+    "exists": true
+  },
+  {
+    "owner": "QA-04_REPORT.md",
+    "target": "docs/QA046_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "PWA_ARCHITECTURE.md",
+    "target": "./SAMPLE_LIBRARY.md",
+    "exists": true
+  },
+  {
+    "owner": "PWA_ARCHITECTURE.md",
+    "target": "./BATCH_005B_5E_1_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "PWA_ARCHITECTURE.md",
+    "target": "./QA-01_2_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "PWA_ARCHITECTURE.md",
+    "target": "./QA-03_CRITICAL_ACCEPTANCE_REPORT.md",
+    "exists": true
+  },
+  {
+    "owner": "PWA_ARCHITECTURE.md",
+    "target": "docs/PAGES_DEPLOYMENT.md",
+    "exists": true
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "candidate": "e0f186ea84326ba602a2",
+  "nodePassed": 510,
+  "loopPassed": 25,
+  "syncCases": 29,
+  "syncPassed": true,
+  "acousticQualityPassed": false,
+  "masterFloatWav": {
+    "frames": 366031,
+    "sampleRate": 44100,
+    "channels": 2,
+    "maximumError": 0,
+    "rmsError": 0,
+    "envelopeMaximumError": 0,
+    "bins": 997
+  },
+  "sameProjectPassed": true,
+  "archiveBytes": 5818620,
+  "serialGates": 30,
+  "completeSerialExecution": true,
+  "exitZeroGates": 29,
+  "nonzeroGates": [
+    "engines"
+  ],
+  "nonzeroScope": "Only specifically reported capability-limited engines may be excluded from unexpected failures; local AEC investigation success is not DSP quality acceptance.",
+  "decision": "B - QA-04 SUBSTANTIAL PARTIAL COMPLETION"
+}

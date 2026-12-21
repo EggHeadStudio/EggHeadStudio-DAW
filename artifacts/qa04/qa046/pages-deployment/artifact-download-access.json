@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-21T14:16:01.405035+00:00",
+  "url": "https://api.github.com/repos/EggHeadStudio/EggHeadStudio-DAW/actions/artifacts/17421755400/zip",
+  "status": 401,
+  "data": {
+    "message": "Requires authentication",
+    "documentation_url": "https://docs.github.com/rest",
+    "status": "401"
+  }
+}

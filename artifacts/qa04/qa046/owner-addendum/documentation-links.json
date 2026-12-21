@@ -1,0 +1,147 @@
+[
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/public-http.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/public-evidence.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/identity-review.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/public-runtime-audit.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/public-build-reproduction.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/final-two-mic-evidence.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/final-two-mic-master-before-play.png",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/final-two-mic-master-stopped.png",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/master-final-accepted/master-float-review.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/master-final-accepted/injected-diagnostics.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/master-final-accepted/master-ready-desktop.png",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/master-final-accepted/master-ready-mobile.png",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/master-final-accepted/master-injected-failure.png",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/master-final-accepted/master-retry-recovered.png",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/interruption-unreferenced-anomaly.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/diagnostic-interruption-shared.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-final5/commands.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-final5/source-fixture-freeze.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/auxiliary-commands.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/final5-evidence.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-playing/master-float-review.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/visual-inspection.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/visual-review.html",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/gallery-check.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/public-final-http.json",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "QA046_LOCAL_REVIEW.md",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_REPORT.md",
+    "target": "../artifacts/qa04/qa046/",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_LOCAL_REVIEW.md",
+    "target": "../artifacts/qa04/qa046/owner-addendum/visual-review.html",
+    "exists": true
+  },
+  {
+    "owner": "docs/QA046_LOCAL_REVIEW.md",
+    "target": "./QA046_REPORT.md",
+    "exists": true
+  }
+]

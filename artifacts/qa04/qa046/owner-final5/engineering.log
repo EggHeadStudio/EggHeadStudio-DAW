@@ -1,0 +1,13 @@
+{"package":"QA-04 workspace UI acceptance","phase":"qa046/owner-final5/engineering","origin":"http://127.0.0.1:54109","buildId":"2465c5180a9e77656085","fixtureRevision":"172b1103e1351512ff5bc8e55e5a038e6c068c7f89ea2953b2ac963867c4dce7","sourceRevision":"39e98033e07451c38af17c2dd6dc4ef498ff088b","edgePath":"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"}
+{"passed":"range-history-cancel"}
+{"passed":"short-clip-precision"}
+{"passed":"track-dialog-focus-and-continuity"}
+{"passed":"all-eq-bands-and-types"}
+{"passed":"mobile-master-device-layout"}
+{"passed":"signal-dsp"}
+{"passed":"user-preset-lifecycle"}
+{"passed":"editor-remount-listeners"}
+{"passed":"device-parameter-boundaries"}
+{"passed":"all-eq-filter-signals"}
+{"passed":"retained-resources"}
+{"passed":"object-create-remove-and-project-replacement"}

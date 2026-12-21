@@ -1,0 +1,43 @@
+{
+  "created": "2026-12-21T10:25:11.250Z",
+  "targets": {
+    "erleSteadyDbMinimum": 12,
+    "desiredAttenuationDbMaximum": 1,
+    "desiredSignalSnrDbMinimum": 15,
+    "originalMaximumError": 0,
+    "mode": "experimental post-capture only",
+    "scope": "linear acoustic reference; no universal removal or physical-device certification"
+  },
+  "rate": 48000,
+  "frames": 144000,
+  "seed": 77,
+  "delayFrames": 1680,
+  "trainingSeconds": 0.6,
+  "taps": 256,
+  "definitions": [
+    {
+      "name": "linear"
+    },
+    {
+      "name": "filtered",
+      "filtered": true
+    },
+    {
+      "name": "reverberant",
+      "filtered": true,
+      "reverb": true
+    },
+    {
+      "name": "double-talk",
+      "doubleTalk": true
+    },
+    {
+      "name": "changing-delay",
+      "changing": true
+    },
+    {
+      "name": "correlated-desired",
+      "correlated": true
+    }
+  ]
+}

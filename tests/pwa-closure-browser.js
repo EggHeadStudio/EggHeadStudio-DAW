@@ -66,6 +66,24 @@ export async function preparePwaClosure(){
    const digest=crypto.subtle.digest.bind(crypto.subtle);crypto.subtle.digest=async(...args)=>{await new Promise(resolve=>releaseGate=resolve);return digest(...args)};
    click('#saveEhs');await wait(()=>releaseGate,'archive digest');crypto.subtle.digest=digest;return;
   }
+  if(kind==='refit'){
+   // Recovery intentionally added an overdub to the microphone. Preserve both takes;
+   // create a separate one-take source for the deliberately single-Replace refit.
+   const asset=project().tracks.find(track=>track.id===mic().dataset.loopTrack).clips.find(clip=>clip.loopStudio).asset;click('[data-loop-create="audio"]');const row=[...document.querySelectorAll('.loop-card-audio')].at(-1),choice=row.querySelector('[data-loop-sample]');choice.value=asset;choice.dispatchEvent(new Event('change',{bubbles:true}));row.querySelector('[data-loop-assign]').click();await wait(()=>project().tracks.find(track=>track.id===row.dataset.loopTrack).clips.some(clip=>clip.loopStudio),'independent refit source');
+   $(`[data-loop-track="${row.dataset.loopTrack}"] [data-loop-refit]`).click();await wait(()=>!!$('.loop-refit-dialog[open]'),'real refit dialog');click('[data-refit-preview]');await wait(()=>$('.loop-refit-dialog output').textContent.includes('Previewing'),'prepared original-based refit');return;
+  }
+  if(kind==='analysis'||kind==='warp'){
+   const send=Worker.prototype.postMessage;Worker.prototype.postMessage=function(data,...args){if((kind==='warp'&&data.operation==='rhythmic-sync')||(kind==='analysis'&&data.operation==='analysis')){Worker.prototype.postMessage=send;releaseGate=()=>send.call(this,data,...args);return}return send.call(this,data,...args)};
+   if(kind==='analysis'){[...mic().querySelectorAll('button')].find(button=>button.textContent==='Analyze timing (experimental)').click()}
+   else{mic().querySelector('[data-loop-timing]').click();click('[data-timing-enabled]');click('[data-timing-prepare]')}
+   await wait(()=>!!releaseGate,`real ${kind} worker request`);return;
+  }
+  if(kind==='input-processing'||kind==='derived-save'){
+   click('[data-view="recording"]');click('#newRecordingTrack');click('#recordingArm');set('#recordingCountIn','0');set('[data-recording-profile]','smart');set('[data-recording-gain]','12');
+   if(kind==='input-processing'){const send=Worker.prototype.postMessage;Worker.prototype.postMessage=function(data,...args){if(typeof data.apply==='boolean'){Worker.prototype.postMessage=send;releaseGate=()=>send.call(this,data,...args);return}return send.call(this,data,...args)}}
+   else{const store=studio.storeAsset;studio.storeAsset=async(...args)=>{if(args[1]?.name?.includes('Processed.wav'))await new Promise(resolve=>releaseGate=resolve);return store(...args)};globalThis.__restoreDerivedStore=()=>studio.storeAsset=store}
+   capture=null;click('#studioRecord');await wait(()=>studio.state==='recording'&&capture?.frames>12000,'new processing input');click('#studioStop');await wait(()=>!!releaseGate,`real ${kind} pending`);return;
+  }
   throw new Error(`Unknown PWA action ${kind}`);
  };
  const leave=async()=>{
@@ -75,8 +93,13 @@ export async function preparePwaClosure(){
   if(action==='recovery'){quota=false;mic().querySelector('[data-loop-mic-retry]').click();await wait(()=>!mic().querySelector('[data-loop-mic-record]').disabled,'retry committed')}
   if(action==='mic'||action==='countin'){mic().querySelector('[data-loop-mic-cancel]').click();await wait(()=>!mic().querySelector('[data-loop-mic-record]').disabled,'cancel microphone')}
   if(action==='archive')await wait(()=>!$('#saveEhs').disabled,'archive completed');
+  if(action==='refit')click('[data-refit-cancel]');
+  if(action==='analysis'){const cancel=[...mic().querySelectorAll('button')].find(button=>button.textContent==='Cancel analysis');cancel?.click();await wait(()=>cancel?.hidden===true,'analysis cancelled')}
+  if(action==='warp')click('[data-timing-cancel]');
+  if(action==='input-processing'||action==='derived-save'){await wait(()=>studio.state==='idle','processed recording stored');globalThis.__restoreDerivedStore?.();globalThis.__restoreDerivedStore=null;set('[data-recording-profile]','raw');click('[data-view="loop"]')}
   if(action==='studio'||action==='finalizing')click('[data-view="loop"]');
   click('[data-loop-stop]');click('#saveProject');await sleep(100);
+  if((await moduleOf('audio-jobs.js')).audioPreparationJobs.size||(await moduleOf('audio-timing-job.js')).timingAnalysisJobs.size)throw new Error('Audio preparation job retained after resolving PWA blocker.');
   if(streams.some(stream=>stream.getTracks().some(track=>track.readyState!=='ended')))throw new Error('Input stream leaked after PWA blocker.');
  };
  globalThis.__pwaClosure={enter,leave,identity:readPwaIdentity};

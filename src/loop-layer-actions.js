@@ -30,7 +30,7 @@ export function openLoopLayerMenu(trigger,{name,index,count,onAction}){
  const heading=document.createElement('h2');heading.id='loop-layer-dialog-title';heading.textContent=name;
  dialog.setAttribute('aria-labelledby',heading.id);dialog.append(heading);
  const hint=document.createElement('p');hint.textContent='Layer actions keep the project track, Arrangement copies and shared samples.';dialog.append(hint);
- for(const [action,label,disabled]of [['edit','Rename / track settings',false],['earlier','Move earlier',index===0],['later','Move later',index===count-1],['clear','Clear Loop material…',false],['remove','Remove layer…',false],['cancel','Cancel',false]]){
+ for(const [action,label,disabled]of [['edit','Rename / track settings',false],['duplicate','Duplicate layer (independent)',false],['earlier','Move earlier',index===0],['later','Move later',index===count-1],['clear','Clear Loop material…',false],['remove','Remove layer…',false],['cancel','Cancel',false]]){
   const button=document.createElement('button');button.type='button';button.textContent=label;button.dataset.loopLayerAction=action;button.disabled=disabled;
   button.onclick=()=>{dialog.close();if(action!=='cancel')onAction(action)};dialog.append(button);
  }

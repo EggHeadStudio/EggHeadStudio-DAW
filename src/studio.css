@@ -240,3 +240,59 @@ body:has(.recording-studio) #toast{display:none}
 }
 
 .shared-edit-history{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+
+/* Primary Loop capture settings share the recording model with the inspector. */
+.loop-capture-defaults,.loop-capture-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.loop-capture-defaults{margin-block:8px}
+.loop-capture-controls{margin-block:6px; font-size:12px}
+.loop-capture-controls label,.loop-capture-defaults label{display:flex;align-items:center;gap:6px}
+.loop-capture-controls small{flex-basis:100%}
+.loop-capture-defaults [hidden],.loop-capture-controls [hidden]{display:none}
+.loop-capture-controls select,.loop-capture-defaults select{min-height:44px}
+.loop-tile>.recording-input-settings{margin-block:4px}
+@media(max-width:600px){.loop-capture-defaults>span{flex-basis:100%;font-size:12px}.loop-capture-controls{padding:6px}}
+
+.loop-studio-pro .loop-card-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.loop-capture-controls{border:0;border-top:1px solid var(--border-subtle);border-radius:0;padding:6px 0;margin:0;gap:4px 8px}
+.loop-capture-controls label{font-size:11px}
+.loop-capture-controls small{font-size:10px;color:var(--text-secondary)}
+.loop-capture-defaults{border-color:var(--border-subtle);border-radius:3px;padding:6px 8px}
+.loop-capture-defaults span{font-size:11px;color:var(--text-secondary)}
+.loop-add-quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.loop-add-quick button{min-height:44px}
+.loop-toolbar-disclosures{align-items:center}
+.loop-tile>.recording-input-settings{min-width:0}
+.loop-tile>.recording-input-settings>summary{min-height:44px;white-space:normal}
+.loop-tile>.recording-input-settings .recording-options{display:flex;flex-direction:column;align-items:stretch}
+.loop-tile>.recording-input-settings label{flex-wrap:wrap}
+.loop-tile>.recording-input-settings select{max-width:100%}
+.loop-tile>.recording-input-settings [data-recording-input-status]{overflow-wrap:anywhere}
+.loop-studio-pro .loop-card-actions button{min-height:44px}
+@media(max-width:600px){
+ .loop-studio-pro .loop-card-grid{grid-template-columns:minmax(0,1fr)}
+ .loop-studio-pro .loop-card.loop-tile{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:4px 8px;padding:8px}
+ .loop-tile-title{grid-column:1/-1}
+ .loop-studio-pro .loop-card-state{grid-column:2;grid-row:2;justify-content:center;align-content:center}
+ .loop-studio-pro .loop-ring-control{grid-column:1;grid-row:2;width:96px}
+ .loop-tile>.loop-card-actions,.loop-tile>.loop-capture-controls,.loop-tile>.recording-input-settings,.loop-tile>.loop-gain,.loop-tile>.loop-input-level{grid-column:1/-1}
+ .loop-studio-pro .loop-card-actions{justify-content:flex-start}
+ .loop-capture-defaults{gap:4px 8px;margin-block:4px}
+ .loop-capture-defaults>span{display:none}
+ .loop-capture-defaults label{font-size:11px}
+ .loop-toolbar-disclosures{gap:4px}
+ .loop-add-quick{gap:4px}
+ .loop-add-quick button{font-size:11px;padding:4px 8px}
+ .loop-notification:empty{display:none}
+ .loop-notification{font-size:11px;margin:0}
+}
+
+.loop-global-input{font-size:11px}
+.loop-global-input>summary{min-height:44px;display:flex;align-items:center;gap:4px;padding:6px;cursor:pointer}
+.loop-global-input>summary::before{content:'\25b8';color:var(--text-muted)}
+.loop-global-input[open]{flex-basis:100%}
+.loop-studio-pro .loop-ring-control{width:120px}
+@media(max-width:600px){
+ .loop-global-input>summary{font-size:11px}
+ .loop-notification{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ .loop-studio-pro .loop-ring-control{width:96px}
+}

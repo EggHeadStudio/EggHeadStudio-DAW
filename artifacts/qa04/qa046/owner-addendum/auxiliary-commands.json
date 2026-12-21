@@ -1,0 +1,51 @@
+[
+  {
+    "name": "exact-two-mic",
+    "command": "npm.cmd exec --yes --package=playwright -- node artifacts/qa04/qa046/owner-addendum/owner-browser.mjs",
+    "env": {
+      "OWNER_LABEL": "final-two-mic"
+    },
+    "started": "2026-12-21T14:10:21.802Z",
+    "finished": "2026-12-21T14:11:06.540Z",
+    "exitCode": 0
+  },
+  {
+    "name": "master-fault",
+    "command": "npm.cmd exec --yes --package=playwright -- node artifacts/qa04/qa046/owner-addendum/master-review.mjs",
+    "env": {
+      "EHS_OWNER_REVIEW_DIR": "artifacts/qa04/qa046/owner-addendum/master-final-accepted"
+    },
+    "started": "2026-12-21T14:11:06.544Z",
+    "finished": "2026-12-21T14:11:33.390Z",
+    "exitCode": 0
+  },
+  {
+    "name": "playing-master",
+    "command": "npm.cmd exec --yes --package=playwright -- node artifacts/qa04/qa046/inspect-playing-waveform.mjs",
+    "env": {
+      "EHS_QA_ARTIFACT_DIR": "artifacts/qa04/qa046/owner-playing",
+      "EHS_QA_MAIN_RUN": "owner-final5"
+    },
+    "started": "2026-12-21T14:11:33.394Z",
+    "finished": "2026-12-21T14:12:00.960Z",
+    "exitCode": 0
+  },
+  {
+    "name": "gallery-build",
+    "command": "python artifacts/qa04/qa046/owner-addendum/build-gallery.py",
+    "env": {},
+    "started": "2026-12-21T14:12:00.964Z",
+    "finished": "2026-12-21T14:12:01.366Z",
+    "exitCode": 0
+  },
+  {
+    "name": "gallery-check",
+    "command": "npm.cmd exec --yes --package=playwright -- node artifacts/qa04/qa046/owner-addendum/master-review.mjs --gallery-only",
+    "env": {
+      "EHS_OWNER_REVIEW_DIR": "artifacts/qa04/qa046/owner-addendum/"
+    },
+    "started": "2026-12-21T14:12:01.370Z",
+    "finished": "2026-12-21T14:12:14.239Z",
+    "exitCode": 0
+  }
+]

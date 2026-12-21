@@ -1,5 +1,17 @@
 export const SMART_LOOP_FAMILIES=Object.freeze({binary:Object.freeze([1,2,4,8,16]),ternary:Object.freeze([1,3,6,12])});
 
+/** Preserve every event: late onsets wrap and held notes split at the loop seam. */
+export function fitSmartNotes(notes,bars,idFactory){
+ if(![1,2,3,4,6,8,12,16].includes(bars))throw new RangeError('Unsupported Smart length.');
+ const length=bars*4,result=[];
+ for(const original of notes){
+  if(!Number.isFinite(original.beat)||original.beat<0||!Number.isFinite(original.durationBeats)||original.durationBeats<=0)throw new RangeError('Invalid original performance timing.');
+  let beat=original.beat%length,remaining=original.durationBeats;
+  for(let part=0;remaining>1e-9;part++){if(part>=256)throw new RangeError('Held note exceeds the fitting bound.');const durationBeats=Math.min(remaining,length-beat);result.push({...original,id:idFactory(),beat,durationBeats,sourceNoteId:original.id});remaining-=durationBeats;beat=0}
+ }
+ return result;
+}
+
 export function inferSmartLoop({frames,sampleRate,bpm,family='binary'}){
  const allowed=SMART_LOOP_FAMILIES[family];
  if(!allowed||!Number.isSafeInteger(frames)||frames<1||!Number.isFinite(sampleRate)||sampleRate<8000||sampleRate>192000||!Number.isFinite(bpm)||bpm<40||bpm>240)throw new RangeError('Invalid Smart Loop capture timing.');
@@ -8,6 +20,12 @@ export function inferSmartLoop({frames,sampleRate,bpm,family='binary'}){
  const bars=allowed.reduce((best,value)=>Math.abs(value-actualBars)<Math.abs(best-actualBars)-1e-10?value:best,allowed[0]);
  const targetFrames=Math.round(bars*240/bpm*sampleRate);
  return{bars,actualBars,targetFrames,trimFrames:Math.max(0,frames-targetFrames),padFrames:Math.max(0,targetFrames-frames),family,policy:'trim-or-silence-pad',fadeMs:5};
+}
+
+export function refitSmartLoopPlan(buffer,bars,bpm,family='binary',existingOverdub=false){
+ if(!SMART_LOOP_FAMILIES[family]?.includes(bars)&&!(existingOverdub&&[1,2,3,4,6,8,12,16].includes(bars)))throw new RangeError('Choose a length from this Smart family.');
+ const targetFrames=Math.round(bars*240/bpm*buffer.sampleRate);if(!Number.isSafeInteger(targetFrames)||targetFrames<1||targetFrames>buffer.sampleRate*96)throw new RangeError('Refit exceeds the preparation limit.');
+ return{bars,actualBars:buffer.duration*bpm/240,targetFrames,trimFrames:Math.max(0,buffer.length-targetFrames),padFrames:Math.max(0,targetFrames-buffer.length),family,policy:'trim-or-silence-pad',fadeMs:5};
 }
 
 // Derived PCM only. Yield bounded chunks; never mutate/detach the original capture.

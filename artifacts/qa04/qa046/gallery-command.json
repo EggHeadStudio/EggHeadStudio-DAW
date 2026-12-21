@@ -1,0 +1,7 @@
+﻿{
+    "finished":  "2026-12-21T11:46:42.6046797Z",
+    "command":  "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/inspect-qa046-master.mjs --gallery-only",
+    "name":  "gallery",
+    "exitCode":  0,
+    "started":  "2026-12-21T11:46:28.4833184Z"
+}

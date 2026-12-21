@@ -1,0 +1,314 @@
+{
+  "build": "2465c5180a9e77656085",
+  "currentImages": [
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/arrangement-desktop.png",
+      "sha256": "02ac2c114a0c164741889cb50ca083f6ba0260c4708acd26d16d09e40f06f10b",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/arrangement-mobile.png",
+      "sha256": "836164d4596b9c3c684706b22e91d15aec327927ac45f659b80af9a80a0f6153",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/drum-sequencer-desktop.png",
+      "sha256": "836139c937a4f3214fd47c5258b86992e144efc38f197cf9da9c757a94583fd6",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/drum-sequencer-mobile.png",
+      "sha256": "5a5876e685a89c572722a363ceef2fd19013baf270c155e4d9b965cb2ebaf165",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/export-desktop.png",
+      "sha256": "145281403d4763e093728ae48d09690930960b071e1e11188fb74e07ce77f6a7",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/export-mobile.png",
+      "sha256": "5f190a7d5b925a25ae32e5ea7d975a34a2b8a6eec179d45e1b1f9340f5eb7310",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/export-range-desktop.png",
+      "sha256": "456842f56fab9a45ffc5b3dc3b107b37988849ce2af22cf6b2865d67190d5bfc",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/export-range-mobile.png",
+      "sha256": "c5b37de3b79540ad6c17aedfdadb4719f70a5a3bf8af3f004cd68527d625fad0",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/keys-performance-desktop.png",
+      "sha256": "49e1ae4e6a5e961e37b0145575c15cec4eeee5daa8354720c3a23bbc71d6d0b1",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/keys-performance-landscape.png",
+      "sha256": "1f176d969f02eec849e9e28e873b093c76a083d9c3e5805364224e1e2e7d4983",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/keys-performance-mobile.png",
+      "sha256": "eb0b26b2bea2c506b09ed6bcd926fd987e30592ff6b314ba82ede73666938f45",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/loop-desktop.png",
+      "sha256": "8e5060bea426183c77290e87145bdba656dd6003ebaa24596642adc2bde574d2",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/loop-mobile.png",
+      "sha256": "57e55fa6529a0b3c1063ece25d447aadafcd47641d16e67b36460676d7dab00b",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/master-desktop.png",
+      "sha256": "99a97ae85fffbd60b2c059fada7e0554ce2d2085ad9ae23e0a02ab626f05cfc7",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/master-mobile.png",
+      "sha256": "c2eb713fb6926ae3c56333ebdf6e2fe1806c70ae2ac506e38daf4d0c6a0ae373",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/project-desktop.png",
+      "sha256": "7e3eb1eb991ea6d6645c3c866fda5e2fed45ecf23a5745e993675b00e7a0997c",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/project-mobile.png",
+      "sha256": "a950a52e58e317a029ef7e8a2fbfd3962290bf62b235ef83217ddc7978804ba2",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/rack-inspector-desktop.png",
+      "sha256": "5ceea290e3eef3f90797389128aeda315a73d3f1f1b7c0516dd2cc23c2cfa546",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/rack-inspector-mobile.png",
+      "sha256": "f34ed1e83cb8496350373cf3da62b5b21d6ad89bd868ce910a888940933a4561",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/rack-performance-desktop.png",
+      "sha256": "a1e569b7633cf95b7f74d0676b0ae575914406c195d8ab39bdb90f30d6ebf9e2",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/rack-performance-landscape.png",
+      "sha256": "73345ee68b30cd84474c83c0c64ae1d81dcb332bfb7897f9ddeb72e607e89785",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/rack-performance-mobile.png",
+      "sha256": "5ce589aab7c5ecd09e38df207e8f919ec886e9e39f2ac15f6eb1d9b14dd7497d",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/recording-desktop.png",
+      "sha256": "8f957a1751aec38e3038b55f02f1a825a8d57a3c492d62a021815f5138f7d032",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/recording-mobile.png",
+      "sha256": "b4ff258d6a1a4917982ca7db7c6e5e82e80bbfe005cb737f991cd7755dd922e3",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/sample-desktop.png",
+      "sha256": "c5e38fc1ff731ee72cc2e6db28b6c3819bb66b02dbfd4a1d1f78009e85d8b9e0",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/sample-mobile.png",
+      "sha256": "f11ae65a24c8e97f5d75064e4a03dd46f814d45a3cdead27eb9a6589202da30c",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/sampler-piano-desktop.png",
+      "sha256": "0c65cb1140138c3cf4cbdf823ef14f645f278f226881dc69bec37cd5b0103801",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-final5/ui/sampler-piano-mobile.png",
+      "sha256": "2043732d252ecbfb4925fdb3f95cfa627a58d26bc041e6f3c38f39cd82fb526d",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-loop-320.png",
+      "sha256": "5f46af0e802b60ddd7f8c6a39e6127de2277d6594c4b3e7daaf5e69b64e223fd",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-loop-360.png",
+      "sha256": "882c39db682c1e5f12a961904c9450f5209ba285dcccf464e00eaf358a1f2860",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-loop-390.png",
+      "sha256": "a7c3a092fa99707f16950d3f6b8c01aebcf769d8e8d816c221355e757f3930cc",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-loop-430.png",
+      "sha256": "8ba549eb2b3c6a96fa28320954a4665fa4839ef9a0cb7cfb53d66e580acdc04e",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-loop-768.png",
+      "sha256": "bbecbafbe82a04c5661b17e9634e19bbc50af18c5f8c85194b02bba28c3d457d",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-loop-844.png",
+      "sha256": "3a0ab24775b60cb77b8629d8dcc0823d66e4d7c6ad059efe8a55b7bd6e0ee23c",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-loop-1280.png",
+      "sha256": "e22f9c138fea6539a44e7a5510d2774b8749dad748cdad6e5e3c2771fd06ea4d",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-loop-1920.png",
+      "sha256": "dbd177f12029f1a7ebc5406b71ab02dac2ffc909ae34df17afe1884c4a59fa34",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-recording-320.png",
+      "sha256": "203b19796681c73bed90f2664e09e341a8892216de5c1dab85c1718572753aaf",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-recording-360.png",
+      "sha256": "84001d8fe4d505d34ce8b14dd16475296c4a7a40563221ba42d4793426bbb7fc",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-recording-390.png",
+      "sha256": "8e713eab8c0591c421ab0c1c7c7affcf6ebb9c36ffa18ac81438944faea73426",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-recording-430.png",
+      "sha256": "63fd917cb7adcacfd64cd37a6d636fad4a69406f44b4564f0c093e98deac7d37",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-recording-768.png",
+      "sha256": "12516ba92523251301b6d2255fbb62448b0dec788fe0175307e0302212ce81b4",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-recording-844.png",
+      "sha256": "5a9e57238c8e695b31046f4acc84623b516d8b975f147b49ec92bc1f11bdcb01",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-recording-1280.png",
+      "sha256": "71b91ffd3441a33ff5427829b683f2998808861636b99d570859b1de3f766040",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-recording-1920.png",
+      "sha256": "1c8ae77c3826cc74c559d976700dde26868b83ef4739b542998de03becd28c3c",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-loop-desktop.png",
+      "sha256": "d0c99ef7fd32762df91a583be4391cade8776cc19b718afee891ff57d04bf463",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-master-before-play.png",
+      "sha256": "e60450e0196cb18aab31f25486c1a25242ea6157f0ac73b5ced6b27c6f398872",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final5-master-stopped.png",
+      "sha256": "ac65bbc2a776627f514c8e242cba6305f9cd9f81705226b8dea08a7b56181f40",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/master-final-accepted/master-ready-desktop.png",
+      "sha256": "3c9935294c3b44aeb36852ed443e6602bc22e8c50f75d119c12a459f61250ecb",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/master-final-accepted/master-ready-mobile.png",
+      "sha256": "c16858bde2dac8ed36ee8fc479dd9448d8ad5a21215a659ac8e8ccf451989661",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/master-final-accepted/master-injected-failure.png",
+      "sha256": "a75fe5c33d322371df83abec5e490de17c2444a89c720992be7d89e2e7ad442a",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/master-final-accepted/master-retry-recovered.png",
+      "sha256": "c2fe12202f40f0d541ac62bf17195cd8648ba31c94be7f2bd2662c4884ee4648",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final-two-mic-master-before-play.png",
+      "sha256": "5786a270daecd32ab2a44c5976ff3c6ef758f951e4f04a6697695347c168fef9",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/final-two-mic-master-stopped.png",
+      "sha256": "427d1ede7aa5335e3cc8a9fc3b67bce1e671c22224d42c0d2ba0aa939a1974ff",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-playing/master-ready-desktop.png",
+      "sha256": "f190fa9e5be2ccb74f83cb46f2f16feeaecab5adca3eaf23c792e5f566db30b6",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-playing/master-ready-mobile.png",
+      "sha256": "d5657687f42e26642d5b9610695c51d67e1980bff5ad55f65151829de507e37c",
+      "openedForVisualInspection": true
+    }
+  ],
+  "beforeImages": [
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/before-loop-desktop.png",
+      "sha256": "03eadf76f31abe7fad9fcd1fcc19890a1d4bbe86a39c286be6c8f2af76bd65b1",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/before-loop-mobile.png",
+      "sha256": "f971b4ecc9842ff576921075ff719aa8f4b4f5508a79d42037ace7ff9034b898",
+      "openedForVisualInspection": true
+    },
+    {
+      "path": "artifacts/qa04/qa046/owner-addendum/public-master-before-play.png",
+      "sha256": "88624df2cd98d9aef9b2c2378f629aa8398438a00eaaa733e7a6f4722840f392",
+      "openedForVisualInspection": true
+    }
+  ],
+  "findings": [
+    "Global Smart default and named microphone profile are visible before layer creation.",
+    "Record is before contextual mode controls on narrow cards; capture settings are disabled during recording.",
+    "Finish/Emergency Stop/Cancel remain in the safety dock above mobile navigation in portrait and 844x390 landscape.",
+    "Short landscape viewports scroll to performance tiles; they do not show every card and toolbar simultaneously.",
+    "Shared palette, circle indicators, typography and device borders remain consistent.",
+    "All 28 current generic workspace/instrument screenshots opened; common surface, active, recording and disabled styles remain coherent.",
+    "Generic Arrangement screenshots intentionally capture ongoing rendering after transfer; dedicated ready/pixel/float evidence is separate.",
+    "Tall full-page screenshots include fixed navigation at the current viewport boundary; actual touch/pointer testing establishes reachability separately.",
+    "Current exact two-microphone Master before Play and after Stop opened and compared.",
+    "Current fault/Retry desktop/mobile images opened: real peaks remain during injected failure; both recovery actions are visible and separately reachable.",
+    "Actual playing-gain fixture desktop/mobile images opened; previous real peaks remain while a subsequent update runs, and the final mobile image shows completed output. Numerical matching-revision readiness is recorded separately."
+  ],
+  "limitations": [
+    "Physical touch ergonomics, assistive technology and musician listening remain unexecuted.",
+    "Complete 21-control/29-object state matrices remain open."
+  ]
+}

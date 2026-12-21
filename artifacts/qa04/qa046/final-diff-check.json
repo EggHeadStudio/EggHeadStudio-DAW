@@ -1,0 +1,5 @@
+{
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": "warning: in the working copy of 'src/audio-timing-job.js', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'src/audio-timing-worker.js', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/functional-closure-host.js', LF will be replaced by CRLF the next time Git touches it\n"
+}

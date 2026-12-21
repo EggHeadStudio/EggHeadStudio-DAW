@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-21T12:05:04.476Z",
+  "head": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+  "branch": "main",
+  "localDistribution": "2465c5180a9e77656085",
+  "localHtml": "2465c5180a9e77656085",
+  "publicVersion": "23978a0aa97cd76b3076",
+  "publicHtml": "23978a0aa97cd76b3076",
+  "files": [
+    {
+      "name": "app.js",
+      "headSha256": "2d3e8cc4177e405423c0391228de768024ee7a0cf460066fe004a84fcbf4bf1f",
+      "currentSourceSha256": "6ba1dda2e76581d764dc32bbf52e7e27aafd4db67f014e3b39dd7e692468c5e2",
+      "currentDistributionSha256": "6ba1dda2e76581d764dc32bbf52e7e27aafd4db67f014e3b39dd7e692468c5e2",
+      "publicRuntimeSha256": "2d3e8cc4177e405423c0391228de768024ee7a0cf460066fe004a84fcbf4bf1f"
+    },
+    {
+      "name": "audio.js",
+      "headSha256": "6c8502e6cccd57b96c3c020ed7f87cc74ca750172b21fc0eb8b0b4f3e26bc5ad",
+      "currentSourceSha256": "fd83c196f338560768c14354e2bb4d644914eef52d5b3773545702ce898cc519",
+      "currentDistributionSha256": "fd83c196f338560768c14354e2bb4d644914eef52d5b3773545702ce898cc519",
+      "publicRuntimeSha256": "6c8502e6cccd57b96c3c020ed7f87cc74ca750172b21fc0eb8b0b4f3e26bc5ad"
+    },
+    {
+      "name": "loop-studio-view.js",
+      "headSha256": "02bf2c90bd5e685b7a02ee1caadd9a316c7e0c38b67d43296bc7ad63b81aa66a",
+      "currentSourceSha256": "da257183dc9d9d934496be38459ca6bb18473997e957c8d522ee972558045b69",
+      "currentDistributionSha256": "da257183dc9d9d934496be38459ca6bb18473997e957c8d522ee972558045b69",
+      "publicRuntimeSha256": "02bf2c90bd5e685b7a02ee1caadd9a316c7e0c38b67d43296bc7ad63b81aa66a"
+    }
+  ],
+  "publicBrowser": {
+    "html": "23978a0aa97cd76b3076",
+    "runtimeAssets": [
+      "https://eggheadstudio.github.io/EggHeadStudio-DAW/assets/23978a0aa97cd76b3076/src/app.js"
+    ],
+    "registrations": [
+      {
+        "scope": "https://eggheadstudio.github.io/EggHeadStudio-DAW/",
+        "active": "https://eggheadstudio.github.io/EggHeadStudio-DAW/service-worker.js",
+        "version": {
+          "version": "23978a0aa97cd76b3076"
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Fresh isolated browser observations do not reveal the owner original browser active/waiting worker state.",
+    "No deployment or forced service-worker activation performed.",
+    "Public screenshot build matches current public HTTP, HTML, loaded module and active worker; stale cache not established."
+  ],
+  "currentReviewAt": "2026-12-21T14:14:37.120073+00:00",
+  "currentBrowser": {
+    "html": "2465c5180a9e77656085",
+    "runtimeAssets": [
+      "http://127.0.0.1:57055/assets/2465c5180a9e77656085/src/app.js"
+    ],
+    "registrations": [
+      {
+        "scope": "http://127.0.0.1:57055/",
+        "active": "http://127.0.0.1:57055/service-worker.js",
+        "version": {
+          "version": "2465c5180a9e77656085"
+        }
+      }
+    ]
+  },
+  "fullRegression": "artifacts/qa04/qa046/owner-final5/commands.json"
+}

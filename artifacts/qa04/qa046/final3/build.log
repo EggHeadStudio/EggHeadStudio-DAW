@@ -1,0 +1,5 @@
+
+> eggheadstudio-daw@0.1.0 build
+> node scripts/build-static.mjs
+
+{"version":"ce19fa91c9907dbe31fd","assets":112,"output":"C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\dist"}

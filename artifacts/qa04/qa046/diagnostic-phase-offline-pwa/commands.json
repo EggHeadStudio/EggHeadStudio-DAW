@@ -1,0 +1,38 @@
+[
+  {
+    "name": "build",
+    "command": "npm.cmd run build",
+    "started": "2026-12-21T10:35:37.532Z",
+    "finished": "2026-12-21T10:35:41.011Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\diagnostic-phase-offline-pwa\\build.log",
+    "build": "45f2dd7cbd5b90737aef"
+  },
+  {
+    "name": "transport",
+    "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs transport",
+    "started": "2026-12-21T10:35:41.074Z",
+    "finished": "2026-12-21T10:36:39.084Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\diagnostic-phase-offline-pwa\\transport.log",
+    "build": "45f2dd7cbd5b90737aef"
+  },
+  {
+    "name": "offline",
+    "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-built-connected-qa.mjs offline",
+    "started": "2026-12-21T10:36:39.154Z",
+    "finished": "2026-12-21T10:37:40.746Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\diagnostic-phase-offline-pwa\\offline.log",
+    "build": "45f2dd7cbd5b90737aef"
+  },
+  {
+    "name": "pwa",
+    "command": "npm.cmd exec --yes --package=playwright --package=axe-core -- node scripts/run-pwa-update-qa.mjs",
+    "started": "2026-12-21T10:37:40.782Z",
+    "finished": "2026-12-21T10:39:03.589Z",
+    "exitCode": 0,
+    "log": "C:\\Users\\mfi0alta\\Desktop\\SoftwareDevelopment\\EggHeadStudio_DAW\\artifacts\\qa04\\qa046\\diagnostic-phase-offline-pwa\\pwa.log",
+    "build": "45f2dd7cbd5b90737aef"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "build": "2465c5180a9e77656085",
+  "sourceFixtureFreezeUnchanged": true,
+  "distributionMatchesDeterministicManifest": true,
+  "officialIconsUnchanged": true,
+  "documentationLinksPass": true,
+  "files": 425,
+  "bytes": 37998136,
+  "manifestSha256": "edbde36947c78e416b3dd6606395afadcc10b7ed4ea9c9d5edba0bc4e11716bc"
+}

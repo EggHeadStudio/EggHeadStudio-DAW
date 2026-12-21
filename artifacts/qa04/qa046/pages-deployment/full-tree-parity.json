@@ -1,0 +1,9 @@
+{
+  "version": "980e9dfdb7c6b08a8142",
+  "commit": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+  "files": 123,
+  "byteIdentical": true,
+  "sourceFiles": 122,
+  "scope": "Standalone full LF and CRLF source/build-script copies executed on this Windows host; native Linux/Windows equality will be enforced by the proposed CI matrix, which has not been run.",
+  "currentOutput": "artifacts/qa04/qa046/pages-deployment/current-dist"
+}

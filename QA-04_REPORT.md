@@ -1,6 +1,18 @@
 # QA-04 — Professional UI & UX Overhaul
 
-## Current acceptance — QA-04.5 — 2026-12-21
+## Pages deployment identity continuation (2026-12-21)
+
+Canonical local runtime `980e9dfdb7c6b08a8142` remains unpublished. The public QA-04.5/Windows identifier discrepancy was traced to newline bytes, with all 113 public historical outputs matching the independent LF build. The corrected build and proposed cross-platform/artifact/public verification gates are documented in [docs/PAGES_DEPLOYMENT.md](docs/PAGES_DEPLOYMENT.md). Runtime audio/source and user-data/PWA activation safeguards remain unchanged; previous full acceptance keeps its original build label, new checks are scoped separately, and QA-04 remains B. No commit, push, deployment or QA-05.
+
+## Historical final8 acceptance - QA-04.6 - 2026-12-21
+
+**B - QA-04 SUBSTANTIAL PARTIAL COMPLETION.** Candidate `e0f186ea84326ba602a2` completed the frozen-source final regression; starting runtime `6830c97b46b0eed74675`.
+
+See [detailed delivery](./docs/QA046_REPORT.md), [commands](./artifacts/qa04/qa046/final-command-ledger.json), [delta ledger](./artifacts/qa04/qa046/execution-ledger.json), [remaining gates](./artifacts/qa04/qa046/remaining-release-gates.json), [actual screenshot review](./artifacts/qa04/qa046/visual-review.html) and [local verification/Git commands](./docs/QA046_LOCAL_REVIEW.md). The report separately assesses core engineering, Smart completeness, rhythmic DSP, Speaker/AEC and physical/human release. No blanket all-package acceptance is claimed.
+
+Implemented: shared post-capture gain/Smart Level and Sample PCM path; Smart editable instrument capture/refit/originals; true experimental rhythmic segment correction; independent Loop duplicates; bounded real Master rendering during playback; source/asset/history/capture safety fixes and a single connected production journey. Local AEC failed important desired-signal cases and stays disconnected. QA-04 remains open; no commit/push/deploy/QA-05. Previous checkpoint sections below are historical.
+
+## Prior QA-04.5 acceptance (historical)
 
 **B — QA-04 SUBSTANTIAL PARTIAL COMPLETION.** Current local runtime:
 `6830c97b46b0eed74675` (starting build `2e0f0f5d3c7308f2cf56`).
@@ -1304,3 +1316,8 @@ The official [Ableton Arrangement guide](https://www.ableton.com/en/live-manual/
 and [Device View guide](https://www.ableton.com/en/live-manual/12/working-with-instruments-and-effects/)
 were consulted for compact persistent transport, contextual editing and horizontal
 device chains. No proprietary artwork or exact interface was copied.
+
+
+## QA-04.6 owner-reported regression addendum
+
+The completed owner-audio candidate before deployment normalization was `2465c5180a9e77656085`. Public `23978a0aa97cd76b3076` reproduces the saved HEAD baseline, while the uncommitted QA-04.6 implementation remains local. The owner addendum makes capture defaults, overrides and microphone profiles visible, verifies actual Master waveform pixels and float WAV equivalence, adds actionable diagnostics/retry, and corrects a separately found near-boundary capture-arm race without loosening frame thresholds. The authoritative current scope/results and remaining B-decision gates are in [docs/QA046_REPORT.md](docs/QA046_REPORT.md), Owner-Reported Regression. The new serial ledger is `artifacts/qa04/qa046/owner-final5/commands.json`. No automatic publication or QA-05.

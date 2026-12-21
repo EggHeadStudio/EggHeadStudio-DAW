@@ -22,8 +22,8 @@ export async function verifyLoopOnlyUiIsolation(page,{rangeOnly=false}={}){
    // A production name edit requests a fresh final-output waveform render.
    const name=document.querySelector('#projectName');name.value+=' ';name.dispatchEvent(new Event('change',{bubbles:true}));
   });
-  await page.waitForFunction(()=>globalThis.__isolationRender.length&&document.querySelector('#masterWaveformStatus')?.textContent.startsWith('Final output'),null,{timeout:30000});
-  const waveform=await page.evaluate(()=>globalThis.__isolationRender.at(-1));check(waveform.peak<1e-8,'Loop-only content leaked into the actual Master waveform renderer');
+  await page.waitForFunction(()=>document.querySelector('#masterWaveformStatus')?.textContent==='Empty Arrangement'||globalThis.__isolationRender.length&&document.querySelector('#masterWaveformStatus')?.textContent.startsWith('Final output'),null,{timeout:30000});
+  const waveform=await page.evaluate(async()=>{if(document.querySelector('#masterWaveformStatus')?.textContent==='Empty Arrangement'){const {render}=await import('/tests/functional-closure-browser.js').then(module=>module.readClosureAudio());let peak=0;for(const channel of render.channels)for(const value of channel)peak=Math.max(peak,Math.abs(value));return{peak,frames:render.frames,explicitEmpty:true,actualSharedRenderer:true}}return globalThis.__isolationRender.at(-1)});check(waveform.peak<1e-8,'Loop-only content leaked into the actual Master waveform renderer');
   await page.locator('#play').click();await page.waitForTimeout(350);const arrangementPeak=await live();check(arrangementPeak<1e-6,'Loop-only content leaked into ordinary Arrangement playback');await page.locator('#stop').click();await page.locator('#stop').click();
   await page.evaluate(async()=>{
    window.confirm=()=>true;const build=document.querySelector('meta[name="ehs-build"]').content,{RecordingCapture}=await import(`/assets/${build}/src/recording-capture.js`),begin=RecordingCapture.prototype.begin;

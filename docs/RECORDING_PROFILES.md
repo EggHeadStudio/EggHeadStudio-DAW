@@ -1,30 +1,21 @@
-# Shared recording profiles - QA-04.5
+# Shared recording input - QA-04.6
 
-`recording-input.js` owns the microphone constraints for Recording Studio, Loop
-Studio and the active Sample Studio recorder. Studio / Raw remains the default:
-echo cancellation, noise suppression and automatic gain are requested Off.
-The new shared disclosure stores preferences in this browser, outside projects.
-Changing it affects the next acquisition, never an already active stream.
+Recording Studio, Loop Studio and the active Sample Studio recorder use recording-input.js and float PCM AudioWorklet capture. Sample Studio no longer relies on MediaRecorder's compressed codec. The available mono capture boundary still averages channels; anti-phase stereo can cancel. Browser/hardware preprocessing precedes that boundary and cannot be undone.
 
-Smart currently means optional browser noise suppression/automatic gain only.
-Both are independent and off by default. Speaker requests supported browser AEC;
-it is explicitly experimental. Requested and actual booleans are distinct. Missing
-MediaStreamTrack settings are reported Unconfirmed, never assumed Off or supported.
-The stream owns its input observation; the controller retains no MediaStream.
-Monitoring remains a separate session control, off by default.
+Open Shared microphone profile to choose the input device, profile, digital gain and Smart Level. Preferences are shared in this browser and affect the next acquisition only. Requested AEC, NS and AGC are separate from actual MediaStreamTrack settings; absent settings are unconfirmed. Monitoring is separate and off by default.
 
-No capture gain attenuation was found in the worklet: channel samples are averaged
-and stored unchanged; raw gain is unity. Stereo anti-phase input can cancel when
-summed to mono and hardware/browser preprocessing can affect available PCM. The
-owner's physical low-level cause is not established by this source inspection.
-The nine calibrated mono tone/level cases pass; percussion, vocal-like, silence,
-noise, browser preprocessing and physical capture acceptance remain. No blanket boost,
-new digital gain, application AGC, normalization or denoiser is claimed. Sample
-Studio still uses its existing MediaRecorder codec; the other two use float PCM
-AudioWorklet capture. Consolidating Sample Studio capture remains open.
+- Studio / Raw: requests browser preprocessing off, application gain exactly unity, no normalization. Available PCM remains bit-identical, including over-range samples.
+- Smart Recording: independently optional NS/browser AGC, digital gain -24 to +24 dB, optional post-capture normalization. Software gain cannot control hardware gain or recover clipping.
+- Speaker: supported browser AEC only, explicitly experimental. No universal backing-track removal or certified local acoustic canceller is exposed.
 
-The calibrated regression feeds 80/440/8000 Hz mono signals with peaks 0.005,
-0.18 and 0.98 through the actual capture-processor module and the production
-32-bit float WAV encoder. It compares every sample, input/saved RMS and gain.
-This isolates worklet/encoder behavior; it does not measure a hardware microphone
-or browser preprocessing before the available PCM boundary.
+## Digital gain and Smart Level
+
+recording-processing.js measures sample peak, RMS, crest and 20 ms RMS variation. Processing uses constant gain after capture, avoiding live pumping. Optional normalization uses the existing 4x true-peak estimate, targets -1 dBTP estimate and bounds positive gain at +24 dB. Silence below -70 dBFS RMS and conservatively detected stationary noise receive no automatic positive boost. This heuristic is not a trained noise-floor or speech classifier. Manual processing is also peak protected. Gain does not apply automatic EQ and is spectrally constant.
+
+Original float WAV storage precedes creation of any derivative. Recording and Loop clips reference original and processed assets. Sample Studio uses reversible editor gain and retains its original source; saving creates an independent processed sample and portable original/derived references. Original/Processed controls compare available input, not unrecoverable pre-browser raw audio. Completed processed captures report measured input peak/RMS, clipping, applied gain and estimated output peak in the shared disclosure.
+
+Input processing runs in an owned Worker with a five-minute bound and 60-second timeout. Original storage/encoding and derivative storage retain resumable progress. Failures leave buffered PCM with Retry and original recovery WAV. Sample cancellation aborts the Worker and checks the owner after asynchronous storage/processing; discarded takes cannot reappear. Do not close a tab containing an unsaved buffered take.
+
+## Acoustic investigation
+
+acoustic-cleanup.js is isolated research code and is NOT connected to production capture. Its delay-aligned NLMS experiment requires an echo-only training lead-in and a stable linear path. Synthetic reverberant, simultaneous double-talk, changing-delay and correlated-desired cases failed predeclared quality targets; correlated desired material can be removed. Actual mixture/processed WAVs and numerical failures are retained under the QA046 artifacts. Browser Speaker AEC is the only selectable acoustic option. Reference-bus integration, clock drift, robust double-talk/nonlinear paths and physical speaker/music acceptance remain open. No audio is uploaded.

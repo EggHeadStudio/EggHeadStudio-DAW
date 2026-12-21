@@ -1,0 +1,134 @@
+{
+  "fixtureSha256": "0c82d289b199df6ad3093ec77fb11591359a975b32ae4d78681d423b836c5191",
+  "checks": [
+    {
+      "case": "0",
+      "imagesLoaded": true
+    },
+    {
+      "case": "1",
+      "imagesLoaded": true
+    },
+    {
+      "case": "2",
+      "imagesLoaded": true
+    },
+    {
+      "case": "3",
+      "imagesLoaded": true
+    },
+    {
+      "case": "4",
+      "imagesLoaded": true
+    },
+    {
+      "case": "5",
+      "imagesLoaded": true
+    },
+    {
+      "case": "6",
+      "imagesLoaded": true
+    },
+    {
+      "case": "7",
+      "imagesLoaded": true
+    },
+    {
+      "case": "8",
+      "imagesLoaded": true
+    },
+    {
+      "case": "9",
+      "imagesLoaded": true
+    },
+    {
+      "case": "10",
+      "imagesLoaded": true
+    },
+    {
+      "case": "11",
+      "imagesLoaded": true
+    },
+    {
+      "case": "12",
+      "imagesLoaded": true
+    },
+    {
+      "case": "13",
+      "imagesLoaded": true
+    },
+    {
+      "case": "14",
+      "imagesLoaded": true
+    },
+    {
+      "case": "15",
+      "imagesLoaded": true
+    },
+    {
+      "case": "16",
+      "imagesLoaded": true
+    },
+    {
+      "case": "17",
+      "imagesLoaded": true
+    },
+    {
+      "case": "18",
+      "imagesLoaded": true
+    },
+    {
+      "case": "19",
+      "imagesLoaded": true
+    },
+    {
+      "case": "20",
+      "imagesLoaded": true
+    },
+    {
+      "case": "21",
+      "imagesLoaded": true
+    },
+    {
+      "case": "22",
+      "imagesLoaded": true
+    },
+    {
+      "case": "23",
+      "imagesLoaded": true
+    },
+    {
+      "case": "24",
+      "imagesLoaded": true
+    },
+    {
+      "case": "25",
+      "imagesLoaded": true
+    },
+    {
+      "case": "26",
+      "imagesLoaded": true
+    },
+    {
+      "case": "27",
+      "imagesLoaded": true
+    },
+    {
+      "case": "28",
+      "imagesLoaded": true
+    },
+    {
+      "case": "29",
+      "imagesLoaded": true
+    },
+    {
+      "case": "30",
+      "imagesLoaded": true
+    },
+    {
+      "case": "31",
+      "imagesLoaded": true
+    }
+  ],
+  "errors": []
+}

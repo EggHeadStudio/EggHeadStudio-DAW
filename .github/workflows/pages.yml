@@ -14,27 +14,110 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      pages: read
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Record actual CI build and deployment commit
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code
+          node scripts/verify-pages.mjs --prepare pages-release.json --dist dist --commit "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pages-release-${{ runner.os }}
+          path: pages-release.json
+          if-no-files-found: error
+      - name: Read existing Pages configuration without enabling or changing it
+        if: runner.os == 'Linux'
+        uses: actions/configure-pages@v5
+        with:
+          enablement: false
+      - name: Require the existing Actions publishing source
+        if: runner.os == 'Linux'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pages" > pages-configuration.json
+          node --input-type=module -e 'import {readFile} from "node:fs/promises"; const p=JSON.parse(await readFile("pages-configuration.json","utf8")); console.log(JSON.stringify({buildType:p.build_type,url:p.html_url,source:p.source})); if(p.build_type!=="workflow") throw Error("Pages publishing source must be GitHub Actions; configuration was not changed.");'
+      - name: Retain observed Pages configuration
+        if: runner.os == 'Linux' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-configuration
+          path: pages-configuration.json
+          if-no-files-found: warn
       - uses: actions/upload-pages-artifact@v3
+        if: runner.os == 'Linux'
         with:
           path: dist
   deploy:
+    timeout-minutes: 15
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-release-Linux
+          path: release/linux
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-release-Windows
+          path: release/windows
+      - name: Require byte-identical Windows and Linux releases
+        run: node scripts/verify-pages.mjs --release release/linux/pages-release.json --compare release/windows/pages-release.json --commit "$GITHUB_SHA"
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: packaged
+      - name: Inspect the uploaded Pages artifact before deployment
+        run: |
+          mkdir unpacked
+          tar -xf packaged/artifact.tar -C unpacked
+          node scripts/verify-pages.mjs --release release/linux/pages-release.json --dist unpacked --commit "$GITHUB_SHA"
       - name: Deploy matching versioned assets
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify the public release against the actual CI artifact
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: node scripts/verify-pages.mjs --release release/linux/pages-release.json --commit "$GITHUB_SHA" --url "$PAGES_URL" --attempts 12 --delay-ms 10000 --timeout-ms 10000 --budget-ms 240000 --report pages-public-verification.json
+      - name: Retain public verification observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-public-verification
+          path: pages-public-verification.json
+          if-no-files-found: warn

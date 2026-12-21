@@ -1,0 +1,95 @@
+{
+  "newAndCurrentLinks": [
+    {
+      "owner": "PROJECT_STATUS.md",
+      "target": "./docs/QA046_REPORT.md",
+      "exists": true
+    },
+    {
+      "owner": "PROJECT_STATUS.md",
+      "target": "./artifacts/qa04/qa046/execution-ledger.json",
+      "exists": true
+    },
+    {
+      "owner": "PROJECT_STATUS.md",
+      "target": "./artifacts/qa04/qa046/final-command-ledger.json",
+      "exists": true
+    },
+    {
+      "owner": "PROJECT_STATUS.md",
+      "target": "./artifacts/qa04/qa046/remaining-release-gates.json",
+      "exists": true
+    },
+    {
+      "owner": "QA-04_REPORT.md",
+      "target": "./docs/QA046_REPORT.md",
+      "exists": true
+    },
+    {
+      "owner": "QA-04_REPORT.md",
+      "target": "./artifacts/qa04/qa046/final-command-ledger.json",
+      "exists": true
+    },
+    {
+      "owner": "QA-04_REPORT.md",
+      "target": "./artifacts/qa04/qa046/execution-ledger.json",
+      "exists": true
+    },
+    {
+      "owner": "QA-04_REPORT.md",
+      "target": "./artifacts/qa04/qa046/remaining-release-gates.json",
+      "exists": true
+    },
+    {
+      "owner": "QA-04_REPORT.md",
+      "target": "./artifacts/qa04/qa046/visual-review.html",
+      "exists": true
+    },
+    {
+      "owner": "QA-04_REPORT.md",
+      "target": "./docs/QA046_LOCAL_REVIEW.md",
+      "exists": true
+    },
+    {
+      "owner": "README.md",
+      "target": "./docs/QA046_REPORT.md",
+      "exists": true
+    },
+    {
+      "owner": "README.md",
+      "target": "./artifacts/qa04/qa046/visual-review.html",
+      "exists": true
+    },
+    {
+      "owner": "README.md",
+      "target": "./artifacts/qa04/qa046/remaining-release-gates.json",
+      "exists": true
+    },
+    {
+      "owner": "README.md",
+      "target": "./docs/QA046_LOCAL_REVIEW.md",
+      "exists": true
+    },
+    {
+      "owner": "UI_UX_AUDIT_BACKLOG.md",
+      "target": "./docs/QA046_REPORT.md",
+      "exists": true
+    },
+    {
+      "owner": "UI_UX_AUDIT_BACKLOG.md",
+      "target": "./artifacts/qa04/qa046/remaining-release-gates.json",
+      "exists": true
+    },
+    {
+      "owner": "docs/QA046_REPORT.md",
+      "target": "QA046_LOCAL_REVIEW.md",
+      "exists": true
+    },
+    {
+      "owner": "docs/QA046_REPORT.md",
+      "target": "../artifacts/qa04/qa046/",
+      "exists": true
+    }
+  ],
+  "passed": true
+}

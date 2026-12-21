@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-21T14:15:59.306805+00:00",
+  "url": "https://api.github.com/repos/EggHeadStudio/EggHeadStudio-DAW/actions/runs/50763126432/artifacts",
+  "status": 200,
+  "data": {
+    "total_count": 1,
+    "artifacts": [
+      {
+        "id": 17421755400,
+        "node_id": "MDg6QXJ0aWZhY3QxNzQyMTc1NTQwMA==",
+        "name": "github-pages",
+        "size_in_bytes": 2716054,
+        "url": "https://api.github.com/repos/EggHeadStudio/EggHeadStudio-DAW/actions/artifacts/17421755400",
+        "archive_download_url": "https://api.github.com/repos/EggHeadStudio/EggHeadStudio-DAW/actions/artifacts/17421755400/zip",
+        "expired": false,
+        "digest": "sha256:d1d7bf14ee11ad9c2436544212fa14923ca899fb383faf7ae908cb98df6033ed",
+        "created_at": "2026-12-21T08:46:23Z",
+        "updated_at": "2026-12-21T08:46:23Z",
+        "expires_at": "2026-12-22T08:46:23Z",
+        "workflow_run": {
+          "id": 50763126432,
+          "repository_id": 1434272833,
+          "head_repository_id": 1434272833,
+          "head_branch": "main",
+          "head_sha": "39e98033e07451c38af17c2dd6dc4ef498ff088b"
+        }
+      }
+    ]
+  }
+}

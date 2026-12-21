@@ -1,0 +1,209 @@
+{
+  "candidate": "e0f186ea84326ba602a2",
+  "calibratedNodeCases": [
+    {
+      "kind": "qa046-gain",
+      "frequency": 80,
+      "amplitude": 0.005,
+      "inputRms": 0.00353553391388868,
+      "outputRms": 0.014075214028541543,
+      "appliedGainDb": 12,
+      "outputPeak": 0.019905358082755426,
+      "originalMaximumError": 0
+    },
+    {
+      "kind": "qa046-gain",
+      "frequency": 80,
+      "amplitude": 0.18,
+      "inputRms": 0.12727922034581052,
+      "outputRms": 0.5067077028212574,
+      "appliedGainDb": 12,
+      "outputPeak": 0.7165929354711388,
+      "originalMaximumError": 0
+    },
+    {
+      "kind": "qa046-gain",
+      "frequency": 80,
+      "amplitude": 0.98,
+      "inputRms": 0.6929646462146879,
+      "outputRms": 0.6302095704204755,
+      "appliedGainDb": -0.8245216829011169,
+      "outputPeak": 0.8912509381337456,
+      "originalMaximumError": 0
+    },
+    {
+      "kind": "qa046-gain",
+      "frequency": 440,
+      "amplitude": 0.005,
+      "inputRms": 0.0035355339111284487,
+      "outputRms": 0.014075214017552864,
+      "appliedGainDb": 12,
+      "outputPeak": 0.019905358082755426,
+      "originalMaximumError": 0
+    },
+    {
+      "kind": "qa046-gain",
+      "frequency": 440,
+      "amplitude": 0.18,
+      "inputRms": 0.12727922043098144,
+      "outputRms": 0.506707703160329,
+      "appliedGainDb": 12,
+      "outputPeak": 0.7165929354711388,
+      "originalMaximumError": 0
+    },
+    {
+      "kind": "qa046-gain",
+      "frequency": 440,
+      "amplitude": 0.98,
+      "inputRms": 0.6929646457687526,
+      "outputRms": 0.6302095700149243,
+      "appliedGainDb": -0.8245216829011169,
+      "outputPeak": 0.8912509381337456,
+      "originalMaximumError": 0
+    },
+    {
+      "kind": "qa046-gain",
+      "frequency": 8000,
+      "amplitude": 0.005,
+      "inputRms": 0.0035355339185183074,
+      "outputRms": 0.014075214046972422,
+      "appliedGainDb": 12,
+      "outputPeak": 0.01723854621776842,
+      "originalMaximumError": 0
+    },
+    {
+      "kind": "qa046-gain",
+      "frequency": 8000,
+      "amplitude": 0.18,
+      "inputRms": 0.1272792256291894,
+      "outputRms": 0.5067077238547676,
+      "appliedGainDb": 12,
+      "outputPeak": 0.6205876860856347,
+      "originalMaximumError": 0
+    },
+    {
+      "kind": "qa046-gain",
+      "frequency": 8000,
+      "amplitude": 0.98,
+      "inputRms": 0.6929646282586261,
+      "outputRms": 0.6045294343536276,
+      "appliedGainDb": -1.1858723127655586,
+      "outputPeak": 0.7403943243298655,
+      "originalMaximumError": 0
+    },
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 80,
+      "amplitude": 0.005,
+      "inputRms": 0.003535533913888791,
+      "savedRms": 0.003535533913888791,
+      "gainDb": 0,
+      "maximumError": 0
+    },
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 80,
+      "amplitude": 0.18,
+      "inputRms": 0.12727922034580563,
+      "savedRms": 0.12727922034580563,
+      "gainDb": 0,
+      "maximumError": 0
+    },
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 80,
+      "amplitude": 0.98,
+      "inputRms": 0.6929646462147172,
+      "savedRms": 0.6929646462147172,
+      "gainDb": 0,
+      "maximumError": 0
+    },
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 440,
+      "amplitude": 0.005,
+      "inputRms": 0.003535533911128618,
+      "savedRms": 0.003535533911128618,
+      "gainDb": 0,
+      "maximumError": 0
+    },
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 440,
+      "amplitude": 0.18,
+      "inputRms": 0.12727922043097953,
+      "savedRms": 0.12727922043097953,
+      "gainDb": 0,
+      "maximumError": 0
+    },
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 440,
+      "amplitude": 0.98,
+      "inputRms": 0.6929646457687804,
+      "savedRms": 0.6929646457687804,
+      "gainDb": 0,
+      "maximumError": 0
+    },
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 8000,
+      "amplitude": 0.005,
+      "inputRms": 0.0035355339185196817,
+      "savedRms": 0.0035355339185196817,
+      "gainDb": 0,
+      "maximumError": 0
+    },
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 8000,
+      "amplitude": 0.18,
+      "inputRms": 0.12727922562914304,
+      "savedRms": 0.12727922562914304,
+      "gainDb": 0,
+      "maximumError": 0
+    },
+    {
+      "fixture": "calibrated raw worklet -> saved float WAV",
+      "frequency": 8000,
+      "amplitude": 0.98,
+      "inputRms": 0.69296462825848,
+      "savedRms": 0.69296462825848,
+      "gainDb": 0,
+      "maximumError": 0
+    }
+  ],
+  "actualRecordingGain": {
+    "version": 1,
+    "kind": "recording-input",
+    "originalAssetId": "506f35e2-7126-4e32-8b81-62f5e5dc9dbc",
+    "processedAssetId": "66a2b694-09dc-49d9-8e4f-ca1ad6e30135",
+    "targetFrames": 57505,
+    "input": {
+      "version": 1,
+      "kind": "recording-input",
+      "gainDb": 12,
+      "normalize": false,
+      "ceilingDb": -1,
+      "maxBoostDb": 24,
+      "appliedGainDb": 12,
+      "gain": 3.9810717055349722,
+      "input": {
+        "peak": 0.039039693772792816,
+        "rms": 0.004086855371445192,
+        "crest": 9.552501917626612,
+        "blockRmsVariation": 2.6416800963573284,
+        "clipped": false,
+        "silent": false,
+        "stationaryNoise": false,
+        "truePeak": 0.039052179293292334
+      },
+      "outputPeak": 0.15541982027161533,
+      "outputTruePeak": 0.15546952602400485,
+      "outputRms": 0.01627006428387407,
+      "reason": "Manual constant gain"
+    }
+  },
+  "sampleTimingApplied": true,
+  "actualUiSource": "final8/intelligent-production/evidence.json"
+}

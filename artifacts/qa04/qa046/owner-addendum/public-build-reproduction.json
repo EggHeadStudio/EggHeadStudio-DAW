@@ -1,0 +1,7 @@
+{
+  "head": "39e98033e07451c38af17c2dd6dc4ef498ff088b",
+  "publicVersion": "23978a0aa97cd76b3076",
+  "calculatedFromHeadLf": "23978a0aa97cd76b3076",
+  "matched": true,
+  "method": "Exact existing build hash procedure using Git HEAD bytes and the observed public asset ordering; all 103 public versioned asset bytes independently matched HEAD."
+}

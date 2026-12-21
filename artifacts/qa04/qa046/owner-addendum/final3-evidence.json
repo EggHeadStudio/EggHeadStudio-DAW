@@ -1,0 +1,312 @@
+{
+  "label": "final3",
+  "errors": [],
+  "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "takes": [
+    {
+      "id": "c96daae0-0f74-4b9a-b397-27b3854f9629",
+      "name": "Microphone 5",
+      "color": "#77bdb2",
+      "volume": 0.85,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "clips": [
+        {
+          "id": "5bfbc341-411b-4ed2-8574-56561da7230c",
+          "asset": "551e5a4b-d6a5-4dc3-93fa-dd6ed26225b2",
+          "bar": 0,
+          "start": 0,
+          "end": 2,
+          "rate": 1,
+          "gain": 1,
+          "fadeIn": 0,
+          "fadeOut": 0,
+          "mute": false,
+          "recording": {
+            "takeId": "5bfbc341-411b-4ed2-8574-56561da7230c",
+            "groupId": "c96daae0-0f74-4b9a-b397-27b3854f9629-loop-5bfbc341-411b-4ed2-8574-56561da7230c",
+            "name": "Microphone 5 Take 1",
+            "positionSeconds": 0,
+            "startFrame": 192000,
+            "sampleRate": 48000,
+            "frames": 109952,
+            "offsetMs": 0,
+            "inputLatency": 0,
+            "outputLatency": 0
+          },
+          "kind": "audio",
+          "startFrame": 0,
+          "endFrame": 96000,
+          "sourceSampleRate": 48000,
+          "loop": true,
+          "loopStudio": true,
+          "loopBars": 1,
+          "phaseBars": 0,
+          "audioProcessing": {
+            "version": 1,
+            "kind": "smart-loop",
+            "originalAssetId": "9572c282-b345-49ce-b283-028b1373b4f2",
+            "processedAssetId": "551e5a4b-d6a5-4dc3-93fa-dd6ed26225b2",
+            "bars": 1,
+            "actualBars": 1.1453333333333333,
+            "targetFrames": 96000,
+            "trimFrames": 13952,
+            "padFrames": 0,
+            "family": "binary",
+            "policy": "trim-or-silence-pad",
+            "fadeMs": 5
+          }
+        }
+      ],
+      "pattern": {
+        "notes": []
+      },
+      "fx": {
+        "filterType": "lowpass",
+        "cutoff": 20000,
+        "resonance": 0.7,
+        "delay": 0,
+        "delayTime": 0.25,
+        "feedback": 0.25
+      }
+    },
+    {
+      "id": "014a0c68-104e-4fd4-9284-fcf42dab9db1",
+      "name": "Microphone 6",
+      "color": "#77bdb2",
+      "volume": 0.85,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "clips": [
+        {
+          "id": "e0abee7d-89b9-454d-9e9c-e80e3a9d5c24",
+          "asset": "3e9afb51-063f-4f77-841c-b2b29b1c7dc5",
+          "bar": 0,
+          "start": 0,
+          "end": 4,
+          "rate": 1,
+          "gain": 1,
+          "fadeIn": 0,
+          "fadeOut": 0,
+          "mute": false,
+          "recording": {
+            "takeId": "e0abee7d-89b9-454d-9e9c-e80e3a9d5c24",
+            "groupId": "014a0c68-104e-4fd4-9284-fcf42dab9db1-loop-e0abee7d-89b9-454d-9e9c-e80e3a9d5c24",
+            "name": "Microphone 6 Take 1",
+            "positionSeconds": 0,
+            "startFrame": 480000,
+            "sampleRate": 48000,
+            "frames": 204544,
+            "offsetMs": 0,
+            "inputLatency": 0,
+            "outputLatency": 0
+          },
+          "kind": "audio",
+          "startFrame": 0,
+          "endFrame": 192000,
+          "sourceSampleRate": 48000,
+          "loop": true,
+          "loopStudio": true,
+          "loopBars": 2,
+          "phaseBars": 0,
+          "audioProcessing": {
+            "version": 1,
+            "kind": "smart-loop",
+            "originalAssetId": "5055e744-524d-4614-be2c-ab2b9e741b91",
+            "processedAssetId": "3e9afb51-063f-4f77-841c-b2b29b1c7dc5",
+            "bars": 2,
+            "actualBars": 2.1306666666666665,
+            "targetFrames": 192000,
+            "trimFrames": 12544,
+            "padFrames": 0,
+            "family": "binary",
+            "policy": "trim-or-silence-pad",
+            "fadeMs": 5
+          }
+        }
+      ],
+      "pattern": {
+        "notes": []
+      },
+      "fx": {
+        "filterType": "lowpass",
+        "cutoff": 20000,
+        "resonance": 0.7,
+        "delay": 0,
+        "delayTime": 0.25,
+        "feedback": 0.25
+      }
+    }
+  ],
+  "loaded": {
+    "html": "bf9135ba4e713aecd85f",
+    "runtimeAssets": [
+      "http://127.0.0.1:52558/assets/bf9135ba4e713aecd85f/src/app.js"
+    ],
+    "registrations": [
+      {
+        "scope": "http://127.0.0.1:52558/",
+        "active": "http://127.0.0.1:52558/service-worker.js",
+        "version": {
+          "version": "bf9135ba4e713aecd85f"
+        }
+      }
+    ]
+  },
+  "viewports": [
+    {
+      "width": 320,
+      "height": 740,
+      "modeVisible": true,
+      "layerModeReachable": true,
+      "touchCapture": {
+        "recordAndFinish": true,
+        "bars": 1,
+        "previousLayerState": "Playing",
+        "engine": {
+          "playing": true,
+          "context": "running",
+          "seconds": 19.48
+        }
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "modeVisible": true,
+      "layerModeReachable": true,
+      "touchCapture": {
+        "recordAndFinish": true,
+        "bars": 1,
+        "previousLayerState": "Playing",
+        "engine": {
+          "playing": true,
+          "context": "running",
+          "seconds": 25.581333333333333
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "modeVisible": true,
+      "layerModeReachable": true,
+      "touchCapture": {
+        "recordAndFinish": true,
+        "bars": 1,
+        "previousLayerState": "Playing",
+        "engine": {
+          "playing": true,
+          "context": "running",
+          "seconds": 31.512
+        }
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "modeVisible": true,
+      "layerModeReachable": true,
+      "touchCapture": {
+        "recordAndFinish": true,
+        "bars": 1,
+        "previousLayerState": "Playing",
+        "engine": {
+          "playing": true,
+          "context": "running",
+          "seconds": 37.52
+        }
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "modeVisible": true,
+      "layerModeReachable": true,
+      "touchCapture": {
+        "recordAndFinish": true,
+        "bars": 1,
+        "previousLayerState": "Playing",
+        "engine": {
+          "playing": true,
+          "context": "running",
+          "seconds": 43.56
+        }
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "modeVisible": true,
+      "layerModeReachable": true,
+      "touchCapture": {
+        "recordAndFinish": true,
+        "bars": 1,
+        "previousLayerState": "Playing",
+        "engine": {
+          "playing": true,
+          "context": "running",
+          "seconds": 49.512
+        }
+      }
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "modeVisible": true,
+      "layerModeReachable": true,
+      "touchCapture": {
+        "recordAndFinish": true,
+        "bars": 1,
+        "previousLayerState": "Playing",
+        "engine": {
+          "playing": true,
+          "context": "running",
+          "seconds": 55.49066666666667
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "modeVisible": true,
+      "layerModeReachable": true,
+      "touchCapture": {
+        "recordAndFinish": true,
+        "bars": 1,
+        "previousLayerState": "Playing",
+        "engine": {
+          "playing": true,
+          "context": "running",
+          "seconds": 61.52
+        }
+      }
+    }
+  ],
+  "beforePlay": {
+    "status": "Final output · 8.3 s",
+    "title": "Complete rendered stereo output. The previous render stays visible while updating.",
+    "width": 924,
+    "height": 83,
+    "pixels": 492
+  },
+  "playing": {
+    "status": "Final output · 8.3 s",
+    "title": "Complete rendered stereo output. The previous render stays visible while updating.",
+    "width": 924,
+    "height": 83,
+    "pixels": 492
+  },
+  "stopped": {
+    "status": "Final output · 8.3 s",
+    "title": "Complete rendered stereo output. The previous render stays visible while updating.",
+    "width": 924,
+    "height": 83,
+    "pixels": 493
+  }
+}
