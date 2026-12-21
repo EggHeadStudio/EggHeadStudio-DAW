@@ -1,0 +1,18 @@
+[
+  {
+    "label": "before",
+    "version": "7040025703752df39edb",
+    "passed": true,
+    "peak": 0.1256432980298996,
+    "frames": 366031,
+    "hash": "b05e8acc29df526568352ba85cf87b8298ef30ab6e6d3a798d8a093ff71e3663"
+  },
+  {
+    "label": "after",
+    "version": "c349be11e738be78c6d7",
+    "passed": true,
+    "peak": 0.1256432980298996,
+    "frames": 366031,
+    "hash": "b05e8acc29df526568352ba85cf87b8298ef30ab6e6d3a798d8a093ff71e3663"
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "loaded": {
+    "html": "c349be11e738be78c6d7",
+    "runtimeAssets": [
+      "http://127.0.0.1:58293/assets/c349be11e738be78c6d7/src/app.js"
+    ],
+    "registrations": [
+      {
+        "scope": "http://127.0.0.1:58293/",
+        "active": "http://127.0.0.1:58293/service-worker.js",
+        "version": {
+          "version": "c349be11e738be78c6d7"
+        }
+      }
+    ]
+  },
+  "beforePlay": {
+    "status": "Final output · 8.3 s",
+    "title": "Complete rendered stereo output. The previous render stays visible while updating.",
+    "width": 924,
+    "height": 83,
+    "pixels": 1479
+  },
+  "playing": {
+    "status": "Final output · 8.3 s",
+    "title": "Complete rendered stereo output. The previous render stays visible while updating.",
+    "width": 924,
+    "height": 83,
+    "pixels": 1479
+  },
+  "stopped": {
+    "status": "Final output · 8.3 s",
+    "title": "Complete rendered stereo output. The previous render stays visible while updating.",
+    "width": 924,
+    "height": 83,
+    "pixels": 1490
+  },
+  "errors": [],
+  "console": [],
+  "httpErrors": [],
+  "offlineModuleFaultInjected": true,
+  "maintenanceButtonsAbsent": true,
+  "scope": "Fresh local disposable browser context; synthetic microphone streams; no original owner project or browser storage accessed."
+}

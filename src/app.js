@@ -104,6 +104,7 @@ let renderedWorkspace=null,transportPending=false;
 let masterWavePeaks=null,masterWaveSignature='',masterWaveTimer=0,masterWaveController=null,masterWaveGeneration=0,masterWaveDrawFrame=0,masterWaveBufferId=0,trackWavePeaks=new Map(),trackWaveFailures=new Set();
 const masterWaveBufferIds=new WeakMap();
 let masterWaveRequestedKey='',masterWaveOwner=null,masterWaveAllowPlayback=false,masterWaveLastStarted=-Infinity;
+let masterWaveFailureRevision='',masterWaveFailureCount=0;
 const portableBufferDigests=new WeakMap();
 const dbp=new Promise((resolve,reject)=>{const r=indexedDB.open('pulse-studio-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('assets');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
 const recordingStudio=new RecordingStudio({onTiming:showAudioTiming,onUndo:undoArrangement,onRedo:redoArrangement,history:arrangementHistory,checkpoint:()=>arrangementHistory.checkpoint(project.tracks,project,true),selection:editorSession.map(),engine,getProject:()=>project,assets,buffers,save,notify,
@@ -221,7 +222,6 @@ function drawMasterOutputWaveform(){
  if(!canvas||!lane||!arrangement||!ruler)return;
  canvas.dataset.stale=String(masterWaveSignature!==masterWaveRequestedKey);
  paintMasterExportRange();
- const actions=$('.master-waveform-actions');if(actions){const origin=timelineContentOrigin(ruler,arrangement),left=Math.max(0,arrangement.scrollLeft-origin);actions.style.left=`${left+6}px`;actions.style.maxWidth=`${Math.max(1,arrangement.clientWidth-12)}px`}
  if(!masterWavePeaks){canvas.width=0;canvas.height=0;return}
  const dpr=Math.min(devicePixelRatio||1,2),origin=timelineContentOrigin(ruler,arrangement),left=Math.max(0,arrangement.scrollLeft-origin),width=Math.max(1,Math.min(arrangement.clientWidth,lane.scrollWidth-left)),height=Math.max(1,lane.clientHeight);
  canvas.style.left=`${left}px`;canvas.style.width=`${width}px`;canvas.width=Math.ceil(width*dpr);canvas.height=Math.ceil(height*dpr);
@@ -268,7 +268,6 @@ function retainMasterWaveFailure(error,{revision,generation}){
  const diagnostic={at:new Date().toISOString(),build:document.querySelector('meta[name="ehs-build"]')?.content||'source',error:{name:error.name,message:error.message,stack:error.stack},projectId:project.id,generation,revision:{generation,serializedLength:revision.length},playing:engine.playing,capabilities:{offlineAudioContext:typeof globalThis.OfflineAudioContext,audioWorkletNode:typeof globalThis.AudioWorkletNode},canvas:canvas?{width:canvas.width,height:canvas.height}:null,sourceTrackCount:project.tracks.length,sources:project.tracks.slice(0,128).map(track=>({id:track.id,clipCount:track.clips.length,clips:track.clips.filter(clip=>!clip.loopStudio).slice(0,256).map(clip=>({id:clip.id,kind:clip.kind,asset:clip.asset})),assets:[...new Set([track.sampler?.asset,...(track.drumRack?.pads||[]).map(pad=>pad.asset),...track.clips.filter(clip=>!clip.loopStudio).map(clip=>clip.asset)].filter(Boolean))].slice(0,256).map(id=>{const buffer=buffers.get(id);return{id,available:Boolean(buffer),frames:buffer?.length,sampleRate:buffer?.sampleRate}})}))};
  masterWaveFailureLog=[...masterWaveDiagnostics(),diagnostic].slice(-4);
  try{sessionStorage.setItem(masterWaveDiagnosticKey,JSON.stringify(masterWaveFailureLog))}catch(storageError){console.error('Could not retain Master waveform diagnostics.',storageError)}
- const button=$('#masterWaveformDiagnostics');if(button)button.hidden=false;
  canvas?.dispatchEvent(new CustomEvent('ehs-master-waveform-error',{bubbles:true,detail:diagnostic}));
  console.error('Master waveform diagnostic',diagnostic);
 }
@@ -276,9 +275,9 @@ function masterWaveStatus(){return{set textContent(value){const node=$('#masterW
 function requestMasterWaveformRender(){
  if(view!=='arrange')return;
  const key=masterWaveformStateKey(),status=masterWaveStatus();
- if(masterWaveOwner!==project){cancelMasterWaveformRender();masterWaveOwner=project;masterWavePeaks=null;masterWaveSignature='';trackWavePeaks.clear();trackWaveFailures.clear();}
+ if(masterWaveOwner!==project){cancelMasterWaveformRender();masterWaveOwner=project;masterWavePeaks=null;masterWaveSignature='';masterWaveFailureRevision='';masterWaveFailureCount=0;trackWavePeaks.clear();trackWaveFailures.clear();}
  if(!project.tracks.some(track=>track.clips.some(clip=>!clip.loopStudio)||!track.patterns&&track.pattern?.notes?.length)){cancelMasterWaveformRender();masterWavePeaks=null;masterWaveSignature=masterWaveRequestedKey=key;status.textContent='Empty Arrangement';queueMasterWaveformDraw();return}
- const retry=$('#masterWaveformRetry');if(retry)retry.hidden=true;
+ if(masterWaveFailureRevision!==key){masterWaveFailureRevision=key;masterWaveFailureCount=0}
  if(key===masterWaveRequestedKey&&(masterWaveTimer||masterWaveController))return;
  if(key===masterWaveSignature&&masterWavePeaks&&(engine.playing||project.tracks.filter(track=>instrumentType(track)==='audio'&&track.clips.some(clip=>clip.asset)).every(track=>trackWavePeaks.has(track.id)))){if(status)status.textContent=`Final output \u00b7 ${masterWavePeaks.duration.toFixed(1)} s`;queueMasterWaveformDraw();return}
  cancelMasterWaveformRender();masterWaveRequestedKey=key;const generation=masterWaveGeneration;
@@ -299,7 +298,7 @@ function requestMasterWaveformRender(){
    const rendered=await engine.render(project,buffers,{signal:controller.signal});
    if(controller.signal.aborted||generation!==masterWaveGeneration||view!=='arrange')return;
    if(key!==masterWaveformStateKey()){requestMasterWaveformRender();return}
-   masterWavePeaks=createMasterWaveformPeaks(rendered);masterWaveSignature=key;
+   masterWavePeaks=createMasterWaveformPeaks(rendered);masterWaveSignature=key;masterWaveFailureCount=0;
    $('#masterOutputWaveform')?.dispatchEvent(new CustomEvent('ehs-master-waveform-ready',{bubbles:true,detail:{revision:key,peaks:masterWavePeaks,renderMilliseconds:performance.now()-renderStarted,duringPlayback:engine.playing}}));
    if(status)status.textContent=`Final output · ${masterWavePeaks.duration.toFixed(1)} s`;
    queueMasterWaveformDraw();
@@ -323,7 +322,14 @@ function requestMasterWaveformRender(){
   }catch(error){
    if(controller.signal.aborted||error.name==='AbortError')return;
    retainMasterWaveFailure(error,{revision:key,generation});
-   if(status){status.textContent='Output waveform unavailable';status.title=`Could not render the final output waveform: ${error.message}`}if($('#masterWaveformRetry'))$('#masterWaveformRetry').hidden=false;
+   masterWaveFailureCount++;
+   if(status){status.textContent=masterWaveFailureCount<=2?'Updating final output?':'Output waveform unavailable';status.title=`Could not render the final output waveform: ${error.message}`}
+   // Retry transient renderer/module failures without putting maintenance controls on the timeline.
+   // Revision, owner and navigation changes cancel this timer through the usual generation guard.
+   if(masterWaveFailureCount<=2)masterWaveTimer=setTimeout(()=>{
+    masterWaveTimer=0;
+    if(generation===masterWaveGeneration&&view==='arrange')requestMasterWaveformRender();
+   },1000*2**(masterWaveFailureCount-1));
    console.error('Could not render the final output waveform.',error);
   }finally{if(masterWaveController===controller)masterWaveController=null}
  },Math.max(500,masterWaveLastStarted+2000-performance.now()));
@@ -338,9 +344,7 @@ function mountMasterOutputWaveform(){
  range.innerHTML='<button type="button" class="master-range-handle" data-range-edge="start" aria-label="Move export start"></button><button type="button" class="master-range-body" aria-label="Move export selection"></button><button type="button" class="master-range-handle" data-range-edge="end" aria-label="Move export end"></button>';
  range.onclick=()=>{if(!arrangementWorkspaceState.masterSelected){arrangementWorkspaceState.masterSelected=true;arrangementWorkspaceState.devicesOpen=true;render()}};
  const status=document.createElement('output');status.id='masterWaveformStatus';status.className='master-waveform-status';status.setAttribute('aria-live','polite');status.textContent=masterWavePeaks?`Final output · ${masterWavePeaks.duration.toFixed(1)} s`:'Rendering final output…';
- const diagnostics=document.createElement('button');diagnostics.type='button';diagnostics.id='masterWaveformDiagnostics';diagnostics.className='master-waveform-retry';diagnostics.textContent='Diagnostics';diagnostics.title='Save waveform diagnostics';diagnostics.hidden=!masterWaveDiagnostics().length;diagnostics.onclick=()=>download(new Blob([JSON.stringify(masterWaveDiagnostics(),null,2)],{type:'application/json'}),'EggHeadStudio-waveform-diagnostics.json');
- const retry=document.createElement('button');retry.type='button';retry.id='masterWaveformRetry';retry.className='master-waveform-retry';retry.textContent='Retry waveform';retry.hidden=true;retry.onclick=()=>{masterWaveRequestedKey='';requestMasterWaveformRender()};
- const actions=document.createElement('div');actions.className='master-waveform-actions';actions.append(retry,diagnostics);actions.onclick=event=>event.stopPropagation();lane.append(canvas,range,status,actions);
+ lane.append(canvas,range,status);
  const snap=beat=>snapGrid?Math.round(beat/snapGrid)*snapGrid:beat;
  const updateRange=(next,persist=false)=>{if(persist)arrangementHistory.checkpoint(project.tracks,project,true);project.masterRange=fitMasterRange(next,0);paintMasterExportRange();if(persist)save()};
  range.onpointerdown=event=>{

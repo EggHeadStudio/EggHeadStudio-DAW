@@ -573,9 +573,5 @@ button:disabled,.parameter-disabled{opacity:.55}
 
 /* A retained render is explicitly marked while its replacement is deferred. */
 .master-output-waveform[data-stale="true"]{opacity:.42}
-.master-waveform-retry{position:absolute;right:8px;top:4px;z-index:5}
 
 /* Keep recovery actions together inside the visible Master lane viewport. */
-.master-waveform-actions{position:absolute;left:6px;top:32px;z-index:5;display:flex;gap:4px;max-width:calc(100% - 12px)}
-.master-waveform-actions>.master-waveform-retry{position:static;min-height:44px;font-size:11px;padding:4px 8px;white-space:nowrap}
-.master-waveform-actions>.master-waveform-retry[hidden]{display:none}

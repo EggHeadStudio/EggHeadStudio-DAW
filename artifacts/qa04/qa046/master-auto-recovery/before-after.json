@@ -1,0 +1,15 @@
+[
+  {
+    "label": "before",
+    "version": "7040025703752df39edb",
+    "passed": false,
+    "error": "Simulated unavailable offline mastering module"
+  },
+  {
+    "label": "after",
+    "version": "c349be11e738be78c6d7",
+    "passed": true,
+    "peak": 0.1256432980298996,
+    "frames": 366031
+  }
+]

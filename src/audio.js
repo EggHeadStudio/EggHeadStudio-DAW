@@ -514,7 +514,8 @@ export class AudioEngine{
   const beat=60/project.bpm,bar=beat*4,patternBeats=project.patternBeats||16,estimate=estimateProjectRender(project,buffers),tail=estimate.tailSeconds,end=Math.max(estimate.programSeconds,minimumProgramSeconds);
   if(end>600)throw Error('Export is limited to 10 minutes in this prototype.');
   const sr=44100,masteringSettings=normalizeMasteringSettings(project.mastering||this.masteringSettings);
-  const hasMasteringLimiter=!bypassMastering&&typeof globalThis.AudioWorkletNode==='function',latencyFrames=hasMasteringLimiter?Math.round(masteringSettings.limiter.lookaheadMs/1000*sr)+8:0,ctx=new OfflineAudioContext(2,Math.ceil((end+tail)*sr)+latencyFrames,sr),eq=ctx.createBiquadFilter(),comp=ctx.createDynamicsCompressor(),master=ctx.createGain();
+  const needsMasteringWorklet=!bypassMastering&&(masteringSettings.limiter.enabled||masteringSettings.multiband.enabled);
+  const hasMasteringLimiter=needsMasteringWorklet&&typeof globalThis.AudioWorkletNode==='function',latencyFrames=hasMasteringLimiter?Math.round(masteringSettings.limiter.lookaheadMs/1000*sr)+8:0,ctx=new OfflineAudioContext(2,Math.ceil((end+tail)*sr)+latencyFrames,sr),eq=ctx.createBiquadFilter(),comp=ctx.createDynamicsCompressor(),master=ctx.createGain();
   const hasSidechain=project.tracks.some(track=>(track.fx?.effects||[]).some(effect=>effect.enabled&&effect.type==='compressor'&&effect.params?.sidechain?.enabled));
   const masterFx=project.masterFx&&Array.isArray(project.masterFx.effects)?project.masterFx:{effects:[]},masterFxTrack={id:'__master__',name:'Master',volume:1,pan:0,mute:false,solo:false,fx:masterFx};
   const offlineTrackNodes=new Map(),voiceBuses=new Map(),voices=new Set();let masteringGraph=null,masterFxGraph=null,disposed=false;
@@ -543,7 +544,7 @@ export class AudioEngine{
    if(!ctx.audioWorklet)throw new Error('Offline mastering limiter rendering requires AudioWorklet support in this browser.');
    await ctx.audioWorklet.addModule(new URL('./mastering-processor.js',import.meta.url));
    ctx.masteringLimiterReady=true;
-  }else if(!bypassMastering&&masteringSettings.limiter.enabled)throw this.masteringLimiterError||new Error('Offline mastering limiter rendering requires AudioWorklet support in this browser.');
+  }else if(needsMasteringWorklet)throw this.masteringLimiterError||new Error('Offline mastering rendering requires AudioWorklet support in this browser.');
   eq.type='highshelf';eq.frequency.value=4500;eq.gain.value=masterSettings.eq;comp.threshold.value=masterSettings.threshold;comp.ratio.value=3;master.gain.value=Math.max(0,Number(masterSettings.volume??1))*Math.pow(10,masterSettings.makeup/20);eq.connect(comp).connect(master);
   if(bypassMastering)master.connect(ctx.destination);
   if(!bypassMastering){masteringGraph=createMasteringGraph(ctx,masteringSettings,ctx.destination);master.connect(masteringGraph.input)}
