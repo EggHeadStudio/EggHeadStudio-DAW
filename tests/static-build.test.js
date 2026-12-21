@@ -6,12 +6,14 @@ import {tmpdir} from 'node:os';
 import {buildStatic} from '../scripts/build-static.mjs';
 
 test('static deployment versions the entire module, Worker, Worklet, vendor and CSS namespace deterministically',async()=>{
+ const appHtml=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(appHtml,/<link\b[^>]*rel="icon"[^>]*href="\.\/icons\/icon-192\.png"/,'Application declares its bundled favicon on project subpaths');
  const temporary=await mkdtemp(join(tmpdir(),'ehs-static-test-'));
  try{
   const source=join(temporary,'source'),output=join(temporary,'output');
   await Promise.all(['src','vendor','icons','scripts','assets/factory-samples/drums'].map(directory=>mkdir(join(source,directory),{recursive:true})));
   await writeFile(join(source,'assets','factory-samples','drums','kick.wav'),'original-factory-wave');
-  await writeFile(join(source,'index.html'),'<html><head><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link href="./src/style.css"></head><script src="./src/app.js"></script></html>');
+  await writeFile(join(source,'index.html'),'<html><head><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link href="./src/style.css"></head><script src="./src/app.js"></script></html>');
   const iconNames=['icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','icon-1024.png'];
   const manifestNames=['icon-192.png','icon-512.png','icon-maskable-512.png','icon-1024.png'];
   const manifest={name:'EggHeadStudio DAW',short_name:'EggHeadStudio',start_url:'./',scope:'./',display:'standalone',theme_color:'#10131b',icons:manifestNames.map((name,index)=>({src:`./icons/${name}`,sizes:`${[192,512,512,1024][index]}x${[192,512,512,1024][index]}`,type:'image/png',purpose:index===2?'maskable':'any'}))};
@@ -27,6 +29,8 @@ test('static deployment versions the entire module, Worker, Worklet, vendor and 
   assert.ok(html.includes(`./assets/${first.version}/src/app.js`));
   assert.ok(html.includes(`./assets/${first.version}/src/style.css`));
   assert.ok(html.includes('href="./manifest.webmanifest"'));
+  assert.ok(html.includes('rel="icon" href="./icons/icon-192.png"'));
+  assert.equal(new URL('./icons/icon-192.png','https://example.test/repository/').pathname,'/repository/icons/icon-192.png');
   assert.ok(html.includes(`name="ehs-build" content="${first.version}"`));
   const url=new URL(`./assets/${first.version}/src/app.js`,'https://example.test/repository/');
   assert.equal(new URL('../vendor/dsp.js',url).pathname,`/repository/assets/${first.version}/vendor/dsp.js`);

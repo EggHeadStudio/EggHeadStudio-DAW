@@ -1,0 +1,61 @@
+{
+  "label": "local",
+  "passed": true,
+  "loaded": {
+    "html": "7040025703752df39edb",
+    "runtimeAssets": [
+      "http://127.0.0.1:64531/assets/7040025703752df39edb/src/app.js"
+    ],
+    "registrations": [
+      {
+        "scope": "http://127.0.0.1:64531/",
+        "active": "http://127.0.0.1:64531/service-worker.js",
+        "version": {
+          "version": "7040025703752df39edb"
+        }
+      }
+    ]
+  },
+  "smartControls": {
+    "visible": true,
+    "options": [
+      "user",
+      "fixed",
+      "smart"
+    ]
+  },
+  "beforePlay": {
+    "status": "Final output · 8.3 s",
+    "title": "Complete rendered stereo output. The previous render stays visible while updating.",
+    "width": 924,
+    "height": 83,
+    "pixels": 1868
+  },
+  "playing": {
+    "status": "Final output · 8.3 s",
+    "title": "Complete rendered stereo output. The previous render stays visible while updating.",
+    "width": 924,
+    "height": 83,
+    "pixels": 1868
+  },
+  "stopped": {
+    "status": "Final output · 8.3 s",
+    "title": "Complete rendered stereo output. The previous render stays visible while updating.",
+    "width": 924,
+    "height": 83,
+    "pixels": 1871
+  },
+  "errors": [],
+  "console": [],
+  "httpErrors": [],
+  "publicDeployment": {
+    "schema": 1,
+    "version": "7040025703752df39edb",
+    "commit": "9d8e803253cad0a82db9d27428bcb9b29c1b5539"
+  },
+  "smartCaptureBars": [
+    1,
+    2
+  ],
+  "scope": "Fresh disposable browser context on the local candidate; synthetic microphone streams; no existing user profile or storage. Supplied commit is precommit provenance fixture, not a claim that dirty source was committed."
+}

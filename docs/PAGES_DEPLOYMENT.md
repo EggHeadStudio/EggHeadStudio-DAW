@@ -1,5 +1,15 @@
 # GitHub Pages identity investigation and release verification
 
+## Current owner-testing checkpoint
+
+The canonical runtime is **`7040025703752df39edb`**, with a **528/528** Node baseline. The requested earlier `980e9dfdb7c6b08a8142` identifier is superseded by the Markdown/YAML correction documented below. Build fingerprints are derived from actual canonical bytes; older identifiers are not forced onto corrected output.
+
+The already published implementation commit `9d8e803253cad0a82db9d27428bcb9b29c1b5539` completed [Tests](https://github.com/EggHeadStudio/EggHeadStudio-DAW/actions/runs/50840751825) and [Pages](https://github.com/EggHeadStudio/EggHeadStudio-DAW/actions/runs/50840751882). Native Windows and Linux manifests, the uploaded Pages artifact, public HTML, version, Service Worker, deployment provenance and all **123 release files** passed verification. Downloaded CI manifests also matched an independent clean committed-source build and fresh public HTTP bytes. Publishing source was confirmed as `workflow` without changing settings.
+
+The owner subsequently requested a fresh canonical checkpoint verification and public Smart Loop/Master waveform browser check. This checkpoint adds an explicit project-relative favicon link to the existing official icon and regression assertions, resolving the independently observed root `/favicon.ico` 404. This HTML correction changes the fingerprint from `e68c...` to `7040025703752df39edb`. Audio runtime sources, build generation, deployment workflow, official icon bytes and PWA safety guards remain unchanged. Its own exact commit is recorded by the next Actions release manifest and `deployment.json`. This is an **owner-testing checkpoint**, with existing QA-04 physical-device and broader audio acceptance limitations still open; it does not declare stable v1.0, QA-04.7 or QA-05 readiness.
+
+See [checkpoint verification](QA046_CANONICAL_CHECKPOINT.md) for the fresh command scopes and evidence. The following sections preserve the investigation history. ?Proposed?, ?unpublished?, ?not yet executed?, and no-publication statements in the explicitly historical sections describe the state at that time, not the current publication status.
+
 ## Publication follow-up: complete text normalization
 
 The first authorized release commit `a4f58392847680b217d2ff1dc8fce825cf11e6ff` passed both native CI platforms and public artifact verification, producing `9879b77a08fd3f1dc4a4`. Independent local/public comparison nevertheless found that the local tree produced `980e9dfdb7c6b08a8142`. Comparing every committed runtime input with the working copy isolated **only `vendor/lamejs/README.md`**: Markdown was included in the shipped vendor tree but omitted from builder text normalization, while `.gitattributes` normalized it during staging. Thus clean Windows and Linux checkouts agreed with each other, but not with the original working copy.
@@ -66,9 +76,9 @@ The public verifier checks `version.json`, directory HTML and explicit `index.ht
 
 Official references: [Git attributes](https://git-scm.com/docs/gitattributes), [GitHub custom Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), [uploaded Pages archive format/action](https://github.com/actions/upload-pages-artifact/blob/v3/action.yml), [current-run artifact download](https://github.com/actions/download-artifact/blob/v4/README.md).
 
-## Verification and boundaries
+## Historical prepublication verification and boundaries (`980e...`)
 
-The corrected local runtime is **`980e9dfdb7c6b08a8142`**. The full current source/builder was copied independently with all LF and all CRLF text; standalone builds produced the same **123-file** prepared release, including byte-identical binary assets. Both executions ran on this Windows host. Native Windows/Linux equality is enforced by the proposed CI matrix but has **not** yet been executed on GitHub.
+The then-current local runtime was **`980e9dfdb7c6b08a8142`**; the later Markdown normalization follow-up supersedes this identifier. The full current source/builder was copied independently with all LF and all CRLF text; standalone builds produced the same **123-file** prepared release, including byte-identical binary assets. Both executions ran on this Windows host. Native Windows/Linux equality is enforced by the proposed CI matrix but has **not** yet been executed on GitHub.
 
 The actual 121 runtime source/template/binary inputs are unchanged from the preceding `2465...` owner-audio candidate. Its full 30-gate evidence and screenshots remain labelled `2465...`; they are not relabelled as current-build results. The continuation runs targeted Node/build/source/browser/PWA checks on the canonical build, with exact scopes recorded separately.
 

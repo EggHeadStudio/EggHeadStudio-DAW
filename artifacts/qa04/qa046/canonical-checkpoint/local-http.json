@@ -1,0 +1,18 @@
+{
+  "version": "7040025703752df39edb",
+  "commit": "9d8e803253cad0a82db9d27428bcb9b29c1b5539",
+  "url": "http://127.0.0.1:64531/",
+  "passed": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-12-21T17:09:30.434Z",
+      "publicVersion": "7040025703752df39edb",
+      "htmlVersion": "7040025703752df39edb",
+      "publicCommit": "9d8e803253cad0a82db9d27428bcb9b29c1b5539",
+      "rootHtmlVersion": "7040025703752df39edb",
+      "passed": true
+    }
+  ],
+  "elapsedMs": 312
+}
